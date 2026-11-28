@@ -1,0 +1,20 @@
+test_bad_values (test_auditlens.TestAuditLens.test_bad_values) ... ok
+test_blank_invoice (test_auditlens.TestAuditLens.test_blank_invoice) ... ok
+test_csv (test_auditlens.TestAuditLens.test_csv) ... ok
+test_duplicate_id (test_auditlens.TestAuditLens.test_duplicate_id) ... ok
+test_export (test_auditlens.TestAuditLens.test_export) ... ok
+test_input_and_truth (test_auditlens.TestAuditLens.test_input_and_truth) ... ok
+test_missing_columns (test_auditlens.TestAuditLens.test_missing_columns) ... ok
+test_reproducibility (test_auditlens.TestAuditLens.test_reproducibility) ... ok
+test_rule_counts (test_auditlens.TestAuditLens.test_rule_counts) ... ok
+test_small_and_credit (test_auditlens.TestAuditLens.test_small_and_credit) ... ok
+test_summary (test_auditlens.TestAuditLens.test_summary) ... ok
+test_thresholds (test_auditlens.TestAuditLens.test_thresholds) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 3.615s
+
+OK
+PASS: GUI startup, asynchronous demo import, analysis, KPI, risk filter, search, pagination, asynchronous Excel export.
+
+Environment: Python 3.13.5, pandas 2.2.3, NumPy 2.3.5, scikit-learn 1.8.0, openpyxl 3.1.5. Linux virtual display; Windows launcher not executed.
