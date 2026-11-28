@@ -1,0 +1,770 @@
+{
+  "updatedAt": "2026-11-22T08:39:13.740Z",
+  "createdAt": "2026-11-22T07:57:39.329Z",
+  "id": "Dakwk4hzIPYCuW5o",
+  "name": "02_process_replies",
+  "description": null,
+  "active": true,
+  "isArchived": false,
+  "nodes": [
+    {
+      "parameters": {
+        "url": "http://backend:8000/api/schedules",
+        "options": {}
+      },
+      "id": "3b578dbd-0532-4a6e-a7b7-b4bb68b1e06b",
+      "name": "Fetch Active Schedules",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        224,
+        -16
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all();\nconst staticData = $getWorkflowStaticData('global');\n\n// Determine current time in Asia/Kolkata (IST)\nconst now = new Date();\nconst istDateStr = now.toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' });\nconst istTimeStr = now.toLocaleTimeString('en-GB', { timeZone: 'Asia/Kolkata', hour12: false });\nconst [currHour, currMin] = istTimeStr.split(':').map(Number);\nconst currentTotalMinutes = currHour * 60 + currMin;\n\nconst dueSchedules = [];\n\nfor (const item of items) {\n  const s = item.json;\n  if (!s.is_active || !s.patient || !s.reminder_time) continue;\n\n  const timeParts = s.reminder_time.split(':').map(Number);\n  const schedHour = timeParts[0];\n  const schedMin = timeParts[1];\n  const schedTotalMinutes = schedHour * 60 + schedMin;\n\n  const diffMinutes = currentTotalMinutes - schedTotalMinutes;\n  const dispatchKey = `${s.id}_${istDateStr}_${schedHour}_${schedMin}`;\n\n  // Trigger when scheduled minute arrives (within 2-minute tolerance) and not yet sent today\n  if (diffMinutes >= 0 && diffMinutes < 2 && !staticData[dispatchKey]) {\n    staticData[dispatchKey] = true;\n\n    let phone = String(s.patient.whatsapp_number || '').replace(/\\D/g, '');\n    if (phone.length === 10) phone = '91' + phone;\n\n    dueSchedules.push({\n      json: {\n        schedule_id: s.id,\n        patient_id: (s.patient && s.patient.id) || s.patient_id,\n        patient_name: s.patient.name,\n        whatsapp_number: phone,\n        preferred_language: s.patient.preferred_language || 'hi-IN',\n        medicine_name: s.medicine_name,\n        dosage_instruction: s.dosage_instruction,\n        reminder_time: s.reminder_time,\n        scheduled_for: now.toISOString()\n      }\n    });\n  }\n}\n\nreturn dueSchedules;"
+      },
+      "id": "07158c0b-0a1d-4bf9-a2d1-d16691f4f21d",
+      "name": "Filter Due Reminders",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        448,
+        -16
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://backend:8000/api/tts/generate-reminder",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"patientName\": \"{{ $json.patient_name }}\",\n  \"medicine\": \"{{ $json.medicine_name }}\",\n  \"instruction\": \"{{ $json.dosage_instruction }}\",\n  \"language\": \"{{ $json.preferred_language }}\"\n}",
+        "options": {}
+      },
+      "id": "52b8a0da-c0e9-4ec9-87bb-6ce7bf55c74e",
+      "name": "Generate Sarvam AI TTS Audio",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        672,
+        -16
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://waha:3000/api/sendVoice",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Api-Key",
+              "value": "medibuddy_secure_waha_api_key_2026"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"session\": \"default\",\n  \"chatId\": \"{{ $('Filter Due Reminders').item.json.whatsapp_number }}@c.us\",\n  \"file\": {\n    \"url\": \"{{ $json.audio_url.replace('localhost:8000', 'backend:8000') }}\"\n  }\n}",
+        "options": {}
+      },
+      "id": "2929dc8a-07ea-4243-8f2f-31b03bc36490",
+      "name": "Send WhatsApp Voice Note via WAHA",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        896,
+        -16
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "escalate-alert",
+        "options": {}
+      },
+      "id": "69ac4f46-2e7c-4d80-87ab-4550749d5d79",
+      "name": "Escalation Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        1008
+      ],
+      "webhookId": "3747c1fb-f6c6-4dc6-8b09-7f41bfc526e9"
+    },
+    {
+      "parameters": {
+        "url": "=http://backend:8000/api/patients",
+        "options": {},
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Internal-Key",
+              "value": "medibuddy_internal"
+            }
+          ]
+        }
+      },
+      "id": "a02ebd14-806b-4820-8f08-25216233aa4a",
+      "name": "Lookup Caregiver Contact",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        224,
+        1008
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const incoming = $('Escalation Webhook').first().json.body || $('Escalation Webhook').first().json;\nconst patients = $input.all().map(i => i.json);\n\n// Find matching patient by sender number or fallback to first patient\nconst sender = String(incoming.sender_number || \"\").replace(/\\D/g, \"\");\nlet patient = patients.find(p => {\n  const pNum = String(p.whatsapp_number || \"\").replace(/\\D/g, \"\");\n  return (pNum && sender && (pNum.includes(sender) || sender.includes(pNum)));\n});\n\nif (!patient && patients.length > 0) {\n  patient = patients[0];\n}\npatient = patient || {};\n\n// Support multiple caregiver numbers (from incoming payload or patient record)\nconst rawCaregiver = String(incoming.caregiver_whatsapp || patient.caregiver_whatsapp || \"\");\nlet splitNumbers = rawCaregiver.split(/[,;\\n\\s]+/).map(n => n.replace(/\\D/g, \"\")).filter(n => n.length >= 8);\n\nif (splitNumbers.length === 0 && patients.length > 0) {\n  for (const p of patients) {\n    const extra = String(p.caregiver_whatsapp || \"\").split(/[,;\\n\\s]+/).map(n => n.replace(/\\D/g, \"\")).filter(n => n.length >= 8);\n    splitNumbers.push(...extra);\n  }\n}\n\nconst patientName = patient.name || incoming.patient_name || \"Elder Family Member\";\n\nconst alertMsg = `\ud83d\udea8 *URGENT MediBuddy Caregiver Alert*\\n\\n` +\n  `*Patient:* ${patientName}\\n` +\n  `*Event:* ${incoming.alert_type === \"HELP_REQUESTED\" ? \"Distress / Help Requested in Voice Reply\" : \"Medication Missed (> 30 mins non-response)\"}\\n` +\n  `*Spoken Reply:* \"${incoming.transcript || \"Help requested\"}\"\\n\\n` +\n  `Please call or check on ${patientName} immediately.`;\n\nconst uniqueCaregivers = [...new Set(splitNumbers)];\n\nreturn uniqueCaregivers.map(num => {\n  let clean = num;\n  if (clean.length === 10) clean = \"91\" + clean;\n  return {\n    json: {\n      caregiver_chatId: `${clean}@c.us`,\n      message: alertMsg\n    }\n  };\n});"
+      },
+      "id": "7c9da147-42f6-43cd-8b8c-ceade4be8450",
+      "name": "Compose Emergency Alert",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        448,
+        1008
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://waha:3000/api/sendText",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Api-Key",
+              "value": "medibuddy_secure_waha_api_key_2026"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ session: 'default', chatId: $json.caregiver_chatId, text: $json.message }) }}",
+        "options": {}
+      },
+      "id": "ca699471-33a4-4df4-97aa-9d7f09b2de06",
+      "name": "Send WhatsApp Alert to Caregiver",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        672,
+        1008
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 1
+            }
+          ]
+        }
+      },
+      "id": "218ffa2f-b95a-4192-8fb0-d328d453a844",
+      "name": "Cron (Every 1 min)",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        -16
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "waha-incoming",
+        "options": {}
+      },
+      "id": "d7154fcc-0600-4717-9212-09083413d04b",
+      "name": "WAHA Incoming Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        496
+      ],
+      "webhookId": "8c07e49c-fabc-40ac-9a0c-8e7363610917"
+    },
+    {
+      "parameters": {
+        "jsCode": "const item = $input.first().json;\n\nlet data = item;\nif (data.body && typeof data.body === \"object\") {\n  data = data.body;\n}\nconst message = (data.payload && typeof data.payload === \"object\") ? data.payload : data;\n\n// 1. Ignore outgoing messages sent by the bot itself\nif (message.fromMe === true || data.fromMe === true) {\n  return [];\n}\n\n// 2. Extract and preserve the exact reply chatId\nconst rawFrom = String(message.from || message.chatId || message.author || data.from || \"\");\nlet replyChatId = rawFrom;\nif (!replyChatId.includes(\"@\")) {\n  replyChatId = `${replyChatId}@c.us`;\n} else if (replyChatId.includes(\"@s.whatsapp.net\")) {\n  replyChatId = replyChatId.replace(\"@s.whatsapp.net\", \"@c.us\");\n}\n\n// Look for real phone number in candidate fields (WAHA multi-device sends remoteJidAlt)\nconst keyData = (message._data && message._data.key) || {};\nconst candidates = [\n  keyData.remoteJidAlt,\n  message._data && message._data.remoteJidAlt,\n  message.remoteJidAlt,\n  keyData.participantAlt,\n  message.participantAlt,\n  keyData.participant,\n  message.participant,\n  keyData.remoteJid,\n  rawFrom\n];\n\nlet primaryPhone = \"\";\nlet altPhone = \"\";\n\nfor (const c of candidates) {\n  if (!c) continue;\n  const strC = String(c);\n  const digits = strC.replace(/@.*$/, \"\").replace(/\\D/g, \"\");\n  if (!digits || digits.length < 8) continue;\n  \n  if (!strC.includes(\"@lid\") && !primaryPhone) {\n    primaryPhone = digits;\n  } else if (!altPhone && digits !== primaryPhone) {\n    altPhone = digits;\n  }\n}\n\nif (!primaryPhone && altPhone) {\n  primaryPhone = altPhone;\n}\n\nif (!primaryPhone) {\n  return [];\n}\n\n// 3. Extract media URL (for voice notes)\nlet mediaUrl = \"\";\nif (message.media && message.media.url) {\n  mediaUrl = message.media.url;\n} else if (message.mediaUrl) {\n  mediaUrl = message.mediaUrl;\n}\n\n// 4. Extract text body\nconst bodyText = message.body || \"\";\n\nreturn [{\n  json: {\n    sender_number: primaryPhone,\n    alt_number: altPhone,\n    chatId: replyChatId,\n    audio_url: mediaUrl,\n    text: typeof bodyText === \"string\" ? bodyText : \"\"\n  }\n}];"
+      },
+      "id": "9b65d948-9b6e-4c78-9402-5ee35cf6535c",
+      "name": "Extract Voice Reply Data",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        224,
+        496
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://backend:8000/api/stt/process-reply",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({\n  audio_url: $('Extract Voice Reply Data').item.json.audio_url,\n  text: $('Extract Voice Reply Data').item.json.text,\n  sender_number: $('Extract Voice Reply Data').item.json.sender_number\n}) }}",
+        "options": {}
+      },
+      "id": "999a865e-0439-4881-8fb2-f7668deae5a6",
+      "name": "Sarvam AI STT & Intent Classifier",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        760,
+        350
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "expression",
+        "numberOutputs": 4,
+        "output": "={{ $json.intent === 'TAKEN' ? 0 : ($json.intent === 'SNOOZE' ? 1 : ($json.intent === 'HELP' ? 2 : 3)) }}"
+      },
+      "id": "37cfd5da-6582-4361-8c95-a5073c623445",
+      "name": "Switch by Intent",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3,
+      "position": [
+        960,
+        350
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://waha:3000/api/sendText",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Api-Key",
+              "value": "medibuddy_secure_waha_api_key_2026"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"session\": \"default\",\n  \"chatId\": \"{{ $('Extract Voice Reply Data').item.json.chatId }}\",\n  \"text\": \"\ud83d\ude4f Shukriya! Aapki dawa lene ki aathvan confirm ho gayi hai. MediBuddy aapke achhe swasthya ki kamna karta hai.\"\n}",
+        "options": {}
+      },
+      "id": "8396fb6e-a435-42ec-959a-847fccf14114",
+      "name": "Reply TAKEN Confirmation",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        896,
+        208
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://waha:3000/api/sendText",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Api-Key",
+              "value": "medibuddy_secure_waha_api_key_2026"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"session\": \"default\",\n  \"chatId\": \"{{ $('Extract Voice Reply Data').item.json.chatId }}\",\n  \"text\": \"\u23f0 Theek hai, MediBuddy aapko 15 minute baad dobara aathvan karwayega.\"\n}",
+        "options": {}
+      },
+      "id": "06d2bf42-0931-4133-ae92-5d3823ea5b31",
+      "name": "Reply SNOOZE Acknowledgment",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        896,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://n8n:5678/webhook/escalate-alert",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({\n  patient_name: $json.patient_name || 'Elder',\n  sender_number: $('Extract Voice Reply Data').item.json.sender_number,\n  caregiver_whatsapp: $json.caregiver_whatsapp || '',\n  transcript: $json.transcript || '',\n  alert_type: 'HELP_REQUESTED'\n}) }}",
+        "options": {}
+      },
+      "id": "66258b03-79a4-4ee4-8dc6-e3736425eaa9",
+      "name": "Trigger Caregiver Escalation",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        896,
+        592
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://waha:3000/api/sendText",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Api-Key",
+              "value": "medibuddy_secure_waha_api_key_2026"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"session\": \"default\",\n  \"chatId\": \"{{ $('Extract Voice Reply Data').item.json.chatId }}\",\n  \"text\": \"\ud83d\ude4f MediBuddy aapka sandesh poori tarah samajh nahi paaya. Kripya 'Haan' (dawai lene par) ya '15 minute' (der se lene par) bolkar ya likhkar bhejein.\"\n}",
+        "options": {}
+      },
+      "id": "c1457e84-77a4-4d61-8a53-dfad7de66aee",
+      "name": "Reply UNKNOWN Clarification",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        896,
+        784
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://waha:3000/api/sendText",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Api-Key",
+              "value": "medibuddy_secure_waha_api_key_2026"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({\n  session: 'default',\n  chatId: $('Extract Voice Reply Data').item.json.chatId,\n  text: $json.reply_text\n}) }}",
+        "options": {}
+      },
+      "id": "e81249b2-29f1-4b72-881e-128f7361a001",
+      "name": "Reply Caregiver Portal Info",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        896,
+        976
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://waha:3000/api/sendText",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Api-Key",
+              "value": "medibuddy_secure_waha_api_key_2026"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({\n  session: 'default',\n  chatId: $('Extract Voice Reply Data').item.json.chatId,\n  text: $json.reply_text\n}) }}",
+        "options": {}
+      },
+      "id": "e81249b2-29f1-4b72-881e-128f7361a002",
+      "name": "Reply Unregistered Welcome",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        896,
+        1168
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://backend:8000/api/stt/check-sender",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({\n  sender_number: $json.sender_number,\n  alt_number: $json.alt_number,\n  chat_id: $json.chatId\n}) }}",
+        "options": {}
+      },
+      "id": "a1b2c3d4-e5f6-4789-abcd-ef0123456789",
+      "name": "Pre-check Sender Type",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        380,
+        496
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "expression",
+        "numberOutputs": 3,
+        "output": "={{ $json.sender_type === 'PATIENT' ? 0 : ($json.sender_type === 'CAREGIVER' ? 1 : 2) }}"
+      },
+      "id": "b2c3d4e5-f6a7-4890-bcde-f01234567890",
+      "name": "Switch by Sender Type",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3,
+      "position": [
+        560,
+        496
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://backend:8000/api/reminders/check-missed",
+        "options": {}
+      },
+      "id": "c3d4e5f6-a7b8-4901-cdef-012345678901",
+      "name": "Check Missed Reminders Escalation",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        224,
+        160
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://backend:8000/api/reminders/log-sent",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({\n  schedule_id: $('Filter Due Reminders').item.json.schedule_id || $('Filter Due Reminders').item.json.id,\n  patient_id: $('Filter Due Reminders').item.json.patient_id\n}) }}",
+        "options": {}
+      },
+      "id": "d4e5f6a7-b8c9-4012-def0-123456789012",
+      "name": "Log Sent Reminder",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        1120,
+        -16
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://waha:3000/api/sendText",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Api-Key",
+              "value": "medibuddy_secure_waha_api_key_2026"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"session\": \"default\",\n  \"chatId\": \"{{ $('Extract Voice Reply Data').item.json.chatId }}\",\n  \"text\": \"\ud83d\udea8 MediBuddy: Emergency alert triggered! Aapke caregiver ko turant soochit kar diya gaya hai. Kripya shant rahein, madad pahunch rahi hai.\"\n}",
+        "options": {}
+      },
+      "id": "e81249b2-29f1-4b72-881e-128f7361a003",
+      "name": "Reply HELP Confirmation to Patient",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        896,
+        500
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const item = $input.first().json;\n\n// Extract caregiver phone numbers from incoming patient payload\nconst rawCaregiver = String(item.caregiver_whatsapp || \"\");\nlet splitNumbers = rawCaregiver.split(/[,;\\n\\s]+/).map(n => n.replace(/\\D/g, \"\")).filter(n => n.length >= 8);\n\nconst patientName = item.patient_name || \"Elder\";\nconst transcript = item.transcript || \"Emergency help requested\";\n\nconst alertMsg = `\ud83d\udea8 *URGENT MediBuddy Caregiver Alert*\\n\\n` +\n  `*Patient:* ${patientName}\\n` +\n  `*Event:* Distress / Emergency Help Requested in Voice Reply\\n` +\n  `*Spoken Reply:* \"${transcript}\"\\n\\n` +\n  `Please call or check on ${patientName} immediately.`;\n\nconst uniqueCaregivers = [...new Set(splitNumbers)];\nif (uniqueCaregivers.length === 0) return [];\n\nreturn uniqueCaregivers.map(num => {\n  let clean = num;\n  if (clean.length === 10) clean = \"91\" + clean;\n  return {\n    json: {\n      caregiver_chatId: `${clean}@c.us`,\n      message: alertMsg\n    }\n  };\n});"
+      },
+      "id": "7c9da147-42f6-43cd-8b8c-ceade4be8451",
+      "name": "Compose Distress Alert to Caregiver",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        896,
+        640
+      ]
+    }
+  ],
+  "connections": {
+    "Fetch Active Schedules": {
+      "main": [
+        [
+          {
+            "node": "Filter Due Reminders",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter Due Reminders": {
+      "main": [
+        [
+          {
+            "node": "Generate Sarvam AI TTS Audio",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Sarvam AI TTS Audio": {
+      "main": [
+        [
+          {
+            "node": "Send WhatsApp Voice Note via WAHA",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Escalation Webhook": {
+      "main": [
+        [
+          {
+            "node": "Lookup Caregiver Contact",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lookup Caregiver Contact": {
+      "main": [
+        [
+          {
+            "node": "Compose Emergency Alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Compose Emergency Alert": {
+      "main": [
+        [
+          {
+            "node": "Send WhatsApp Alert to Caregiver",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cron (Every 1 min)": {
+      "main": [
+        [
+          {
+            "node": "Fetch Active Schedules",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Check Missed Reminders Escalation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "WAHA Incoming Webhook": {
+      "main": [
+        [
+          {
+            "node": "Extract Voice Reply Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract Voice Reply Data": {
+      "main": [
+        [
+          {
+            "node": "Pre-check Sender Type",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sarvam AI STT & Intent Classifier": {
+      "main": [
+        [
+          {
+            "node": "Switch by Intent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch by Intent": {
+      "main": [
+        [
+          {
+            "node": "Reply TAKEN Confirmation",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Reply SNOOZE Acknowledgment",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Reply HELP Confirmation to Patient",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Compose Distress Alert to Caregiver",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Reply UNKNOWN Clarification",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send WhatsApp Voice Note via WAHA": {
+      "main": [
+        [
+          {
+            "node": "Log Sent Reminder",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pre-check Sender Type": {
+      "main": [
+        [
+          {
+            "node": "Switch by Sender Type",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch by Sender Type": {
+      "main": [
+        [
+          {
+            "node": "Sarvam AI STT & Intent Classifier",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Reply Caregiver Portal Info",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Reply Unregistered Welcome",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Compose Distress Alert to Caregiver": {
+      "main": [
+        [
+          {
+            "node": "Send WhatsApp Alert to Caregiver",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "staticData": {
+    "node:Cron (Every 1 min)": {
+      "recurrenceRules": [
+        null
+      ],
+      "recurrenceRuleSignatures": [
+        null
+      ]
+    },
+    "node:Cron (Every 15 min)": {
+      "recurrenceRules": [
+        null
+      ],
+      "recurrenceRuleSignatures": [
+        null
+      ]
+    }
+  },
+  "meta": null,
+  "nodeGroups": [],
+  "pinData": {},
+  "versionId": "c0d906da-3143-468f-991a-95e18055eb57",
+  "activeVersionId": "c0d906da-3143-468f-991a-95e18055eb57",
+  "versionCounter": 31,
+  "triggerCount": 3,
+  "sourceWorkflowId": null,
+  "tags": [],
+  "shared": [
+    {
+      "updatedAt": "2026-11-22T07:57:39.334Z",
+      "createdAt": "2026-11-22T07:57:39.334Z",
+      "role": "workflow:owner",
+      "workflowId": "Dakwk4hzIPYCuW5o",
+      "projectId": "GsaHi9dL2Tkg2muL",
+      "project": {
+        "updatedAt": "2026-11-21T19:33:42.959Z",
+        "createdAt": "2026-11-21T19:20:36.488Z",
+        "id": "GsaHi9dL2Tkg2muL",
+        "name": "Ayshalina Behera <ayshalina1992@gmail.com>",
+        "type": "personal",
+        "icon": null,
+        "description": null,
+        "customTelemetryTags": [],
+        "creatorId": "555a39a7-d163-4a6f-99af-fb92e1a5db2c"
+      }
+    }
+  ],
+  "versionMetadata": {
+    "name": "Version c0d906da",
+    "description": ""
+  }
+}

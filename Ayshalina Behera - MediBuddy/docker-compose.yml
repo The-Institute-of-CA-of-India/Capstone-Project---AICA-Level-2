@@ -1,0 +1,142 @@
+version: '3.8'
+
+services:
+  # -------------------------------------------------------------
+  # 1. PostgreSQL Database Service
+  # -------------------------------------------------------------
+  postgres:
+    image: postgres:15-alpine
+    container_name: medibuddy-postgres
+    restart: unless-stopped
+    ports:
+      - "${DB_PORT:-5432}:5432"
+    environment:
+      POSTGRES_USER: ${DB_USER:-medibuddy}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-medibuddy_secure_pass}
+      POSTGRES_DB: ${DB_NAME:-medibuddy}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-medibuddy} -d ${DB_NAME:-medibuddy}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - medibuddy-net
+
+  # -------------------------------------------------------------
+  # 2. MediBuddy Python Backend (FastAPI + Sarvam AI + FFmpeg)
+  # -------------------------------------------------------------
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: medibuddy-backend
+    restart: unless-stopped
+    ports:
+      - "${BACKEND_PORT:-8000}:8000"
+    environment:
+      SARVAM_API_KEY: ${SARVAM_API_KEY:-}
+      SARVAM_TTS_MODEL: ${SARVAM_TTS_MODEL:-bulbul:v3}
+      SARVAM_STT_MODEL: ${SARVAM_STT_MODEL:-saaras:v4}
+      DATABASE_URL: postgresql://${DB_USER:-medibuddy}:${DB_PASSWORD:-medibuddy_secure_pass}@postgres:5432/${DB_NAME:-medibuddy}
+      WAHA_URL: http://waha:3000
+      WAHA_API_KEY: ${WAHA_API_KEY:-medibuddy_secure_waha_api_key_2026}
+      BACKEND_BASE_URL: ${BACKEND_BASE_URL:-http://localhost:8000}
+      MEDIA_DIR: /app/media
+      TZ: ${TZ:-Asia/Kolkata}
+      CLEAN_DATA_ON_START: ${CLEAN_DATA_ON_START:-false}
+    volumes:
+      - backend_media:/app/media
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - medibuddy-net
+
+  # -------------------------------------------------------------
+  # 3. Next.js Caregiver Frontend Dashboard
+  # -------------------------------------------------------------
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:8000}
+    container_name: medibuddy-frontend
+    restart: unless-stopped
+    ports:
+      - "${FRONTEND_PORT:-3001}:3000"
+    environment:
+      NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:8000}
+    depends_on:
+      - backend
+    networks:
+      - medibuddy-net
+
+  # -------------------------------------------------------------
+  # 4. WAHA (WhatsApp HTTP API Gateway)
+  # -------------------------------------------------------------
+  waha:
+    image: ${WAHA_IMAGE:-devlikeapro/waha:arm}
+    container_name: medibuddy-waha
+    restart: unless-stopped
+    shm_size: '1gb'
+    ports:
+      - "${WAHA_PORT:-3000}:3000"
+    environment:
+      WHATSAPP_DEFAULT_ENGINE: ${WHATSAPP_DEFAULT_ENGINE:-NOWEB}
+      WHATSAPP_HOOK_URL: http://n8n:5678/webhook/waha-incoming
+      WHATSAPP_HOOK_EVENTS: message
+      WAHA_API_KEY: ${WAHA_API_KEY:-medibuddy_secure_waha_api_key_2026}
+      WAHA_DASHBOARD_ENABLED: "True"
+      WAHA_DASHBOARD_USERNAME: ${WAHA_DASHBOARD_USERNAME:-admin}
+      WAHA_DASHBOARD_PASSWORD: ${WAHA_DASHBOARD_PASSWORD:-admin123}
+      WHATSAPP_SWAGGER_USERNAME: ${WHATSAPP_SWAGGER_USERNAME:-admin}
+      WHATSAPP_SWAGGER_PASSWORD: ${WHATSAPP_SWAGGER_PASSWORD:-admin123}
+      WAHA_PRINT_QR: "True"
+    volumes:
+      - waha_sessions:/app/.sessions
+    networks:
+      - medibuddy-net
+
+  # -------------------------------------------------------------
+  # 5. n8n Workflow Automation Engine
+  # -------------------------------------------------------------
+  n8n:
+    image: ${N8N_IMAGE:-n8nio/n8n:latest}
+    container_name: medibuddy-n8n
+    restart: unless-stopped
+    ports:
+      - "${N8N_PORT:-5678}:5678"
+    environment:
+      N8N_HOST: ${N8N_HOST:-localhost}
+      N8N_PORT: 5678
+      N8N_PROTOCOL: http
+      WEBHOOK_URL: ${N8N_WEBHOOK_URL:-http://localhost:5678/}
+      N8N_SECURE_COOKIE: "false"
+      N8N_ENCRYPTION_KEY: ${N8N_ENCRYPTION_KEY:-medibuddy_n8n_secret_encryption_key_12345}
+      N8N_BLOCK_ENV_ACCESS_IN_NODE: "false"
+      WAHA_API_KEY: ${WAHA_API_KEY:-medibuddy_secure_waha_api_key_2026}
+      EXECUTIONS_DATA_PRUNE: "true"
+      EXECUTIONS_DATA_MAX_AGE: 168
+      TZ: ${TZ:-Asia/Kolkata}
+      GENERIC_TIMEZONE: ${GENERIC_TIMEZONE:-Asia/Kolkata}
+    volumes:
+      - n8n_data:/home/node/.n8n
+    networks:
+      - medibuddy-net
+
+networks:
+  medibuddy-net:
+    driver: bridge
+
+volumes:
+  postgres_data:
+    driver: local
+  backend_media:
+    driver: local
+  waha_sessions:
+    driver: local
+  n8n_data:
+    driver: local

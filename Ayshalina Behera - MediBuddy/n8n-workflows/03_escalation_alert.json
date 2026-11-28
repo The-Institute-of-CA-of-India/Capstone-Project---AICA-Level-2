@@ -1,0 +1,112 @@
+{
+  "name": "03_escalation_alert",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "escalate-alert",
+        "options": {}
+      },
+      "id": "c3f30901-3829-411a-a101-1bfa3c678001",
+      "name": "Escalation Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1.1,
+      "position": [
+        250,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "url": "=http://backend:8000/api/patients",
+        "options": {}
+      },
+      "id": "c3f30901-3829-411a-a101-1bfa3c678002",
+      "name": "Lookup Caregiver Contact",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        480,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const incoming = $('Escalation Webhook').first().json.body || $('Escalation Webhook').first().json;\nconst patients = $input.all().map(i => i.json);\n\n// Find matching patient by sender number\nconst sender = String(incoming.sender_number || '').replace(/\\D/g, '');\nlet patient = patients.find(p => {\n  const pNum = String(p.whatsapp_number || '').replace(/\\D/g, '');\n  return (pNum && sender && (pNum.includes(sender) || sender.includes(pNum)));\n});\nif (!patient && patients.length > 0) patient = patients[0];\npatient = patient || {};\n\n// Support multiple caregiver numbers (comma, semicolon, space, or newline separated)\nconst rawCaregiver = String(patient.caregiver_whatsapp || '919800000000');\nconst splitNumbers = rawCaregiver.split(/[,;\\n\\s]+/).map(n => n.replace(/\\D/g, '')).filter(n => n.length >= 10);\nconst caregiverNumbers = splitNumbers.length > 0 ? splitNumbers : ['919800000000'];\nconst patientName = patient.name || incoming.patient_name || 'Elder Family Member';\n\nconst alertMsg = `🚨 *URGENT MediBuddy Caregiver Alert*\\n\\n` +\n  `*Patient:* ${patientName}\\n` +\n  `*Event:* ${incoming.alert_type === 'HELP_REQUESTED' ? 'Distress / Help Requested in Voice Reply' : 'Medication Missed (> 30 mins non-response)'}\\n` +\n  `*Spoken Reply:* \"${incoming.transcript || 'No voice response received'}\"\\n\\n` +\n  `Please call or check on ${patientName} immediately.`;\n\nreturn caregiverNumbers.map(num => {\n  let clean = num;\n  if (clean.length === 10) clean = '91' + clean;\n  return {\n    json: {\n      caregiver_chatId: `${clean}@c.us`,\n      message: alertMsg\n    }\n  };\n});"
+      },
+      "id": "c3f30901-3829-411a-a101-1bfa3c678003",
+      "name": "Compose Emergency Alert",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        700,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://waha:3000/api/sendText",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Api-Key",
+              "value": "medibuddy_secure_waha_api_key_2026"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ session: 'default', chatId: $json.caregiver_chatId, text: $json.message }) }}",
+        "options": {}
+      },
+      "id": "c3f30901-3829-411a-a101-1bfa3c678004",
+      "name": "Send WhatsApp Alert to Caregiver",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        950,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Escalation Webhook": {
+      "main": [
+        [
+          {
+            "node": "Lookup Caregiver Contact",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lookup Caregiver Contact": {
+      "main": [
+        [
+          {
+            "node": "Compose Emergency Alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Compose Emergency Alert": {
+      "main": [
+        [
+          {
+            "node": "Send WhatsApp Alert to Caregiver",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
