@@ -1,0 +1,1205 @@
+{
+  "name": "India Financial News + CA Audit Opportunities + CA News (Google News RSS)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 4
+            }
+          ]
+        }
+      },
+      "id": "06f8cd09-d178-49d7-8ec2-4abb7f627224",
+      "name": "Every 4 Hours",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        96
+      ]
+    },
+    {
+      "parameters": {
+        "url": "https://news.google.com/rss/search?q=(India+stock+market+OR+Nifty+OR+Sensex+OR+NSE+OR+BSE+OR+SEBI+OR+RBI+OR+corporate+earnings)+when:1d&hl=en-IN&gl=IN&ceid=IN:en",
+        "options": {}
+      },
+      "id": "7cbe42b1-07f3-4068-9583-a7a471d1ce23",
+      "name": "Fetch India Financial News",
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.2,
+      "position": [
+        224,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all().map(x => x.json);\nconst clean = (v) => String(v ?? '')\n  .replace(/<[^>]*>/g, ' ')\n  .replace(/&nbsp;/gi, ' ').replace(/&amp;/gi, '&')\n  .replace(/&#39;/g, \"'\").replace(/&quot;/g, '\"')\n  .replace(/\\s+/g, ' ').trim();\nconst dateKey = new Intl.DateTimeFormat('en-CA', {\n  timeZone: 'Asia/Kolkata', year: 'numeric', month: '2-digit', day: '2-digit'\n}).format(new Date());\nconst rows = [];\nconst seen = new Set();\nfor (const r of items) {\n  const title = clean(r.title);\n  const url = clean(r.link || r.guid);\n  if (!title || !url || seen.has(url)) continue;\n  seen.add(url);\n  const published = clean(r.isoDate || r.pubDate);\n  rows.push({\n    \"Date (IST)\": dateKey,\n    \"Headline\": title,\n    \"Published At\": published,\n    \"Source\": clean(r.creator || r.author || r.source || \"Google News RSS\"),\n    \"Summary\": clean(r.contentSnippet || r.description || r.content).slice(0, 2500),\n    \"URL\": url,\n    \"Category\": \"Indian financial / market news\",\n    \"Collected At (IST)\": new Date().toLocaleString('en-IN', {timeZone:'Asia/Kolkata'})\n  });\n}\nreturn [{json:{sheetName:dateKey, rows, articleCount:rows.length}}];"
+      },
+      "id": "1c6103c4-113e-41fe-a609-95933900bb34",
+      "name": "Prepare Financial Rows",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        448,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "documentId": {
+          "__rl": true,
+          "value": "1cNyAg6b9UaVCt_ynZzBxuLUx9_ksJgwfveqkek57ZD8",
+          "mode": "list",
+          "cachedResultName": "India Financial News",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1cNyAg6b9UaVCt_ynZzBxuLUx9_ksJgwfveqkek57ZD8/edit?usp=drivesdk"
+        },
+        "title": "={{ $('Prepare Financial Rows').first().json.sheetName }}",
+        "options": {}
+      },
+      "id": "de5465fc-55c9-4c36-9e11-450e72f3d253",
+      "name": "Create Financial Daily Tab if Missing",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        672,
+        0
+      ],
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "WvAS6gT1MxWoaoTu",
+          "name": "Google Sheets account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1cNyAg6b9UaVCt_ynZzBxuLUx9_ksJgwfveqkek57ZD8",
+          "mode": "list",
+          "cachedResultName": "India Financial News"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "={{ $('Prepare Financial Rows').first().json.sheetName }}",
+          "mode": "name",
+          "cachedResultName": "Daily tab (dynamic)"
+        },
+        "options": {}
+      },
+      "id": "043a8e98-1a9b-4e13-9dbf-c1513a408a16",
+      "name": "Read Existing Financial Rows",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        896,
+        0
+      ],
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "WvAS6gT1MxWoaoTu",
+          "name": "Google Sheets account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "const prepared = $('Prepare Financial Rows').first().json;\nconst existing = new Set($input.all().map(i => String(i.json.URL || '')).filter(Boolean));\nreturn (prepared.rows || []).filter(row => !existing.has(row.URL)).map(row => ({ json: row }));"
+      },
+      "id": "850d511b-510a-40a4-9cd3-d9fa64038901",
+      "name": "Expand Financial Rows",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1120,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1cNyAg6b9UaVCt_ynZzBxuLUx9_ksJgwfveqkek57ZD8",
+          "mode": "list",
+          "cachedResultName": "India Financial News",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1cNyAg6b9UaVCt_ynZzBxuLUx9_ksJgwfveqkek57ZD8/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "={{ $('Prepare Financial Rows').first().json.sheetName }}",
+          "mode": "name",
+          "cachedResultName": "Daily tab (dynamic)"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "schema": [
+            {
+              "id": "Date (IST)",
+              "displayName": "Date (IST)",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false
+            },
+            {
+              "id": "Headline",
+              "displayName": "Headline",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false
+            },
+            {
+              "id": "Published At",
+              "displayName": "Published At",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false
+            },
+            {
+              "id": "Source",
+              "displayName": "Source",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false
+            },
+            {
+              "id": "Summary",
+              "displayName": "Summary",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false
+            },
+            {
+              "id": "URL",
+              "displayName": "URL",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Category",
+              "displayName": "Category",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false
+            },
+            {
+              "id": "Collected At (IST)",
+              "displayName": "Collected At (IST)",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false
+            }
+          ]
+        },
+        "options": {
+          "handlingExtraData": "insertInNewColumn",
+          "useAppend": true
+        }
+      },
+      "id": "d9f223af-b5bb-4bb5-9eef-ede76e8f3a84",
+      "name": "Save Financial News to Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1344,
+        0
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "WvAS6gT1MxWoaoTu",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "url": "https://news.google.com/rss/search?q=%28%22stock+audit%22+OR+%22stock+auditor%22+OR+%22inventory+audit%22%29+%28empanelment+OR+empanelled+OR+panel+OR+tender+OR+tenders+OR+EOI+OR+RFP+OR+RFQ+OR+%22expression+of+interest%22+OR+%22inviting+applications%22+OR+%22invitation+for%22+OR+appointment+OR+enlistment+OR+quotation+OR+bid+OR+bids%29+when%3A7d&hl=en-IN&gl=IN&ceid=IN:en",
+        "options": {}
+      },
+      "id": "95bc5483-d007-42c9-bf00-8ce35993e660",
+      "name": "Fetch Stock Audit Empanelment",
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.2,
+      "position": [
+        224,
+        192
+      ]
+    },
+    {
+      "parameters": {
+        "url": "https://news.google.com/rss/search?q=%28%22concurrent+audit%22+OR+%22concurrent+auditor%22%29+%28empanelment+OR+empanelled+OR+panel+OR+tender+OR+tenders+OR+EOI+OR+RFP+OR+RFQ+OR+%22expression+of+interest%22+OR+%22inviting+applications%22+OR+%22invitation+for%22+OR+appointment+OR+enlistment+OR+quotation+OR+bid+OR+bids%29+when%3A7d&hl=en-IN&gl=IN&ceid=IN:en",
+        "options": {}
+      },
+      "id": "2dc8b83c-6aa0-4489-b309-49f0cffb61dc",
+      "name": "Fetch Concurrent Audit Empanelment",
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.2,
+      "position": [
+        224,
+        384
+      ]
+    },
+    {
+      "parameters": {
+        "url": "https://news.google.com/rss/search?q=%28%22internal+audit%22+OR+%22internal+auditor%22%29+%28empanelment+OR+empanelled+OR+panel+OR+tender+OR+tenders+OR+EOI+OR+RFP+OR+RFQ+OR+%22expression+of+interest%22+OR+%22inviting+applications%22+OR+%22invitation+for%22+OR+appointment+OR+enlistment+OR+quotation+OR+bid+OR+bids%29+when%3A7d&hl=en-IN&gl=IN&ceid=IN:en",
+        "options": {}
+      },
+      "id": "823b01e4-b766-4d37-afe9-e78b1d9a11b0",
+      "name": "Fetch Internal Audit Empanelment",
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.2,
+      "position": [
+        224,
+        576
+      ]
+    },
+    {
+      "parameters": {
+        "url": "https://news.google.com/rss/search?q=%28%22statutory+audit%22+OR+%22statutory+auditor%22+OR+%22branch+audit%22+OR+%22bank+branch+auditor%22+OR+%22bank+audit%22%29+%28empanelment+OR+empanelled+OR+panel+OR+tender+OR+tenders+OR+EOI+OR+RFP+OR+RFQ+OR+%22expression+of+interest%22+OR+%22inviting+applications%22+OR+%22invitation+for%22+OR+appointment+OR+enlistment+OR+quotation+OR+bid+OR+bids%29+when%3A7d&hl=en-IN&gl=IN&ceid=IN:en",
+        "options": {}
+      },
+      "id": "35c80ff6-14b5-49d5-ac4d-9326552fe3cb",
+      "name": "Fetch Statutory and Branch Audit Empanelment",
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.2,
+      "position": [
+        224,
+        768
+      ]
+    },
+    {
+      "parameters": {
+        "url": "https://news.google.com/rss/search?q=%28%22forensic+audit%22+OR+%22special+audit%22+OR+%22revenue+audit%22+OR+%22tax+audit%22+OR+%22GST+audit%22+OR+%22CAG+audit%22+OR+%22government+audit%22%29+%28empanelment+OR+empanelled+OR+panel+OR+tender+OR+tenders+OR+EOI+OR+RFP+OR+RFQ+OR+%22expression+of+interest%22+OR+%22inviting+applications%22+OR+%22invitation+for%22+OR+appointment+OR+enlistment+OR+quotation+OR+bid+OR+bids%29+when%3A7d&hl=en-IN&gl=IN&ceid=IN:en",
+        "options": {}
+      },
+      "id": "bbd82270-2fb7-4d1a-849b-3ab3cb8a80f6",
+      "name": "Fetch Other Audit Assignments",
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.2,
+      "position": [
+        224,
+        960
+      ]
+    },
+    {
+      "parameters": {
+        "url": "https://news.google.com/rss/search?q=%28%22chartered+accountant%22+OR+%22chartered+accountants%22+OR+%22CA+firm%22+OR+%22CA+firms%22+OR+%22audit+firm%22+OR+%22panel+of+auditors%22%29+%28empanelment+OR+empanelled+OR+panel+OR+tender+OR+tenders+OR+EOI+OR+RFP+OR+RFQ+OR+%22expression+of+interest%22+OR+%22inviting+applications%22+OR+%22invitation+for%22+OR+appointment+OR+enlistment+OR+quotation+OR+bid+OR+bids%29+when%3A7d&hl=en-IN&gl=IN&ceid=IN:en",
+        "options": {}
+      },
+      "id": "8caffdf1-e739-4c70-9aac-e50990b9658a",
+      "name": "Fetch CA Firm Tenders and Panels",
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.2,
+      "position": [
+        224,
+        1152
+      ]
+    },
+    {
+      "parameters": {
+        "url": "https://news.google.com/rss/search?q=%28%22chartered%20accountant%22%20OR%20%22chartered%20accountants%22%20OR%20ICAI%20OR%20%22accounting%20standard%22%20OR%20%22accounting%20standards%22%20OR%20%22Ind%20AS%22%20OR%20GST%20OR%20%22goods%20and%20services%20tax%22%20OR%20%22company%20law%22%20OR%20MCA%20OR%20%22income%20tax%22%20OR%20CBDT%20OR%20accounting%20OR%20%22business%20finance%22%29%20when%3A1d&hl=en-IN&gl=IN&ceid=IN:en",
+        "options": {}
+      },
+      "id": "19f56b1a-e36c-4dd9-8235-d5aa90123fbc",
+      "name": "Fetch CA News RSS",
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.2,
+      "position": [
+        224,
+        1344
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all().map(x => x.json);\nconst clean = (v) => String(v ?? '')\n  .replace(/<[^>]*>/g, ' ')\n  .replace(/&nbsp;/gi, ' ').replace(/&amp;/gi, '&')\n  .replace(/&#39;/g, \"'\").replace(/&quot;/g, '\"')\n  .replace(/\\s+/g, ' ').trim();\nconst dateKey = new Intl.DateTimeFormat('en-CA', {\n  timeZone: 'Asia/Kolkata', year: 'numeric', month: '2-digit', day: '2-digit'\n}).format(new Date());\nconst rows = [];\nconst seen = new Set();\nfor (const r of items) {\n  const title = clean(r.title);\n  const url = clean(r.link || r.guid);\n  if (!title || !url || seen.has(url)) continue;\n  seen.add(url);\n  const text = `${title} ${clean(r.contentSnippet || r.description || r.content)}`.toLowerCase();\n  let category = 'Chartered Accountant / Professional News';\n  if (/goods and services tax|\\bgst\\b|gst council|gstn/.test(text)) category = 'Goods and Services Tax (GST)';\n  else if (/income tax|\\bcbdt\\b|\\bitat\\b|\\btaxation\\b|\\btax return\\b/.test(text)) category = 'Indian Income Tax';\n  else if (/company law|\\bmca\\b|companies act|\\bmca21\\b|\\bnclt\\b/.test(text)) category = 'Company Law / MCA';\n  else if (/accounting standard|\\bind as\\b|\\bindian accounting standards?\\b|\\bas\\s*\\d+\\b/.test(text)) category = 'Accounting Standards / Ind AS';\n  else if (/business finance|corporate finance|financial reporting|accounting|bookkeeping/.test(text)) category = 'Accounting / Business Finance';\n  else if (/chartered accountant|\\bicai\\b|\\bca institute\\b/.test(text)) category = 'Chartered Accountant / Professional News';\n  rows.push({\n    'Date (IST)': dateKey,\n    'Headline': title,\n    'Published At': clean(r.isoDate || r.pubDate),\n    'Source': clean(r.creator || r.author || r.source || 'Google News RSS'),\n    'URL': url,\n    'Category': category,\n    'Collected At (IST)': new Date().toLocaleString('en-IN', {timeZone:'Asia/Kolkata'})\n  });\n}\nreturn [{json:{sheetName:dateKey, rows, articleCount:rows.length}}];"
+      },
+      "id": "f6f5e649-8e1d-4dbf-83e0-c2dd6bfb2b5f",
+      "name": "Prepare CA News Rows",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        448,
+        1344
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "documentId": {
+          "__rl": true,
+          "value": "1-Oe01XaJH3kGeomQtUk4xSJLXzrLV5RVtucsyHe3Jn0",
+          "mode": "list",
+          "cachedResultName": "CA News",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1-Oe01XaJH3kGeomQtUk4xSJLXzrLV5RVtucsyHe3Jn0/edit?usp=drivesdk"
+        },
+        "title": "={{ $('Prepare CA News Rows').first().json.sheetName }}",
+        "options": {}
+      },
+      "id": "592fecdc-bfb3-4dfb-b55f-68ee97e09e60",
+      "name": "Create CA News Daily Tab if Missing",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        672,
+        1344
+      ],
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "WvAS6gT1MxWoaoTu",
+          "name": "Google Sheets account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1-Oe01XaJH3kGeomQtUk4xSJLXzrLV5RVtucsyHe3Jn0",
+          "mode": "list",
+          "cachedResultName": "CA News",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1-Oe01XaJH3kGeomQtUk4xSJLXzrLV5RVtucsyHe3Jn0/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "={{ $('Prepare CA News Rows').first().json.sheetName }}",
+          "mode": "name",
+          "cachedResultName": "Daily tab (dynamic)"
+        },
+        "options": {}
+      },
+      "id": "6ba0ca43-5e4a-4e2e-a5ef-cd610632ed75",
+      "name": "Read Existing CA News Rows",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        896,
+        1344
+      ],
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "WvAS6gT1MxWoaoTu",
+          "name": "Google Sheets account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "const prepared = $('Prepare CA News Rows').first().json;\nconst existing = new Set($input.all().map(i => String(i.json.URL || '')).filter(Boolean));\nreturn (prepared.rows || []).filter(row => !existing.has(row.URL)).map(row => ({ json: row }));"
+      },
+      "id": "8adcc0d5-96fa-422f-8995-3cd126f75641",
+      "name": "Expand CA News Rows",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1120,
+        1344
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1-Oe01XaJH3kGeomQtUk4xSJLXzrLV5RVtucsyHe3Jn0",
+          "mode": "list",
+          "cachedResultName": "CA News",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1-Oe01XaJH3kGeomQtUk4xSJLXzrLV5RVtucsyHe3Jn0/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "={{ $('Prepare CA News Rows').first().json.sheetName }}",
+          "mode": "name",
+          "cachedResultName": "Daily tab (dynamic)"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "schema": [
+            {
+              "id": "Date (IST)",
+              "displayName": "Date (IST)",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false
+            },
+            {
+              "id": "Headline",
+              "displayName": "Headline",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false
+            },
+            {
+              "id": "Published At",
+              "displayName": "Published At",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false
+            },
+            {
+              "id": "Source",
+              "displayName": "Source",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false
+            },
+            {
+              "id": "URL",
+              "displayName": "URL",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Category",
+              "displayName": "Category",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false
+            },
+            {
+              "id": "Collected At (IST)",
+              "displayName": "Collected At (IST)",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false
+            }
+          ]
+        },
+        "options": {
+          "handlingExtraData": "insertInNewColumn",
+          "useAppend": true
+        }
+      },
+      "id": "9e71d315-479f-404f-9303-5a9c7c663d44",
+      "name": "Save CA News to Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1344,
+        1344
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "WvAS6gT1MxWoaoTu",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "id": "264869d5-f9a0-43d0-89f2-a61adc2fd558",
+      "name": "Run Manually",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        1248
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "92996528-c1c6-4a23-bad7-535d4a2edb45",
+      "name": "Merge Stock + Concurrent Feeds",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        448,
+        288
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "50bcc0a7-5ea6-45a0-a0b2-08f7379043e8",
+      "name": "Merge Internal + Statutory Feeds",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        448,
+        672
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "d7303c51-6e9a-4325-a6ba-5703bc8c2220",
+      "name": "Merge Other + CA Firm Feeds",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        448,
+        1056
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "0374eba2-97f0-4903-9e5f-6a9d69787b1e",
+      "name": "Merge Audit Feed Groups A+B",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        672,
+        480
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "dd158a5d-c22d-45c6-b4de-983a1fa18e8e",
+      "name": "Merge All CA Opportunity Feeds",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        896,
+        672
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all().map(x => x.json);\nconst clean = (v) => String(v ?? '')\n  .replace(/<[^>]*>/g, ' ')\n  .replace(/&nbsp;/gi, ' ').replace(/&amp;/gi, '&')\n  .replace(/&#39;/g, \"'\").replace(/&quot;/g, '\"')\n  .replace(/\\s+/g, ' ').trim();\nconst dateKey = new Intl.DateTimeFormat('en-CA', {\n  timeZone: 'Asia/Kolkata', year: 'numeric', month: '2-digit', day: '2-digit'\n}).format(new Date());\n// Require BOTH an audit/CA assignment signal and an actual opportunity/notice signal.\nconst auditPattern = /\\b(stock audit|stock auditor|inventory audit|concurrent audit|concurrent auditor|internal audit|internal auditor|statutory audit|statutory auditor|branch audit|bank audit|bank auditor|forensic audit|special audit|revenue audit|tax audit|gst audit|CAG audit|government audit|audit firm|auditing firm|chartered accountant|chartered accountants|CA firm|CA firms|panel of auditors|auditors? panel|auditor panel|auditor empanelment|empanelment of auditors|CA empanelment|CAG empanelment|audit assignment|auditor appointment)\\b/i;\nconst caEntityPattern = /\\b(chartered accountant|chartered accountants|CA firm|CA firms|audit firm|auditing firm|panel of auditors|auditors? panel|CAG empanelment)\\b/i;\nconst opportunityPattern = /\\b(empanel(?:ment|led|ment)?|panel|tender|tenders|EOI|RFP|RFQ|expression of interest|inviting applications|invitation for|invite(?:d)? applications|appointment|enlistment|quotation|bid|bids|selection of auditor|last date for submission|apply online)\\b/i;\nconst rows = [];\nconst seen = new Set();\nfor (const r of items) {\n  const title = clean(r.title);\n  const summary = clean(r.contentSnippet || r.description || r.content);\n  const url = clean(r.link || r.guid);\n  if (!title || !url || seen.has(url)) continue;\n  const text = `${title} ${summary}`;\n  if (!auditPattern.test(text) || !opportunityPattern.test(text)) continue;\n  // Exclude generic profession/news stories unless they clearly describe an audit opportunity.\n  const assignmentTerms = /\\b(stock audit|stock auditor|inventory audit|concurrent audit|concurrent auditor|internal audit|internal auditor|statutory audit|statutory auditor|branch audit|bank audit|bank auditor|forensic audit|special audit|revenue audit|tax audit|gst audit|CAG audit|government audit|audit firm|auditing firm|chartered accountant|chartered accountants|CA firm|CA firms|panel of auditors|auditor panel|auditor empanelment|empanelment of auditors|CA empanelment|CAG empanelment|audit assignment|auditor appointment)\\b/i;\n  if (!assignmentTerms.test(text)) continue;\n  seen.add(url);\n  let assignment = 'Other Audit Assignment';\n  if (/stock audit|stock auditor|inventory audit/i.test(text)) assignment = 'Stock Audit';\n  else if (/concurrent audit|concurrent auditor/i.test(text)) assignment = 'Concurrent Audit';\n  else if (/internal audit|internal auditor/i.test(text)) assignment = 'Internal Audit';\n  else if (/statutory audit|statutory auditor/i.test(text)) assignment = 'Statutory Audit';\n  else if (/branch audit|bank audit|bank auditor/i.test(text)) assignment = 'Bank / Branch Audit';\n  else if (/forensic audit|special audit|revenue audit|tax audit|gst audit|CAG audit|government audit/i.test(text)) assignment = 'Special / Tax / Government Audit';\n  let opportunity = 'Audit Tender / Appointment';\n  if (/empanel|panel|enlistment/i.test(text)) opportunity = 'Empanelment / Panel';\n  else if (/tender|RFP|RFQ|EOI|expression of interest|bid|quotation/i.test(text)) opportunity = 'Tender / EOI / RFP';\n  else if (/appointment|selection of auditor|inviting applications|invitation for/i.test(text)) opportunity = 'Auditor Appointment / Application';\n  rows.push({\n    'Date (IST)': dateKey,\n    'Headline': title,\n    'Published At': clean(r.isoDate || r.pubDate),\n    'Source': clean(r.creator || r.author || r.source || 'Google News RSS'),\n    'Summary': summary.slice(0, 3000),\n    'URL': url,\n    'Assignment Category': assignment,\n    'Opportunity Type': opportunity,\n    'Relevant Entity': caEntityPattern.test(text) ? 'CA / Chartered Accountant / CA Firm' : 'Audit assignment (CA eligibility to be verified in notice)',\n    'Collected At (IST)': new Date().toLocaleString('en-IN', {timeZone:'Asia/Kolkata'})\n  });\n}\nreturn [{json:{sheetName:dateKey, rows, articleCount:rows.length}}];"
+      },
+      "id": "4adc743c-e0e0-4b98-897b-8acf91ef8352",
+      "name": "Prepare CA Empanelment Rows",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1120,
+        672
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "documentId": {
+          "__rl": true,
+          "value": "1lJQNC9nLkJeGQ8PTffDmnc7mm4q7f5rykYKf3rPMVHs",
+          "mode": "list",
+          "cachedResultName": "CA Empanelment & Profession News",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1lJQNC9nLkJeGQ8PTffDmnc7mm4q7f5rykYKf3rPMVHs/edit?usp=drivesdk"
+        },
+        "title": "={{ $('Prepare CA Empanelment Rows').first().json.sheetName }}",
+        "options": {}
+      },
+      "id": "bae0b98c-f59f-404d-b686-d5331b7dad1f",
+      "name": "Create CA Daily Tab if Missing",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1344,
+        672
+      ],
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "WvAS6gT1MxWoaoTu",
+          "name": "Google Sheets account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1lJQNC9nLkJeGQ8PTffDmnc7mm4q7f5rykYKf3rPMVHs",
+          "mode": "list",
+          "cachedResultName": "CA Empanelment & Profession News"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "={{ $('Prepare CA Empanelment Rows').first().json.sheetName }}",
+          "mode": "name",
+          "cachedResultName": "Daily tab (dynamic)"
+        },
+        "options": {}
+      },
+      "id": "3031220b-8d6d-4b4d-acf5-3051531eded0",
+      "name": "Read Existing CA Rows",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1568,
+        672
+      ],
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "WvAS6gT1MxWoaoTu",
+          "name": "Google Sheets account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "const prepared = $('Prepare CA Empanelment Rows').first().json;\nconst existing = new Set($input.all().map(i => String(i.json.URL || '')).filter(Boolean));\nreturn (prepared.rows || []).filter(row => !existing.has(row.URL)).map(row => ({ json: row }));"
+      },
+      "id": "f19c2b48-21e8-4d4b-ac22-996919eadf9c",
+      "name": "Expand CA Empanelment Rows",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1792,
+        672
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1lJQNC9nLkJeGQ8PTffDmnc7mm4q7f5rykYKf3rPMVHs",
+          "mode": "list",
+          "cachedResultName": "CA Empanelment & Profession News",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1lJQNC9nLkJeGQ8PTffDmnc7mm4q7f5rykYKf3rPMVHs/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "={{ $('Prepare CA Empanelment Rows').first().json.sheetName }}",
+          "mode": "name",
+          "cachedResultName": "Daily tab (dynamic)"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "schema": [
+            {
+              "id": "Date (IST)",
+              "displayName": "Date (IST)",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false
+            },
+            {
+              "id": "Headline",
+              "displayName": "Headline",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false
+            },
+            {
+              "id": "Published At",
+              "displayName": "Published At",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false
+            },
+            {
+              "id": "Source",
+              "displayName": "Source",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false
+            },
+            {
+              "id": "Summary",
+              "displayName": "Summary",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false
+            },
+            {
+              "id": "URL",
+              "displayName": "URL",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Assignment Category",
+              "displayName": "Assignment Category",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false
+            },
+            {
+              "id": "Opportunity Type",
+              "displayName": "Opportunity Type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false
+            },
+            {
+              "id": "Relevant Entity",
+              "displayName": "Relevant Entity",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false
+            },
+            {
+              "id": "Collected At (IST)",
+              "displayName": "Collected At (IST)",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false
+            }
+          ]
+        },
+        "options": {
+          "handlingExtraData": "insertInNewColumn",
+          "useAppend": true
+        }
+      },
+      "id": "a41dc52b-7260-4754-96f9-02898c1cae3a",
+      "name": "Save CA Empanelment News to Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        2016,
+        672
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "WvAS6gT1MxWoaoTu",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Every 4 Hours": {
+      "main": [
+        [
+          {
+            "node": "Fetch India Financial News",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Fetch Stock Audit Empanelment",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Fetch Concurrent Audit Empanelment",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Fetch Internal Audit Empanelment",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Fetch Statutory and Branch Audit Empanelment",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Fetch Other Audit Assignments",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Fetch CA Firm Tenders and Panels",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Fetch CA News RSS",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch India Financial News": {
+      "main": [
+        [
+          {
+            "node": "Prepare Financial Rows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Financial Rows": {
+      "main": [
+        [
+          {
+            "node": "Create Financial Daily Tab if Missing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Financial Daily Tab if Missing": {
+      "main": [
+        [
+          {
+            "node": "Read Existing Financial Rows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Existing Financial Rows": {
+      "main": [
+        [
+          {
+            "node": "Expand Financial Rows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Expand Financial Rows": {
+      "main": [
+        [
+          {
+            "node": "Save Financial News to Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Stock Audit Empanelment": {
+      "main": [
+        [
+          {
+            "node": "Merge Stock + Concurrent Feeds",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Concurrent Audit Empanelment": {
+      "main": [
+        [
+          {
+            "node": "Merge Stock + Concurrent Feeds",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Fetch Internal Audit Empanelment": {
+      "main": [
+        [
+          {
+            "node": "Merge Internal + Statutory Feeds",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Statutory and Branch Audit Empanelment": {
+      "main": [
+        [
+          {
+            "node": "Merge Internal + Statutory Feeds",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Fetch Other Audit Assignments": {
+      "main": [
+        [
+          {
+            "node": "Merge Other + CA Firm Feeds",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch CA Firm Tenders and Panels": {
+      "main": [
+        [
+          {
+            "node": "Merge Other + CA Firm Feeds",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Fetch CA News RSS": {
+      "main": [
+        [
+          {
+            "node": "Prepare CA News Rows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare CA News Rows": {
+      "main": [
+        [
+          {
+            "node": "Create CA News Daily Tab if Missing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create CA News Daily Tab if Missing": {
+      "main": [
+        [
+          {
+            "node": "Read Existing CA News Rows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Existing CA News Rows": {
+      "main": [
+        [
+          {
+            "node": "Expand CA News Rows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Expand CA News Rows": {
+      "main": [
+        [
+          {
+            "node": "Save CA News to Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Manually": {
+      "main": [
+        [
+          {
+            "node": "Fetch India Financial News",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Fetch Stock Audit Empanelment",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Fetch Concurrent Audit Empanelment",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Fetch Internal Audit Empanelment",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Fetch Statutory and Branch Audit Empanelment",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Fetch Other Audit Assignments",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Fetch CA Firm Tenders and Panels",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Fetch CA News RSS",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge Stock + Concurrent Feeds": {
+      "main": [
+        [
+          {
+            "node": "Merge Audit Feed Groups A+B",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge Internal + Statutory Feeds": {
+      "main": [
+        [
+          {
+            "node": "Merge Audit Feed Groups A+B",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge Other + CA Firm Feeds": {
+      "main": [
+        [
+          {
+            "node": "Merge All CA Opportunity Feeds",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge Audit Feed Groups A+B": {
+      "main": [
+        [
+          {
+            "node": "Merge All CA Opportunity Feeds",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge All CA Opportunity Feeds": {
+      "main": [
+        [
+          {
+            "node": "Prepare CA Empanelment Rows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare CA Empanelment Rows": {
+      "main": [
+        [
+          {
+            "node": "Create CA Daily Tab if Missing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create CA Daily Tab if Missing": {
+      "main": [
+        [
+          {
+            "node": "Read Existing CA Rows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Existing CA Rows": {
+      "main": [
+        [
+          {
+            "node": "Expand CA Empanelment Rows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Expand CA Empanelment Rows": {
+      "main": [
+        [
+          {
+            "node": "Save CA Empanelment News to Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true
+  },
+  "versionId": "65688d41-a95c-4e15-a94c-9f2f5a95b4ed",
+  "meta": {
+    "instanceId": "c06eecbed69f2d7804e4a91ca7c9351246939b1f49ac6b42e105f57f7e0fa155"
+  },
+  "nodeGroups": [],
+  "id": "JwrFACoTxgIHbVbt",
+  "tags": []
+}
