@@ -1,0 +1,11 @@
+SAMPLE TAX INVOICE — NOT VALID FOR GST OR PAYMENT
+Supplier: DEMO SYNTHETIC YARN SUPPLIERS
+Supplier GSTIN: DEMO / not assigned
+Invoice: DEMO-YARN-001
+Date: 01 Dec 2026 (simulation)
+Currency: INR
+Black synthetic yarn (RM001), HSN 5402, 100 kg @ 360.00
+Taxable value: 36000.00
+Illustrative IGST 5%: 1800.00
+Grand total: 37800.00
+Credit purchase; interstate; receipt assumed for demonstration only.

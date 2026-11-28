@@ -1,0 +1,4972 @@
+[
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "user_profiles",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "INSERT",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "user_profiles",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "SELECT",
+    "with_hierarchy": "YES"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "user_profiles",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "UPDATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "user_profiles",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "DELETE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "user_profiles",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRUNCATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "user_profiles",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "REFERENCES",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "user_profiles",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRIGGER",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "user_profiles",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRUNCATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "user_profiles",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "REFERENCES",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "user_profiles",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRIGGER",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "authenticated",
+    "grantor": "postgres",
+    "table_name": "user_profiles",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "INSERT",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "authenticated",
+    "grantor": "postgres",
+    "table_name": "user_profiles",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "SELECT",
+    "with_hierarchy": "YES"
+  },
+  {
+    "grantee": "authenticated",
+    "grantor": "postgres",
+    "table_name": "user_profiles",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "UPDATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "chart_of_accounts",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "INSERT",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "chart_of_accounts",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "SELECT",
+    "with_hierarchy": "YES"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "chart_of_accounts",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "UPDATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "chart_of_accounts",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "DELETE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "chart_of_accounts",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRUNCATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "chart_of_accounts",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "REFERENCES",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "chart_of_accounts",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRIGGER",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "chart_of_accounts",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRUNCATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "chart_of_accounts",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "REFERENCES",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "chart_of_accounts",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRIGGER",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "authenticated",
+    "grantor": "postgres",
+    "table_name": "chart_of_accounts",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "SELECT",
+    "with_hierarchy": "YES"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "gst_tax_rates",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "INSERT",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "gst_tax_rates",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "SELECT",
+    "with_hierarchy": "YES"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "gst_tax_rates",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "UPDATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "gst_tax_rates",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "DELETE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "gst_tax_rates",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRUNCATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "gst_tax_rates",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "REFERENCES",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "gst_tax_rates",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRIGGER",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "gst_tax_rates",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRUNCATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "gst_tax_rates",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "REFERENCES",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "gst_tax_rates",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRIGGER",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "authenticated",
+    "grantor": "postgres",
+    "table_name": "gst_tax_rates",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "SELECT",
+    "with_hierarchy": "YES"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "suppliers",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "INSERT",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "suppliers",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "SELECT",
+    "with_hierarchy": "YES"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "suppliers",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "UPDATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "suppliers",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "DELETE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "suppliers",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRUNCATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "suppliers",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "REFERENCES",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "suppliers",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRIGGER",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "suppliers",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRUNCATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "suppliers",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "REFERENCES",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "suppliers",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRIGGER",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "authenticated",
+    "grantor": "postgres",
+    "table_name": "suppliers",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "INSERT",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "authenticated",
+    "grantor": "postgres",
+    "table_name": "suppliers",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "SELECT",
+    "with_hierarchy": "YES"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "customers",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "INSERT",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "customers",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "SELECT",
+    "with_hierarchy": "YES"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "customers",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "UPDATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "customers",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "DELETE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "customers",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRUNCATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "customers",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "REFERENCES",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "customers",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRIGGER",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "customers",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRUNCATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "customers",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "REFERENCES",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "customers",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRIGGER",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "authenticated",
+    "grantor": "postgres",
+    "table_name": "customers",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "INSERT",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "authenticated",
+    "grantor": "postgres",
+    "table_name": "customers",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "SELECT",
+    "with_hierarchy": "YES"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "raw_materials",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "INSERT",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "raw_materials",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "SELECT",
+    "with_hierarchy": "YES"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "raw_materials",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "UPDATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "raw_materials",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "DELETE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "raw_materials",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRUNCATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "raw_materials",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "REFERENCES",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "raw_materials",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRIGGER",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "raw_materials",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRUNCATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "raw_materials",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "REFERENCES",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "raw_materials",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRIGGER",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "authenticated",
+    "grantor": "postgres",
+    "table_name": "raw_materials",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "INSERT",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "authenticated",
+    "grantor": "postgres",
+    "table_name": "raw_materials",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "SELECT",
+    "with_hierarchy": "YES"
+  },
+  {
+    "grantee": "authenticated",
+    "grantor": "postgres",
+    "table_name": "raw_materials",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "UPDATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "finished_products",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "INSERT",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "finished_products",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "SELECT",
+    "with_hierarchy": "YES"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "finished_products",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "UPDATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "finished_products",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "DELETE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "finished_products",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRUNCATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "finished_products",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "REFERENCES",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "finished_products",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRIGGER",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "finished_products",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRUNCATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "finished_products",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "REFERENCES",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "finished_products",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRIGGER",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "authenticated",
+    "grantor": "postgres",
+    "table_name": "finished_products",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "INSERT",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "authenticated",
+    "grantor": "postgres",
+    "table_name": "finished_products",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "SELECT",
+    "with_hierarchy": "YES"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "opening_balance_batches",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "INSERT",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "opening_balance_batches",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "SELECT",
+    "with_hierarchy": "YES"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "opening_balance_batches",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "UPDATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "opening_balance_batches",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "DELETE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "opening_balance_batches",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRUNCATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "opening_balance_batches",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "REFERENCES",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "opening_balance_batches",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRIGGER",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "opening_balance_batches",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRUNCATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "opening_balance_batches",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "REFERENCES",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "opening_balance_batches",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRIGGER",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "authenticated",
+    "grantor": "postgres",
+    "table_name": "opening_balance_batches",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "INSERT",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "authenticated",
+    "grantor": "postgres",
+    "table_name": "opening_balance_batches",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "SELECT",
+    "with_hierarchy": "YES"
+  },
+  {
+    "grantee": "authenticated",
+    "grantor": "postgres",
+    "table_name": "opening_balance_batches",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "UPDATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "authenticated",
+    "grantor": "postgres",
+    "table_name": "opening_balance_batches",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "DELETE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "opening_balance_lines",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "INSERT",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "opening_balance_lines",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "SELECT",
+    "with_hierarchy": "YES"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "opening_balance_lines",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "UPDATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "opening_balance_lines",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "DELETE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "opening_balance_lines",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRUNCATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "opening_balance_lines",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "REFERENCES",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "opening_balance_lines",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRIGGER",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "opening_balance_lines",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRUNCATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "opening_balance_lines",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "REFERENCES",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "opening_balance_lines",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRIGGER",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "authenticated",
+    "grantor": "postgres",
+    "table_name": "opening_balance_lines",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "INSERT",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "authenticated",
+    "grantor": "postgres",
+    "table_name": "opening_balance_lines",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "SELECT",
+    "with_hierarchy": "YES"
+  },
+  {
+    "grantee": "authenticated",
+    "grantor": "postgres",
+    "table_name": "opening_balance_lines",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "UPDATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "authenticated",
+    "grantor": "postgres",
+    "table_name": "opening_balance_lines",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "DELETE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "purchase_invoices",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "INSERT",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "purchase_invoices",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "SELECT",
+    "with_hierarchy": "YES"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "purchase_invoices",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "UPDATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "purchase_invoices",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "DELETE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "purchase_invoices",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRUNCATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "purchase_invoices",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "REFERENCES",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "purchase_invoices",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRIGGER",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "purchase_invoices",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRUNCATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "purchase_invoices",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "REFERENCES",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "purchase_invoices",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRIGGER",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "authenticated",
+    "grantor": "postgres",
+    "table_name": "purchase_invoices",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "SELECT",
+    "with_hierarchy": "YES"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "purchase_invoice_lines",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "INSERT",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "purchase_invoice_lines",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "SELECT",
+    "with_hierarchy": "YES"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "purchase_invoice_lines",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "UPDATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "purchase_invoice_lines",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "DELETE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "purchase_invoice_lines",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRUNCATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "purchase_invoice_lines",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "REFERENCES",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "purchase_invoice_lines",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRIGGER",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "purchase_invoice_lines",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRUNCATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "purchase_invoice_lines",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "REFERENCES",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "purchase_invoice_lines",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRIGGER",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "authenticated",
+    "grantor": "postgres",
+    "table_name": "purchase_invoice_lines",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "SELECT",
+    "with_hierarchy": "YES"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "sales_invoices",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "INSERT",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "sales_invoices",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "SELECT",
+    "with_hierarchy": "YES"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "sales_invoices",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "UPDATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "sales_invoices",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "DELETE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "sales_invoices",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRUNCATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "sales_invoices",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "REFERENCES",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "sales_invoices",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRIGGER",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "sales_invoices",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRUNCATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "sales_invoices",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "REFERENCES",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "sales_invoices",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRIGGER",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "authenticated",
+    "grantor": "postgres",
+    "table_name": "sales_invoices",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "SELECT",
+    "with_hierarchy": "YES"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "sales_invoice_lines",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "INSERT",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "sales_invoice_lines",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "SELECT",
+    "with_hierarchy": "YES"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "sales_invoice_lines",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "UPDATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "sales_invoice_lines",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "DELETE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "sales_invoice_lines",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRUNCATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "sales_invoice_lines",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "REFERENCES",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "sales_invoice_lines",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRIGGER",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "sales_invoice_lines",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRUNCATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "sales_invoice_lines",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "REFERENCES",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "sales_invoice_lines",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRIGGER",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "authenticated",
+    "grantor": "postgres",
+    "table_name": "sales_invoice_lines",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "SELECT",
+    "with_hierarchy": "YES"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "raw_material_transactions",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "INSERT",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "raw_material_transactions",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "SELECT",
+    "with_hierarchy": "YES"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "raw_material_transactions",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "UPDATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "raw_material_transactions",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "DELETE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "raw_material_transactions",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRUNCATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "raw_material_transactions",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "REFERENCES",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "raw_material_transactions",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRIGGER",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "raw_material_transactions",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRUNCATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "raw_material_transactions",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "REFERENCES",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "raw_material_transactions",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRIGGER",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "authenticated",
+    "grantor": "postgres",
+    "table_name": "raw_material_transactions",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "SELECT",
+    "with_hierarchy": "YES"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "finished_goods_transactions",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "INSERT",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "finished_goods_transactions",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "SELECT",
+    "with_hierarchy": "YES"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "finished_goods_transactions",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "UPDATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "finished_goods_transactions",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "DELETE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "finished_goods_transactions",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRUNCATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "finished_goods_transactions",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "REFERENCES",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "finished_goods_transactions",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRIGGER",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "finished_goods_transactions",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRUNCATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "finished_goods_transactions",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "REFERENCES",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "finished_goods_transactions",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRIGGER",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "authenticated",
+    "grantor": "postgres",
+    "table_name": "finished_goods_transactions",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "SELECT",
+    "with_hierarchy": "YES"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "financial_transactions",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "INSERT",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "financial_transactions",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "SELECT",
+    "with_hierarchy": "YES"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "financial_transactions",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "UPDATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "financial_transactions",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "DELETE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "financial_transactions",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRUNCATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "financial_transactions",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "REFERENCES",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "financial_transactions",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRIGGER",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "financial_transactions",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRUNCATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "financial_transactions",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "REFERENCES",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "financial_transactions",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRIGGER",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "authenticated",
+    "grantor": "postgres",
+    "table_name": "financial_transactions",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "SELECT",
+    "with_hierarchy": "YES"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "journal_entries",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "INSERT",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "journal_entries",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "SELECT",
+    "with_hierarchy": "YES"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "journal_entries",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "UPDATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "journal_entries",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "DELETE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "journal_entries",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRUNCATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "journal_entries",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "REFERENCES",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "journal_entries",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRIGGER",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "journal_entries",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRUNCATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "journal_entries",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "REFERENCES",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "journal_entries",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRIGGER",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "authenticated",
+    "grantor": "postgres",
+    "table_name": "journal_entries",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "SELECT",
+    "with_hierarchy": "YES"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "journal_lines",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "INSERT",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "journal_lines",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "SELECT",
+    "with_hierarchy": "YES"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "journal_lines",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "UPDATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "journal_lines",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "DELETE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "journal_lines",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRUNCATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "journal_lines",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "REFERENCES",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "journal_lines",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRIGGER",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "journal_lines",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRUNCATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "journal_lines",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "REFERENCES",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "journal_lines",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRIGGER",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "authenticated",
+    "grantor": "postgres",
+    "table_name": "journal_lines",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "SELECT",
+    "with_hierarchy": "YES"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "employees",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "INSERT",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "employees",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "SELECT",
+    "with_hierarchy": "YES"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "employees",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "UPDATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "employees",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "DELETE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "employees",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRUNCATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "employees",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "REFERENCES",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "employees",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRIGGER",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "employees",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRUNCATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "employees",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "REFERENCES",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "employees",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRIGGER",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "authenticated",
+    "grantor": "postgres",
+    "table_name": "employees",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "SELECT",
+    "with_hierarchy": "YES"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "attendance_records",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "INSERT",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "attendance_records",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "SELECT",
+    "with_hierarchy": "YES"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "attendance_records",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "UPDATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "attendance_records",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "DELETE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "attendance_records",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRUNCATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "attendance_records",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "REFERENCES",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "attendance_records",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRIGGER",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "attendance_records",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRUNCATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "attendance_records",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "REFERENCES",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "attendance_records",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRIGGER",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "authenticated",
+    "grantor": "postgres",
+    "table_name": "attendance_records",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "SELECT",
+    "with_hierarchy": "YES"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "salary_advances",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "INSERT",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "salary_advances",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "SELECT",
+    "with_hierarchy": "YES"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "salary_advances",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "UPDATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "salary_advances",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "DELETE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "salary_advances",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRUNCATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "salary_advances",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "REFERENCES",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "salary_advances",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRIGGER",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "salary_advances",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRUNCATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "salary_advances",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "REFERENCES",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "salary_advances",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRIGGER",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "authenticated",
+    "grantor": "postgres",
+    "table_name": "salary_advances",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "SELECT",
+    "with_hierarchy": "YES"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "payroll_runs",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "INSERT",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "payroll_runs",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "SELECT",
+    "with_hierarchy": "YES"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "payroll_runs",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "UPDATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "payroll_runs",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "DELETE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "payroll_runs",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRUNCATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "payroll_runs",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "REFERENCES",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "payroll_runs",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRIGGER",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "payroll_runs",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRUNCATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "payroll_runs",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "REFERENCES",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "payroll_runs",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRIGGER",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "authenticated",
+    "grantor": "postgres",
+    "table_name": "payroll_runs",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "SELECT",
+    "with_hierarchy": "YES"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "salary_payments",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "INSERT",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "salary_payments",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "SELECT",
+    "with_hierarchy": "YES"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "salary_payments",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "UPDATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "salary_payments",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "DELETE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "salary_payments",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRUNCATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "salary_payments",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "REFERENCES",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "salary_payments",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRIGGER",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "salary_payments",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRUNCATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "salary_payments",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "REFERENCES",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "salary_payments",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRIGGER",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "authenticated",
+    "grantor": "postgres",
+    "table_name": "salary_payments",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "SELECT",
+    "with_hierarchy": "YES"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "bom_headers",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "INSERT",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "bom_headers",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "SELECT",
+    "with_hierarchy": "YES"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "bom_headers",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "UPDATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "bom_headers",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "DELETE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "bom_headers",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRUNCATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "bom_headers",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "REFERENCES",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "bom_headers",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRIGGER",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "bom_headers",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRUNCATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "bom_headers",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "REFERENCES",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "bom_headers",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRIGGER",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "authenticated",
+    "grantor": "postgres",
+    "table_name": "bom_headers",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "SELECT",
+    "with_hierarchy": "YES"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "bom_lines",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "INSERT",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "bom_lines",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "SELECT",
+    "with_hierarchy": "YES"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "bom_lines",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "UPDATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "bom_lines",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "DELETE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "bom_lines",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRUNCATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "bom_lines",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "REFERENCES",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "bom_lines",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRIGGER",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "bom_lines",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRUNCATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "bom_lines",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "REFERENCES",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "bom_lines",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRIGGER",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "authenticated",
+    "grantor": "postgres",
+    "table_name": "bom_lines",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "SELECT",
+    "with_hierarchy": "YES"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "costing_policies",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "INSERT",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "costing_policies",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "SELECT",
+    "with_hierarchy": "YES"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "costing_policies",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "UPDATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "costing_policies",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "DELETE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "costing_policies",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRUNCATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "costing_policies",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "REFERENCES",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "costing_policies",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRIGGER",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "costing_policies",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRUNCATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "costing_policies",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "REFERENCES",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "costing_policies",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRIGGER",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "authenticated",
+    "grantor": "postgres",
+    "table_name": "costing_policies",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "SELECT",
+    "with_hierarchy": "YES"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "production_batches",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "INSERT",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "production_batches",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "SELECT",
+    "with_hierarchy": "YES"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "production_batches",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "UPDATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "production_batches",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "DELETE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "production_batches",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRUNCATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "production_batches",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "REFERENCES",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "production_batches",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRIGGER",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "production_batches",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRUNCATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "production_batches",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "REFERENCES",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "production_batches",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRIGGER",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "authenticated",
+    "grantor": "postgres",
+    "table_name": "production_batches",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "SELECT",
+    "with_hierarchy": "YES"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "month_end_costing_closes",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "INSERT",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "month_end_costing_closes",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "SELECT",
+    "with_hierarchy": "YES"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "month_end_costing_closes",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "UPDATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "month_end_costing_closes",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "DELETE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "month_end_costing_closes",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRUNCATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "month_end_costing_closes",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "REFERENCES",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "month_end_costing_closes",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRIGGER",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "month_end_costing_closes",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRUNCATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "month_end_costing_closes",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "REFERENCES",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "month_end_costing_closes",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRIGGER",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "authenticated",
+    "grantor": "postgres",
+    "table_name": "month_end_costing_closes",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "SELECT",
+    "with_hierarchy": "YES"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "v_technician_stock",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "INSERT",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "v_technician_stock",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "SELECT",
+    "with_hierarchy": "YES"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "v_technician_stock",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "UPDATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "v_technician_stock",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "DELETE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "v_technician_stock",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRUNCATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "v_technician_stock",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "REFERENCES",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "v_technician_stock",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRIGGER",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "v_technician_stock",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRUNCATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "v_technician_stock",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "REFERENCES",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "v_technician_stock",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRIGGER",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "authenticated",
+    "grantor": "postgres",
+    "table_name": "v_technician_stock",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "SELECT",
+    "with_hierarchy": "YES"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "v_technician_my_transactions",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "INSERT",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "v_technician_my_transactions",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "SELECT",
+    "with_hierarchy": "YES"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "v_technician_my_transactions",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "UPDATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "v_technician_my_transactions",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "DELETE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "v_technician_my_transactions",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRUNCATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "v_technician_my_transactions",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "REFERENCES",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "v_technician_my_transactions",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRIGGER",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "v_technician_my_transactions",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRUNCATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "v_technician_my_transactions",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "REFERENCES",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "v_technician_my_transactions",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRIGGER",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "authenticated",
+    "grantor": "postgres",
+    "table_name": "v_technician_my_transactions",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "SELECT",
+    "with_hierarchy": "YES"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "v_attendance_employee_directory",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "INSERT",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "v_attendance_employee_directory",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "SELECT",
+    "with_hierarchy": "YES"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "v_attendance_employee_directory",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "UPDATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "v_attendance_employee_directory",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "DELETE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "v_attendance_employee_directory",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRUNCATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "v_attendance_employee_directory",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "REFERENCES",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "v_attendance_employee_directory",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRIGGER",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "v_attendance_employee_directory",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRUNCATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "v_attendance_employee_directory",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "REFERENCES",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "v_attendance_employee_directory",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRIGGER",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "authenticated",
+    "grantor": "postgres",
+    "table_name": "v_attendance_employee_directory",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "SELECT",
+    "with_hierarchy": "YES"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "v_raw_material_valuation",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "INSERT",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "v_raw_material_valuation",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "SELECT",
+    "with_hierarchy": "YES"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "v_raw_material_valuation",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "UPDATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "v_raw_material_valuation",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "DELETE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "v_raw_material_valuation",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRUNCATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "v_raw_material_valuation",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "REFERENCES",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "v_raw_material_valuation",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRIGGER",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "v_raw_material_valuation",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRUNCATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "v_raw_material_valuation",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "REFERENCES",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "v_raw_material_valuation",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRIGGER",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "authenticated",
+    "grantor": "postgres",
+    "table_name": "v_raw_material_valuation",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "SELECT",
+    "with_hierarchy": "YES"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "v_finished_goods_valuation",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "INSERT",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "v_finished_goods_valuation",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "SELECT",
+    "with_hierarchy": "YES"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "v_finished_goods_valuation",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "UPDATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "v_finished_goods_valuation",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "DELETE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "v_finished_goods_valuation",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRUNCATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "v_finished_goods_valuation",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "REFERENCES",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "v_finished_goods_valuation",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRIGGER",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "v_finished_goods_valuation",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRUNCATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "v_finished_goods_valuation",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "REFERENCES",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "v_finished_goods_valuation",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRIGGER",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "authenticated",
+    "grantor": "postgres",
+    "table_name": "v_finished_goods_valuation",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "SELECT",
+    "with_hierarchy": "YES"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "v_product_cost_sheets",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "INSERT",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "v_product_cost_sheets",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "SELECT",
+    "with_hierarchy": "YES"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "v_product_cost_sheets",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "UPDATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "v_product_cost_sheets",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "DELETE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "v_product_cost_sheets",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRUNCATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "v_product_cost_sheets",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "REFERENCES",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "v_product_cost_sheets",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRIGGER",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "v_product_cost_sheets",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRUNCATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "v_product_cost_sheets",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "REFERENCES",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "v_product_cost_sheets",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRIGGER",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "authenticated",
+    "grantor": "postgres",
+    "table_name": "v_product_cost_sheets",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "SELECT",
+    "with_hierarchy": "YES"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "v_manufacturing_wip_summary",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "INSERT",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "v_manufacturing_wip_summary",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "SELECT",
+    "with_hierarchy": "YES"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "v_manufacturing_wip_summary",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "UPDATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "v_manufacturing_wip_summary",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "DELETE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "v_manufacturing_wip_summary",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRUNCATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "v_manufacturing_wip_summary",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "REFERENCES",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "v_manufacturing_wip_summary",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRIGGER",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "v_manufacturing_wip_summary",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRUNCATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "v_manufacturing_wip_summary",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "REFERENCES",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "v_manufacturing_wip_summary",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRIGGER",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "authenticated",
+    "grantor": "postgres",
+    "table_name": "v_manufacturing_wip_summary",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "SELECT",
+    "with_hierarchy": "YES"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "v_wip_reconciliation",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "INSERT",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "v_wip_reconciliation",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "SELECT",
+    "with_hierarchy": "YES"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "v_wip_reconciliation",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "UPDATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "v_wip_reconciliation",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "DELETE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "v_wip_reconciliation",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRUNCATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "v_wip_reconciliation",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "REFERENCES",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "v_wip_reconciliation",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRIGGER",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "v_wip_reconciliation",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRUNCATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "v_wip_reconciliation",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "REFERENCES",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "v_wip_reconciliation",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRIGGER",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "authenticated",
+    "grantor": "postgres",
+    "table_name": "v_wip_reconciliation",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "SELECT",
+    "with_hierarchy": "YES"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "v_manufacturing_account",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "INSERT",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "v_manufacturing_account",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "SELECT",
+    "with_hierarchy": "YES"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "v_manufacturing_account",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "UPDATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "v_manufacturing_account",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "DELETE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "v_manufacturing_account",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRUNCATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "v_manufacturing_account",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "REFERENCES",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "v_manufacturing_account",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRIGGER",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "v_manufacturing_account",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRUNCATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "v_manufacturing_account",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "REFERENCES",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "v_manufacturing_account",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRIGGER",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "authenticated",
+    "grantor": "postgres",
+    "table_name": "v_manufacturing_account",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "SELECT",
+    "with_hierarchy": "YES"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "v_product_profitability",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "INSERT",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "v_product_profitability",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "SELECT",
+    "with_hierarchy": "YES"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "v_product_profitability",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "UPDATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "v_product_profitability",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "DELETE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "v_product_profitability",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRUNCATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "v_product_profitability",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "REFERENCES",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "v_product_profitability",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRIGGER",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "v_product_profitability",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRUNCATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "v_product_profitability",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "REFERENCES",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "v_product_profitability",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRIGGER",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "authenticated",
+    "grantor": "postgres",
+    "table_name": "v_product_profitability",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "SELECT",
+    "with_hierarchy": "YES"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "v_trial_balance",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "INSERT",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "v_trial_balance",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "SELECT",
+    "with_hierarchy": "YES"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "v_trial_balance",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "UPDATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "v_trial_balance",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "DELETE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "v_trial_balance",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRUNCATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "v_trial_balance",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "REFERENCES",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "v_trial_balance",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRIGGER",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "v_trial_balance",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRUNCATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "v_trial_balance",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "REFERENCES",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "v_trial_balance",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRIGGER",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "authenticated",
+    "grantor": "postgres",
+    "table_name": "v_trial_balance",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "SELECT",
+    "with_hierarchy": "YES"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "v_trial_balance_totals",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "INSERT",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "v_trial_balance_totals",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "SELECT",
+    "with_hierarchy": "YES"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "v_trial_balance_totals",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "UPDATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "v_trial_balance_totals",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "DELETE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "v_trial_balance_totals",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRUNCATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "v_trial_balance_totals",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "REFERENCES",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "v_trial_balance_totals",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRIGGER",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "v_trial_balance_totals",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRUNCATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "v_trial_balance_totals",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "REFERENCES",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "v_trial_balance_totals",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRIGGER",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "authenticated",
+    "grantor": "postgres",
+    "table_name": "v_trial_balance_totals",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "SELECT",
+    "with_hierarchy": "YES"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "v_profit_and_loss",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "INSERT",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "v_profit_and_loss",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "SELECT",
+    "with_hierarchy": "YES"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "v_profit_and_loss",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "UPDATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "v_profit_and_loss",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "DELETE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "v_profit_and_loss",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRUNCATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "v_profit_and_loss",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "REFERENCES",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "v_profit_and_loss",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRIGGER",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "v_profit_and_loss",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRUNCATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "v_profit_and_loss",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "REFERENCES",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "v_profit_and_loss",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRIGGER",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "authenticated",
+    "grantor": "postgres",
+    "table_name": "v_profit_and_loss",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "SELECT",
+    "with_hierarchy": "YES"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "v_balance_sheet",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "INSERT",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "v_balance_sheet",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "SELECT",
+    "with_hierarchy": "YES"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "v_balance_sheet",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "UPDATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "v_balance_sheet",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "DELETE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "v_balance_sheet",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRUNCATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "v_balance_sheet",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "REFERENCES",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "v_balance_sheet",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRIGGER",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "v_balance_sheet",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRUNCATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "v_balance_sheet",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "REFERENCES",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "v_balance_sheet",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRIGGER",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "authenticated",
+    "grantor": "postgres",
+    "table_name": "v_balance_sheet",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "SELECT",
+    "with_hierarchy": "YES"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "v_inventory_gl_reconciliation",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "INSERT",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "v_inventory_gl_reconciliation",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "SELECT",
+    "with_hierarchy": "YES"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "v_inventory_gl_reconciliation",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "UPDATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "v_inventory_gl_reconciliation",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "DELETE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "v_inventory_gl_reconciliation",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRUNCATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "v_inventory_gl_reconciliation",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "REFERENCES",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "v_inventory_gl_reconciliation",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRIGGER",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "v_inventory_gl_reconciliation",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRUNCATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "v_inventory_gl_reconciliation",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "REFERENCES",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "v_inventory_gl_reconciliation",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRIGGER",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "authenticated",
+    "grantor": "postgres",
+    "table_name": "v_inventory_gl_reconciliation",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "SELECT",
+    "with_hierarchy": "YES"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "v_owner_dashboard",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "INSERT",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "v_owner_dashboard",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "SELECT",
+    "with_hierarchy": "YES"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "v_owner_dashboard",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "UPDATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "v_owner_dashboard",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "DELETE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "v_owner_dashboard",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRUNCATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "v_owner_dashboard",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "REFERENCES",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "postgres",
+    "grantor": "postgres",
+    "table_name": "v_owner_dashboard",
+    "is_grantable": "YES",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRIGGER",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "v_owner_dashboard",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRUNCATE",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "v_owner_dashboard",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "REFERENCES",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "service_role",
+    "grantor": "postgres",
+    "table_name": "v_owner_dashboard",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "TRIGGER",
+    "with_hierarchy": "NO"
+  },
+  {
+    "grantee": "authenticated",
+    "grantor": "postgres",
+    "table_name": "v_owner_dashboard",
+    "is_grantable": "NO",
+    "table_schema": "public",
+    "table_catalog": "postgres",
+    "privilege_type": "SELECT",
+    "with_hierarchy": "YES"
+  }
+]

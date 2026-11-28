@@ -1,0 +1,410 @@
+[
+  {
+    "cmd": "SELECT",
+    "qual": "has_any_role(VARIADIC ARRAY['OWNER'::app_role])",
+    "roles": [
+      "authenticated"
+    ],
+    "tablename": "payroll_runs",
+    "permissive": "PERMISSIVE",
+    "policyname": "payroll_runs_owner_only",
+    "schemaname": "public",
+    "with_check": null
+  },
+  {
+    "cmd": "SELECT",
+    "qual": "(((id = auth.uid()) AND (is_active = true)) OR has_any_role(VARIADIC ARRAY['OWNER'::app_role]))",
+    "roles": [
+      "authenticated"
+    ],
+    "tablename": "user_profiles",
+    "permissive": "PERMISSIVE",
+    "policyname": "profiles_select_own_or_owner",
+    "schemaname": "public",
+    "with_check": null
+  },
+  {
+    "cmd": "ALL",
+    "qual": "has_any_role(VARIADIC ARRAY['OWNER'::app_role])",
+    "roles": [
+      "authenticated"
+    ],
+    "tablename": "user_profiles",
+    "permissive": "PERMISSIVE",
+    "policyname": "profiles_manage_owner_only",
+    "schemaname": "public",
+    "with_check": "has_any_role(VARIADIC ARRAY['OWNER'::app_role])"
+  },
+  {
+    "cmd": "SELECT",
+    "qual": "has_any_role(VARIADIC ARRAY['OWNER'::app_role, 'PURCHASE_STOREKEEPER'::app_role, 'SALES_DISPATCH'::app_role])",
+    "roles": [
+      "authenticated"
+    ],
+    "tablename": "chart_of_accounts",
+    "permissive": "PERMISSIVE",
+    "policyname": "coa_select_finance_roles",
+    "schemaname": "public",
+    "with_check": null
+  },
+  {
+    "cmd": "SELECT",
+    "qual": "has_any_role(VARIADIC ARRAY['OWNER'::app_role, 'PURCHASE_STOREKEEPER'::app_role, 'SALES_DISPATCH'::app_role])",
+    "roles": [
+      "authenticated"
+    ],
+    "tablename": "gst_tax_rates",
+    "permissive": "PERMISSIVE",
+    "policyname": "gst_select_finance_roles",
+    "schemaname": "public",
+    "with_check": null
+  },
+  {
+    "cmd": "SELECT",
+    "qual": "has_any_role(VARIADIC ARRAY['PURCHASE_STOREKEEPER'::app_role, 'OWNER'::app_role])",
+    "roles": [
+      "authenticated"
+    ],
+    "tablename": "raw_materials",
+    "permissive": "PERMISSIVE",
+    "policyname": "rm_select_purchase_owner",
+    "schemaname": "public",
+    "with_check": null
+  },
+  {
+    "cmd": "INSERT",
+    "qual": null,
+    "roles": [
+      "authenticated"
+    ],
+    "tablename": "raw_materials",
+    "permissive": "PERMISSIVE",
+    "policyname": "rm_insert_purchase_owner",
+    "schemaname": "public",
+    "with_check": "has_any_role(VARIADIC ARRAY['PURCHASE_STOREKEEPER'::app_role, 'OWNER'::app_role])"
+  },
+  {
+    "cmd": "UPDATE",
+    "qual": "has_any_role(VARIADIC ARRAY['PURCHASE_STOREKEEPER'::app_role, 'OWNER'::app_role])",
+    "roles": [
+      "authenticated"
+    ],
+    "tablename": "raw_materials",
+    "permissive": "PERMISSIVE",
+    "policyname": "rm_update_purchase_owner",
+    "schemaname": "public",
+    "with_check": "has_any_role(VARIADIC ARRAY['PURCHASE_STOREKEEPER'::app_role, 'OWNER'::app_role])"
+  },
+  {
+    "cmd": "SELECT",
+    "qual": "has_any_role(VARIADIC ARRAY['PURCHASE_STOREKEEPER'::app_role, 'OWNER'::app_role])",
+    "roles": [
+      "authenticated"
+    ],
+    "tablename": "raw_material_transactions",
+    "permissive": "PERMISSIVE",
+    "policyname": "rm_tx_select_purchase_owner",
+    "schemaname": "public",
+    "with_check": null
+  },
+  {
+    "cmd": "SELECT",
+    "qual": "has_any_role(VARIADIC ARRAY['PURCHASE_STOREKEEPER'::app_role, 'OWNER'::app_role])",
+    "roles": [
+      "authenticated"
+    ],
+    "tablename": "suppliers",
+    "permissive": "PERMISSIVE",
+    "policyname": "suppliers_purchase_owner",
+    "schemaname": "public",
+    "with_check": null
+  },
+  {
+    "cmd": "INSERT",
+    "qual": null,
+    "roles": [
+      "authenticated"
+    ],
+    "tablename": "suppliers",
+    "permissive": "PERMISSIVE",
+    "policyname": "suppliers_insert_purchase_owner",
+    "schemaname": "public",
+    "with_check": "has_any_role(VARIADIC ARRAY['PURCHASE_STOREKEEPER'::app_role, 'OWNER'::app_role])"
+  },
+  {
+    "cmd": "SELECT",
+    "qual": "has_any_role(VARIADIC ARRAY['PURCHASE_STOREKEEPER'::app_role, 'OWNER'::app_role])",
+    "roles": [
+      "authenticated"
+    ],
+    "tablename": "purchase_invoices",
+    "permissive": "PERMISSIVE",
+    "policyname": "pur_inv_select_purchase_owner",
+    "schemaname": "public",
+    "with_check": null
+  },
+  {
+    "cmd": "SELECT",
+    "qual": "has_any_role(VARIADIC ARRAY['PURCHASE_STOREKEEPER'::app_role, 'OWNER'::app_role])",
+    "roles": [
+      "authenticated"
+    ],
+    "tablename": "purchase_invoice_lines",
+    "permissive": "PERMISSIVE",
+    "policyname": "pur_line_select_purchase_owner",
+    "schemaname": "public",
+    "with_check": null
+  },
+  {
+    "cmd": "SELECT",
+    "qual": "has_any_role(VARIADIC ARRAY['SALES_DISPATCH'::app_role, 'OWNER'::app_role])",
+    "roles": [
+      "authenticated"
+    ],
+    "tablename": "finished_products",
+    "permissive": "PERMISSIVE",
+    "policyname": "fg_select_sales_owner",
+    "schemaname": "public",
+    "with_check": null
+  },
+  {
+    "cmd": "INSERT",
+    "qual": null,
+    "roles": [
+      "authenticated"
+    ],
+    "tablename": "finished_products",
+    "permissive": "PERMISSIVE",
+    "policyname": "fg_insert_sales_owner",
+    "schemaname": "public",
+    "with_check": "has_any_role(VARIADIC ARRAY['SALES_DISPATCH'::app_role, 'OWNER'::app_role])"
+  },
+  {
+    "cmd": "SELECT",
+    "qual": "has_any_role(VARIADIC ARRAY['SALES_DISPATCH'::app_role, 'OWNER'::app_role])",
+    "roles": [
+      "authenticated"
+    ],
+    "tablename": "customers",
+    "permissive": "PERMISSIVE",
+    "policyname": "customers_select_sales_owner",
+    "schemaname": "public",
+    "with_check": null
+  },
+  {
+    "cmd": "SELECT",
+    "qual": "has_any_role(VARIADIC ARRAY['OWNER'::app_role])",
+    "roles": [
+      "authenticated"
+    ],
+    "tablename": "salary_payments",
+    "permissive": "PERMISSIVE",
+    "policyname": "salary_payments_owner_only",
+    "schemaname": "public",
+    "with_check": null
+  },
+  {
+    "cmd": "INSERT",
+    "qual": null,
+    "roles": [
+      "authenticated"
+    ],
+    "tablename": "customers",
+    "permissive": "PERMISSIVE",
+    "policyname": "customers_insert_sales_owner",
+    "schemaname": "public",
+    "with_check": "has_any_role(VARIADIC ARRAY['SALES_DISPATCH'::app_role, 'OWNER'::app_role])"
+  },
+  {
+    "cmd": "SELECT",
+    "qual": "has_any_role(VARIADIC ARRAY['SALES_DISPATCH'::app_role, 'OWNER'::app_role])",
+    "roles": [
+      "authenticated"
+    ],
+    "tablename": "finished_goods_transactions",
+    "permissive": "PERMISSIVE",
+    "policyname": "fg_tx_select_sales_owner",
+    "schemaname": "public",
+    "with_check": null
+  },
+  {
+    "cmd": "SELECT",
+    "qual": "has_any_role(VARIADIC ARRAY['SALES_DISPATCH'::app_role, 'OWNER'::app_role])",
+    "roles": [
+      "authenticated"
+    ],
+    "tablename": "sales_invoices",
+    "permissive": "PERMISSIVE",
+    "policyname": "sales_inv_select_sales_owner",
+    "schemaname": "public",
+    "with_check": null
+  },
+  {
+    "cmd": "SELECT",
+    "qual": "has_any_role(VARIADIC ARRAY['SALES_DISPATCH'::app_role, 'OWNER'::app_role])",
+    "roles": [
+      "authenticated"
+    ],
+    "tablename": "sales_invoice_lines",
+    "permissive": "PERMISSIVE",
+    "policyname": "sales_line_select_sales_owner",
+    "schemaname": "public",
+    "with_check": null
+  },
+  {
+    "cmd": "ALL",
+    "qual": "has_any_role(VARIADIC ARRAY['OWNER'::app_role])",
+    "roles": [
+      "authenticated"
+    ],
+    "tablename": "opening_balance_batches",
+    "permissive": "PERMISSIVE",
+    "policyname": "opening_batch_owner_only",
+    "schemaname": "public",
+    "with_check": "has_any_role(VARIADIC ARRAY['OWNER'::app_role])"
+  },
+  {
+    "cmd": "ALL",
+    "qual": "has_any_role(VARIADIC ARRAY['OWNER'::app_role])",
+    "roles": [
+      "authenticated"
+    ],
+    "tablename": "opening_balance_lines",
+    "permissive": "PERMISSIVE",
+    "policyname": "opening_lines_owner_only",
+    "schemaname": "public",
+    "with_check": "has_any_role(VARIADIC ARRAY['OWNER'::app_role])"
+  },
+  {
+    "cmd": "SELECT",
+    "qual": "(has_any_role(VARIADIC ARRAY['OWNER'::app_role]) OR (has_any_role(VARIADIC ARRAY['PURCHASE_STOREKEEPER'::app_role]) AND (tx_type = ANY (ARRAY['SUPPLIER_PAYMENT'::financial_tx_type, 'SUPPLIER_ADVANCE'::financial_tx_type]))) OR (has_any_role(VARIADIC ARRAY['SALES_DISPATCH'::app_role]) AND (tx_type = ANY (ARRAY['CUSTOMER_RECEIPT'::financial_tx_type, 'CUSTOMER_ADVANCE'::financial_tx_type]))))",
+    "roles": [
+      "authenticated"
+    ],
+    "tablename": "financial_transactions",
+    "permissive": "PERMISSIVE",
+    "policyname": "fin_tx_select_by_role",
+    "schemaname": "public",
+    "with_check": null
+  },
+  {
+    "cmd": "SELECT",
+    "qual": "has_any_role(VARIADIC ARRAY['OWNER'::app_role])",
+    "roles": [
+      "authenticated"
+    ],
+    "tablename": "journal_entries",
+    "permissive": "PERMISSIVE",
+    "policyname": "je_select_owner_only",
+    "schemaname": "public",
+    "with_check": null
+  },
+  {
+    "cmd": "SELECT",
+    "qual": "has_any_role(VARIADIC ARRAY['OWNER'::app_role])",
+    "roles": [
+      "authenticated"
+    ],
+    "tablename": "journal_lines",
+    "permissive": "PERMISSIVE",
+    "policyname": "jl_select_owner_only",
+    "schemaname": "public",
+    "with_check": null
+  },
+  {
+    "cmd": "ALL",
+    "qual": "has_any_role(VARIADIC ARRAY['OWNER'::app_role])",
+    "roles": [
+      "authenticated"
+    ],
+    "tablename": "employees",
+    "permissive": "PERMISSIVE",
+    "policyname": "employees_owner_only",
+    "schemaname": "public",
+    "with_check": "has_any_role(VARIADIC ARRAY['OWNER'::app_role])"
+  },
+  {
+    "cmd": "SELECT",
+    "qual": "has_any_role(VARIADIC ARRAY['OWNER'::app_role])",
+    "roles": [
+      "authenticated"
+    ],
+    "tablename": "salary_advances",
+    "permissive": "PERMISSIVE",
+    "policyname": "salary_advances_owner_only",
+    "schemaname": "public",
+    "with_check": null
+  },
+  {
+    "cmd": "SELECT",
+    "qual": "has_any_role(VARIADIC ARRAY['OWNER'::app_role, 'PURCHASE_STOREKEEPER'::app_role, 'SALES_DISPATCH'::app_role])",
+    "roles": [
+      "authenticated"
+    ],
+    "tablename": "attendance_records",
+    "permissive": "PERMISSIVE",
+    "policyname": "attendance_select_coord_owner",
+    "schemaname": "public",
+    "with_check": null
+  },
+  {
+    "cmd": "SELECT",
+    "qual": "has_any_role(VARIADIC ARRAY['OWNER'::app_role, 'SALES_DISPATCH'::app_role, 'PURCHASE_STOREKEEPER'::app_role])",
+    "roles": [
+      "authenticated"
+    ],
+    "tablename": "bom_headers",
+    "permissive": "PERMISSIVE",
+    "policyname": "bom_headers_select_staff",
+    "schemaname": "public",
+    "with_check": null
+  },
+  {
+    "cmd": "SELECT",
+    "qual": "has_any_role(VARIADIC ARRAY['OWNER'::app_role, 'SALES_DISPATCH'::app_role, 'PURCHASE_STOREKEEPER'::app_role])",
+    "roles": [
+      "authenticated"
+    ],
+    "tablename": "bom_lines",
+    "permissive": "PERMISSIVE",
+    "policyname": "bom_lines_select_staff",
+    "schemaname": "public",
+    "with_check": null
+  },
+  {
+    "cmd": "SELECT",
+    "qual": "has_any_role(VARIADIC ARRAY['OWNER'::app_role, 'SALES_DISPATCH'::app_role])",
+    "roles": [
+      "authenticated"
+    ],
+    "tablename": "costing_policies",
+    "permissive": "PERMISSIVE",
+    "policyname": "costing_policies_select_sales_owner",
+    "schemaname": "public",
+    "with_check": null
+  },
+  {
+    "cmd": "SELECT",
+    "qual": "has_any_role(VARIADIC ARRAY['OWNER'::app_role, 'SALES_DISPATCH'::app_role, 'TECHNICIAN'::app_role])",
+    "roles": [
+      "authenticated"
+    ],
+    "tablename": "production_batches",
+    "permissive": "PERMISSIVE",
+    "policyname": "production_batches_select_staff",
+    "schemaname": "public",
+    "with_check": null
+  },
+  {
+    "cmd": "SELECT",
+    "qual": "has_any_role(VARIADIC ARRAY['OWNER'::app_role])",
+    "roles": [
+      "authenticated"
+    ],
+    "tablename": "month_end_costing_closes",
+    "permissive": "PERMISSIVE",
+    "policyname": "month_end_closes_owner_only",
+    "schemaname": "public",
+    "with_check": null
+  }
+]

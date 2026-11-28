@@ -1,0 +1,5 @@
+# Backend reference source (not a deployable migration)
+
+`functions_reference.sql` is an export of 38 actual function definitions, in alphabetical order. `schema_metadata/` contains eight JSON exports of table/view columns, enums, constraints, indexes, triggers, policies, table grants and view definitions. These are reference artifacts, not an executable migration. Function ACLs, view reloptions, event trigger, storage configuration and seed data are not fully captured in the metadata. No database rows or API credentials are included. The SQL must not be run unchanged against any production database. It contains legacy authorization paths in some non-demo routines. A fresh installation and security regression have not been tested.
+
+`edge/scan-invoice/index.ts` is the participant-pasted deployed source, reformatted without intended logic changes. It was not redeployed or tested from this copy. Configure `GEMINI_API_KEY` only as a server-side secret in an isolated project. The extraction API returns a draft and does not post accounting. The prompt is separately reproduced in `prompts/03_invoice_extraction_prompt.txt`.

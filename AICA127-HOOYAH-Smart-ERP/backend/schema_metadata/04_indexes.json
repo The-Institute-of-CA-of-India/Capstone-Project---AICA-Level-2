@@ -1,0 +1,373 @@
+[
+  {
+    "indexdef": "CREATE UNIQUE INDEX user_profiles_pkey ON public.user_profiles USING btree (id)",
+    "indexname": "user_profiles_pkey",
+    "tablename": "user_profiles",
+    "schemaname": "public",
+    "tablespace": null
+  },
+  {
+    "indexdef": "CREATE UNIQUE INDEX chart_of_accounts_pkey ON public.chart_of_accounts USING btree (code)",
+    "indexname": "chart_of_accounts_pkey",
+    "tablename": "chart_of_accounts",
+    "schemaname": "public",
+    "tablespace": null
+  },
+  {
+    "indexdef": "CREATE UNIQUE INDEX gst_tax_rates_pkey ON public.gst_tax_rates USING btree (rate_percent)",
+    "indexname": "gst_tax_rates_pkey",
+    "tablename": "gst_tax_rates",
+    "schemaname": "public",
+    "tablespace": null
+  },
+  {
+    "indexdef": "CREATE UNIQUE INDEX suppliers_pkey ON public.suppliers USING btree (id)",
+    "indexname": "suppliers_pkey",
+    "tablename": "suppliers",
+    "schemaname": "public",
+    "tablespace": null
+  },
+  {
+    "indexdef": "CREATE UNIQUE INDEX suppliers_name_key ON public.suppliers USING btree (name)",
+    "indexname": "suppliers_name_key",
+    "tablename": "suppliers",
+    "schemaname": "public",
+    "tablespace": null
+  },
+  {
+    "indexdef": "CREATE UNIQUE INDEX customers_pkey ON public.customers USING btree (id)",
+    "indexname": "customers_pkey",
+    "tablename": "customers",
+    "schemaname": "public",
+    "tablespace": null
+  },
+  {
+    "indexdef": "CREATE UNIQUE INDEX customers_name_key ON public.customers USING btree (name)",
+    "indexname": "customers_name_key",
+    "tablename": "customers",
+    "schemaname": "public",
+    "tablespace": null
+  },
+  {
+    "indexdef": "CREATE UNIQUE INDEX raw_materials_pkey ON public.raw_materials USING btree (code)",
+    "indexname": "raw_materials_pkey",
+    "tablename": "raw_materials",
+    "schemaname": "public",
+    "tablespace": null
+  },
+  {
+    "indexdef": "CREATE UNIQUE INDEX finished_products_pkey ON public.finished_products USING btree (id)",
+    "indexname": "finished_products_pkey",
+    "tablename": "finished_products",
+    "schemaname": "public",
+    "tablespace": null
+  },
+  {
+    "indexdef": "CREATE UNIQUE INDEX finished_products_sku_key ON public.finished_products USING btree (sku)",
+    "indexname": "finished_products_sku_key",
+    "tablename": "finished_products",
+    "schemaname": "public",
+    "tablespace": null
+  },
+  {
+    "indexdef": "CREATE UNIQUE INDEX opening_balance_batches_pkey ON public.opening_balance_batches USING btree (id)",
+    "indexname": "opening_balance_batches_pkey",
+    "tablename": "opening_balance_batches",
+    "schemaname": "public",
+    "tablespace": null
+  },
+  {
+    "indexdef": "CREATE UNIQUE INDEX uq_single_locked_opening_batch ON public.opening_balance_batches USING btree (is_locked) WHERE (is_locked = true)",
+    "indexname": "uq_single_locked_opening_batch",
+    "tablename": "opening_balance_batches",
+    "schemaname": "public",
+    "tablespace": null
+  },
+  {
+    "indexdef": "CREATE UNIQUE INDEX opening_balance_lines_pkey ON public.opening_balance_lines USING btree (id)",
+    "indexname": "opening_balance_lines_pkey",
+    "tablename": "opening_balance_lines",
+    "schemaname": "public",
+    "tablespace": null
+  },
+  {
+    "indexdef": "CREATE UNIQUE INDEX purchase_invoices_idempotency_key_key ON public.purchase_invoices USING btree (idempotency_key)",
+    "indexname": "purchase_invoices_idempotency_key_key",
+    "tablename": "purchase_invoices",
+    "schemaname": "public",
+    "tablespace": null
+  },
+  {
+    "indexdef": "CREATE UNIQUE INDEX purchase_invoices_pkey ON public.purchase_invoices USING btree (id)",
+    "indexname": "purchase_invoices_pkey",
+    "tablename": "purchase_invoices",
+    "schemaname": "public",
+    "tablespace": null
+  },
+  {
+    "indexdef": "CREATE UNIQUE INDEX uq_purchase_invoice_header_confirmed ON public.purchase_invoices USING btree (supplier_id, upper(TRIM(BOTH FROM invoice_number))) WHERE ((document_type = ANY (ARRAY['GOODS_RECEIPT'::document_type, 'TAX_INVOICE'::document_type])) AND (status = 'CONFIRMED'::invoice_status))",
+    "indexname": "uq_purchase_invoice_header_confirmed",
+    "tablename": "purchase_invoices",
+    "schemaname": "public",
+    "tablespace": null
+  },
+  {
+    "indexdef": "CREATE UNIQUE INDEX purchase_invoice_lines_pkey ON public.purchase_invoice_lines USING btree (id)",
+    "indexname": "purchase_invoice_lines_pkey",
+    "tablename": "purchase_invoice_lines",
+    "schemaname": "public",
+    "tablespace": null
+  },
+  {
+    "indexdef": "CREATE UNIQUE INDEX purchase_invoice_lines_invoice_id_line_no_key ON public.purchase_invoice_lines USING btree (invoice_id, line_no)",
+    "indexname": "purchase_invoice_lines_invoice_id_line_no_key",
+    "tablename": "purchase_invoice_lines",
+    "schemaname": "public",
+    "tablespace": null
+  },
+  {
+    "indexdef": "CREATE UNIQUE INDEX sales_invoices_pkey ON public.sales_invoices USING btree (id)",
+    "indexname": "sales_invoices_pkey",
+    "tablename": "sales_invoices",
+    "schemaname": "public",
+    "tablespace": null
+  },
+  {
+    "indexdef": "CREATE UNIQUE INDEX sales_invoices_idempotency_key_key ON public.sales_invoices USING btree (idempotency_key)",
+    "indexname": "sales_invoices_idempotency_key_key",
+    "tablename": "sales_invoices",
+    "schemaname": "public",
+    "tablespace": null
+  },
+  {
+    "indexdef": "CREATE UNIQUE INDEX uq_sales_invoice_number_confirmed ON public.sales_invoices USING btree (upper(TRIM(BOTH FROM invoice_number))) WHERE ((document_type = 'TAX_INVOICE'::document_type) AND (status = 'CONFIRMED'::invoice_status))",
+    "indexname": "uq_sales_invoice_number_confirmed",
+    "tablename": "sales_invoices",
+    "schemaname": "public",
+    "tablespace": null
+  },
+  {
+    "indexdef": "CREATE UNIQUE INDEX sales_invoice_lines_pkey ON public.sales_invoice_lines USING btree (id)",
+    "indexname": "sales_invoice_lines_pkey",
+    "tablename": "sales_invoice_lines",
+    "schemaname": "public",
+    "tablespace": null
+  },
+  {
+    "indexdef": "CREATE UNIQUE INDEX sales_invoice_lines_invoice_id_line_no_key ON public.sales_invoice_lines USING btree (invoice_id, line_no)",
+    "indexname": "sales_invoice_lines_invoice_id_line_no_key",
+    "tablename": "sales_invoice_lines",
+    "schemaname": "public",
+    "tablespace": null
+  },
+  {
+    "indexdef": "CREATE UNIQUE INDEX raw_material_transactions_pkey ON public.raw_material_transactions USING btree (id)",
+    "indexname": "raw_material_transactions_pkey",
+    "tablename": "raw_material_transactions",
+    "schemaname": "public",
+    "tablespace": null
+  },
+  {
+    "indexdef": "CREATE UNIQUE INDEX raw_material_transactions_idempotency_key_key ON public.raw_material_transactions USING btree (idempotency_key)",
+    "indexname": "raw_material_transactions_idempotency_key_key",
+    "tablename": "raw_material_transactions",
+    "schemaname": "public",
+    "tablespace": null
+  },
+  {
+    "indexdef": "CREATE UNIQUE INDEX finished_goods_transactions_pkey ON public.finished_goods_transactions USING btree (id)",
+    "indexname": "finished_goods_transactions_pkey",
+    "tablename": "finished_goods_transactions",
+    "schemaname": "public",
+    "tablespace": null
+  },
+  {
+    "indexdef": "CREATE UNIQUE INDEX finished_goods_transactions_idempotency_key_key ON public.finished_goods_transactions USING btree (idempotency_key)",
+    "indexname": "finished_goods_transactions_idempotency_key_key",
+    "tablename": "finished_goods_transactions",
+    "schemaname": "public",
+    "tablespace": null
+  },
+  {
+    "indexdef": "CREATE UNIQUE INDEX financial_transactions_pkey ON public.financial_transactions USING btree (id)",
+    "indexname": "financial_transactions_pkey",
+    "tablename": "financial_transactions",
+    "schemaname": "public",
+    "tablespace": null
+  },
+  {
+    "indexdef": "CREATE UNIQUE INDEX financial_transactions_idempotency_key_key ON public.financial_transactions USING btree (idempotency_key)",
+    "indexname": "financial_transactions_idempotency_key_key",
+    "tablename": "financial_transactions",
+    "schemaname": "public",
+    "tablespace": null
+  },
+  {
+    "indexdef": "CREATE UNIQUE INDEX journal_entries_pkey ON public.journal_entries USING btree (id)",
+    "indexname": "journal_entries_pkey",
+    "tablename": "journal_entries",
+    "schemaname": "public",
+    "tablespace": null
+  },
+  {
+    "indexdef": "CREATE UNIQUE INDEX journal_entries_idempotency_key_key ON public.journal_entries USING btree (idempotency_key)",
+    "indexname": "journal_entries_idempotency_key_key",
+    "tablename": "journal_entries",
+    "schemaname": "public",
+    "tablespace": null
+  },
+  {
+    "indexdef": "CREATE UNIQUE INDEX journal_lines_pkey ON public.journal_lines USING btree (id)",
+    "indexname": "journal_lines_pkey",
+    "tablename": "journal_lines",
+    "schemaname": "public",
+    "tablespace": null
+  },
+  {
+    "indexdef": "CREATE UNIQUE INDEX journal_lines_journal_entry_id_line_no_key ON public.journal_lines USING btree (journal_entry_id, line_no)",
+    "indexname": "journal_lines_journal_entry_id_line_no_key",
+    "tablename": "journal_lines",
+    "schemaname": "public",
+    "tablespace": null
+  },
+  {
+    "indexdef": "CREATE UNIQUE INDEX employees_pkey ON public.employees USING btree (id)",
+    "indexname": "employees_pkey",
+    "tablename": "employees",
+    "schemaname": "public",
+    "tablespace": null
+  },
+  {
+    "indexdef": "CREATE UNIQUE INDEX employees_employee_code_key ON public.employees USING btree (employee_code)",
+    "indexname": "employees_employee_code_key",
+    "tablename": "employees",
+    "schemaname": "public",
+    "tablespace": null
+  },
+  {
+    "indexdef": "CREATE UNIQUE INDEX attendance_records_pkey ON public.attendance_records USING btree (id)",
+    "indexname": "attendance_records_pkey",
+    "tablename": "attendance_records",
+    "schemaname": "public",
+    "tablespace": null
+  },
+  {
+    "indexdef": "CREATE UNIQUE INDEX attendance_records_employee_id_attendance_date_key ON public.attendance_records USING btree (employee_id, attendance_date)",
+    "indexname": "attendance_records_employee_id_attendance_date_key",
+    "tablename": "attendance_records",
+    "schemaname": "public",
+    "tablespace": null
+  },
+  {
+    "indexdef": "CREATE UNIQUE INDEX salary_advances_pkey ON public.salary_advances USING btree (id)",
+    "indexname": "salary_advances_pkey",
+    "tablename": "salary_advances",
+    "schemaname": "public",
+    "tablespace": null
+  },
+  {
+    "indexdef": "CREATE UNIQUE INDEX salary_advances_idempotency_key_key ON public.salary_advances USING btree (idempotency_key)",
+    "indexname": "salary_advances_idempotency_key_key",
+    "tablename": "salary_advances",
+    "schemaname": "public",
+    "tablespace": null
+  },
+  {
+    "indexdef": "CREATE UNIQUE INDEX payroll_runs_pkey ON public.payroll_runs USING btree (id)",
+    "indexname": "payroll_runs_pkey",
+    "tablename": "payroll_runs",
+    "schemaname": "public",
+    "tablespace": null
+  },
+  {
+    "indexdef": "CREATE UNIQUE INDEX payroll_runs_employee_id_payroll_month_key ON public.payroll_runs USING btree (employee_id, payroll_month)",
+    "indexname": "payroll_runs_employee_id_payroll_month_key",
+    "tablename": "payroll_runs",
+    "schemaname": "public",
+    "tablespace": null
+  },
+  {
+    "indexdef": "CREATE UNIQUE INDEX salary_payments_pkey ON public.salary_payments USING btree (id)",
+    "indexname": "salary_payments_pkey",
+    "tablename": "salary_payments",
+    "schemaname": "public",
+    "tablespace": null
+  },
+  {
+    "indexdef": "CREATE UNIQUE INDEX salary_payments_idempotency_key_key ON public.salary_payments USING btree (idempotency_key)",
+    "indexname": "salary_payments_idempotency_key_key",
+    "tablename": "salary_payments",
+    "schemaname": "public",
+    "tablespace": null
+  },
+  {
+    "indexdef": "CREATE UNIQUE INDEX uq_salary_payment_utr ON public.salary_payments USING btree (upper(TRIM(BOTH FROM utr_number)))",
+    "indexname": "uq_salary_payment_utr",
+    "tablename": "salary_payments",
+    "schemaname": "public",
+    "tablespace": null
+  },
+  {
+    "indexdef": "CREATE UNIQUE INDEX bom_headers_pkey ON public.bom_headers USING btree (id)",
+    "indexname": "bom_headers_pkey",
+    "tablename": "bom_headers",
+    "schemaname": "public",
+    "tablespace": null
+  },
+  {
+    "indexdef": "CREATE UNIQUE INDEX bom_headers_product_id_version_label_key ON public.bom_headers USING btree (product_id, version_label)",
+    "indexname": "bom_headers_product_id_version_label_key",
+    "tablename": "bom_headers",
+    "schemaname": "public",
+    "tablespace": null
+  },
+  {
+    "indexdef": "CREATE UNIQUE INDEX uq_bom_active_per_product ON public.bom_headers USING btree (product_id) WHERE (is_active = true)",
+    "indexname": "uq_bom_active_per_product",
+    "tablename": "bom_headers",
+    "schemaname": "public",
+    "tablespace": null
+  },
+  {
+    "indexdef": "CREATE UNIQUE INDEX bom_lines_pkey ON public.bom_lines USING btree (id)",
+    "indexname": "bom_lines_pkey",
+    "tablename": "bom_lines",
+    "schemaname": "public",
+    "tablespace": null
+  },
+  {
+    "indexdef": "CREATE UNIQUE INDEX bom_lines_bom_id_line_no_key ON public.bom_lines USING btree (bom_id, line_no)",
+    "indexname": "bom_lines_bom_id_line_no_key",
+    "tablename": "bom_lines",
+    "schemaname": "public",
+    "tablespace": null
+  },
+  {
+    "indexdef": "CREATE UNIQUE INDEX costing_policies_pkey ON public.costing_policies USING btree (id)",
+    "indexname": "costing_policies_pkey",
+    "tablename": "costing_policies",
+    "schemaname": "public",
+    "tablespace": null
+  },
+  {
+    "indexdef": "CREATE UNIQUE INDEX production_batches_pkey ON public.production_batches USING btree (id)",
+    "indexname": "production_batches_pkey",
+    "tablename": "production_batches",
+    "schemaname": "public",
+    "tablespace": null
+  },
+  {
+    "indexdef": "CREATE UNIQUE INDEX production_batches_batch_number_key ON public.production_batches USING btree (batch_number)",
+    "indexname": "production_batches_batch_number_key",
+    "tablename": "production_batches",
+    "schemaname": "public",
+    "tablespace": null
+  },
+  {
+    "indexdef": "CREATE UNIQUE INDEX month_end_costing_closes_pkey ON public.month_end_costing_closes USING btree (costing_month)",
+    "indexname": "month_end_costing_closes_pkey",
+    "tablename": "month_end_costing_closes",
+    "schemaname": "public",
+    "tablespace": null
+  }
+]

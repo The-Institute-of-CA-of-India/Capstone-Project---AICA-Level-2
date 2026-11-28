@@ -1,0 +1,1192 @@
+[
+  {
+    "definition": "CHECK ((normal_side = ANY (ARRAY['DEBIT'::text, 'CREDIT'::text])))",
+    "table_name": "chart_of_accounts",
+    "constraint_name": "chart_of_accounts_normal_side_check"
+  },
+  {
+    "definition": "PRIMARY KEY (code)",
+    "table_name": "chart_of_accounts",
+    "constraint_name": "chart_of_accounts_pkey"
+  },
+  {
+    "definition": "CHECK (((rate_percent >= (0)::numeric) AND (rate_percent <= (28)::numeric)))",
+    "table_name": "gst_tax_rates",
+    "constraint_name": "gst_tax_rates_rate_percent_check"
+  },
+  {
+    "definition": "PRIMARY KEY (rate_percent)",
+    "table_name": "gst_tax_rates",
+    "constraint_name": "gst_tax_rates_pkey"
+  },
+  {
+    "definition": "PRIMARY KEY (id)",
+    "table_name": "user_profiles",
+    "constraint_name": "user_profiles_pkey"
+  },
+  {
+    "definition": "FOREIGN KEY (id) REFERENCES auth.users(id) ON DELETE CASCADE",
+    "table_name": "user_profiles",
+    "constraint_name": "user_profiles_id_fkey"
+  },
+  {
+    "definition": "CHECK ((opening_balance_payable_inr >= (0)::numeric))",
+    "table_name": "suppliers",
+    "constraint_name": "suppliers_opening_balance_payable_inr_check"
+  },
+  {
+    "definition": "CHECK ((opening_advance_inr >= (0)::numeric))",
+    "table_name": "suppliers",
+    "constraint_name": "suppliers_opening_advance_inr_check"
+  },
+  {
+    "definition": "CHECK ((total_purchased_inr >= (0)::numeric))",
+    "table_name": "suppliers",
+    "constraint_name": "suppliers_total_purchased_inr_check"
+  },
+  {
+    "definition": "CHECK ((total_paid_inr >= (0)::numeric))",
+    "table_name": "suppliers",
+    "constraint_name": "suppliers_total_paid_inr_check"
+  },
+  {
+    "definition": "CHECK ((total_advance_paid_inr >= (0)::numeric))",
+    "table_name": "suppliers",
+    "constraint_name": "suppliers_total_advance_paid_inr_check"
+  },
+  {
+    "definition": "CHECK ((total_advance_adjusted_inr >= (0)::numeric))",
+    "table_name": "suppliers",
+    "constraint_name": "suppliers_total_advance_adjusted_inr_check"
+  },
+  {
+    "definition": "PRIMARY KEY (id)",
+    "table_name": "suppliers",
+    "constraint_name": "suppliers_pkey"
+  },
+  {
+    "definition": "UNIQUE (name)",
+    "table_name": "suppliers",
+    "constraint_name": "suppliers_name_key"
+  },
+  {
+    "definition": "CHECK ((opening_balance_receivable_inr >= (0)::numeric))",
+    "table_name": "customers",
+    "constraint_name": "customers_opening_balance_receivable_inr_check"
+  },
+  {
+    "definition": "CHECK ((opening_advance_inr >= (0)::numeric))",
+    "table_name": "customers",
+    "constraint_name": "customers_opening_advance_inr_check"
+  },
+  {
+    "definition": "CHECK ((total_sales_inr >= (0)::numeric))",
+    "table_name": "customers",
+    "constraint_name": "customers_total_sales_inr_check"
+  },
+  {
+    "definition": "CHECK ((total_collected_inr >= (0)::numeric))",
+    "table_name": "customers",
+    "constraint_name": "customers_total_collected_inr_check"
+  },
+  {
+    "definition": "CHECK ((total_advance_received_inr >= (0)::numeric))",
+    "table_name": "customers",
+    "constraint_name": "customers_total_advance_received_inr_check"
+  },
+  {
+    "definition": "CHECK ((total_advance_adjusted_inr >= (0)::numeric))",
+    "table_name": "customers",
+    "constraint_name": "customers_total_advance_adjusted_inr_check"
+  },
+  {
+    "definition": "PRIMARY KEY (id)",
+    "table_name": "customers",
+    "constraint_name": "customers_pkey"
+  },
+  {
+    "definition": "UNIQUE (name)",
+    "table_name": "customers",
+    "constraint_name": "customers_name_key"
+  },
+  {
+    "definition": "CHECK ((reorder_level_kg >= (0)::numeric))",
+    "table_name": "raw_materials",
+    "constraint_name": "raw_materials_reorder_level_kg_check"
+  },
+  {
+    "definition": "CHECK ((standard_rate_inr >= (0)::numeric))",
+    "table_name": "raw_materials",
+    "constraint_name": "raw_materials_standard_rate_inr_check"
+  },
+  {
+    "definition": "CHECK ((latest_purchase_price_inr >= (0)::numeric))",
+    "table_name": "raw_materials",
+    "constraint_name": "raw_materials_latest_purchase_price_inr_check"
+  },
+  {
+    "definition": "CHECK ((opening_qty_kg >= (0)::numeric))",
+    "table_name": "raw_materials",
+    "constraint_name": "raw_materials_opening_qty_kg_check"
+  },
+  {
+    "definition": "CHECK ((opening_wac_inr >= (0)::numeric))",
+    "table_name": "raw_materials",
+    "constraint_name": "raw_materials_opening_wac_inr_check"
+  },
+  {
+    "definition": "CHECK ((opening_value_inr >= (0)::numeric))",
+    "table_name": "raw_materials",
+    "constraint_name": "raw_materials_opening_value_inr_check"
+  },
+  {
+    "definition": "CHECK ((current_qty_kg >= (0)::numeric))",
+    "table_name": "raw_materials",
+    "constraint_name": "raw_materials_current_qty_kg_check"
+  },
+  {
+    "definition": "CHECK ((current_wac_inr >= (0)::numeric))",
+    "table_name": "raw_materials",
+    "constraint_name": "raw_materials_current_wac_inr_check"
+  },
+  {
+    "definition": "CHECK ((current_value_inr >= (0)::numeric))",
+    "table_name": "raw_materials",
+    "constraint_name": "raw_materials_current_value_inr_check"
+  },
+  {
+    "definition": "PRIMARY KEY (code)",
+    "table_name": "raw_materials",
+    "constraint_name": "raw_materials_pkey"
+  },
+  {
+    "definition": "FOREIGN KEY (default_gst_rate_percent) REFERENCES gst_tax_rates(rate_percent)",
+    "table_name": "raw_materials",
+    "constraint_name": "raw_materials_default_gst_rate_percent_fkey"
+  },
+  {
+    "definition": "CHECK ((selling_price_per_pair_inr > (0)::numeric))",
+    "table_name": "finished_products",
+    "constraint_name": "finished_products_selling_price_per_pair_inr_check"
+  },
+  {
+    "definition": "CHECK ((standard_cost_per_pair_inr >= (0)::numeric))",
+    "table_name": "finished_products",
+    "constraint_name": "finished_products_standard_cost_per_pair_inr_check"
+  },
+  {
+    "definition": "CHECK ((opening_qty_pairs >= 0))",
+    "table_name": "finished_products",
+    "constraint_name": "finished_products_opening_qty_pairs_check"
+  },
+  {
+    "definition": "CHECK ((opening_wac_inr >= (0)::numeric))",
+    "table_name": "finished_products",
+    "constraint_name": "finished_products_opening_wac_inr_check"
+  },
+  {
+    "definition": "FOREIGN KEY (employee_id) REFERENCES employees(id)",
+    "table_name": "attendance_records",
+    "constraint_name": "attendance_records_employee_id_fkey"
+  },
+  {
+    "definition": "CHECK ((opening_value_inr >= (0)::numeric))",
+    "table_name": "finished_products",
+    "constraint_name": "finished_products_opening_value_inr_check"
+  },
+  {
+    "definition": "CHECK ((current_qty_pairs >= 0))",
+    "table_name": "finished_products",
+    "constraint_name": "finished_products_current_qty_pairs_check"
+  },
+  {
+    "definition": "CHECK ((current_wac_inr >= (0)::numeric))",
+    "table_name": "finished_products",
+    "constraint_name": "finished_products_current_wac_inr_check"
+  },
+  {
+    "definition": "CHECK ((current_value_inr >= (0)::numeric))",
+    "table_name": "finished_products",
+    "constraint_name": "finished_products_current_value_inr_check"
+  },
+  {
+    "definition": "PRIMARY KEY (id)",
+    "table_name": "finished_products",
+    "constraint_name": "finished_products_pkey"
+  },
+  {
+    "definition": "UNIQUE (sku)",
+    "table_name": "finished_products",
+    "constraint_name": "finished_products_sku_key"
+  },
+  {
+    "definition": "FOREIGN KEY (default_gst_rate_percent) REFERENCES gst_tax_rates(rate_percent)",
+    "table_name": "finished_products",
+    "constraint_name": "finished_products_default_gst_rate_percent_fkey"
+  },
+  {
+    "definition": "CHECK ((inward_freight_inr >= (0)::numeric))",
+    "table_name": "purchase_invoices",
+    "constraint_name": "purchase_invoices_inward_freight_inr_check"
+  },
+  {
+    "definition": "CHECK ((other_landed_cost_inr >= (0)::numeric))",
+    "table_name": "purchase_invoices",
+    "constraint_name": "purchase_invoices_other_landed_cost_inr_check"
+  },
+  {
+    "definition": "CHECK ((header_discount_inr >= (0)::numeric))",
+    "table_name": "purchase_invoices",
+    "constraint_name": "purchase_invoices_header_discount_inr_check"
+  },
+  {
+    "definition": "CHECK ((subtotal_taxable_inr >= (0)::numeric))",
+    "table_name": "purchase_invoices",
+    "constraint_name": "purchase_invoices_subtotal_taxable_inr_check"
+  },
+  {
+    "definition": "CHECK ((cgst_total_inr >= (0)::numeric))",
+    "table_name": "purchase_invoices",
+    "constraint_name": "purchase_invoices_cgst_total_inr_check"
+  },
+  {
+    "definition": "CHECK ((sgst_total_inr >= (0)::numeric))",
+    "table_name": "purchase_invoices",
+    "constraint_name": "purchase_invoices_sgst_total_inr_check"
+  },
+  {
+    "definition": "CHECK ((igst_total_inr >= (0)::numeric))",
+    "table_name": "purchase_invoices",
+    "constraint_name": "purchase_invoices_igst_total_inr_check"
+  },
+  {
+    "definition": "CHECK ((grand_total_inr >= (0)::numeric))",
+    "table_name": "purchase_invoices",
+    "constraint_name": "purchase_invoices_grand_total_inr_check"
+  },
+  {
+    "definition": "CHECK ((advance_adjusted_inr >= (0)::numeric))",
+    "table_name": "purchase_invoices",
+    "constraint_name": "purchase_invoices_advance_adjusted_inr_check"
+  },
+  {
+    "definition": "PRIMARY KEY (id)",
+    "table_name": "purchase_invoices",
+    "constraint_name": "purchase_invoices_pkey"
+  },
+  {
+    "definition": "UNIQUE (idempotency_key)",
+    "table_name": "purchase_invoices",
+    "constraint_name": "purchase_invoices_idempotency_key_key"
+  },
+  {
+    "definition": "FOREIGN KEY (supplier_id) REFERENCES suppliers(id)",
+    "table_name": "purchase_invoices",
+    "constraint_name": "purchase_invoices_supplier_id_fkey"
+  },
+  {
+    "definition": "CHECK ((line_no > 0))",
+    "table_name": "purchase_invoice_lines",
+    "constraint_name": "purchase_invoice_lines_line_no_check"
+  },
+  {
+    "definition": "CHECK ((quantity_kg > (0)::numeric))",
+    "table_name": "purchase_invoice_lines",
+    "constraint_name": "purchase_invoice_lines_quantity_kg_check"
+  },
+  {
+    "definition": "CHECK ((unit_price_inr > (0)::numeric))",
+    "table_name": "purchase_invoice_lines",
+    "constraint_name": "purchase_invoice_lines_unit_price_inr_check"
+  },
+  {
+    "definition": "CHECK ((discount_inr >= (0)::numeric))",
+    "table_name": "purchase_invoice_lines",
+    "constraint_name": "purchase_invoice_lines_discount_inr_check"
+  },
+  {
+    "definition": "CHECK ((taxable_value_inr >= (0)::numeric))",
+    "table_name": "purchase_invoice_lines",
+    "constraint_name": "purchase_invoice_lines_taxable_value_inr_check"
+  },
+  {
+    "definition": "CHECK ((cgst_inr >= (0)::numeric))",
+    "table_name": "purchase_invoice_lines",
+    "constraint_name": "purchase_invoice_lines_cgst_inr_check"
+  },
+  {
+    "definition": "CHECK ((sgst_inr >= (0)::numeric))",
+    "table_name": "purchase_invoice_lines",
+    "constraint_name": "purchase_invoice_lines_sgst_inr_check"
+  },
+  {
+    "definition": "CHECK ((igst_inr >= (0)::numeric))",
+    "table_name": "purchase_invoice_lines",
+    "constraint_name": "purchase_invoice_lines_igst_inr_check"
+  },
+  {
+    "definition": "CHECK ((allocated_freight_inr >= (0)::numeric))",
+    "table_name": "purchase_invoice_lines",
+    "constraint_name": "purchase_invoice_lines_allocated_freight_inr_check"
+  },
+  {
+    "definition": "CHECK ((landed_cost_total_inr >= (0)::numeric))",
+    "table_name": "purchase_invoice_lines",
+    "constraint_name": "purchase_invoice_lines_landed_cost_total_inr_check"
+  },
+  {
+    "definition": "CHECK ((landed_unit_cost_inr >= (0)::numeric))",
+    "table_name": "purchase_invoice_lines",
+    "constraint_name": "purchase_invoice_lines_landed_unit_cost_inr_check"
+  },
+  {
+    "definition": "PRIMARY KEY (id)",
+    "table_name": "purchase_invoice_lines",
+    "constraint_name": "purchase_invoice_lines_pkey"
+  },
+  {
+    "definition": "UNIQUE (invoice_id, line_no)",
+    "table_name": "purchase_invoice_lines",
+    "constraint_name": "purchase_invoice_lines_invoice_id_line_no_key"
+  },
+  {
+    "definition": "FOREIGN KEY (invoice_id) REFERENCES purchase_invoices(id) ON DELETE CASCADE",
+    "table_name": "purchase_invoice_lines",
+    "constraint_name": "purchase_invoice_lines_invoice_id_fkey"
+  },
+  {
+    "definition": "FOREIGN KEY (material_code) REFERENCES raw_materials(code) ON UPDATE CASCADE",
+    "table_name": "purchase_invoice_lines",
+    "constraint_name": "purchase_invoice_lines_material_code_fkey"
+  },
+  {
+    "definition": "FOREIGN KEY (gst_rate_percent) REFERENCES gst_tax_rates(rate_percent)",
+    "table_name": "purchase_invoice_lines",
+    "constraint_name": "purchase_invoice_lines_gst_rate_percent_fkey"
+  },
+  {
+    "definition": "CHECK ((header_discount_inr >= (0)::numeric))",
+    "table_name": "sales_invoices",
+    "constraint_name": "sales_invoices_header_discount_inr_check"
+  },
+  {
+    "definition": "CHECK ((subtotal_taxable_inr >= (0)::numeric))",
+    "table_name": "sales_invoices",
+    "constraint_name": "sales_invoices_subtotal_taxable_inr_check"
+  },
+  {
+    "definition": "CHECK ((cgst_total_inr >= (0)::numeric))",
+    "table_name": "sales_invoices",
+    "constraint_name": "sales_invoices_cgst_total_inr_check"
+  },
+  {
+    "definition": "CHECK ((sgst_total_inr >= (0)::numeric))",
+    "table_name": "sales_invoices",
+    "constraint_name": "sales_invoices_sgst_total_inr_check"
+  },
+  {
+    "definition": "CHECK ((igst_total_inr >= (0)::numeric))",
+    "table_name": "sales_invoices",
+    "constraint_name": "sales_invoices_igst_total_inr_check"
+  },
+  {
+    "definition": "CHECK ((grand_total_inr >= (0)::numeric))",
+    "table_name": "sales_invoices",
+    "constraint_name": "sales_invoices_grand_total_inr_check"
+  },
+  {
+    "definition": "CHECK ((advance_adjusted_inr >= (0)::numeric))",
+    "table_name": "sales_invoices",
+    "constraint_name": "sales_invoices_advance_adjusted_inr_check"
+  },
+  {
+    "definition": "CHECK ((total_cogs_inr >= (0)::numeric))",
+    "table_name": "sales_invoices",
+    "constraint_name": "sales_invoices_total_cogs_inr_check"
+  },
+  {
+    "definition": "CHECK ((payment_mode <> 'OWNER_PERSONAL'::payment_mode))",
+    "table_name": "sales_invoices",
+    "constraint_name": "sales_invoices_payment_mode_check"
+  },
+  {
+    "definition": "PRIMARY KEY (id)",
+    "table_name": "sales_invoices",
+    "constraint_name": "sales_invoices_pkey"
+  },
+  {
+    "definition": "UNIQUE (idempotency_key)",
+    "table_name": "sales_invoices",
+    "constraint_name": "sales_invoices_idempotency_key_key"
+  },
+  {
+    "definition": "FOREIGN KEY (customer_id) REFERENCES customers(id)",
+    "table_name": "sales_invoices",
+    "constraint_name": "sales_invoices_customer_id_fkey"
+  },
+  {
+    "definition": "CHECK ((line_no > 0))",
+    "table_name": "sales_invoice_lines",
+    "constraint_name": "sales_invoice_lines_line_no_check"
+  },
+  {
+    "definition": "CHECK ((quantity_pairs > 0))",
+    "table_name": "sales_invoice_lines",
+    "constraint_name": "sales_invoice_lines_quantity_pairs_check"
+  },
+  {
+    "definition": "CHECK ((unit_price_inr > (0)::numeric))",
+    "table_name": "sales_invoice_lines",
+    "constraint_name": "sales_invoice_lines_unit_price_inr_check"
+  },
+  {
+    "definition": "CHECK ((discount_inr >= (0)::numeric))",
+    "table_name": "sales_invoice_lines",
+    "constraint_name": "sales_invoice_lines_discount_inr_check"
+  },
+  {
+    "definition": "CHECK ((taxable_value_inr >= (0)::numeric))",
+    "table_name": "sales_invoice_lines",
+    "constraint_name": "sales_invoice_lines_taxable_value_inr_check"
+  },
+  {
+    "definition": "CHECK ((cgst_inr >= (0)::numeric))",
+    "table_name": "sales_invoice_lines",
+    "constraint_name": "sales_invoice_lines_cgst_inr_check"
+  },
+  {
+    "definition": "CHECK ((sgst_inr >= (0)::numeric))",
+    "table_name": "sales_invoice_lines",
+    "constraint_name": "sales_invoice_lines_sgst_inr_check"
+  },
+  {
+    "definition": "CHECK ((igst_inr >= (0)::numeric))",
+    "table_name": "sales_invoice_lines",
+    "constraint_name": "sales_invoice_lines_igst_inr_check"
+  },
+  {
+    "definition": "CHECK ((line_total_inr >= (0)::numeric))",
+    "table_name": "sales_invoice_lines",
+    "constraint_name": "sales_invoice_lines_line_total_inr_check"
+  },
+  {
+    "definition": "CHECK ((unit_cogs_wac_inr >= (0)::numeric))",
+    "table_name": "sales_invoice_lines",
+    "constraint_name": "sales_invoice_lines_unit_cogs_wac_inr_check"
+  },
+  {
+    "definition": "CHECK ((cogs_total_inr >= (0)::numeric))",
+    "table_name": "sales_invoice_lines",
+    "constraint_name": "sales_invoice_lines_cogs_total_inr_check"
+  },
+  {
+    "definition": "PRIMARY KEY (id)",
+    "table_name": "sales_invoice_lines",
+    "constraint_name": "sales_invoice_lines_pkey"
+  },
+  {
+    "definition": "UNIQUE (invoice_id, line_no)",
+    "table_name": "sales_invoice_lines",
+    "constraint_name": "sales_invoice_lines_invoice_id_line_no_key"
+  },
+  {
+    "definition": "FOREIGN KEY (invoice_id) REFERENCES sales_invoices(id) ON DELETE CASCADE",
+    "table_name": "sales_invoice_lines",
+    "constraint_name": "sales_invoice_lines_invoice_id_fkey"
+  },
+  {
+    "definition": "FOREIGN KEY (product_id) REFERENCES finished_products(id)",
+    "table_name": "sales_invoice_lines",
+    "constraint_name": "sales_invoice_lines_product_id_fkey"
+  },
+  {
+    "definition": "FOREIGN KEY (gst_rate_percent) REFERENCES gst_tax_rates(rate_percent)",
+    "table_name": "sales_invoice_lines",
+    "constraint_name": "sales_invoice_lines_gst_rate_percent_fkey"
+  },
+  {
+    "definition": "PRIMARY KEY (id)",
+    "table_name": "opening_balance_batches",
+    "constraint_name": "opening_balance_batches_pkey"
+  },
+  {
+    "definition": "CHECK ((quantity >= (0)::numeric))",
+    "table_name": "opening_balance_lines",
+    "constraint_name": "opening_balance_lines_quantity_check"
+  },
+  {
+    "definition": "CHECK ((unit_wac_inr >= (0)::numeric))",
+    "table_name": "opening_balance_lines",
+    "constraint_name": "opening_balance_lines_unit_wac_inr_check"
+  },
+  {
+    "definition": "CHECK ((debit_inr >= (0)::numeric))",
+    "table_name": "opening_balance_lines",
+    "constraint_name": "opening_balance_lines_debit_inr_check"
+  },
+  {
+    "definition": "CHECK ((credit_inr >= (0)::numeric))",
+    "table_name": "opening_balance_lines",
+    "constraint_name": "opening_balance_lines_credit_inr_check"
+  },
+  {
+    "definition": "CHECK (((debit_inr > (0)::numeric) OR (credit_inr > (0)::numeric)))",
+    "table_name": "opening_balance_lines",
+    "constraint_name": "opening_balance_lines_check"
+  },
+  {
+    "definition": "PRIMARY KEY (id)",
+    "table_name": "opening_balance_lines",
+    "constraint_name": "opening_balance_lines_pkey"
+  },
+  {
+    "definition": "FOREIGN KEY (batch_id) REFERENCES opening_balance_batches(id) ON DELETE CASCADE",
+    "table_name": "opening_balance_lines",
+    "constraint_name": "opening_balance_lines_batch_id_fkey"
+  },
+  {
+    "definition": "CHECK ((basic_salary_inr >= (0)::numeric))",
+    "table_name": "employees",
+    "constraint_name": "employees_basic_salary_inr_check"
+  },
+  {
+    "definition": "CHECK ((hra_inr >= (0)::numeric))",
+    "table_name": "employees",
+    "constraint_name": "employees_hra_inr_check"
+  },
+  {
+    "definition": "CHECK ((allowances_inr >= (0)::numeric))",
+    "table_name": "employees",
+    "constraint_name": "employees_allowances_inr_check"
+  },
+  {
+    "definition": "CHECK ((paid_leave_entitlement_days >= (0)::numeric))",
+    "table_name": "employees",
+    "constraint_name": "employees_paid_leave_entitlement_days_check"
+  },
+  {
+    "definition": "CHECK (((pf_employee_percent >= (0)::numeric) AND (pf_employee_percent <= (100)::numeric)))",
+    "table_name": "employees",
+    "constraint_name": "employees_pf_employee_percent_check"
+  },
+  {
+    "definition": "CHECK (((esi_employee_percent >= (0)::numeric) AND (esi_employee_percent <= (100)::numeric)))",
+    "table_name": "employees",
+    "constraint_name": "employees_esi_employee_percent_check"
+  },
+  {
+    "definition": "CHECK ((professional_tax_inr >= (0)::numeric))",
+    "table_name": "employees",
+    "constraint_name": "employees_professional_tax_inr_check"
+  },
+  {
+    "definition": "CHECK ((other_deduction_inr >= (0)::numeric))",
+    "table_name": "employees",
+    "constraint_name": "employees_other_deduction_inr_check"
+  },
+  {
+    "definition": "CHECK (((configured_divisor_days >= 1) AND (configured_divisor_days <= 31)))",
+    "table_name": "employees",
+    "constraint_name": "employees_configured_divisor_days_check"
+  },
+  {
+    "definition": "CHECK ((opening_advance_balance_inr >= (0)::numeric))",
+    "table_name": "employees",
+    "constraint_name": "employees_opening_advance_balance_inr_check"
+  },
+  {
+    "definition": "CHECK ((total_advance_paid_inr >= (0)::numeric))",
+    "table_name": "employees",
+    "constraint_name": "employees_total_advance_paid_inr_check"
+  },
+  {
+    "definition": "CHECK ((total_advance_recovered_inr >= (0)::numeric))",
+    "table_name": "employees",
+    "constraint_name": "employees_total_advance_recovered_inr_check"
+  },
+  {
+    "definition": "PRIMARY KEY (id)",
+    "table_name": "employees",
+    "constraint_name": "employees_pkey"
+  },
+  {
+    "definition": "UNIQUE (employee_code)",
+    "table_name": "employees",
+    "constraint_name": "employees_employee_code_key"
+  },
+  {
+    "definition": "CHECK ((payroll_month ~ '^\\d{4}-\\d{2}$'::text))",
+    "table_name": "attendance_records",
+    "constraint_name": "attendance_records_payroll_month_check"
+  },
+  {
+    "definition": "CHECK (((overtime_hours >= (0)::numeric) AND (overtime_hours <= (24)::numeric)))",
+    "table_name": "attendance_records",
+    "constraint_name": "attendance_records_overtime_hours_check"
+  },
+  {
+    "definition": "CHECK (((requested_overtime_hours IS NULL) OR ((requested_overtime_hours >= (0)::numeric) AND (requested_overtime_hours <= (24)::numeric))))",
+    "table_name": "attendance_records",
+    "constraint_name": "attendance_records_requested_overtime_hours_check"
+  },
+  {
+    "definition": "PRIMARY KEY (id)",
+    "table_name": "attendance_records",
+    "constraint_name": "attendance_records_pkey"
+  },
+  {
+    "definition": "UNIQUE (employee_id, attendance_date)",
+    "table_name": "attendance_records",
+    "constraint_name": "attendance_records_employee_id_attendance_date_key"
+  },
+  {
+    "definition": "CHECK ((amount_inr > (0)::numeric))",
+    "table_name": "salary_advances",
+    "constraint_name": "salary_advances_amount_inr_check"
+  },
+  {
+    "definition": "PRIMARY KEY (id)",
+    "table_name": "salary_advances",
+    "constraint_name": "salary_advances_pkey"
+  },
+  {
+    "definition": "UNIQUE (idempotency_key)",
+    "table_name": "salary_advances",
+    "constraint_name": "salary_advances_idempotency_key_key"
+  },
+  {
+    "definition": "FOREIGN KEY (employee_id) REFERENCES employees(id)",
+    "table_name": "salary_advances",
+    "constraint_name": "salary_advances_employee_id_fkey"
+  },
+  {
+    "definition": "CHECK ((payroll_month ~ '^\\d{4}-\\d{2}$'::text))",
+    "table_name": "payroll_runs",
+    "constraint_name": "payroll_runs_payroll_month_check"
+  },
+  {
+    "definition": "CHECK ((applicable_divisor_days > (0)::numeric))",
+    "table_name": "payroll_runs",
+    "constraint_name": "payroll_runs_applicable_divisor_days_check"
+  },
+  {
+    "definition": "CHECK ((approved_monthly_salary_inr >= (0)::numeric))",
+    "table_name": "payroll_runs",
+    "constraint_name": "payroll_runs_approved_monthly_salary_inr_check"
+  },
+  {
+    "definition": "CHECK ((absence_deduction_inr >= (0)::numeric))",
+    "table_name": "payroll_runs",
+    "constraint_name": "payroll_runs_absence_deduction_inr_check"
+  },
+  {
+    "definition": "CHECK ((overtime_pay_inr >= (0)::numeric))",
+    "table_name": "payroll_runs",
+    "constraint_name": "payroll_runs_overtime_pay_inr_check"
+  },
+  {
+    "definition": "CHECK ((gross_earned_inr >= (0)::numeric))",
+    "table_name": "payroll_runs",
+    "constraint_name": "payroll_runs_gross_earned_inr_check"
+  },
+  {
+    "definition": "CHECK ((pf_deduction_inr >= (0)::numeric))",
+    "table_name": "payroll_runs",
+    "constraint_name": "payroll_runs_pf_deduction_inr_check"
+  },
+  {
+    "definition": "CHECK ((esi_deduction_inr >= (0)::numeric))",
+    "table_name": "payroll_runs",
+    "constraint_name": "payroll_runs_esi_deduction_inr_check"
+  },
+  {
+    "definition": "CHECK ((professional_tax_inr >= (0)::numeric))",
+    "table_name": "payroll_runs",
+    "constraint_name": "payroll_runs_professional_tax_inr_check"
+  },
+  {
+    "definition": "CHECK ((other_deductions_inr >= (0)::numeric))",
+    "table_name": "payroll_runs",
+    "constraint_name": "payroll_runs_other_deductions_inr_check"
+  },
+  {
+    "definition": "CHECK ((advance_recovered_inr >= (0)::numeric))",
+    "table_name": "payroll_runs",
+    "constraint_name": "payroll_runs_advance_recovered_inr_check"
+  },
+  {
+    "definition": "CHECK ((net_pay_inr >= (0)::numeric))",
+    "table_name": "payroll_runs",
+    "constraint_name": "payroll_runs_net_pay_inr_check"
+  },
+  {
+    "definition": "CHECK ((paid_amount_inr >= (0)::numeric))",
+    "table_name": "payroll_runs",
+    "constraint_name": "payroll_runs_paid_amount_inr_check"
+  },
+  {
+    "definition": "PRIMARY KEY (id)",
+    "table_name": "payroll_runs",
+    "constraint_name": "payroll_runs_pkey"
+  },
+  {
+    "definition": "UNIQUE (employee_id, payroll_month)",
+    "table_name": "payroll_runs",
+    "constraint_name": "payroll_runs_employee_id_payroll_month_key"
+  },
+  {
+    "definition": "FOREIGN KEY (employee_id) REFERENCES employees(id)",
+    "table_name": "payroll_runs",
+    "constraint_name": "payroll_runs_employee_id_fkey"
+  },
+  {
+    "definition": "CHECK ((payroll_month ~ '^\\d{4}-\\d{2}$'::text))",
+    "table_name": "salary_payments",
+    "constraint_name": "salary_payments_payroll_month_check"
+  },
+  {
+    "definition": "CHECK ((amount_inr > (0)::numeric))",
+    "table_name": "salary_payments",
+    "constraint_name": "salary_payments_amount_inr_check"
+  },
+  {
+    "definition": "PRIMARY KEY (id)",
+    "table_name": "salary_payments",
+    "constraint_name": "salary_payments_pkey"
+  },
+  {
+    "definition": "UNIQUE (idempotency_key)",
+    "table_name": "salary_payments",
+    "constraint_name": "salary_payments_idempotency_key_key"
+  },
+  {
+    "definition": "FOREIGN KEY (payroll_run_id) REFERENCES payroll_runs(id)",
+    "table_name": "salary_payments",
+    "constraint_name": "salary_payments_payroll_run_id_fkey"
+  },
+  {
+    "definition": "FOREIGN KEY (employee_id) REFERENCES employees(id)",
+    "table_name": "salary_payments",
+    "constraint_name": "salary_payments_employee_id_fkey"
+  },
+  {
+    "definition": "PRIMARY KEY (id)",
+    "table_name": "bom_headers",
+    "constraint_name": "bom_headers_pkey"
+  },
+  {
+    "definition": "UNIQUE (product_id, version_label)",
+    "table_name": "bom_headers",
+    "constraint_name": "bom_headers_product_id_version_label_key"
+  },
+  {
+    "definition": "FOREIGN KEY (product_id) REFERENCES finished_products(id)",
+    "table_name": "bom_headers",
+    "constraint_name": "bom_headers_product_id_fkey"
+  },
+  {
+    "definition": "CHECK ((line_no > 0))",
+    "table_name": "bom_lines",
+    "constraint_name": "bom_lines_line_no_check"
+  },
+  {
+    "definition": "CHECK ((standard_qty_per_pair > (0)::numeric))",
+    "table_name": "bom_lines",
+    "constraint_name": "bom_lines_standard_qty_per_pair_check"
+  },
+  {
+    "definition": "CHECK (((normal_wastage_percent >= (0)::numeric) AND (normal_wastage_percent <= (100)::numeric)))",
+    "table_name": "bom_lines",
+    "constraint_name": "bom_lines_normal_wastage_percent_check"
+  },
+  {
+    "definition": "CHECK ((manual_unit_rate_inr >= (0)::numeric))",
+    "table_name": "bom_lines",
+    "constraint_name": "bom_lines_manual_unit_rate_inr_check"
+  },
+  {
+    "definition": "PRIMARY KEY (id)",
+    "table_name": "bom_lines",
+    "constraint_name": "bom_lines_pkey"
+  },
+  {
+    "definition": "UNIQUE (bom_id, line_no)",
+    "table_name": "bom_lines",
+    "constraint_name": "bom_lines_bom_id_line_no_key"
+  },
+  {
+    "definition": "FOREIGN KEY (bom_id) REFERENCES bom_headers(id) ON DELETE CASCADE",
+    "table_name": "bom_lines",
+    "constraint_name": "bom_lines_bom_id_fkey"
+  },
+  {
+    "definition": "FOREIGN KEY (material_code) REFERENCES raw_materials(code) ON UPDATE CASCADE",
+    "table_name": "bom_lines",
+    "constraint_name": "bom_lines_material_code_fkey"
+  },
+  {
+    "definition": "CHECK ((id = 1))",
+    "table_name": "costing_policies",
+    "constraint_name": "costing_policies_id_check"
+  },
+  {
+    "definition": "CHECK ((normal_capacity_pairs_per_month > 0))",
+    "table_name": "costing_policies",
+    "constraint_name": "costing_policies_normal_capacity_pairs_per_month_check"
+  },
+  {
+    "definition": "CHECK ((normal_machine_hours_per_month > (0)::numeric))",
+    "table_name": "costing_policies",
+    "constraint_name": "costing_policies_normal_machine_hours_per_month_check"
+  },
+  {
+    "definition": "CHECK ((default_standard_labour_per_pair_inr >= (0)::numeric))",
+    "table_name": "costing_policies",
+    "constraint_name": "costing_policies_default_standard_labour_per_pair_inr_check"
+  },
+  {
+    "definition": "CHECK ((default_packing_per_pair_inr >= (0)::numeric))",
+    "table_name": "costing_policies",
+    "constraint_name": "costing_policies_default_packing_per_pair_inr_check"
+  },
+  {
+    "definition": "CHECK ((default_electricity_per_pair_inr >= (0)::numeric))",
+    "table_name": "costing_policies",
+    "constraint_name": "costing_policies_default_electricity_per_pair_inr_check"
+  },
+  {
+    "definition": "CHECK ((default_factory_rent_monthly_inr >= (0)::numeric))",
+    "table_name": "costing_policies",
+    "constraint_name": "costing_policies_default_factory_rent_monthly_inr_check"
+  },
+  {
+    "definition": "CHECK ((default_depreciation_monthly_inr >= (0)::numeric))",
+    "table_name": "costing_policies",
+    "constraint_name": "costing_policies_default_depreciation_monthly_inr_check"
+  },
+  {
+    "definition": "CHECK ((default_other_prod_overhead_monthly_inr >= (0)::numeric))",
+    "table_name": "costing_policies",
+    "constraint_name": "costing_policies_default_other_prod_overhead_monthly_inr_check"
+  },
+  {
+    "definition": "CHECK ((default_admin_selling_monthly_inr >= (0)::numeric))",
+    "table_name": "costing_policies",
+    "constraint_name": "costing_policies_default_admin_selling_monthly_inr_check"
+  },
+  {
+    "definition": "CHECK ((overtime_multiplier >= 1.0))",
+    "table_name": "costing_policies",
+    "constraint_name": "costing_policies_overtime_multiplier_check"
+  },
+  {
+    "definition": "CHECK ((standard_daily_hours > (0)::numeric))",
+    "table_name": "costing_policies",
+    "constraint_name": "costing_policies_standard_daily_hours_check"
+  },
+  {
+    "definition": "PRIMARY KEY (id)",
+    "table_name": "costing_policies",
+    "constraint_name": "costing_policies_pkey"
+  },
+  {
+    "definition": "CHECK ((target_pairs > 0))",
+    "table_name": "production_batches",
+    "constraint_name": "production_batches_target_pairs_check"
+  },
+  {
+    "definition": "CHECK ((good_pairs_produced >= 0))",
+    "table_name": "production_batches",
+    "constraint_name": "production_batches_good_pairs_produced_check"
+  },
+  {
+    "definition": "CHECK ((rejected_pairs >= 0))",
+    "table_name": "production_batches",
+    "constraint_name": "production_batches_rejected_pairs_check"
+  },
+  {
+    "definition": "CHECK ((actual_machine_hours >= (0)::numeric))",
+    "table_name": "production_batches",
+    "constraint_name": "production_batches_actual_machine_hours_check"
+  },
+  {
+    "definition": "CHECK ((transferred_cost_inr >= (0)::numeric))",
+    "table_name": "production_batches",
+    "constraint_name": "production_batches_transferred_cost_inr_check"
+  },
+  {
+    "definition": "CHECK ((standard_rm_required_kg >= (0)::numeric))",
+    "table_name": "production_batches",
+    "constraint_name": "production_batches_standard_rm_required_kg_check"
+  },
+  {
+    "definition": "CHECK ((standard_rm_cost_for_good_pairs_inr >= (0)::numeric))",
+    "table_name": "production_batches",
+    "constraint_name": "production_batches_standard_rm_cost_for_good_pairs_inr_check"
+  },
+  {
+    "definition": "CHECK ((absorbed_labour_inr >= (0)::numeric))",
+    "table_name": "production_batches",
+    "constraint_name": "production_batches_absorbed_labour_inr_check"
+  },
+  {
+    "definition": "CHECK ((absorbed_overhead_inr >= (0)::numeric))",
+    "table_name": "production_batches",
+    "constraint_name": "production_batches_absorbed_overhead_inr_check"
+  },
+  {
+    "definition": "PRIMARY KEY (id)",
+    "table_name": "production_batches",
+    "constraint_name": "production_batches_pkey"
+  },
+  {
+    "definition": "UNIQUE (batch_number)",
+    "table_name": "production_batches",
+    "constraint_name": "production_batches_batch_number_key"
+  },
+  {
+    "definition": "FOREIGN KEY (product_id) REFERENCES finished_products(id)",
+    "table_name": "production_batches",
+    "constraint_name": "production_batches_product_id_fkey"
+  },
+  {
+    "definition": "FOREIGN KEY (bom_id) REFERENCES bom_headers(id)",
+    "table_name": "production_batches",
+    "constraint_name": "production_batches_bom_id_fkey"
+  },
+  {
+    "definition": "CHECK ((costing_month ~ '^\\d{4}-\\d{2}$'::text))",
+    "table_name": "month_end_costing_closes",
+    "constraint_name": "month_end_costing_closes_costing_month_check"
+  },
+  {
+    "definition": "PRIMARY KEY (costing_month)",
+    "table_name": "month_end_costing_closes",
+    "constraint_name": "month_end_costing_closes_pkey"
+  },
+  {
+    "definition": "CHECK ((quantity_kg > (0)::numeric))",
+    "table_name": "raw_material_transactions",
+    "constraint_name": "raw_material_transactions_quantity_kg_check"
+  },
+  {
+    "definition": "CHECK ((rate_inr >= (0)::numeric))",
+    "table_name": "raw_material_transactions",
+    "constraint_name": "raw_material_transactions_rate_inr_check"
+  },
+  {
+    "definition": "CHECK ((total_amount_inr >= (0)::numeric))",
+    "table_name": "raw_material_transactions",
+    "constraint_name": "raw_material_transactions_total_amount_inr_check"
+  },
+  {
+    "definition": "CHECK (((tx_type <> ALL (ARRAY['ISSUE'::raw_material_tx_type, 'RETURN'::raw_material_tx_type])) OR ((machine_number IS NOT NULL) AND (length(TRIM(BOTH FROM machine_number)) > 0))))",
+    "table_name": "raw_material_transactions",
+    "constraint_name": "chk_rm_machine_fields"
+  },
+  {
+    "definition": "CHECK (((tx_type <> 'RETURN'::raw_material_tx_type) OR (original_issue_tx_id IS NOT NULL)))",
+    "table_name": "raw_material_transactions",
+    "constraint_name": "chk_rm_return_requires_issue"
+  },
+  {
+    "definition": "PRIMARY KEY (id)",
+    "table_name": "raw_material_transactions",
+    "constraint_name": "raw_material_transactions_pkey"
+  },
+  {
+    "definition": "UNIQUE (idempotency_key)",
+    "table_name": "raw_material_transactions",
+    "constraint_name": "raw_material_transactions_idempotency_key_key"
+  },
+  {
+    "definition": "FOREIGN KEY (material_code) REFERENCES raw_materials(code) ON UPDATE CASCADE",
+    "table_name": "raw_material_transactions",
+    "constraint_name": "raw_material_transactions_material_code_fkey"
+  },
+  {
+    "definition": "FOREIGN KEY (supplier_id) REFERENCES suppliers(id)",
+    "table_name": "raw_material_transactions",
+    "constraint_name": "raw_material_transactions_supplier_id_fkey"
+  },
+  {
+    "definition": "FOREIGN KEY (purchase_invoice_id) REFERENCES purchase_invoices(id)",
+    "table_name": "raw_material_transactions",
+    "constraint_name": "raw_material_transactions_purchase_invoice_id_fkey"
+  },
+  {
+    "definition": "FOREIGN KEY (original_issue_tx_id) REFERENCES raw_material_transactions(id)",
+    "table_name": "raw_material_transactions",
+    "constraint_name": "raw_material_transactions_original_issue_tx_id_fkey"
+  },
+  {
+    "definition": "FOREIGN KEY (production_batch_id) REFERENCES production_batches(id)",
+    "table_name": "raw_material_transactions",
+    "constraint_name": "raw_material_transactions_production_batch_id_fkey"
+  },
+  {
+    "definition": "CHECK ((quantity_pairs > 0))",
+    "table_name": "finished_goods_transactions",
+    "constraint_name": "finished_goods_transactions_quantity_pairs_check"
+  },
+  {
+    "definition": "CHECK ((unit_price_inr >= (0)::numeric))",
+    "table_name": "finished_goods_transactions",
+    "constraint_name": "finished_goods_transactions_unit_price_inr_check"
+  },
+  {
+    "definition": "CHECK ((total_amount_inr >= (0)::numeric))",
+    "table_name": "finished_goods_transactions",
+    "constraint_name": "finished_goods_transactions_total_amount_inr_check"
+  },
+  {
+    "definition": "CHECK ((unit_cost_inr >= (0)::numeric))",
+    "table_name": "finished_goods_transactions",
+    "constraint_name": "finished_goods_transactions_unit_cost_inr_check"
+  },
+  {
+    "definition": "CHECK ((cogs_amount_inr >= (0)::numeric))",
+    "table_name": "finished_goods_transactions",
+    "constraint_name": "finished_goods_transactions_cogs_amount_inr_check"
+  },
+  {
+    "definition": "CHECK ((payment_mode <> 'OWNER_PERSONAL'::payment_mode))",
+    "table_name": "finished_goods_transactions",
+    "constraint_name": "finished_goods_transactions_payment_mode_check"
+  },
+  {
+    "definition": "PRIMARY KEY (id)",
+    "table_name": "finished_goods_transactions",
+    "constraint_name": "finished_goods_transactions_pkey"
+  },
+  {
+    "definition": "UNIQUE (idempotency_key)",
+    "table_name": "finished_goods_transactions",
+    "constraint_name": "finished_goods_transactions_idempotency_key_key"
+  },
+  {
+    "definition": "FOREIGN KEY (product_id) REFERENCES finished_products(id)",
+    "table_name": "finished_goods_transactions",
+    "constraint_name": "finished_goods_transactions_product_id_fkey"
+  },
+  {
+    "definition": "FOREIGN KEY (customer_id) REFERENCES customers(id)",
+    "table_name": "finished_goods_transactions",
+    "constraint_name": "finished_goods_transactions_customer_id_fkey"
+  },
+  {
+    "definition": "FOREIGN KEY (sales_invoice_id) REFERENCES sales_invoices(id)",
+    "table_name": "finished_goods_transactions",
+    "constraint_name": "finished_goods_transactions_sales_invoice_id_fkey"
+  },
+  {
+    "definition": "FOREIGN KEY (production_batch_id) REFERENCES production_batches(id)",
+    "table_name": "finished_goods_transactions",
+    "constraint_name": "finished_goods_transactions_production_batch_id_fkey"
+  },
+  {
+    "definition": "CHECK ((amount_inr > (0)::numeric))",
+    "table_name": "financial_transactions",
+    "constraint_name": "financial_transactions_amount_inr_check"
+  },
+  {
+    "definition": "PRIMARY KEY (id)",
+    "table_name": "financial_transactions",
+    "constraint_name": "financial_transactions_pkey"
+  },
+  {
+    "definition": "UNIQUE (idempotency_key)",
+    "table_name": "financial_transactions",
+    "constraint_name": "financial_transactions_idempotency_key_key"
+  },
+  {
+    "definition": "FOREIGN KEY (supplier_id) REFERENCES suppliers(id)",
+    "table_name": "financial_transactions",
+    "constraint_name": "financial_transactions_supplier_id_fkey"
+  },
+  {
+    "definition": "FOREIGN KEY (customer_id) REFERENCES customers(id)",
+    "table_name": "financial_transactions",
+    "constraint_name": "financial_transactions_customer_id_fkey"
+  },
+  {
+    "definition": "FOREIGN KEY (employee_id) REFERENCES employees(id)",
+    "table_name": "financial_transactions",
+    "constraint_name": "financial_transactions_employee_id_fkey"
+  },
+  {
+    "definition": "CHECK (((account <> 'OWNER_PERSONAL'::money_account) OR (tx_type = ANY (ARRAY['SUPPLIER_PAYMENT'::financial_tx_type, 'SUPPLIER_ADVANCE'::financial_tx_type, 'FACTORY_EXPENSE'::financial_tx_type, 'SALARY_ADVANCE'::financial_tx_type, 'SALARY_PAYMENT'::financial_tx_type]))))",
+    "table_name": "financial_transactions",
+    "constraint_name": "chk_fin_owner_personal_scope"
+  },
+  {
+    "definition": "CHECK ((((tx_type <> 'OPENING_BANK'::financial_tx_type) OR (account = 'BANK'::money_account)) AND ((tx_type <> 'OPENING_CASH'::financial_tx_type) OR (account = 'CASH'::money_account))))",
+    "table_name": "financial_transactions",
+    "constraint_name": "chk_fin_opening_accounts"
+  },
+  {
+    "definition": "CHECK ((((tx_type <> ALL (ARRAY['SUPPLIER_PAYMENT'::financial_tx_type, 'SUPPLIER_ADVANCE'::financial_tx_type])) OR (supplier_id IS NOT NULL)) AND ((tx_type <> ALL (ARRAY['CUSTOMER_RECEIPT'::financial_tx_type, 'CUSTOMER_ADVANCE'::financial_tx_type])) OR (customer_id IS NOT NULL)) AND ((tx_type <> ALL (ARRAY['SALARY_ADVANCE'::financial_tx_type, 'SALARY_PAYMENT'::financial_tx_type])) OR (employee_id IS NOT NULL))))",
+    "table_name": "financial_transactions",
+    "constraint_name": "chk_fin_party_refs"
+  },
+  {
+    "definition": "PRIMARY KEY (id)",
+    "table_name": "journal_entries",
+    "constraint_name": "journal_entries_pkey"
+  },
+  {
+    "definition": "UNIQUE (idempotency_key)",
+    "table_name": "journal_entries",
+    "constraint_name": "journal_entries_idempotency_key_key"
+  },
+  {
+    "definition": "CHECK ((line_no > 0))",
+    "table_name": "journal_lines",
+    "constraint_name": "journal_lines_line_no_check"
+  },
+  {
+    "definition": "CHECK ((debit_inr >= (0)::numeric))",
+    "table_name": "journal_lines",
+    "constraint_name": "journal_lines_debit_inr_check"
+  },
+  {
+    "definition": "CHECK ((credit_inr >= (0)::numeric))",
+    "table_name": "journal_lines",
+    "constraint_name": "journal_lines_credit_inr_check"
+  },
+  {
+    "definition": "CHECK ((((debit_inr > (0)::numeric) AND (credit_inr = (0)::numeric)) OR ((credit_inr > (0)::numeric) AND (debit_inr = (0)::numeric))))",
+    "table_name": "journal_lines",
+    "constraint_name": "chk_journal_line_dr_xor_cr"
+  },
+  {
+    "definition": "PRIMARY KEY (id)",
+    "table_name": "journal_lines",
+    "constraint_name": "journal_lines_pkey"
+  },
+  {
+    "definition": "UNIQUE (journal_entry_id, line_no)",
+    "table_name": "journal_lines",
+    "constraint_name": "journal_lines_journal_entry_id_line_no_key"
+  },
+  {
+    "definition": "FOREIGN KEY (journal_entry_id) REFERENCES journal_entries(id) ON DELETE CASCADE",
+    "table_name": "journal_lines",
+    "constraint_name": "journal_lines_journal_entry_id_fkey"
+  },
+  {
+    "definition": "FOREIGN KEY (account_code) REFERENCES chart_of_accounts(code)",
+    "table_name": "journal_lines",
+    "constraint_name": "journal_lines_account_code_fkey"
+  },
+  {
+    "definition": "TRIGGER DEFERRABLE INITIALLY DEFERRED",
+    "table_name": "journal_lines",
+    "constraint_name": "trg_verify_journal_lines_balanced"
+  },
+  {
+    "definition": "TRIGGER DEFERRABLE INITIALLY DEFERRED",
+    "table_name": "journal_entries",
+    "constraint_name": "trg_verify_journal_entry_balanced"
+  }
+]
