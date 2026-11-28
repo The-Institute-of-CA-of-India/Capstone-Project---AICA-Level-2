@@ -1,0 +1,15 @@
+Build a single-file Python DESKTOP app (no browser, no web server) called "Tax Notice Summariser & Reply Drafter" for an Indian CA/tax professional. File name: notice_desktop.py. GUI: tkinter only (ships with Python). Other packages allowed: pdfplumber, python-docx, python-pptx. Optional OCR fallback: pytesseract + pdftoppm for scanned PDFs.
+
+WHAT IT DOES
+The user clicks "Upload notice (PDF)". The app reads the Income Tax or GST notice and extracts: notice type, section(s) cited, forms cited, taxpayer name, PAN/GSTIN, DIN, reference no., notice date, period (AY or FY), reply due date, and the headline amount. Every extracted field carries a confidence level (High/Medium/Low) and the source snippet it came from. It then shows a summary and a draft reply outline with the provisions to check.
+
+WINDOW LAYOUT
+- Top bar: one "Upload notice (PDF)" button plus a status label.
+- Left panel: a notice-type dropdown (user can override) and editable entry fields for all extracted values, in two columns so it fits a 768px-high screen.
+- Right panel: a Notebook with two tabs. Tab 1 "Summary & provisions" shows what the notice is, due date and days left (or OVERDUE), amount, which law applies, red flags, key lines, and provisions to check. Tab 2 "Draft reply" shows the reply outline as text. It rebuilds whenever the tab is opened or a field or type changes.
+- Bottom bar, packed FIRST with side="bottom" so it can never be clipped: a mandatory verification checkbox ("I compared the details with the original notice and confirmed which Act/section applies. This is a draft; I will verify every provision, deadline and the final reply with a qualified professional before anything is filed."), then three buttons: "Download Word reply outline", "Download PowerPoint", "Download draft reply" (.docx or .txt). All three stay disabled until a notice is loaded AND the box is ticked. Size the window to the screen (min of 1100x720 and screen minus margins).
+- Downloads use a Save-As dialog. Handle PermissionError (file open in Word) with a friendly message.
+
+NOTICE TYPES (classify by weighted scoring of section, form number and key phrases)
+IT: 143(1) intimation, 139(9) defective return, 142(1) inquiry, 143(2) scrutiny, 148A(1) show-cause, 148 reassessment, 156 demand. GST: ASMT-10, DRC-01 (ss.73/74/74A), DRC-01A, REG-03, GSTR-3A. Plus OTHER.
+Each type has: title, plain-English "what it is", and a list of provisions to check, each with a one-line why and a status label: OFFICIAL (cross-checked on an official source),
