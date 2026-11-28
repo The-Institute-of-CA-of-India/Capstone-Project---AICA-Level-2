@@ -1,130 +1,126 @@
-# Vendor Name Matching
+# CA Office Fee Reminder & Management System
 
-A desktop tool that checks the bank details in a payment file against an approved vendor master before the payment is released. It answers one question for every payment line: **does this account number and IFSC code really belong to the vendor named on the payment?**
+Clients, services, GST invoices, collections, automatic fee reminders, ledgers and MIS for a
+Chartered Accountant's office.
 
-Built by **Ritesh Dedhia**, Chartered Accountant, as a capstone project for the AICA Level 2 programme.
-
-![Main window showing results](docs/images/main_window_results.png)
-
-## The problem
-
-Payment files prepared for RTGS or NEFT are checked by eye against vendor records. This is slow, and it misses the most dangerous error: a payment where the bank account is valid but belongs to a different party. Typical causes are a typing mistake, a changed bank account that was never verified, or a fraudulent instruction.
-
-## What the tool does
-
-1. Loads a payment file (.xlsx) chosen by the user.
-2. Looks up each row in the **Unique Vendor Master** using **Beneficiary Account Number + IFSC Code**.
-3. Confirms that the **Beneficiary Account Name** agrees with the vendor registered against that account.
-4. Writes **Status** (`Matched` or `Not Matched`) and **Remarks** (the reason) into a copy of the payment file, shaded green or red.
-5. Never changes the original file. Every run saves a new time stamped file.
-6. **Print Verified PDF:** creates a PDF of the payment file with all its original columns on landscape pages, but only if every line is Matched. If any line is Not Matched, printing is refused.
-
-## Features
-
-| Area | Feature |
-|---|---|
-| Matching | Bank details are searched first, then the name is verified, so a valid account under the wrong name is caught |
-| Matching | Tolerates spacing, hyphens, upper or lower case, "&" and "and", "Private Limited" and "Pvt Ltd" |
-| Matching | Account numbers are read as text, so leading zeros are never lost |
-| Results | Summary cards, colour coded table and a reason for every failure |
-| Printing | **Print Verified PDF** is allowed only when every line is Matched, re-checks the master at click time and includes all original columns |
-| Vendor master | Edit inside the tool: add, change, delete, search, paste from Excel |
-| Vendor master | **Bulk upload** from Excel (add to existing, or replace) and **download** to Excel |
-| Vendor master | **Duplicate entries are not allowed**: the same account and IFSC cannot be saved twice |
-| Security | Editing the master needs an **admin passkey** (stored only as a salted hash) with lockout after three wrong attempts |
-| Safety | Automatic backup of the master before every save |
-| Setup | Installs its own libraries on first run, no manual setup needed |
-
-Printing is allowed only for a fully matched file. This is the PDF made from `Payment_Demo_AllMatched.xlsx`:
-
-![Verified PDF page](docs/images/verified_pdf_page.png)
-
-![Vendor master editor with a duplicate flagged](docs/images/master_editor_duplicate.png)
+**Stack:** Python 3.10+, Flask, SQLite, plain HTML/CSS/JavaScript (no build step, no CDN).
 
 ## Quick start
 
-**Requirements:** Python 3.8 or newer (IDLE is enough) and an internet connection for the first run only.
+```bash
+python -m venv .venv
+source .venv/bin/activate            # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
 
-### Option 1: run the guided demo (recommended for review)
-
-```
-python prepare_demo.py --launch
-```
-
-This creates a separate `demo_workspace` folder, copies in the fictional demo data and opens the tool on it. Your real working folder is not touched. When the editor asks for a passkey for the first time, you can use `Demo@1234`.
-
-### Option 2: run the tool directly
-
-Open `Vendor_Name_Matching.py` in IDLE and press **F5**, or run:
-
-```
-python Vendor_Name_Matching.py
+python run.py --demo                 # try it with fictitious data
+python run.py                        # the real (empty) office database
 ```
 
-By default the tool uses the folder `C:\Day 5` on Windows (and `~/Day 5` on other systems) for the vendor master and the output files. To use another folder, set the environment variable `VENDOR_MATCH_FOLDER` before starting.
+Open <http://127.0.0.1:8000>.
 
-### If a library is missing
+| Mode | Database | Sign-in | Messages |
+|------|----------|---------|----------|
+| Demo | `data/demo.db` | `admin`, `accountant` or `staff` / `Demo@12345` | simulated only |
+| Live | `data/live.db` | you create the Super Admin on first visit | sent through your gateways |
 
-The tool installs PyQt5, openpyxl and reportlab by itself. If that fails, run this single line:
+First-time setup works only from the server computer. `python run.py create-admin` does the same
+from the terminal; do this **before** putting the app behind a reverse proxy.
 
+## First steps in live mode
+
+1. **Firm Settings**: name, address, GSTIN, bank, UPI ID, logo, invoice prefix, payment terms.
+   GST can be charged only once the firm GSTIN is entered; unregistered firms set GST % to 0.
+2. **Services**: set default fees (they start at zero).
+3. **Staff & Users**: add accountants and staff.
+4. **Clients**: add clients, with opening balances for old dues.
+5. **Assign services** with each client's fee, then generate invoices (singly or from Recurring Fees).
+6. Configure a gateway, test a reminder on your own number, then switch on automatic reminders.
+
+## Reminders
+
+Default schedule: 7 and 3 days before the due date, on the due date, 3 and 7 days after, then every
+15 days. Each can be changed in Settings; the repeat interval can also differ per invoice, and
+reminders can be switched off per client or invoice. They stop when the invoice is paid.
+
+* The app must be running (it checks every 5 minutes), or schedule `python run.py send-reminders`.
+* Automatic reminders are **off** until you enable them.
+* If the app was off, only the latest reminder from the past 3 days is sent, never a backlog.
+* A failed automatic reminder is retried up to 3 times.
+* **Click-to-WhatsApp** needs no setup: it opens a filled-in chat and you press Send. History records
+  it as `manual`, which means the chat was opened, not that it was delivered.
+
+### WhatsApp Business API
+You need a Meta business account, a registered number, an access token and **approved message
+templates**. WhatsApp does not allow free-text business-initiated messages. For each message type,
+under Reminders > Message templates, enter the approved template name, its language code, and the
+placeholders in the order of `{{1}}, {{2}}...`, e.g. `Client Name, Invoice Number, Outstanding Amount`.
+The in-app message text is used for preview, SMS, email and click-to-WhatsApp, so keep it matching
+your approved template. Check Meta's current Graph API version in Settings.
+
+For delivery/read receipts set the webhook to `https://your-domain/webhooks/whatsapp` with your
+verify token and app secret.
+
+### SMS
+Any HTTPS gateway that accepts a JSON POST. Adjust the URL, authentication header and body to your
+provider's documentation. In India, sender and template registration (DLT) is required. A provider
+needing a different request format needs a change in `app/gateways.py`.
+
+### Email
+SMTP with STARTTLS or SSL. Invoice or receipt PDFs are attached.
+
+## Roles
+
+| Action | Super Admin | Accountant | Staff |
+|--------|:-:|:-:|:-:|
+| View clients and invoices | all | all | assigned only |
+| Add clients | ✔ | | |
+| Edit clients | ✔ | | contact details (optional) |
+| Services and fee assignment, next-year generation | ✔ | | |
+| Generate invoices, record payments, reports | ✔ | ✔ | |
+| Send reminders | ✔ | ✔ | assigned (optional) |
+| Credit notes, cancellation, reversal | ✔ | | |
+| Templates, users, settings, audit log, backup | ✔ | | |
+
+## Accounting rules
+
+* Money is stored in paise (no floating point balances).
+* Outstanding = invoice total + debit notes − credit notes/write-offs − amount applied.
+* Issued invoices are never edited or deleted: cancel (only if nothing is applied) or raise a note.
+* Payments are never edited or deleted: reverse with a reason and record again.
+* Money not applied to an invoice is held as advance. A credit note on a paid invoice returns the
+  excess to advance.
+* Recurring generation copies service records and fees only, so old dues are never billed twice.
+* Same state as the firm: CGST + SGST; different state (from client GSTIN): IGST. Tick or untick
+  on the invoice where the place of supply differs.
+
+## Deployment
+
+* Install `waitress` (in requirements) and keep the app on `127.0.0.1` behind an HTTPS reverse proxy
+  (Nginx, Caddy, IIS). Start with `python run.py --https`.
+* Behind a proxy, the audit log shows the proxy's IP address.
+* Run **one** instance. SQLite suits a single office; many concurrent users or several servers would
+  call for PostgreSQL.
+* Use full-disk encryption: the database itself is not encrypted. Gateway credentials are.
+* Backups: automatic daily copy in `data/backups` (14 kept), plus download/restore in Settings.
+  Copy backups off the machine, and store `data/secret.key` separately and safely.
+
+## Not included
+
+* GST e-invoicing (IRN/QR from the government portal), GSTR filing, a separate field for TDS deducted by
+  clients (ask your accountant how to record it; a write-off or "Other" mode payment each affect reports).
+* Expense tracking, so no profit figure: reports cover billing and collection.
+* Online payment gateway / automatic bank reconciliation.
+* Two-factor sign-in.
+* CSV import of existing clients.
+
+Have the invoice format, numbering and GST treatment checked for your firm before issuing real
+invoices.
+
+## Tests
+
+```bash
+python -m pytest -q
 ```
-pip install PyQt5 openpyxl reportlab
-```
 
-## Demo and test data
-
-All data is **fictional**. See [`sample_data/EXPECTED_RESULTS.md`](sample_data/EXPECTED_RESULTS.md) for the correct answer to every row.
-
-| File | Expected result |
-|---|---|
-| `Payment_Demo_Mixed.xlsx` | 12 rows: 5 Matched, 7 Not Matched (covers every scenario) |
-| `Payment_Demo_AllMatched.xlsx` | 5 rows: 5 Matched |
-| `Payment_Demo_NewVendors.xlsx` | 3 Not Matched before the bulk upload, 3 Matched after it |
-| `Sample_Verified_Output.pdf` | What the Print Verified PDF button produces for `Payment_Demo_AllMatched.xlsx` |
-| `Bulk_Upload_Demo.xlsx` | 3 added, 2 duplicates, 1 name conflict and 1 incomplete row skipped |
-
-## Automated tests
-
-43 tests cover the cleaning rules, header handling, matching, backups, passkey, duplicate prevention, bulk upload, download, the editor window and the Print Verified PDF rules. They run without a screen and work only inside a temporary folder. A built-in safety check stops them if the tool ever points anywhere else, so real vendor masters, passkeys and backups (for example in `C:\Day 5`) are never touched.
-
-```
-python tests/test_vendor_name_matching.py
-```
-
-In IDLE, open the test file and press **F5**. The test file finds the tool automatically, whether it is saved in the `tests` folder or next to `Vendor_Name_Matching.py`, and it builds the demo data itself if the `sample_data` folder is missing.
-
-## Project structure
-
-```
-Ritesh-Dedhia-Vendor-Name-Matching/
-  README.md                       this file
-  Vendor_Name_Matching.py         the application (single file)
-  requirements.txt                libraries (PyQt5, openpyxl)
-  prepare_demo.py                 builds a clean demo folder, optional launch
-  sample_data/                    fictional master, payment files, bulk upload file, expected results
-  tests/                          automated test suite
-  docs/
-    TOOL_OVERVIEW.md              how the tool works (for the reviewer)
-    USER_GUIDE.md                 step by step usage
-    DEMO_SCRIPT.md                timed script for presenting and recording the demo
-    Capstone_Presentation.pptx    5 slide presentation
-    images/                       screenshots
-```
-
-## Documentation
-
-- [Tool overview](docs/TOOL_OVERVIEW.md)
-- [User guide](docs/USER_GUIDE.md)
-- [Demo script](docs/DEMO_SCRIPT.md)
-- [Presentation](docs/Capstone_Presentation.pptx)
-
-## Limitations
-
-- Excel `.xlsx` files only, with headers in row 1 and data from row 2. Only the first sheet is read.
-- Name matching is strict after normalisation. A near match such as "Sharma Traders" and "Sharma Trading Co" is deliberately reported as Not Matched, because payments should not pass on a guess.
-- The admin passkey protects the editor inside the tool. It does not encrypt the Excel file, so folder permissions should also restrict who can change the master file.
-- The tool supports one vendor master at a time.
-
-## Author
-
-Ritesh Dedhia, Chartered Accountant. Capstone project for AICA Level 2.
+Gateway tests use stand-ins; real WhatsApp, SMS and email delivery must be verified with your own
+accounts.
