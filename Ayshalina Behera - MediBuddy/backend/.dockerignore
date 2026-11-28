@@ -1,0 +1,13 @@
+.venv
+venv
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache
+*.db
+*.sqlite3
+media/reminders/*
+media/incoming/*
+!media/reminders/.gitkeep
+!media/incoming/.gitkeep

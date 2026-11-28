@@ -1,0 +1,131 @@
+{
+  "name": "01_send_reminders",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 1
+            }
+          ]
+        }
+      },
+      "id": "c1f10901-3829-411a-a101-1bfa3c678001",
+      "name": "Cron (Every 1 min)",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.1,
+      "position": [250, 300]
+    },
+    {
+      "parameters": {
+        "url": "http://backend:8000/api/schedules",
+        "options": {}
+      },
+      "id": "c1f10901-3829-411a-a101-1bfa3c678002",
+      "name": "Fetch Active Schedules",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [480, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all();\nconst staticData = $getWorkflowStaticData('global');\n\n// Determine current time in Asia/Kolkata (IST)\nconst now = new Date();\nconst istDateStr = now.toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' });\nconst istTimeStr = now.toLocaleTimeString('en-GB', { timeZone: 'Asia/Kolkata', hour12: false });\nconst [currHour, currMin] = istTimeStr.split(':').map(Number);\nconst currentTotalMinutes = currHour * 60 + currMin;\n\nconst dueSchedules = [];\n\nfor (const item of items) {\n  const s = item.json;\n  if (!s.is_active || !s.patient || !s.reminder_time) continue;\n\n  const timeParts = s.reminder_time.split(':').map(Number);\n  const schedHour = timeParts[0];\n  const schedMin = timeParts[1];\n  const schedTotalMinutes = schedHour * 60 + schedMin;\n\n  const diffMinutes = currentTotalMinutes - schedTotalMinutes;\n  const dispatchKey = `${s.id}_${istDateStr}_${schedHour}_${schedMin}`;\n\n  // Trigger when scheduled minute arrives (within 2-minute tolerance) and not yet sent today\n  if (diffMinutes >= 0 && diffMinutes < 2 && !staticData[dispatchKey]) {\n    staticData[dispatchKey] = true;\n\n    let phone = String(s.patient.whatsapp_number || '').replace(/\\D/g, '');\n    if (phone.length === 10) phone = '91' + phone;\n\n    dueSchedules.push({\n      json: {\n        schedule_id: s.id,\n        patient_name: s.patient.name,\n        whatsapp_number: phone,\n        preferred_language: s.patient.preferred_language || 'hi-IN',\n        medicine_name: s.medicine_name,\n        dosage_instruction: s.dosage_instruction,\n        reminder_time: s.reminder_time,\n        scheduled_for: now.toISOString()\n      }\n    });\n  }\n}\n\nreturn dueSchedules;"
+      },
+      "id": "c1f10901-3829-411a-a101-1bfa3c678003",
+      "name": "Filter Due Reminders",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [700, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://backend:8000/api/tts/generate-reminder",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"patientName\": \"{{ $json.patient_name }}\",\n  \"medicine\": \"{{ $json.medicine_name }}\",\n  \"instruction\": \"{{ $json.dosage_instruction }}\",\n  \"language\": \"{{ $json.preferred_language }}\"\n}",
+        "options": {}
+      },
+      "id": "c1f10901-3829-411a-a101-1bfa3c678004",
+      "name": "Generate Sarvam AI TTS Audio",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [920, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://waha:3000/api/sendVoice",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Api-Key",
+              "value": "medibuddy_secure_waha_api_key_2026"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"session\": \"default\",\n  \"chatId\": \"{{ $('Filter Due Reminders').item.json.whatsapp_number }}@c.us\",\n  \"file\": {\n    \"url\": \"{{ $json.audio_url.replace('localhost:8000', 'backend:8000') }}\"\n  }\n}",
+        "options": {}
+      },
+      "id": "c1f10901-3829-411a-a101-1bfa3c678005",
+      "name": "Send WhatsApp Voice Note via WAHA",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [1150, 300]
+    }
+  ],
+  "connections": {
+    "Cron (Every 15 mins)": {
+      "main": [
+        [
+          {
+            "node": "Fetch Active Schedules",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Active Schedules": {
+      "main": [
+        [
+          {
+            "node": "Filter Due Reminders",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter Due Reminders": {
+      "main": [
+        [
+          {
+            "node": "Generate Sarvam AI TTS Audio",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Sarvam AI TTS Audio": {
+      "main": [
+        [
+          {
+            "node": "Send WhatsApp Voice Note via WAHA",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
