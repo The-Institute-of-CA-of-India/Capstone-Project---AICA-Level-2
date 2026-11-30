@@ -1,0 +1,16 @@
+test_01_seed (test_regression.Build5.test_01_seed) ... ok
+test_02_accounts_roles (test_regression.Build5.test_02_accounts_roles) ... ok
+test_03_all_dashboard_views (test_regression.Build5.test_03_all_dashboard_views) ... ok
+test_04_manager_and_group_filters (test_regression.Build5.test_04_manager_and_group_filters) ... ok
+test_05_master_and_kyc (test_regression.Build5.test_05_master_and_kyc) ... ok
+test_06_lifecycle_and_back (test_regression.Build5.test_06_lifecycle_and_back) ... ok
+test_07_inactivity_and_reminder (test_regression.Build5.test_07_inactivity_and_reminder) ... ok
+test_08_scoped_exports (test_regression.Build5.test_08_scoped_exports) ... ok
+test_09_locks_and_junior (test_regression.Build5.test_09_locks_and_junior) ... ok
+test_10_ticker_and_assets (test_regression.Build5.test_10_ticker_and_assets) ... ok
+test_11_economics (test_regression.Build5.test_11_economics) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 2.520s
+
+OK

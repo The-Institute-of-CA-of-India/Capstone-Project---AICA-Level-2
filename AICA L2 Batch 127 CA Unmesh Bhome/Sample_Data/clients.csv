@@ -1,0 +1,11 @@
+﻿id,name,grp,contact,email,mobile,kyc,kyc_date,landline,inactive,group_id
+1,Muscat Trading LLC,Al Hajar Group,Demo Contact 1,contact1@example.invalid,+968 00000001,Yes,2026-11-30,+968 00010001,0,1
+2,Oman Real Estate LLC,Al Hajar Group,Demo Contact 2,contact2@example.invalid,+968 00000002,Pending,,+968 00010002,0,1
+3,Ruwi Advisors LLC,Muttrah Holdings,Demo Contact 3,contact3@example.invalid,+968 00000003,Yes,2026-11-30,+968 00010003,0,2
+4,Sohar Industrial LLC,Muttrah Holdings,Demo Contact 4,contact4@example.invalid,+968 00000004,Pending,,+968 00010004,0,2
+5,Salalah Logistics LLC,,Demo Contact 5,contact5@example.invalid,+968 00000005,Yes,2026-11-30,+968 00010005,0,
+6,Nizwa Services LLC,Al Wadi Group,Demo Contact 6,contact6@example.invalid,+968 00000006,Pending,,+968 00010006,0,3
+7,Sur Engineering LLC,Al Wadi Group,Demo Contact 7,contact7@example.invalid,+968 00000007,Yes,2026-11-30,+968 00010007,0,3
+8,Barka Retail LLC,,Demo Contact 8,contact8@example.invalid,+968 00000008,Pending,,+968 00010008,0,
+9,Seeb Consulting LLC,Al Hajar Group,Demo Contact 9,contact9@example.invalid,+968 00000009,Yes,2026-11-30,+968 00010009,0,1
+10,Duqm Projects LLC,Muttrah Holdings,Demo Contact 10,contact10@example.invalid,+968 00000010,Pending,,+968 00010010,0,2
