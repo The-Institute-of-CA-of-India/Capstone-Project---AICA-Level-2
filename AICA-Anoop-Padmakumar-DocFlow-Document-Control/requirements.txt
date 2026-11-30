@@ -1,0 +1,6 @@
+streamlit>=1.40
+reportlab>=4.0
+pypdf>=4.0
+segno>=1.6
+tzdata
+werkzeug>=3.0
