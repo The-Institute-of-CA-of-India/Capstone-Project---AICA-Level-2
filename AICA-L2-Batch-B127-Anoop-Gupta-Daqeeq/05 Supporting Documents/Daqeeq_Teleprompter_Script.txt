@@ -1,0 +1,186 @@
+﻿DAQEEQ: FAWTARA MASTER DATA CONTROL
+Teleprompter script  |  CA Anoop Gupta  |  AICA-L2-B127-Muscat, Oman
+
+
+--- SLIDE 1: DAQEEQ: FAWTARA MASTER DATA CONTROL ---
+
+Good afternoon. I am Anoop Gupta, Chief Financial Officer of a business group here in Oman. My capstone is Daqeeq, a desktop tool that makes sure our customer, supplier and company master data is ready for Fawtara, Oman's e-invoicing system, before it goes live in April 2027.
+
+In the next fifteen minutes I will show you the problem, how I built the solution with AI and what I learned, a live walk through the tool, and the value it creates. Everything you will see runs on synthetic data, so no real customer appears on screen.
+
+
+--- SLIDE 2: 01 THE PROBLEM ---
+
+Let me start with why this matters.
+
+
+--- SLIDE 3: ONE BAD RECORD FAILS EVERY INVOICE ---
+
+From 1 April 2027, large taxpayers above OMR 5 million in supplies must issue e-invoices, and everyone else from 1 October 2027. The OTA checks each invoice against the PINT OM rules before accepting it. The buyer and seller details, VAT number, legal name, three address lines, post code, zone, come straight from the master.
+
+[PRESS ▶ PLAY.]
+
+Here are six invoices from a normal day. Watch: one customer has a short VAT number, another has no address line three, a supplier has no telephone. Each of these is rejected, and the problem is not the invoice, it is the master.
+
+Fix the master once and every future invoice passes. In a group with twenty years of masters and no central control, these gaps are everywhere.
+
+
+--- SLIDE 4: THE SCALE OF THE PROBLEM ---
+
+To test this properly I built a synthetic group master that behaves like ours: six companies, twenty years, 30,653 customers. Daqeeq found 52,710 issues. That number would scare any CFO, but look at the second tile: 58% of these records are dormant, no transaction in three years.
+
+The right decision is to block them, not clean them. That cuts the work by more than half and leaves 1,785 in-use records to fix before go-live.
+
+[CLICK A CATEGORY TILE]
+
+to show what each type of error looks like. A word on why these categories matter. VAT and address errors cause outright rejection.
+
+Name errors cause disputes, because the customer's finance team cannot match our invoice to their supplier record. Duplicates are the silent one: they split balances, double credit limits and, on the supplier side, they are where payment fraud hides. So the order of work is clear: block what is dormant, fix what will be rejected, then merge what is duplicated.
+
+And our group policy is one record per customer for all companies: about 15% of customers sit under a different code in each entity, which is why there are 4,547 duplicate clusters to merge.
+
+
+--- SLIDE 5: 02 THE BUILD ---
+
+So how did a CFO build a working application? With the AI skills from this course.
+
+
+--- SLIDE 6: HOW IT WAS BUILT: PROMPTS TO PRODUCT ---
+
+I used Claude as a senior Python developer, and I stayed the product owner.
+
+[CLICK EACH PROMPT.]
+
+First, a role prompt with the constraint first: act as a CFO and senior developer, data privacy is paramount. Second, a concrete scenario: thirty thousand customers, twenty years, multiple entities. Third, standing rules: every Excel output must have live formulas and be print-ready.
+
+Fourth, I gave it the OTA's official rule files, and it aligned every check to the official rule numbers. And fifth, my most important habit: observe, collect change requests, agree the best solution, and only then say create. Over five releases I raised 36 change requests, and every release was tested against data with a known answer.
+
+A practical lesson for anyone using AI at work: the AI is fast at writing code, but it does not know your business. The value came from the finance judgment I put into the prompts, such as treating dormant records differently, and from refusing to accept any feature until it was tested.
+
+
+--- SLIDE 7: MY AI TOOLKIT ---
+
+These are the tools behind the capstone and the ones I learned on the course.
+
+[CLICK EACH TILE.]
+
+The two in purple did the core work. Claude was my AI pair programmer: it wrote the Python to my specification across five releases. The Claude desktop app is the agentic part.
+
+With my permission it worked on my own laptop: it copied the project into a folder, ran the build script and watched the build window until Daqeeq.exe was ready, then put the AICA submission zip together. Python is the engine and HTML is this deck you are watching. GitHub is how the work is shared.
+
+Google AI Studio, Supabase, Manus and PWA I explored on the course: they are what I would use for a cloud or mobile version of Daqeeq, and I chose deliberately not to use them for this version, because the customer master must stay on the PC.
+
+
+--- SLIDE 8: WHAT I LEARNED BUILDING WITH AI ---
+
+Five lessons I will take back to my finance team. One: the AI writes code fast, but the value is the domain judgment in the prompt; treating dormant records differently came from me, not the model. Two: never accept a feature you have not tested; every release was checked against an answer key.
+
+Three: put the constraint first; privacy was in the very first prompt, so it shaped the design instead of being bolted on. Four: agentic tools can act on your own PC, which is powerful, so you stay in control of permissions; the agent asked before it touched any folder. Five: the last mile is real engineering; Windows path limits, Python versions and GitHub's 100 MB file limit each cost me a day, and solving them taught me more than the first prototype did.
+
+[CLICK A LESSON TO EXPAND IT.]
+
+
+--- SLIDE 9: 03 THE TOOL ---
+
+Let me show you the tool itself.
+
+
+--- SLIDE 10: WALKTHROUGH: FROM FILE TO STEERING PACK ---
+
+[PRESS ▶ PLAY, OR STEP MANUALLY.]
+
+Step one: drop the master exported from SAP or any ERP. If the columns are unfamiliar, you map them once and Daqeeq remembers. Step two: the dashboard gives a readiness score, days to go-live, and the effort in person-days.
+
+Step three: findings, each with its official OTA rule, the fix and the owner team. Step four: duplicates. One party under several codes, in any group company, is grouped, and if you load balances, the code with the balance becomes the survivor.
+
+Step five: New Party Check. Before anyone creates a new code, it checks the rules and searches the existing master, and if a new supplier uses another supplier's IBAN, it stops it as a fraud flag. Step six: one page for the steering committee, counts only, no names.
+
+Two design choices I want to highlight. First, every finding names an owner team, AR, AP, Tax or Treasury, so the output is a work list, not a report. Second, every Excel output has live formulas and review links, so an auditor can trace any number back to the record that produced it.
+
+Nothing is a static paste.
+
+
+--- SLIDE 11: SIX STEPS, FOURTEEN SCREENS ---
+
+The six steps map to the fourteen screens.
+
+[CLICK A TILE.]
+
+Qualify, for example, includes an offline e-invoice XML validator that runs the OTA's own validation files: all 61 official examples pass, and every deliberately broken invoice fails on exactly the right rule. Ensure is what turns this from a one-time clean-up into a standing control.
+
+
+--- SLIDE 12: ONE TOOL FOR GROUPS AND SMES ---
+
+The same engine works for a conglomerate and for an SME.
+
+[CLICK THE TABS.]
+
+The customer master, the vendor master with bank and tax checks, our own companies as sellers, and SME exports from Tally and Zoho run as they are. The proof point is the same each time: how many records, how many issues, and the readiness score. This matters for our chapter, because most members serve SMEs.
+
+An SME on Tally or Zoho faces exactly the same OTA rules as a listed group, with a fraction of the staff. They can export a ledger list, drop it in, and get the same prioritised list in minutes.
+
+
+--- SLIDE 13: INSIDE THE DUPLICATE ENGINE ---
+
+This is the problem every legacy master has.
+
+[PRESS ▶ PLAY.]
+
+Five codes for one supplier, spread over four group companies: different spellings, dots, Company versus LLC, a note saying OLD, a note saying do not use. Our policy is one record per supplier for the whole group. The same code used by two companies is fine, that is one record extended; different codes for the same supplier are the problem.
+
+Pass one normalises the names. Pass two matches on name, VAT or CR number, in any company. Pass three groups them into one cluster.
+
+If only the CR number differs, Daqeeq does not merge automatically; it flags
+
+
+--- SLIDE 14: DATA PROTECTION: PDPL-ALIGNED ---
+
+In the Gulf, and under Oman's Personal Data Protection Law, a finance team cannot send its customer master to the cloud.
+
+[SWITCH THE CONTROLS ON ONE BY ONE.]
+
+Offline guard: the network is blocked while the analysis runs. Data minimisation: only the needed fields are loaded. Masked output: shareable reports show tokens and the last four digits only.
+
+Encrypted reference: the New Party Check copy is encrypted with the user's Windows login. With everything on, the data path never leaves the PC. I want to be careful with language here: this is a design aligned with the law's principles, not a certification.
+
+But it means the tool can be used by an in-house team today, without a data-processing agreement with a cloud vendor, and the masked outputs can be shared with an external consultant safely.
+
+
+--- SLIDE 15: 04 THE VALUE ---
+
+Finally, what is it worth?
+
+
+--- SLIDE 16: VALUE: PUT IN YOUR OWN NUMBERS ---
+
+[MOVE THE SLIDERS, OR ASK A FACULTY MEMBER FOR THEIR NUMBERS.]
+
+Without Daqeeq, someone reviews every record by hand. With Daqeeq, dormant records are blocked, auto-fixes are approved in bulk, and people only review the in-use records with real problems. On our synthetic group that is hundreds of person-days saved, and every rejected invoice avoided after go-live saves rework and protects cash collection.
+
+[THEN CLICK A ROLLOUT OPTION]
+
+: a pilot on one company, a group rollout, or an SME edition. The formula is shown under the results, so nothing is hidden. Even with conservative inputs, the saving runs into hundreds of person-days, and the real value is that it is done before the deadline instead of after the first rejected invoice.
+
+
+--- SLIDE 17: EVIDENCE: TESTED AGAINST A KNOWN ANSWER ---
+
+I did not want to claim accuracy, I wanted to measure it. Every synthetic master has an answer key of planted errors. On customers, Daqeeq finds 97.4% of them with 98.0% precision; on vendors, 100% and 99.9%.
+
+The XML validator agrees with the OTA's own examples, and 153 automated tests run before every release. I am also open about the limitations on the right. The rules come from the OTA's development release, so before go-live the production files must be swapped in, which the app allows without new code.
+
+And it checks format and consistency; whether a VAT number is actually registered is confirmed on the OTA's own lookup page, which the app opens for you.
+
+
+--- SLIDE 18: THE ASK ---
+
+I have three requests. First, assess the project against the AICA Level 2 criteria; everything is in one zip and in the GitHub repository. Second, challenge it: give me your hardest question about the rules, the data or the method.
+
+Third, if you see value for other members, help me share it with SMEs in the chapter. In return you get a tested, offline tool, a user manual, and the full prompt log, so anyone can see exactly how AI was used.
+
+
+--- SLIDE 19: THANK YOU ---
+
+Thank you. Daqeeq means precise, and that is what Fawtara demands from our master data. I am happy to take your questions.
+
+
+--- END ---
