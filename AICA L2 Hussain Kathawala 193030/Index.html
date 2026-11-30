@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f2742">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Invoicing">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<script>
+(function(){
+var TK='';try{TK=sessionStorage.getItem('inv_tok')||'';}catch(e){}
+var origFetch=window.fetch?window.fetch.bind(window):null;
+window.fetch=function(url,opts){
+  var u=new URL(String(url),'http://x');
+  if(u.pathname.indexOf('/api/')!==0)return origFetch?origFetch(url,opts):Promise.reject(new TypeError('no network'));
+  var method=(opts&&opts.method)||'GET',body=(opts&&opts.body)||'';
+  return new Promise(function(resolve,reject){
+    if(!(window.google&&google.script&&google.script.run))return reject(new TypeError('not running inside Google Apps Script'));
+    google.script.run.withSuccessHandler(function(s){
+      var r;try{r=JSON.parse(s);}catch(e){return reject(new TypeError('bad reply'));}
+      if(r.body&&r.body.token){TK=r.body.token;try{sessionStorage.setItem('inv_tok',TK);}catch(e){}}
+      if(u.pathname==='/api/logout'){TK='';try{sessionStorage.removeItem('inv_tok');}catch(e){}}
+      var txt=r.raw?r.body.raw:JSON.stringify(r.body);
+      resolve(new Response(txt,{status:r.code,headers:{'Content-Type':'application/json'}}));
+    }).withFailureHandler(function(){reject(new TypeError('network'));}).api(TK,method,u.pathname+u.search,body);
+  });
+};
+})();
+</script>
+<title>Tax Invoicing – Tally Integrated (Maker-Checker)</title>
+<style>
+:root{--ink:#1b2430;--mut:#5b6675;--line:#d5dbe3;--bg:#f3f5f8;--pri:#0b4f8a;--ok:#1a7f4b;--warn:#b26a00;--bad:#b3261e}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.4 -apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+header.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:#0f2742;color:#fff;padding:8px 16px}
+header.top .brand{font-weight:700;font-size:15px;margin-right:10px}
+header.top nav{display:flex;gap:4px;flex-wrap:wrap}
+header.top nav button{background:transparent;border:0;color:#cfe0f3;padding:7px 12px;border-radius:6px;cursor:pointer;font-size:13px}
+header.top nav button.on,header.top nav button:hover{background:#1d4670;color:#fff}
+header.top .who{margin-left:auto;font-size:12px;color:#cfe0f3}
+main{padding:16px;max-width:1500px;margin:0 auto}
+h2{margin:0 0 10px;font-size:18px}
+h3{margin:14px 0 8px;font-size:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+.row>div{flex:1;min-width:150px}
+label{display:block;font-size:12px;color:var(--mut);margin-bottom:3px}
+input,select,textarea{width:100%;padding:7px 8px;border:1px solid #b9c2ce;border-radius:6px;font:inherit;background:#fff}
+input:disabled,select:disabled,textarea:disabled{background:#eef1f5;color:#444}
+button.b{padding:7px 13px;border:1px solid #9fb0c4;background:#fff;border-radius:6px;cursor:pointer;font:inherit}
+button.b:hover{background:#eef4fb}
+button.pri{background:var(--pri);border-color:var(--pri);color:#fff}button.pri:hover{background:#093f6e}
+button.ok{background:var(--ok);border-color:var(--ok);color:#fff}button.ok:hover{background:#13633a}
+button.bad{background:#fff;border-color:var(--bad);color:var(--bad)}
+button:disabled{opacity:.5;cursor:not-allowed}
+table.t{width:100%;border-collapse:collapse;font-size:13px}
+table.t th{background:#eaf0f7;text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+table.t td{padding:6px 8px;border-bottom:1px solid #edf0f4;vertical-align:middle}
+table.t td.n,table.t th.n{text-align:right;font-variant-numeric:tabular-nums}
+table.t tr.click{cursor:pointer}table.t tr.click:hover{background:#f6f9fd}
+.pill{display:inline-block;padding:2px 9px;border-radius:99px;font-size:11.5px;font-weight:600;border:1px solid}
+.s-draft{color:#555;border-color:#aaa;background:#f1f1f1}.s-submitted{color:#8a5a00;border-color:#e0b25c;background:#fff6e0}
+.s-returned{color:#a1260f;border-color:#e3a79b;background:#fdeceb}.s-approved{color:#0b4f8a;border-color:#8db5dc;background:#e8f2fc}
+.s-sent{color:#6b3fa0;border-color:#c5a8e6;background:#f4ecfd}.s-posted{color:#13633a;border-color:#8fcfae;background:#e6f6ed}
+.s-void{color:#777;border-color:#bbb;background:#eee;text-decoration:line-through}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.chip{padding:5px 11px;border:1px solid var(--line);background:#fff;border-radius:99px;cursor:pointer;font-size:12.5px}
+.chip.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px}.kpi b{font-size:20px;display:block}.kpi span{font-size:12px;color:var(--mut)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:minmax(420px,1fr) 780px;gap:14px;align-items:start}
+@media(max-width:1350px){.grid{grid-template-columns:minmax(0,1fr)}.grid>*{min-width:0}}
+.prev{overflow:auto;background:#dfe5ec;padding:12px;border-radius:10px}
+.note{padding:9px 12px;border-radius:8px;margin-bottom:10px;font-size:13px}
+.note.warn{background:#fff6e0;border:1px solid #e0b25c}.note.err{background:#fdeceb;border:1px solid #e3a79b}.note.info{background:#e8f2fc;border:1px solid #8db5dc}
+.mut{color:var(--mut);font-size:12px}
+.tl{font-size:12.5px}.tl div{padding:4px 0;border-bottom:1px dashed #e3e7ed}
+#toast{position:fixed;right:16px;bottom:16px;z-index:99;display:flex;flex-direction:column;gap:6px}
+#toast div{padding:10px 14px;border-radius:8px;color:#fff;background:#243b55;box-shadow:0 4px 14px rgba(0,0,0,.25);max-width:420px}
+#toast div.err{background:var(--bad)}#toast div.ok{background:var(--ok)}
+.login{max-width:380px;margin:9vh auto}
+.lines td input{padding:5px 6px}
+.tot{display:grid;grid-template-columns:1fr auto;gap:4px 18px;max-width:340px;margin-left:auto;font-variant-numeric:tabular-nums}
+.tot b{text-align:right}
+
+/* ===== Printed invoice (mirrors the sample tax invoice book) ===== */
+.sheet{position:relative;width:190mm;min-height:250mm;margin:0 auto;background:#fff;color:#000;border:1.4px solid #000;padding:6mm 7mm;font:12px/1.35 Arial,Tahoma,sans-serif;overflow:hidden}
+.sheet[data-wm]::after{content:attr(data-wm);position:absolute;top:42%;left:50%;transform:translate(-50%,-50%) rotate(-30deg);font-size:96px;font-weight:800;color:rgba(190,0,0,.13);letter-spacing:6px;pointer-events:none;white-space:nowrap}
+.sheet .hd{text-align:center}
+.sheet .ar{font-family:Tahoma,Arial,sans-serif;direction:rtl;unicode-bidi:embed}
+.sheet .arn{font-size:25px;font-weight:700;direction:rtl;line-height:1.25}
+.sheet .enn{font-size:21px;font-weight:800;letter-spacing:.3px;line-height:1.2}
+.sheet .sub{font-size:13px;font-weight:700;margin-top:1px}
+.sheet .ti{display:inline-block;margin-top:4px;font-weight:700;font-size:14px;border-bottom:1.5px solid #000;padding:0 6px}
+.sheet .meta{display:grid;grid-template-columns:1.25fr 1fr;gap:2.5mm 8mm;margin:4mm 0 2.5mm;align-items:end}
+.sheet .no{font-size:15px}.sheet .no b{color:#b00000;font-size:17px}
+.sheet .fld{display:flex;gap:6px;align-items:flex-end}
+.sheet .fld .v{flex:1;border-bottom:1px dotted #000;min-height:16px;padding:0 4px;font-weight:600}
+.sheet .fld .ar{font-size:12px}
+table.it{width:100%;border-collapse:collapse;table-layout:fixed;border:1.4px solid #000}
+.it th,.it td{padding:1.2mm 1.5mm;overflow-wrap:anywhere}
+.it thead th{border:1px solid #000;text-align:center;font-weight:700;font-size:11px;line-height:1.15}
+.it tbody td{height:8.6mm;border-left:1px solid #000;border-right:1px solid #000;border-top:0;border-bottom:0;font-size:12.5px}
+.it .c{text-align:center}.it .r{text-align:right;padding-right:2mm}
+.it tfoot td{border:1px solid #000;font-weight:700;height:8mm}
+.it .words{vertical-align:top;font-weight:600;font-size:11.5px;line-height:1.6}
+.it .dots{border-bottom:1px dotted #000;display:inline-block;min-width:30mm}
+.sheet .apr{display:flex;justify-content:space-between;margin-top:7mm;font-size:12px}.apr .ab{width:31%}.apr .nm{min-height:15px;text-align:center;font-weight:700;font-size:11px}.apr .ln{border-top:1px dotted #000;display:flex;justify-content:space-between;padding-top:2px}
+.sheet .sg{display:flex;gap:4mm;margin-top:8mm}.sg .bx{flex:1}.sg .nm{min-height:12mm;display:flex;align-items:flex-end;justify-content:center;text-align:center;font-weight:700;font-size:10.5px;line-height:1.25;padding-bottom:1mm}.sg .ln{border-top:1px dotted #000;padding-top:2px;text-align:center;font-size:11.5px;line-height:1.3}.sg .ln .ar{display:block;font-size:11px}
+.sheet .sig{display:flex;justify-content:space-between;margin-top:8mm;font-size:12px}
+.sheet .sig div{width:44%;border-top:1px dotted #000;padding-top:2px;display:flex;justify-content:space-between}
+.sheet .ft{text-align:center;margin-top:5mm;font-size:11px;font-weight:700;line-height:1.5}
+
+tr.det td{background:#fafbfd;border-bottom:1px solid var(--line)!important}
+.it tbody tr.dt td{height:auto;padding-top:0;padding-bottom:1.2mm;font-size:11px;font-style:italic}
+.vsheet{width:190mm;margin:14px auto 0;background:#fff;color:#000;border:1.4px solid #000;padding:7mm;font:12px/1.4 Arial,Tahoma,sans-serif}
+.vsheet .vh{display:flex;justify-content:space-between;gap:10px;border-bottom:1.5px solid #000;padding-bottom:3mm;margin-bottom:3mm}
+.vsheet .vt1{font-size:16px;font-weight:800}.vsheet .vco{font-weight:700;text-align:right}
+.vsheet .vm{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1.5mm 6mm;margin-bottom:3mm}
+.vsheet table.vtb{width:100%;border-collapse:collapse}.vtb th,.vtb td{border:1px solid #000;padding:2mm}.vtb th{background:#eee;text-align:left}.vtb td.r{text-align:right;font-variant-numeric:tabular-nums}
+.vtb .bill{font-size:11px;font-style:italic;margin-left:8mm;color:#333}.vtb tr.tt td{font-weight:800;border-top:2px solid #000}
+.vsheet .vn{margin-top:3mm;border:1px solid #000;padding:2mm;overflow-wrap:anywhere}
+.vsheet .vc{margin-top:3mm;border:1px dashed #666;padding:2mm;font-size:11.5px}
+/* ---- bullion styling for the printed invoice ---- */
+.sheet{--g:#6b5210;border:3px double #8a6d1d;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sheet *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sheet>*{position:relative;z-index:1}
+.sheet::before{content:"";position:absolute;left:0;right:0;top:0;bottom:0;z-index:0;opacity:.09;pointer-events:none;background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 70 42'><defs><linearGradient id='g' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='%23f8e38f'/><stop offset='.55' stop-color='%23d6a82c'/><stop offset='1' stop-color='%239a7414'/></linearGradient></defs><polygon points='8,27 28,27 33,40 3,40' fill='url(%23g)' stroke='%237a5a0c' stroke-width='1'/><polygon points='42,27 62,27 67,40 37,40' fill='url(%23g)' stroke='%237a5a0c' stroke-width='1'/><polygon points='25,13 45,13 50,26 20,26' fill='url(%23g)' stroke='%237a5a0c' stroke-width='1'/></svg>") center 56%/62% no-repeat}
+.sheet[data-wm]::after{z-index:2}
+.sheet .hd{display:flex;align-items:center;justify-content:space-between;gap:4mm;border-bottom:3px double #b8902a;padding-bottom:2.5mm}
+.sheet .hc{flex:1}.sheet .emb{flex:0 0 auto;line-height:0}
+.sheet .arn{color:#2b2108}.sheet .enn{font-family:Georgia,'Times New Roman',serif;color:#1d1605;letter-spacing:1px}
+.sheet .sub{color:#5c4510;letter-spacing:.4px}
+.sheet .ti{background:linear-gradient(#f9ecb8,#e6c872);border:1px solid #8a6d1d;border-radius:2px;padding:1px 16px;letter-spacing:1.5px;margin-top:5px}
+.it,.it th,.it td{border-color:var(--g)!important}
+.it thead th{background:linear-gradient(#f9ecb8,#e3c36a);color:#2b2108}
+.it tbody td{background:rgba(255,250,235,.55)}
+.it tfoot td{background:rgba(255,248,225,.7)}
+.it tfoot tr:last-child td{background:linear-gradient(#f9ecb8,#e3c36a);font-size:13.5px}
+.sheet .fld .v{border-bottom:1px dotted #8a6d1d}
+.sg .ln{border-top:1px solid #8a6d1d}
+.sheet .ft{border-top:1px solid #b8902a;padding-top:2mm;color:#2b2108}
+@page{size:A4;margin:8mm}
+.sheet .rcp{margin-top:3mm;border:1px solid #333;font-size:9px}.sheet .rcp .rct{background:#f1e7c6;font-weight:700;padding:2px 6px}.sheet .rcp table{width:100%;border-collapse:collapse}.sheet .rcp td{padding:1px 6px;border-top:1px solid #aaa}.sheet .rcp td.r{text-align:right;white-space:nowrap}
+.rcrow input,.rcrow select{padding:5px 6px}.rcsum{margin-top:8px;padding:8px 10px;border-radius:8px;font-size:13px}.rcsum.ok{background:#e6f6ed;border:1px solid #8fcfae}.rcsum.no{background:#fdeceb;border:1px solid #e3a79b}
+#offline{display:none;background:#b3261e;color:#fff;text-align:center;padding:6px 10px;font-size:13px}#offline.on{display:block}
+.pwa-btn{background:#d6a82c!important;border-color:#d6a82c!important;color:#1b2430!important;padding:3px 9px!important;margin-left:8px;font-weight:600}
+body{padding-top:env(safe-area-inset-top)}
+@media screen and (max-width:760px){
+ main{padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
+ header.top{padding:6px 8px;gap:4px}
+ header.top .brand{margin-right:0}
+ header.top nav{overflow-x:auto;flex-wrap:nowrap;width:100%;order:3;-webkit-overflow-scrolling:touch}
+ header.top nav button{white-space:nowrap;padding:10px 12px}
+ header.top .who{order:2;margin-left:auto}
+ input,select,textarea{font-size:16px;padding:9px 8px}
+ button.b{padding:10px 14px}
+ .card{padding:10px;overflow-x:auto}
+ .row>div{min-width:130px}
+ .kpis{grid-template-columns:repeat(2,1fr)}
+ .bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:6px 0}
+ #toast{left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom))}#toast div{max-width:none}
+ .login{margin:4vh 8px}
+ .prev{padding:6px}.prev .sheet,.prev .vsheet{zoom:.45}
+ h2{font-size:17px}
+}
+@media print{
+ body{background:#fff}
+ .no-print,header.top,#toast{display:none!important}
+ main{padding:0;max-width:none}.grid{display:block}.prev{background:#fff;padding:0;overflow:visible}
+ .sheet{margin:0;border:3px double #8a6d1d}
+ .vsheet{margin:0;break-before:page;page-break-before:always}
+}
+</style>
+</head>
+<body>
+<div id="offline" class="no-print">You are offline – invoices cannot be saved or approved until the connection returns.</div>
+<div id="app"></div>
+<div id="toast"></div>
+<datalist id="custlist"></datalist>
+<datalist id="ledgerlist"></datalist>
+<datalist id="itemlist"></datalist>
+<datalist id="tallyitems"></datalist>
+
+<script>
+/*CORE-START*/
+const Core=(()=>{
+  // Money is integer thousandths of an OMR (baisa). Rates carry 5 decimals (x1e5). No floating-point in totals.
+  const toMilli=v=>{if(v===''||v==null)return 0;const n=Number(String(v).replace(/,/g,''));return Number.isFinite(n)?Math.round(n*1000):0;};
+  const toRate=v=>{if(v===''||v==null)return 0;const n=Number(String(v).replace(/,/g,''));return Number.isFinite(n)?Math.round(n*1e5):0;};
+  const mulRate=(r5,q3)=>Number((BigInt(r5)*BigInt(q3)+50000n)/100000n);          // rate(x1e5) * qty(x1e3) -> baisa, half-up
+  const split=m=>({ro:Math.floor(m/1000),bz:m%1000});
+  const fmt3=m=>{const neg=m<0;m=Math.abs(m);return (neg?'-':'')+Math.floor(m/1000)+'.'+String(m%1000).padStart(3,'0');};
+  const fmtN=m=>{const neg=m<0;m=Math.abs(m);return (neg?'-':'')+String(Math.floor(m/1000)).replace(/\B(?=(\d{3})+(?!\d))/g,',')+'.'+String(m%1000).padStart(3,'0');};
+  const fmtQ=m=>m%1000===0?String(m/1000):String(m/1000).replace(/0+$/,'');
+  const fmtRate=r=>{let s=Math.floor(r/1e5)+'.'+String(r%1e5).padStart(5,'0');while(s.length-s.indexOf('.')-1>3&&s.endsWith('0'))s=s.slice(0,-1);return s;};
+  const catOf=l=>l.taxCat||(Number(l.vatRate||0)>0?'S':'Z');                      // S standard, Z zero-rated, E exempt, O out of scope
+  const basisOf=(l,layout)=>l.basis||((layout==='weight'&&toMilli(l.wt)>0)?'weight':'qty');
+  const qtyOf=(l,layout)=>basisOf(l,layout)==='weight'?toMilli(l.wt):toMilli(l.qty);
+  function lineCalc(l,layout){
+    const qty=qtyOf(l,layout),net=mulRate(toRate(l.rate),qty),cat=catOf(l);
+    const bp=cat==='S'?Math.round(Number(l.vatRate||0)*100):0;
+    const vat=Math.floor((net*bp+5000)/10000);
+    return {net,vat,total:net+vat,qty,cat,bp};
+  }
+  function totals(lines,layout,adj){
+    let net=0,vat=0;const g=new Map();
+    lines.forEach(l=>{const c=lineCalc(l,layout);net+=c.net;vat+=c.vat;
+      if(c.net>0||c.vat>0){const rate=c.cat==='S'?Number(l.vatRate||0):0,k=c.cat+'|'+rate;
+        const o=g.get(k)||{cat:c.cat,rate,taxable:0,vat:0,reason:''};o.taxable+=c.net;o.vat+=c.vat;if(l.taxReason&&!o.reason)o.reason=l.taxReason;g.set(k,o);}});
+    const groups=[...g.values()];
+    const gross=net+vat,discount=adj?toMilli(adj.discount):0,round=adj?toMilli(adj.roundoff):0;
+    return {net,vat,gross,discount,round,total:gross-discount+round,groups,rates:[...new Set(groups.filter(x=>x.cat==='S').map(x=>x.rate))]};
+  }
+  const ONES=['','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen'];
+  const TENS=['','','Twenty','Thirty','Forty','Fifty','Sixty','Seventy','Eighty','Ninety'];
+  function w999(n){let s='';if(n>=100){s+=ONES[Math.floor(n/100)]+' Hundred';n%=100;if(n)s+=' ';}
+    if(n>=20){s+=TENS[Math.floor(n/10)];if(n%10)s+=' '+ONES[n%10];}else if(n>0)s+=ONES[n];return s;}
+  function words(n){if(n===0)return 'Zero';const p=[];[[1e9,'Billion'],[1e6,'Million'],[1e3,'Thousand']].forEach(([d,nm])=>{if(n>=d){p.push(w999(Math.floor(n/d))+' '+nm);n%=d;}});if(n>0)p.push(w999(n));return p.join(' ');}
+  function amountWords(m){const {ro,bz}=split(m);let s='';if(ro>0)s+=words(ro);if(bz>0)s+=(s?' and ':'')+words(bz)+' Baisa';if(!s)s='Zero';return s+' Only';}
+  const esc=s=>String(s==null?'':s).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
+  const unesc=s=>String(s||'').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&apos;/g,"'").replace(/&#(\d+);/g,(m,d)=>String.fromCharCode(+d)).replace(/&amp;/g,'&');
+  const ymd=d=>String(d).replace(/-/g,'');
+  const uomFromUnit=u=>{u=(u||'').trim().toLowerCase();if(/^(g|gm|gms|gram|grams|grm)$/.test(u))return 'GRM';if(/^(kg|kgs|kilogram|kilograms)$/.test(u))return 'KGM';if(/^(oz|ozt|troy oz)$/.test(u))return 'APZ';return 'C62';};
+
+  const defaultSettings=()=>({
+    nameEn:'COLOUR DIAMOND TRAD. L.L.C',nameAr:'الألماسة الملونة للتجارة ش.م.م',subEn:'Gold & Jewellery - Ruwi',subAr:'روي',
+    addrAr:'س.ت رقم : ١٧٧٧١٤٩ - ص.ب : ٣٤١ - الرمز البريدي : ١٠٠ مسقط - سلطنة عمان - هاتف : ٢٤٧٠٧٠٣٣',crNo:'1777149',poBox:'341',postal:'100',city:'Muscat - Sultanate of Oman',tel:'24707033',vatin:'OM1100032484',
+    layout:'weight',minRows:10,printVoucher:true,prefix:'INV-',nextNo:1,pad:5,defVat:5,
+    tallyUrl:'http://localhost:9000',tallyCompany:'',voucherType:'Sales',salesLedger:'Sales',salesLedgers:'',vatLedger:'Output VAT 5%',partyGroup:'Sundry Debtors',tallyMode:'manual',receiptVoucherType:'Receipt',ledgerBankMuscat:'Bank Muscat',ledgerSohar:'Sohar International',ledgerCash:'Cash',ledgerDiscount:'Discount Allowed',ledgerRoundOff:'Round Off',postMode:'item',godown:'',persistedView:'Invoice Voucher View',
+    eStreet:'P.O. Box 341',eCity:'Muscat',eCountry:'OM',peppolId:'',einvCustId:'',einvProfileId:'',einvEnforce:false});
+  const COMPANY_KEYS=['nameEn','nameAr','subEn','subAr','addrAr','crNo','poBox','postal','city','tel','vatin','layout','minRows','printVoucher','defVat'];
+  const NUM_KEYS=['prefix','nextNo','pad'];
+  const TALLY_KEYS=['tallyMode','receiptVoucherType','ledgerBankMuscat','ledgerSohar','ledgerCash','ledgerDiscount','ledgerRoundOff','tallyUrl','tallyCompany','voucherType','salesLedger','salesLedgers','vatLedger','partyGroup','postMode','godown','persistedView'];
+  const EINV_KEYS=['eStreet','eCity','eCountry','peppolId','einvCustId','einvProfileId','einvEnforce'];
+
+  const RCPT={bankmuscat:'Bank Muscat',sohar:'Sohar International',cash:'Cash',due:'Due from Customer'};
+  const rcptLedger=(m,s)=>m==='bankmuscat'?s.ledgerBankMuscat:m==='sohar'?s.ledgerSohar:m==='cash'?s.ledgerCash:'';
+  const receiptSum=i=>(i.receipts||[]).reduce((a,r)=>a+toMilli(r.amount),0);
+  const dueSum=i=>(i.receipts||[]).filter(r=>r.method==='due').reduce((a,r)=>a+toMilli(r.amount),0);
+  function receiptIssue(i,s){
+    const T=totals(i.lines,s.layout,i),rs=i.receipts||[];
+    if(!rs.length)return 'Enter the receipt details (use “Due from Customer” for credit sales).';
+    for(const r of rs){if(!RCPT[r.method])return 'Select the receipt type on every receipt line.';
+      if(toMilli(r.amount)<=0)return 'Every receipt line needs an amount greater than zero.';
+      if(r.method!=='due'){if(!r.date)return 'Enter the receipt date for '+RCPT[r.method]+'.';if(i.date&&r.date<i.date)return 'Receipt date for '+RCPT[r.method]+' cannot be before the invoice date.';}}
+    const sum=receiptSum(i);
+    return sum===T.total?'':'Receipts total OMR '+fmtN(sum)+' must equal the invoice total OMR '+fmtN(T.total)+' (difference OMR '+fmtN(T.total-sum)+').';
+  }
+  function receiptVouchers(i,s){
+    return (i.receipts||[]).filter(r=>r.method!=='due'&&toMilli(r.amount)>0).map((r,k)=>{const led=(rcptLedger(r.method,s)||'').trim();
+      if(!led)throw new Error('Ledger name for '+RCPT[r.method]+' is not configured (Tally settings).');
+      return {no:(i.no||'')+'/R'+(k+1),date:r.date,method:r.method,label:RCPT[r.method],ledger:led,amount:toMilli(r.amount),ref:r.ref||''};});
+  }
+  function receiptXml(i,s){
+    const vt=esc(s.receiptVoucherType||'Receipt'),party=esc((i.customer.name||'').trim());let x='';
+    receiptVouchers(i,s).forEach(v=>{const A=fmt3(v.amount),nar='Receipt against '+i.no+' – '+v.label+(v.ref?' – Ref: '+v.ref:'');
+      x+='     <VOUCHER VCHTYPE="'+vt+'" ACTION="Create" OBJVIEW="Accounting Voucher View">\n      <DATE>'+ymd(v.date)+'</DATE>\n      <VOUCHERTYPENAME>'+vt+'</VOUCHERTYPENAME>\n      <VOUCHERNUMBER>'+esc(v.no)+'</VOUCHERNUMBER>\n      <PARTYLEDGERNAME>'+party+'</PARTYLEDGERNAME>\n      <NARRATION>'+esc(nar)+'</NARRATION>\n'+
+        '      <ALLLEDGERENTRIES.LIST>\n       <LEDGERNAME>'+esc(v.ledger)+'</LEDGERNAME>\n       <ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>\n       <AMOUNT>-'+A+'</AMOUNT>\n      </ALLLEDGERENTRIES.LIST>\n'+
+        '      <ALLLEDGERENTRIES.LIST>\n       <LEDGERNAME>'+party+'</LEDGERNAME>\n       <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>\n       <ISPARTYLEDGER>Yes</ISPARTYLEDGER>\n       <AMOUNT>'+A+'</AMOUNT>\n       <BILLALLOCATIONS.LIST>\n        <NAME>'+esc(i.no)+'</NAME>\n        <BILLTYPE>Agst Ref</BILLTYPE>\n        <AMOUNT>'+A+'</AMOUNT>\n       </BILLALLOCATIONS.LIST>\n      </ALLLEDGERENTRIES.LIST>\n     </VOUCHER>\n';});
+    return x;
+  }
+  function validateInvoice(i,s){
+    if(!(i.customer.name||'').trim())return 'Customer name is required.';
+    if(!i.date)return 'Invoice date is required.';
+    let any=false;
+    for(const l of i.lines){const c=lineCalc(l,s.layout);
+      if([l.qty,l.wt].some(v=>toMilli(v)<0)||toRate(l.rate)<0||Number(l.vatRate||0)<0)return 'Negative values are not allowed.';
+      if(Number(l.vatRate||0)>100)return 'VAT rate cannot exceed 100%.';
+      if(c.net>0){any=true;if(!(l.desc||'').trim())return 'Every priced line needs a description.';}
+      else if((l.desc||'').trim()||toRate(l.rate))return 'Line “'+(l.desc||'?')+'” has a zero amount – check Qty/Rate/Weight.';}
+    if(!any)return 'Add at least one priced line.';
+    const T0=totals(i.lines,s.layout),dsc=toMilli(i.discount),rnd=toMilli(i.roundoff);
+    if(dsc<0)return 'Discount cannot be negative.';
+    if(dsc>T0.gross)return 'Discount cannot exceed the invoice amount (OMR '+fmtN(T0.gross)+').';
+    if(Math.abs(rnd)>1000)return 'Round off cannot exceed OMR 1.000 either way.';
+    return receiptIssue(i,s);
+  }
+
+  // ---- narration: combined text of every stock item ----
+  const itemsText=lines=>lines.map(l=>[(l.desc||'').trim(),(l.det||'').trim()]).filter(x=>x[0]||x[1]).map((x,i)=>(i+1)+') '+x.filter(Boolean).join(' - ')).join('; ');
+  function narrationOf(inv){
+    const it=itemsText(inv.lines),u=(inv.narration||'').trim();
+    const head=u||('Tax Invoice '+(inv.no||'(number on approval)')+(inv.ref?' / Ref: '+inv.ref:'')+(inv.dueDate?' / Due: '+inv.dueDate:''));
+    return head+(it?' | Items: '+it:'');
+  }
+
+  // ---- Tally voucher: shared by the XML and the printed review page ----
+  function voucherView(inv,s,ctx){
+    const items=(ctx&&ctx.items)||{};
+    const party=(inv.customer.name||'').trim();if(!party)throw new Error('Customer name is blank.');
+    const T=totals(inv.lines,s.layout,inv);if(T.total<=0)throw new Error('Invoice total must be greater than zero.');
+    if(T.vat>0&&!(s.vatLedger||'').trim())throw new Error('Output VAT ledger name is not configured.');
+    const itemMode=(s.postMode||'accounting')==='item';
+    const g=new Map(),stock=[];
+    inv.lines.forEach((l,n)=>{const c=lineCalc(l,s.layout);if(c.net===0)return;
+      const it=l.itemId?items[l.itemId]:null;
+      const led=((l.ledger||'').trim()||(it&&it.ledger)||s.salesLedger||'').trim();
+      if(!led)throw new Error('Sales ledger is not configured.');
+      if(itemMode&&it){
+        if(!(it.unit||'').trim())throw new Error('Line '+(n+1)+': stock item "'+it.name+'" has no Tally unit – run Tally sync.');
+        if(c.qty<=0)throw new Error('Line '+(n+1)+': quantity/weight is required for stock item "'+it.name+'".');
+        stock.push({name:it.name,unit:it.unit.trim(),qty:c.qty,rate5:toRate(l.rate),amount:c.net,ledger:led});
+      }else g.set(led,(g.get(led)||0)+c.net);});
+    const cr=[...g.values()].reduce((a,b)=>a+b,0)+stock.reduce((a,b)=>a+b.amount,0)+T.vat;
+    if(cr!==T.gross)throw new Error('Voucher does not balance (internal check).');
+    if(T.discount>0&&!(s.ledgerDiscount||'').trim())throw new Error('Discount ledger name is not configured (Tally settings).');
+    if(T.round!==0&&!(s.ledgerRoundOff||'').trim())throw new Error('Round-off ledger name is not configured (Tally settings).');
+    return {party,T,ledgerDiscount:(s.ledgerDiscount||'').trim(),ledgerRound:(s.ledgerRoundOff||'').trim(),groups:[...g.entries()],stock,narr:narrationOf(inv),vatLedger:s.vatLedger,voucherType:s.voucherType||'Sales'};
+  }
+  const wrap=(report,s,inner)=>'<?xml version="1.0" encoding="UTF-8"?>\n<ENVELOPE>\n <HEADER>\n  <TALLYREQUEST>Import Data</TALLYREQUEST>\n </HEADER>\n <BODY>\n  <IMPORTDATA>\n   <REQUESTDESC>\n    <REPORTNAME>'+report+'</REPORTNAME>\n'+
+    (s.tallyCompany?'    <STATICVARIABLES>\n     <SVCURRENTCOMPANY>'+esc(s.tallyCompany)+'</SVCURRENTCOMPANY>\n    </STATICVARIABLES>\n':'')+
+    '   </REQUESTDESC>\n   <REQUESTDATA>\n    <TALLYMESSAGE xmlns:UDF="TallyUDF">\n'+inner+'    </TALLYMESSAGE>\n   </REQUESTDATA>\n  </IMPORTDATA>\n </BODY>\n</ENVELOPE>\n';
+  function voucherXml(inv,s,ctx){
+    if(!inv.no)throw new Error('Invoice has not been numbered/approved.');
+    const V=voucherView(inv,s,ctx),T=V.T,party=V.party,vt=esc(V.voucherType),A=m=>fmt3(m);
+    const item=V.stock.length>0,view=esc(item?(s.persistedView||'Invoice Voucher View'):'Accounting Voucher View');
+    const LT=item?'LEDGERENTRIES.LIST':'ALLLEDGERENTRIES.LIST';       // Invoice Voucher View uses LEDGERENTRIES.LIST
+    let x='     <VOUCHER VCHTYPE="'+vt+'" ACTION="Create" OBJVIEW="'+view+'">\n'+
+      '      <DATE>'+ymd(inv.date)+'</DATE>\n      <VOUCHERTYPENAME>'+vt+'</VOUCHERTYPENAME>\n      <VOUCHERNUMBER>'+esc(inv.no)+'</VOUCHERNUMBER>\n'+
+      (inv.ref?'      <REFERENCE>'+esc(inv.ref)+'</REFERENCE>\n':'')+
+      '      <PARTYLEDGERNAME>'+esc(party)+'</PARTYLEDGERNAME>\n      <PERSISTEDVIEW>'+view+'</PERSISTEDVIEW>\n'+(item?'      <ISINVOICE>Yes</ISINVOICE>\n':'')+'      <NARRATION>'+esc(V.narr)+'</NARRATION>\n'+
+      '      <'+LT+'>\n       <LEDGERNAME>'+esc(party)+'</LEDGERNAME>\n       <ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>\n       <ISPARTYLEDGER>Yes</ISPARTYLEDGER>\n       <AMOUNT>-'+A(T.total)+'</AMOUNT>\n'+
+      '       <BILLALLOCATIONS.LIST>\n        <NAME>'+esc(inv.no)+'</NAME>\n        <BILLTYPE>New Ref</BILLTYPE>\n        <AMOUNT>-'+A(T.total)+'</AMOUNT>\n       </BILLALLOCATIONS.LIST>\n      </'+LT+'>\n';
+    V.stock.forEach(e=>{const q=fmtQ(e.qty)+' '+esc(e.unit);
+      x+='      <ALLINVENTORYENTRIES.LIST>\n       <STOCKITEMNAME>'+esc(e.name)+'</STOCKITEMNAME>\n       <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>\n       <RATE>'+fmtRate(e.rate5)+'/'+esc(e.unit)+'</RATE>\n       <AMOUNT>'+A(e.amount)+'</AMOUNT>\n       <ACTUALQTY>'+q+'</ACTUALQTY>\n       <BILLEDQTY>'+q+'</BILLEDQTY>\n'+
+        (s.godown?'       <BATCHALLOCATIONS.LIST>\n        <GODOWNNAME>'+esc(s.godown)+'</GODOWNNAME>\n        <BATCHNAME>Primary Batch</BATCHNAME>\n        <AMOUNT>'+A(e.amount)+'</AMOUNT>\n        <ACTUALQTY>'+q+'</ACTUALQTY>\n        <BILLEDQTY>'+q+'</BILLEDQTY>\n       </BATCHALLOCATIONS.LIST>\n':'')+
+        '       <ACCOUNTINGALLOCATIONS.LIST>\n        <LEDGERNAME>'+esc(e.ledger)+'</LEDGERNAME>\n        <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>\n        <AMOUNT>'+A(e.amount)+'</AMOUNT>\n       </ACCOUNTINGALLOCATIONS.LIST>\n      </ALLINVENTORYENTRIES.LIST>\n';});
+    V.groups.forEach(([led,amt])=>{x+='      <'+LT+'>\n       <LEDGERNAME>'+esc(led)+'</LEDGERNAME>\n       <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>\n       <AMOUNT>'+A(amt)+'</AMOUNT>\n      </'+LT+'>\n';});
+    if(T.vat>0)x+='      <'+LT+'>\n       <LEDGERNAME>'+esc(s.vatLedger)+'</LEDGERNAME>\n       <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>\n       <AMOUNT>'+A(T.vat)+'</AMOUNT>\n      </'+LT+'>\n';
+    if(T.discount>0)x+='      <'+LT+'>\n       <LEDGERNAME>'+esc(V.ledgerDiscount)+'</LEDGERNAME>\n       <ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>\n       <AMOUNT>-'+A(T.discount)+'</AMOUNT>\n      </'+LT+'>\n';
+    if(T.round!==0)x+='      <'+LT+'>\n       <LEDGERNAME>'+esc(V.ledgerRound)+'</LEDGERNAME>\n       <ISDEEMEDPOSITIVE>'+(T.round<0?'Yes':'No')+'</ISDEEMEDPOSITIVE>\n       <AMOUNT>'+(T.round<0?'-':'')+A(Math.abs(T.round))+'</AMOUNT>\n      </'+LT+'>\n';
+    return wrap('Vouchers',s,x+'     </VOUCHER>\n'+receiptXml(inv,s));
+  }
+  function vouchersXml(invs,s,itemsOf){
+    const parts=invs.map(i=>{const x=voucherXml(i,s,{items:itemsOf(i)});const a=x.indexOf('     <VOUCHER '),b=x.indexOf('    </TALLYMESSAGE>');return x.slice(a,b);});
+    return wrap('Vouchers',s,parts.join(''));
+  }
+  function ledgerXml(c,s){
+    const n=esc(c.name);
+    return wrap('All Masters',s,'     <LEDGER NAME="'+n+'" ACTION="Create">\n      <NAME>'+n+'</NAME>\n      <PARENT>'+esc(s.partyGroup||'Sundry Debtors')+'</PARENT>\n      <ISBILLWISEON>Yes</ISBILLWISEON>\n'+
+      (c.address?'      <ADDRESS.LIST>\n       <ADDRESS>'+esc(c.address)+'</ADDRESS>\n      </ADDRESS.LIST>\n':'')+'      <LANGUAGENAME.LIST>\n       <NAME.LIST>\n        <NAME>'+n+'</NAME>\n       </NAME.LIST>\n      </LANGUAGENAME.LIST>\n     </LEDGER>\n');
+  }
+  // ---- Tally master export (stock items / ledgers) via TDL collection request ----
+  function mastersRequest(kind,s){
+    const id='IM '+kind+' List';
+    return '<ENVELOPE><HEADER><VERSION>1</VERSION><TALLYREQUEST>Export</TALLYREQUEST><TYPE>Collection</TYPE><ID>'+id+'</ID></HEADER><BODY><DESC><STATICVARIABLES><SVEXPORTFORMAT>$$SysName:XML</SVEXPORTFORMAT>'+
+      (s.tallyCompany?'<SVCURRENTCOMPANY>'+esc(s.tallyCompany)+'</SVCURRENTCOMPANY>':'')+'</STATICVARIABLES><TDL><TDLMESSAGE><COLLECTION NAME="'+id+'" ISMODIFY="No"><TYPE>'+kind+'</TYPE><NATIVEMETHOD>Name</NATIVEMETHOD>'+
+      (kind==='StockItem'?'<NATIVEMETHOD>BaseUnits</NATIVEMETHOD>':'<NATIVEMETHOD>Parent</NATIVEMETHOD>')+'</COLLECTION></TDLMESSAGE></TDL></DESC></BODY></ENVELOPE>';
+  }
+  function parseMasters(xml,tag){
+    const out=[],re=new RegExp('<'+tag+'\\b([^>]*)>([\\s\\S]*?)</'+tag+'>','gi');let m;
+    while((m=re.exec(String(xml||'')))){
+      const nm=(/\bNAME="([^"]*)"/i.exec(m[1])||/<NAME[^>]*>([^<]*)</i.exec(m[2])||[])[1];if(!nm)continue;
+      const u=/<BASEUNITS[^>]*>([^<]*)</i.exec(m[2]),p=/<PARENT[^>]*>([^<]*)</i.exec(m[2]);
+      out.push({name:unesc(nm).trim(),unit:u?unesc(u[1]).trim():'',parent:p?unesc(p[1]).trim():''});}
+    return out;
+  }
+  function parseTallyResponse(t){
+    t=String(t||'');const n=k=>{const m=t.match(new RegExp('<'+k+'>\\s*(-?\\d+)\\s*</'+k+'>','i'));return m?+m[1]:0;};
+    const le=[...t.matchAll(/<LINEERROR>([\s\S]*?)<\/LINEERROR>/gi)].map(m=>m[1].trim());
+    const r={created:n('CREATED'),altered:n('ALTERED'),errors:n('ERRORS'),exceptions:n('EXCEPTIONS'),lineErrors:le,raw:t.slice(0,600)};
+    r.ok=r.created>0&&r.errors===0&&r.exceptions===0;return r;
+  }
+
+  // ---- Oman e-invoicing readiness (Fawtara / PINT-OM is still draft: data captured is a superset, mapping to be finalised with the accredited provider) ----
+  function eInvoiceIssues(inv,s,ctx){
+    const out=[],E=m=>out.push({level:'error',msg:m}),Wn=m=>out.push({level:'warn',msg:m});
+    const co=Object.assign({},s,inv.co||{}),items=inv.itemSnap||(ctx&&ctx.items)||{},c=inv.customer||{},kind=inv.kind||'standard';
+    if(!(ctx&&ctx.skipSeller)){if(!co.nameEn)E('Seller legal name');if(!co.vatin)E('Seller VATIN');
+    if(!co.eStreet||!co.eCity||!co.eCountry)E('Seller postal address (street, city, country code)');
+    if(!co.peppolId)Wn('Seller Peppol ID / electronic address (issued via the accredited service provider)');}
+    if(!c.name)E('Buyer name');
+    if(toMilli(inv.discount)>0)Wn('Discount is entered after VAT; PINT-OM expects discounts as line/document allowances before VAT - apply the discount in the line rates for a compliant e-invoice');
+    if(kind==='standard'){if(!c.vatin)E('Buyer VATIN (mandatory for B2B tax invoices)');if(!c.street||!c.city||!c.country)E('Buyer postal address (street, city, country code)');if(!c.peppol)Wn('Buyer Peppol ID / electronic address');}
+    else Wn('Simplified invoice: QR code and digital signature are mandatory – generated by the service provider');
+    inv.lines.forEach((l,n)=>{const k=lineCalc(l,s.layout);if(k.net===0)return;const it=l.itemId?items[l.itemId]:null,ln='Line '+(n+1)+': ';
+      if(!(l.desc||'').trim())E(ln+'description');if(k.qty<=0)E(ln+'quantity');
+      if(!(it&&(it.uom||it.unit)))Wn(ln+'unit of measure code (link a stock item with a unit)');
+      if(k.cat!=='S'&&!(l.taxReason||'').trim())E(ln+'VAT exemption / zero-rating reason (category '+k.cat+')');
+      if(!(it&&/^\d{12}$/.test(it.hs||'')))Wn(ln+'12-digit HS code (stated as mandatory for goods lines in the draft specification)');});
+    return out;
+  }
+  function eInvoiceXml(inv,s,ctx){
+    if(!inv.no)throw new Error('Invoice has not been numbered/approved.');
+    const co=Object.assign({},s,inv.co||{}),items=inv.itemSnap||(ctx&&ctx.items)||{},c=inv.customer||{},T=totals(inv.lines,s.layout,inv),cur='OMR';
+    const M=(tag,v)=>'<cbc:'+tag+' currencyID="'+cur+'">'+fmt3(v)+'</cbc:'+tag+'>';
+    const ep=id=>{if(!id)return '';const i=String(id).indexOf(':');return i>0?'<cbc:EndpointID schemeID="'+esc(id.slice(0,i))+'">'+esc(id.slice(i+1))+'</cbc:EndpointID>':'<cbc:EndpointID>'+esc(id)+'</cbc:EndpointID>';};
+    const party=(p,legalId)=>'<cac:Party>'+ep(p.peppol)+'<cac:PartyName><cbc:Name>'+esc(p.name)+'</cbc:Name></cac:PartyName><cac:PostalAddress><cbc:StreetName>'+esc(p.street)+'</cbc:StreetName><cbc:CityName>'+esc(p.city)+'</cbc:CityName>'+(p.postal?'<cbc:PostalZone>'+esc(p.postal)+'</cbc:PostalZone>':'')+'<cac:Country><cbc:IdentificationCode>'+esc(p.country||'OM')+'</cbc:IdentificationCode></cac:Country></cac:PostalAddress>'+
+      (p.vatin?'<cac:PartyTaxScheme><cbc:CompanyID>'+esc(p.vatin)+'</cbc:CompanyID><cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:PartyTaxScheme>':'')+'<cac:PartyLegalEntity><cbc:RegistrationName>'+esc(p.name)+'</cbc:RegistrationName>'+(legalId?'<cbc:CompanyID>'+esc(legalId)+'</cbc:CompanyID>':'')+'</cac:PartyLegalEntity></cac:Party>';
+    const cat=(k,r,why)=>'<cac:TaxCategory><cbc:ID>'+k+'</cbc:ID><cbc:Percent>'+r+'</cbc:Percent>'+(k!=='S'&&why?'<cbc:TaxExemptionReason>'+esc(why)+'</cbc:TaxExemptionReason>':'')+'<cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:TaxCategory>';
+    const issued=inv.issuedAt||new Date().toISOString();
+    let x='<?xml version="1.0" encoding="UTF-8"?>\n<!-- DRAFT e-invoice payload. UBL 2.1 / Peppol-style structure built from the invoice data. Oman Tax Authority (Fawtara / PINT-OM) customization IDs and BT-OM-* extensions are not final:\n     the line-level VAT total below follows an assumed pattern. Mapping and digital signature (BT-OM-28) / QR (BT-OM-14) must be finalised with the accredited service provider before submission. -->\n'+
+      '<Invoice xmlns="urn:oasis:names:specification:ubl:schema:xsd:Invoice-2" xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2" xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2">\n'+
+      '<cbc:CustomizationID>'+esc(co.einvCustId||'TO-BE-CONFIRMED-WITH-PROVIDER')+'</cbc:CustomizationID>\n<cbc:ProfileID>'+esc(co.einvProfileId||'TO-BE-CONFIRMED-WITH-PROVIDER')+'</cbc:ProfileID>\n'+
+      '<cbc:ID>'+esc(inv.no)+'</cbc:ID>\n<cbc:UUID>'+esc(inv.uuid||'')+'</cbc:UUID>\n<cbc:IssueDate>'+esc(inv.date)+'</cbc:IssueDate>\n<cbc:IssueTime>'+issued.slice(11,19)+'</cbc:IssueTime>\n'+(inv.dueDate?'<cbc:DueDate>'+esc(inv.dueDate)+'</cbc:DueDate>\n':'')+
+      '<cbc:InvoiceTypeCode>380</cbc:InvoiceTypeCode>\n'+(inv.narration?'<cbc:Note>'+esc(inv.narration)+'</cbc:Note>\n':'')+'<cbc:DocumentCurrencyCode>'+cur+'</cbc:DocumentCurrencyCode>\n'+(inv.ref?'<cbc:BuyerReference>'+esc(inv.ref)+'</cbc:BuyerReference>\n':'')+
+      '<cac:AccountingSupplierParty>'+party({name:co.nameEn,vatin:co.vatin,street:co.eStreet,city:co.eCity,postal:co.postal,country:co.eCountry,peppol:co.peppolId},co.crNo)+'</cac:AccountingSupplierParty>\n'+
+      '<cac:AccountingCustomerParty>'+party({name:c.name,vatin:c.vatin,street:c.street,city:c.city,postal:c.postal,country:c.country,peppol:c.peppol},'')+'</cac:AccountingCustomerParty>\n'+
+      (inv.payMeans?'<cac:PaymentMeans><cbc:PaymentMeansCode>'+esc(inv.payMeans)+'</cbc:PaymentMeansCode></cac:PaymentMeans>\n':'')+
+      '<cac:TaxTotal>'+M('TaxAmount',T.vat)+T.groups.map(g=>'<cac:TaxSubtotal>'+M('TaxableAmount',g.taxable)+M('TaxAmount',g.vat)+cat(g.cat,g.rate,g.reason)+'</cac:TaxSubtotal>').join('')+'</cac:TaxTotal>\n'+
+      '<cac:LegalMonetaryTotal>'+M('LineExtensionAmount',T.net)+M('TaxExclusiveAmount',T.net)+M('TaxInclusiveAmount',T.gross)+(T.round!==0?M('PayableRoundingAmount',T.round):'')+M('PayableAmount',T.total)+'</cac:LegalMonetaryTotal>\n';
+    let n=0;
+    inv.lines.forEach(l=>{const k=lineCalc(l,s.layout);if(k.net===0)return;n++;const it=l.itemId?items[l.itemId]:null,uom=(it&&(it.uom||uomFromUnit(it.unit)))||'C62',rate=k.cat==='S'?Number(l.vatRate||0):0;
+      x+='<cac:InvoiceLine><cbc:ID>'+n+'</cbc:ID><cbc:InvoicedQuantity unitCode="'+esc(uom)+'">'+fmtQ(k.qty)+'</cbc:InvoicedQuantity>'+M('LineExtensionAmount',k.net)+
+        '<cac:TaxTotal>'+M('TaxAmount',k.vat)+M('RoundingAmount',k.total)+'</cac:TaxTotal>'+
+        '<cac:Item>'+(l.det?'<cbc:Description>'+esc(l.det)+'</cbc:Description>':'')+'<cbc:Name>'+esc(l.desc)+'</cbc:Name>'+(it?'<cac:SellersItemIdentification><cbc:ID>'+esc(it.name)+'</cbc:ID></cac:SellersItemIdentification>':'')+
+        (it&&it.hs?'<cac:CommodityClassification><cbc:ItemClassificationCode listID="HS">'+esc(it.hs)+'</cbc:ItemClassificationCode></cac:CommodityClassification>':'')+
+        '<cac:ClassifiedTaxCategory><cbc:ID>'+k.cat+'</cbc:ID><cbc:Percent>'+rate+'</cbc:Percent><cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:ClassifiedTaxCategory></cac:Item>'+
+        '<cac:Price><cbc:PriceAmount currencyID="'+cur+'">'+fmtRate(toRate(l.rate))+'</cbc:PriceAmount></cac:Price></cac:InvoiceLine>\n';});
+    return x+'</Invoice>\n';
+  }
+  return {toMilli,toRate,mulRate,split,fmt3,fmtN,fmtQ,fmtRate,catOf,basisOf,lineCalc,totals,words,amountWords,esc,unesc,ymd,uomFromUnit,defaultSettings,COMPANY_KEYS,NUM_KEYS,TALLY_KEYS,EINV_KEYS,
+    RCPT,receiptSum,dueSum,receiptIssue,receiptVouchers,receiptXml,validateInvoice,itemsText,narrationOf,voucherView,voucherXml,vouchersXml,ledgerXml,mastersRequest,parseMasters,parseTallyResponse,eInvoiceIssues,eInvoiceXml};
+})();
+/*CORE-END*/
+
+/* ================= Application (server mode) ================= */
+const $=s=>document.querySelector(s);
+const h=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clone=o=>JSON.parse(JSON.stringify(o));
+const todayStr=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
+const ldate=t=>{const d=new Date(t);return String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+d.getFullYear();};
+const dmy=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');return m?m[3]+'.'+m[2]+'.'+m[1]:(s||'');};
+const stamp=t=>{try{return new Date(t).toLocaleString('en-GB',{hour12:false});}catch(e){return t;}};
+const nowIso=()=>new Date().toISOString();
+function dlgAsk(msg,opt){return new Promise(res=>{const ov=document.createElement('div');ov.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:99999;padding:16px';const bx=document.createElement('div');bx.style.cssText='background:#fff;color:#111;border-radius:10px;max-width:460px;width:100%;padding:20px;box-shadow:0 10px 40px rgba(0,0,0,.3);font:14px system-ui,sans-serif';const m=document.createElement('div');m.style.cssText='white-space:pre-wrap;margin-bottom:14px;line-height:1.45';m.textContent=msg;bx.appendChild(m);let inp=null;if(opt.input){inp=document.createElement('input');inp.type=opt.pw?'password':'text';inp.style.cssText='width:100%;box-sizing:border-box;padding:9px;border:1px solid #9ab;border-radius:6px;margin-bottom:14px;font-size:14px';bx.appendChild(inp);}const row=document.createElement('div');row.style.cssText='display:flex;gap:8px;justify-content:flex-end';const done=v=>{ov.remove();res(v);};const c=document.createElement('button');c.className='b';c.textContent='Cancel';c.onclick=()=>done(opt.input?null:false);const o=document.createElement('button');o.className='b pri';o.textContent='OK';o.onclick=()=>done(opt.input?inp.value:true);row.appendChild(c);row.appendChild(o);bx.appendChild(row);ov.appendChild(bx);document.body.appendChild(ov);(inp||o).focus();ov.addEventListener('keydown',e=>{if(e.key==='Escape')c.onclick();if(e.key==='Enter')o.onclick();});});}
+const dlgConfirm=m=>dlgAsk(m,{});const dlgPrompt=(m,pw)=>dlgAsk(m,{input:true,pw});
+function toast(m,t){const d=document.createElement('div');d.textContent=m;if(t)d.className=t;$('#toast').appendChild(d);setTimeout(()=>d.remove(),t==='err'?9000:3500);}
+
+/* ---- server API ---- */
+let DB=null,cur=null,REV=0,NEEDSETUP=false,BOOTED=false;
+async function api(method,path,body){
+  let r;try{r=await fetch(path,{method,headers:{'Content-Type':'application/json','X-Requested-With':'invoicing'},body:method==='POST'?JSON.stringify(body||{}):undefined,cache:'no-store'});}
+  catch(e){const er=new Error('Cannot reach the invoicing server. Check the network and that the server is running.');er.status=0;throw er;}
+  let j={};try{j=await r.json();}catch(e){}
+  if(!r.ok){const er=new Error(j.error||('Server error '+r.status));er.status=r.status;if(r.status===401&&cur){cur=null;DB=null;render();}throw er;}
+  return j;
+}
+async function reload(){const s=await api('GET','/api/state'),au=DB&&DB.audit;DB=Object.assign(s,{audit:au||[]});cur=s.me;REV=s.rev;}
+async function loadAudit(){if(!canAudit())return;try{DB.audit=(await api('GET','/api/audit')).audit;}catch(e){}}
+const run=fn=>async(...a)=>{try{await fn(...a);}catch(e){toast(e.message,'err');if(e.status===409&&cur){try{await reload();if(route.view==='invoice'&&W){const f=DB.invoices.find(x=>x.id===W.id);if(f&&!canEdit(W))W=clone(f);}render();}catch(x){}}}};
+
+/* ---- roles (mirrors the server, which is what actually enforces them) ---- */
+const isAdmin=()=>cur&&cur.role==='admin';
+const canPrepare=()=>cur&&(cur.role==='preparer'||cur.role==='admin');
+const canApprove=()=>cur&&(cur.role==='owner'||cur.role==='accountant');
+const canTally=()=>cur&&cur.role==='accountant';
+const canAudit=()=>cur&&cur.role!=='preparer';
+const canOps=()=>cur&&(cur.role==='owner'||cur.role==='accountant'||cur.role==='admin');
+const canMaster=()=>cur&&(cur.role==='accountant'||cur.role==='admin');
+const ROLE={preparer:'Preparer (maker)',owner:'Owner (approver 1)',accountant:'Accountant (approver 2)',admin:'Administrator'};
+const SLOT={owner:'Owner',accountant:'Accountant'};
+const apprTxt=i=>{const a=i.approvals||{};return 'Owner '+(a.owner?'✓':'–')+' · Accountant '+(a.accountant?'✓':'–');};
+const STATUS={draft:'Draft',submitted:'Pending review',returned:'Returned',approved:'Approved',sent:'Exported – confirm import',posted:'Posted to Tally',void:'Void'};
+const pill=s=>'<span class="pill s-'+s+'">'+STATUS[s]+'</span>';
+const pillI=i=>i.status==='submitted'?'<span class="pill s-submitted">Pending review · '+apprTxt(i)+'</span>':pill(i.status);
+const canEdit=i=>(i.status==='draft'||i.status==='returned')&&canPrepare()&&(!i.createdById||i.createdById===cur.id||isAdmin());
+const conflict=i=>cur&&(cur.id===i.createdById||cur.id===i.submittedById);
+const itemsOf=i=>i&&i.itemSnap?i.itemSnap:Object.fromEntries(((DB&&DB.items)||[]).map(x=>[x.id,x]));
+const CATS=[['S','Standard rated'],['Z','Zero rated'],['E','Exempt'],['O','Out of scope']];
+
+let route={view:'register',id:null},W=null,F={status:'all',q:''};
+
+/* ---- rendering ---- */
+function render(){
+  const app=$('#app');
+  if(!BOOTED){app.innerHTML='<div class="login card"><p class="mut">Connecting…</p></div>';return;}
+  if(!cur){app.innerHTML=NEEDSETUP?setupView():loginView();return;}
+  fillLists();
+  const tabs=[['register','Invoices'],['customers','Customers']].concat(canMaster()?[['items','Item master']]:[]).concat(canAudit()?[['audit','Audit trail']]:[]).concat(isAdmin()?[['settings','Settings & users']]:[]).concat(canTally()?[['tallyset','Tally & e-invoice settings']]:[]);
+  app.innerHTML='<header class="top no-print"><div class="brand">🧾 Tax Invoicing · Tally</div><nav>'+
+    '<button class="'+(route.view==='invoice'?'on':'')+'" onclick="A.newInv()" '+(canPrepare()?'':'disabled')+'>＋ New invoice</button>'+
+    tabs.map(t=>'<button class="'+(route.view===t[0]?'on':'')+'" onclick="A.go(\''+t[0]+'\')">'+t[1]+'</button>').join('')+
+    '</nav><div class="who">'+(DEFERRED?'<button class="b pwa-btn" onclick="A.install()">⬇ Install app</button>':'')+h(cur.name)+' · '+ROLE[cur.role]+' <button class="b" style="padding:3px 9px;margin-left:8px" onclick="A.pw()">Password</button> <button class="b" style="padding:3px 9px" onclick="A.logout()">Log out</button></div></header><main>'+view()+'</main>';
+  if(route.view==='invoice')refreshPreview();
+}
+function view(){switch(route.view){case 'invoice':return invoiceView();case 'customers':return customersView();case 'items':return canMaster()?itemsView():registerView();case 'audit':return canAudit()?auditView():registerView();case 'settings':return isAdmin()?settingsView():registerView();case 'tallyset':return canTally()?tallySettingsView():registerView();default:return registerView();}}
+function fillLists(){
+  $('#custlist').innerHTML=DB.customers.map(c=>'<option value="'+h(c.name)+'">').join('');
+  $('#itemlist').innerHTML=DB.items.map(c=>'<option value="'+h(c.name)+'">').join('');
+  const s=DB.settings,l=[s.salesLedger].concat((s.salesLedgers||'').split(',')).concat(DB.tally?DB.tally.ledgers:[]).map(x=>(x||'').trim()).filter(Boolean);
+  $('#ledgerlist').innerHTML=[...new Set(l)].map(x=>'<option value="'+h(x)+'">').join('');
+  $('#tallyitems').innerHTML=(DB.tally?DB.tally.items:[]).map(x=>'<option value="'+h(x)+'">').join('');
+}
+
+/* ---- login / setup ---- */
+function setupView(){return '<div class="login card"><h2>First-time setup</h2><p class="mut">Create the administrator account. The administrator then adds the Preparer, Owner and Accountant users under Settings & users.</p>'+
+  '<label>Administrator user name</label><input id="su_n" autocomplete="off"><label style="margin-top:8px">Password (min 8 characters)</label><input id="su_p" type="password" autocomplete="new-password"><div style="margin-top:12px"><button class="b pri" onclick="A.setup()">Create & continue</button></div></div>';}
+function loginView(){return '<div class="login card"><h2>Sign in</h2><label>User name</label><input id="lg_u" autocomplete="username" autofocus>'+
+  '<label style="margin-top:8px">Password</label><input id="lg_p" type="password" autocomplete="current-password" onkeydown="if(event.key===\'Enter\')A.login()"><div style="margin-top:12px"><button class="b pri" onclick="A.login()">Sign in</button>'+(DEFERRED?' <button class="b pwa-btn" onclick="A.install()">⬇ Install app</button>':'')+'</div>'+(IOS_HINT?'<p class="mut" style="margin-top:12px">Install on iPhone/iPad: tap the <b>Share</b> button, then <b>Add to Home Screen</b>.</p>':'')+'</div>';}
+
+/* ---- register ---- */
+function registerView(){
+  const c={};DB.invoices.forEach(i=>c[i.status]=(c[i.status]||0)+1);
+  const k=(s,l)=>'<div class="kpi"><b>'+(c[s]||0)+'</b><span>'+l+'</span></div>';
+  const chips=['all','draft','submitted','returned','approved','sent','posted','void'].map(s=>'<span class="chip '+(F.status===s?'on':'')+'" onclick="A.fs(\''+s+'\')">'+(s==='all'?'All':STATUS[s])+'</span>').join('');
+  let pend='';
+  if(canOps()){const n=canApprove()?DB.invoices.filter(i=>i.status==='submitted'&&!conflict(i)&&!(i.approvals&&i.approvals[cur.role])).length:0,m=canTally()?DB.invoices.filter(i=>i.status==='approved').length:0;
+    if(canTally()&&DB.settings.tallyMode!=='live'){const e=DB.invoices.filter(i=>i.status==='sent').length;if(e)pend+='<div class="note warn"><b>'+e+'</b> invoice(s) exported but not yet confirmed as imported in Tally.</div>';}
+    if(n||m)pend+='<div class="note info">'+(n?'<b>'+n+'</b> invoice(s) awaiting your review. ':'')+(m?'<b>'+m+'</b> approved invoice(s) not yet posted to Tally.':'')+'</div>';}
+  return '<h2>Invoice register</h2>'+pend+'<div class="kpis">'+k('draft','Drafts')+k('submitted','Pending review')+k('returned','Returned')+k('approved','Approved – to post')+k('sent','Awaiting Tally confirmation')+k('posted','Posted to Tally')+'</div>'+
+    '<div class="card"><div class="chips">'+chips+'</div><div class="row" style="margin-bottom:10px"><div style="max-width:320px"><input placeholder="Search number, customer, ref…" value="'+h(F.q)+'" oninput="A.q(this.value)"></div>'+
+    '<div style="flex:0"><button class="b" onclick="A.exportReg()">Export CSV</button></div>'+(canTally()&&DB.settings.tallyMode!=='live'?'<div style="flex:0;white-space:nowrap"><button class="b pri" onclick="A.batchXml()">Export approved → Tally XML</button> <button class="b ok" onclick="A.batchConfirm()">Mark exported as imported</button></div>':'')+'</div>'+
+    '<table class="t"><thead><tr><th>No. / Draft ref</th><th>Date</th><th>Customer</th><th class="n">Net</th><th class="n">VAT</th><th class="n">Total (OMR)</th><th>Status</th><th>Prepared by</th></tr></thead><tbody id="regbody">'+regRows()+'</tbody></table></div>';
+}
+function regRows(){
+  const q=F.q.toLowerCase(),s=DB.settings;
+  const list=DB.invoices.filter(i=>(F.status==='all'||i.status===F.status)&&(!q||[i.no,i.draftRef,i.customer.name,i.ref].join(' ').toLowerCase().includes(q))).sort((a,b)=>(b.date+b.id).localeCompare(a.date+a.id));
+  if(!list.length)return '<tr><td colspan="8" class="mut">No invoices.</td></tr>';
+  return list.map(i=>{const T=Core.totals(i.lines,s.layout,i);return '<tr class="click" onclick="A.open(\''+i.id+'\')"><td><b>'+h(i.no||i.draftRef)+'</b></td><td>'+dmy(i.date)+'</td><td>'+h(i.customer.name)+'</td><td class="n">'+Core.fmtN(T.net)+'</td><td class="n">'+Core.fmtN(T.vat)+'</td><td class="n"><b>'+Core.fmtN(T.total)+'</b></td><td>'+pillI(i)+'</td><td>'+h(i.createdBy)+'</td></tr>';}).join('');
+}
+
+/* ---- invoice editor ---- */
+function blankLine(){return {itemId:'',basis:'',qty:'1',desc:'',det:'',rate:'',ct:'',wt:'',taxCat:'S',vatRate:String(DB.settings.defVat),taxReason:'',ledger:''};}
+function einvPanel(i){
+  const iss=Core.eInvoiceIssues(i,DB.settings,{items:itemsOf(i),skipSeller:cur.role==='preparer'});
+  const li=iss.map(x=>'<div>'+(x.level==='error'?'<span style="color:#b3261e">✖ Missing:</span> ':'<span style="color:#8a5a00">⚠ Recommended:</span> ')+h(x.msg)+'</div>').join('')||'<div style="color:#1b7a43">✔ All data required by the e-invoice draft is present.</div>';
+  return '<div class="card"><h3 style="margin-top:0">E-invoice readiness <span class="mut" style="font-weight:400">(Oman Fawtara – draft specification)</span></h3>'+li+(DB.settings.einvEnforce?'<p class="mut">Enforcement is ON: final approval is blocked while “Missing” items remain.</p>':'')+'</div>';
+}
+function invoiceView(){
+  const i=W,ro=!canEdit(i),dis=ro?' disabled':'',isNew=!i.ver,W_=DB.settings.layout==='weight',c=i.customer;
+  let notes='';if(i.status==='submitted')notes+='<div class="note info">Two approvals are required: <b>Owner</b> and <b>Accountant</b> ('+apprTxt(i)+'). The invoice number and e-invoice UUID are allocated when both have approved.</div>';
+  if(i.status==='returned')notes+='<div class="note err"><b>Returned by '+h(i.returnedBy||'reviewer')+':</b> '+h(i.reviewNote||'')+'</div>';
+  if(i.status==='submitted'&&canApprove()&&conflict(i))notes+='<div class="note warn">Segregation of duties: you prepared/submitted this invoice, so a different approver must review it.</div>';
+  if(i.status==='sent'&&i.queued&&canTally())notes+='<div class="note warn">Waiting for the Tally helper to pick up voucher <b>'+h(i.no)+'</b> (it checks every ~15 seconds). Make sure the helper is running on the Tally PC and Tally is open. To cancel, use <b>Not in Tally</b>.</div>';else if(i.status==='sent'&&canTally())notes+=(DB.settings.tallyMode!=='live'?'<div class="note warn">This invoice was exported for Tally import. After importing the XML file in Tally and checking voucher <b>'+h(i.no)+'</b> in the Sales Register, click <b>Confirm posted</b> (or <b>Not in Tally</b> if the import failed).</div>':'<div class="note warn">The request was sent to Tally but no reply arrived within 60 seconds. Open Tally, check voucher <b>'+h(i.no)+'</b> exists in the Sales Register, then use <b>Confirm posted</b> (or <b>Not in Tally</b> to retry).</div>');
+  if(i.lastError&&canTally())notes+='<div class="note err"><b>Last Tally error:</b> '+h(i.lastError)+'</div>';
+  const st=i.status;let b='<button class="b" onclick="A.go(\'register\')">← Register</button> '+pillI(i)+' <b>'+h(i.no||i.draftRef||'New invoice')+'</b><span style="flex:1"></span>';
+  if(canEdit(i))b+='<button class="b" onclick="A.save()">Save</button><button class="b pri" onclick="A.submit()">Submit for review</button>';
+  if(st==='submitted'&&canApprove()){const done=!!(i.approvals&&i.approvals[cur.role]);b+='<button class="b ok" onclick="A.approve()" '+((conflict(i)||done)?'disabled':'')+'>Approve as '+SLOT[cur.role]+'</button><button class="b bad" onclick="A.ret()" '+(conflict(i)?'disabled':'')+'>Return</button>';}
+  if(st==='submitted'&&canTally())b+='<button class="b" onclick="A.saveLedgers()">Save sales ledgers</button>';if(st==='approved'&&canTally()&&DB.settings.tallyMode==='live')b+='<button class="b pri" onclick="A.post()">Post to Tally</button>';if(st==='approved'&&canTally()&&DB.settings.tallyMode!=='live')b+='<button class="b pri" onclick="A.postLocal()">Send to Tally</button>';if(st==='approved'&&canOps())b+='<button class="b bad" onclick="A.voidInv()">Void</button>';
+  if(st==='sent'&&canTally())b+='<button class="b ok" onclick="A.confirmPosted()">Confirm posted</button><button class="b bad" onclick="A.notInTally()">Not in Tally</button>';
+  if(['approved','sent','posted'].includes(st)&&canTally())b+='<button class="b" onclick="A.dlXml(\'tally\')">Tally XML</button>';
+  if(['approved','sent','posted'].includes(st)&&canOps())b+='<button class="b" onclick="A.dlXml(\'einv\')">E-invoice XML (draft)</button>';
+  b+=(canTally()?'<label style="display:inline-flex;gap:5px;align-items:center;margin:0;font-size:12.5px;color:var(--ink)"><input type="checkbox" style="width:auto" '+(DB.settings.printVoucher!==false?'checked':'')+' onchange="A.pv(this.checked)"> Include Tally voucher page</label>':'')+'<button class="b" onclick="A.print()">Print</button>';
+  const lines=i.lines.map((l,n)=>lineRow(l,n,dis,W_)).join('');
+  const log=canAudit()?DB.audit.filter(e=>e.inv===i.id).map(e=>'<div><b>'+h(e.a)+'</b> · '+h(e.u)+' · '+stamp(e.t)+(e.d?'<br><span class="mut">'+h(e.d)+'</span>':'')+'</div>').join('')||'<span class="mut">No events yet.</span>':'';
+  const ci=(id,lab,k,w)=>'<div'+(w?' style="flex:'+w+'"':'')+'><label>'+lab+'</label><input id="'+id+'" value="'+h(c[k])+'" oninput="A.f(\'c.'+k+'\',this.value)"'+dis+'></div>';
+  return '<div class="bar no-print">'+b+'</div>'+notes+
+   '<div class="grid"><div class="no-print"><div class="card"><h3 style="margin-top:0">Customer</h3><div class="row">'+
+   '<div style="flex:2"><label>Name'+(canTally()?' (must match Tally ledger exactly)':'')+'</label><input id="f_cn" list="custlist" value="'+h(c.name)+'" oninput="A.cust(this.value)"'+dis+'></div>'+
+   ci('f_cv','Customer VATIN','vatin')+ci('f_ct','Tel.','tel')+'</div>'+
+   '<div class="row" style="margin-top:8px">'+ci('f_cs','Street / address','street',2)+ci('f_cc','City','city')+ci('f_cp','Postal code','postal')+ci('f_cy','Country (2-letter)','country')+ci('f_cx','Buyer Peppol ID (if any)','peppol')+'</div>'+
+   '<div class="row" style="margin-top:8px"><div><label>Invoice date</label><input type="date" value="'+h(i.date)+'" oninput="A.f(\'date\',this.value)"'+dis+'></div><div><label>Due date</label><input type="date" value="'+h(i.dueDate)+'" oninput="A.f(\'dueDate\',this.value)"'+dis+'></div>'+
+   '<div><label>Customer PO / Reference</label><input value="'+h(i.ref)+'" oninput="A.f(\'ref\',this.value)"'+dis+'></div>'+
+   '<div><label>Invoice type</label><select onchange="A.f(\'kind\',this.value)"'+dis+'><option value="standard"'+(i.kind!=='simplified'?' selected':'')+'>Standard (B2B)</option><option value="simplified"'+(i.kind==='simplified'?' selected':'')+'>Simplified (B2C)</option></select></div></div></div>'+
+   '<div class="card"><h3 style="margin-top:0">Line items</h3><div style="overflow:auto"><table class="t lines"><thead><tr><th style="width:62px">Qty</th><th>Stock item / particulars</th><th style="width:100px">Rate (OMR)</th>'+(W_?'<th style="width:58px">CT</th><th style="width:96px">Weight (g)</th>':'')+'<th style="width:128px">VAT</th>'+(canTally()?'<th style="width:130px">Sales ledger</th>':'')+'<th class="n" style="width:100px">Amount</th><th></th></tr></thead><tbody id="lines">'+lines+'</tbody></table></div>'+
+   (ro?'':'<div style="margin-top:8px"><button class="b" onclick="A.addLine()">＋ Add line</button></div>')+
+   '<div class="row" style="margin-top:12px;justify-content:flex-end;align-items:flex-end;gap:10px"><div style="max-width:190px"><label>Discount (OMR, after VAT)</label><input value="'+h(i.discount||'')+'" placeholder="0.000" inputmode="decimal" oninput="A.adj(\'discount\',this.value)"'+dis+'></div><div style="max-width:190px"><label>Round off (+ / −)</label><input value="'+h(i.roundoff||'')+'" placeholder="0.000" inputmode="decimal" oninput="A.adj(\'roundoff\',this.value)"'+dis+'></div>'+(dis?'':'<button class="b" onclick="A.autoRound()">Auto round-off</button>')+'</div>'+
+   '<div style="margin-top:8px" class="tot" id="tot"></div>'+
+   (W_?'<p class="mut">Weight-based layout: Amount = Rate × Weight(g) when a weight is entered (or the stock item is weight-based); otherwise Rate × Qty. Rates accept up to 5 decimals. The first printed column is Sr. No.</p>':'')+
+   '<div style="margin-top:8px"><label>Voucher narration (optional – all item descriptions and details are always appended in Tally)</label><textarea rows="2" oninput="A.f(\'narration\',this.value)"'+dis+'>'+h(i.narration)+'</textarea></div></div>'+
+   '<div class="card" id="rcbox">'+rcptCard(i,dis)+'</div>'+
+   '<div id="einvbox">'+einvPanel(i)+'</div>'+
+   (canAudit()?'<div class="card"><h3 style="margin-top:0">Audit trail – this invoice</h3><div class="tl">'+log+'</div></div>':'')+'</div>'+
+   '<div class="prev"><div id="preview"></div></div></div>';
+}
+function rcSummary(i){
+  const T=Core.totals(i.lines,DB.settings.layout,i),sum=Core.receiptSum(i),d=T.total-sum,ok=d===0&&T.total>0;
+  return '<div class="rcsum '+(ok?'ok':'no')+'"><b>Invoice total:</b> OMR '+Core.fmtN(T.total)+' &nbsp;·&nbsp; <b>Receipts entered:</b> OMR '+Core.fmtN(sum)+' &nbsp;·&nbsp; '+(ok?'<b style="color:#13633a">✔ Receipts agree to the invoice total</b>':'<b style="color:#b3261e">✖ Difference OMR '+Core.fmtN(d)+'</b>')+(Core.dueSum(i)?' &nbsp;·&nbsp; Due from customer: OMR '+Core.fmtN(Core.dueSum(i)):'')+'</div>';
+}
+function rcptCard(i,dis){
+  const rs=i.receipts||[],T=Core.totals(i.lines,DB.settings.layout,i),d=T.total-Core.receiptSum(i);
+  const opt=m=>'<option value="">Select…</option>'+Object.keys(Core.RCPT).map(k=>'<option value="'+k+'"'+(k===m?' selected':'')+'>'+Core.RCPT[k]+'</option>').join('');
+  const rows=rs.map((r,n)=>'<tr class="rcrow"><td style="min-width:170px"><select onchange="A.rc('+n+',\'method\',this.value)"'+dis+'>'+opt(r.method)+'</select></td><td style="width:130px"><input value="'+h(r.amount)+'" placeholder="0.000" inputmode="decimal" oninput="A.rc('+n+',\'amount\',this.value)"'+dis+'></td><td style="width:150px"><input type="date" value="'+h(r.date)+'" oninput="A.rc('+n+',\'date\',this.value)"'+dis+'></td><td><input value="'+h(r.ref)+'" placeholder="Reference / cheque / transfer no." oninput="A.rc('+n+',\'ref\',this.value)"'+dis+'></td><td>'+(dis?'':'<button class="b" style="padding:2px 8px" onclick="A.delRc('+n+')">✕</button>')+'</td></tr>').join('');
+  return '<h3 style="margin-top:0">Customer receipt details</h3><p class="mut" style="margin-top:0">Record how the invoice is settled – use several lines to split it (e.g. part cash, part Bank Muscat, balance due). The total must equal the invoice total.</p>'+
+    (rs.length?'<div style="overflow:auto"><table class="t"><thead><tr><th>Received in / as</th><th>Amount (OMR)</th><th>Date</th><th>Reference</th><th></th></tr></thead><tbody>'+rows+'</tbody></table></div>':'<p class="mut">No receipt lines yet.</p>')+
+    (dis?'':'<div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap"><button class="b" onclick="A.addRc()">＋ Add receipt line</button><button class="b" onclick="A.rcRest()">Put the balance in “Due from Customer”</button></div>')+'<div id="rcsum">'+rcSummary(i)+'</div>';
+}
+function lineRow(l,n,dis,W_){
+  const m=(k,ph,w)=>'<td><input '+(w?'style="width:'+w+'" ':'')+'value="'+h(l[k])+'" placeholder="'+(ph||'')+'" oninput="A.l('+n+',\''+k+'\',this.value)"'+dis+'></td>';
+  const cat=Core.catOf(l),cols=6+(W_?2:0)+(canTally()?1:0);
+  const sel='<select style="width:64px" onchange="A.cat('+n+',this.value)"'+dis+'>'+CATS.map(c=>'<option value="'+c[0]+'"'+(c[0]===cat?' selected':'')+' title="'+c[1]+'">'+c[0]+'</option>').join('')+'</select>';
+  return '<tr>'+m('qty','', '')+'<td><input list="itemlist" value="'+h(l.desc)+'" placeholder="Stock item / description" oninput="A.l('+n+',\'desc\',this.value)" onchange="A.pick('+n+',this.value)"'+dis+'></td>'+m('rate','0.00000')+(W_?m('ct','24')+m('wt','0.000'):'')+
+    '<td><div style="display:flex;gap:3px">'+sel+'<input style="width:50px" value="'+h(l.vatRate)+'" oninput="A.l('+n+',\'vatRate\',this.value)"'+(cat==='S'?'':' disabled')+dis+'></div></td>'+
+    (canTally()?'<td><input list="ledgerlist" value="'+h(l.ledger)+'" placeholder="(default)" oninput="A.l('+n+',\'ledger\',this.value)"'+((W&&W.status==='submitted')?'':' disabled')+'></td>':'')+'<td class="n" id="amt'+n+'"></td><td>'+(dis?'':'<button class="b" style="padding:2px 8px" onclick="A.delLine('+n+')">✕</button>')+'</td></tr>'+
+    '<tr class="det"><td></td><td colspan="'+(cols-1)+'"><div style="display:flex;gap:6px"><input style="font-size:12px;flex:3" value="'+h(l.det)+'" placeholder="Narration / details of this stock item (printed under the line and added to the Tally narration)" oninput="A.l('+n+',\'det\',this.value)"'+dis+'>'+
+    (cat!=='S'?'<input style="font-size:12px;flex:2" value="'+h(l.taxReason)+'" placeholder="Reason for '+(cat==='Z'?'zero-rating':cat==='E'?'exemption':'out-of-scope')+' (required)" oninput="A.l('+n+',\'taxReason\',this.value)"'+dis+'>':'')+(l.itemId?'<span class="mut" style="align-self:center;white-space:nowrap">⛁ stock item linked</span>':'')+'</div></td></tr>';
+}
+function refreshPreview(){
+  const s=DB.settings;W.lines.forEach((l,n)=>{const e=$('#amt'+n);if(e)e.textContent=Core.fmtN(Core.lineCalc(l,s.layout).net);});
+  const T=Core.totals(W.lines,s.layout,W),t=$('#tot');
+  if(t)t.innerHTML='<span>Net amount</span><b>'+Core.fmtN(T.net)+'</b><span>VAT</span><b>'+Core.fmtN(T.vat)+'</b>'+(T.discount?'<span>Discount</span><b>−'+Core.fmtN(T.discount)+'</b>':'')+(T.round?'<span>Round off</span><b>'+(T.round>0?'+':'−')+Core.fmtN(Math.abs(T.round))+'</b>':'')+'<span><b>Total (OMR)</b></span><b>'+Core.fmtN(T.total)+'</b>';
+  const p=$('#preview');if(p)p.innerHTML=sheetHtml(W)+(canTally()&&DB.settings.printVoucher!==false?voucherSheetHtml(W):'');
+  const e=$('#einvbox');if(e)e.innerHTML=einvPanel(W);
+  const rs=$('#rcsum');if(rs)rs.innerHTML=rcSummary(W);
+}
+
+/* ---- printed sheet ---- */
+function emblem(id){
+  const ing=(x,y)=>'<polygon points="'+(x+5)+','+y+' '+(x+25)+','+y+' '+(x+30)+','+(y+13)+' '+x+','+(y+13)+'" fill="url(#g'+id+')" stroke="#7a5a0c" stroke-width="1"/><polygon points="'+(x+5)+','+y+' '+(x+25)+','+y+' '+(x+23)+','+(y+4)+' '+(x+7)+','+(y+4)+'" fill="#fff6c8" opacity=".55"/>';
+  return '<svg viewBox="0 0 70 42" width="17mm" height="10.5mm"><defs><linearGradient id="g'+id+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8e38f"/><stop offset=".55" stop-color="#d6a82c"/><stop offset="1" stop-color="#9a7414"/></linearGradient></defs>'+ing(3,27)+ing(37,27)+ing(20,13)+'</svg>';
+}
+function sheetHtml(inv){
+  const s=DB.settings,WT=s.layout==='weight',T=Core.totals(inv.lines,s.layout,inv),cols=WT?8:6;
+  const used=inv.lines.filter(l=>(l.desc||'').trim()||Core.toMilli(l.rate)||Core.toMilli(l.wt));
+  const detRow=l=>(l.det||'').trim()?'<tr class="dt"><td></td><td>'+h(l.det).replace(/\n/g,'<br>')+'</td>'+'<td></td>'.repeat(cols-2)+'</tr>':'';
+  const nrows=used.length+used.filter(l=>(l.det||'').trim()).length;
+  const wm=['approved','sent','posted'].includes(inv.status)?'':(inv.status==='void'?'VOID':'DRAFT');
+  let sr=0;
+  const rows=used.map(l=>{const c=Core.lineCalc(l,s.layout),a=Core.split(c.net),w=Core.split(Core.toMilli(l.wt));
+    return '<tr><td class="c">'+(++sr)+'</td><td>'+h(l.desc)+'</td>'+(WT?'':'<td class="c">'+Core.fmtQ(Core.toMilli(l.qty))+'</td>')+'<td class="r">'+Core.fmt3(Core.toMilli(l.rate))+'</td>'+
+      (WT?'<td class="c">'+h(l.ct)+'</td><td class="c">'+(w.ro||w.bz?w.ro:'')+'</td><td class="c">'+(w.ro||w.bz?String(w.bz).padStart(3,'0'):'')+'</td>':'')+
+      '<td class="r">'+a.ro+'</td><td class="c">'+String(a.bz).padStart(3,'0')+'</td></tr>'+detRow(l);}).join('');
+  let pad='';for(let n=nrows;n<(s.minRows||12);n++)pad+='<tr>'+'<td></td>'.repeat(cols)+'</tr>';
+  const ra=Core.split(T.net),rv=Core.split(T.vat),rt=Core.split(T.total),rd=Core.split(T.discount),rr=Core.split(Math.abs(T.round)),nR=3+(T.discount>0?1:0)+(T.round!==0?1:0);
+  const adjRows=(T.discount>0?'<tr><td colspan="'+(cols-4)+'">Discount <span class="ar" style="float:right">خصم</span></td><td class="r">-'+rd.ro+'</td><td class="c">'+String(rd.bz).padStart(3,'0')+'</td></tr>':'')+(T.round!==0?'<tr><td colspan="'+(cols-4)+'">Round off <span class="ar" style="float:right">تقريب</span></td><td class="r">'+(T.round<0?'-':'')+rr.ro+'</td><td class="c">'+String(rr.bz).padStart(3,'0')+'</td></tr>':'');
+  const vlab='VAT Amount'+(T.rates.length===1&&T.vat>0?' ('+T.rates[0]+'%)':'');
+  const ap=inv.approvals||{},ld=t=>{const d=new Date(t);return String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+d.getFullYear();};
+  const bx=(nm,en,ar)=>'<div class="bx"><div class="nm">'+nm+'</div><div class="ln"><b>'+en+'</b><span class="ar">'+ar+'</span></div></div>';
+  const who=k=>ap[k]?h(ap[k].by)+'<br>'+ld(ap[k].at):'';
+  const signBlock='<div class="sg">'+bx(inv.createdBy?h(inv.createdBy)+'<br>'+ld(inv.submittedAt||inv.createdAt||new Date()):'','Prepared by','إعداد')+bx('','Received by','توقيع المستلم')+bx(who('owner'),'Owner Approval','اعتماد المالك')+bx(who('accountant'),'Accounts Approval','اعتماد الحسابات')+'</div>';
+  const exNote=T.groups.filter(g=>g.cat!=='S'&&g.taxable>0).length?'<div class="ft" style="text-align:left;font-size:8.5pt">'+T.groups.filter(g=>g.cat!=='S'&&g.taxable>0).map(g=>({Z:'Zero-rated',E:'Exempt',O:'Outside scope'}[g.cat])+' supply OMR '+Core.fmtN(g.taxable)+(g.reason?' – '+h(g.reason):'')).join(' · ')+'</div>':'';
+  const rcL=(inv.receipts||[]).filter(r=>Core.toMilli(r.amount)>0);
+  const rcHtml=rcL.length?'<div class="rcp"><div class="rct">RECEIPT DETAILS <span class="ar">تفاصيل السداد</span></div><table>'+rcL.map(r=>'<tr><td>'+h(Core.RCPT[r.method]||'')+'</td><td>'+(r.date?dmy(r.date):'')+'</td><td>'+h(r.ref||'')+'</td><td class="r">OMR '+Core.fmt3(Core.toMilli(r.amount))+'</td></tr>').join('')+'</table></div>':'';
+  const th=(ar,en)=>'<th><span class="ar">'+ar+'</span><br>'+en+'</th>';
+  const addrEn=[s.crNo&&'C.R. No. '+s.crNo,s.poBox&&'P.O. Box : '+s.poBox,s.postal&&'Postal Code: '+s.postal,s.city,s.tel&&'Tel.: '+s.tel].filter(Boolean).map(h).join(' - ');
+  return '<div class="sheet" id="sheet"'+(wm?' data-wm="'+wm+'"':'')+'><div class="hd"><div class="emb">'+emblem('a')+'</div><div class="hc"><div class="arn ar">'+h(s.nameAr)+'</div><div class="enn">'+h(s.nameEn)+'</div>'+
+   '<div class="sub">'+h(s.subEn)+(s.subAr?' &nbsp;<span class="ar">'+h(s.subAr)+'</span>':'')+'</div><div class="ti">TAX INVOICE &nbsp; <span class="ar">فاتورة ضريبية</span></div></div><div class="emb">'+emblem('b')+'</div></div>'+
+   '<div class="meta"><div><div class="no">No. <b>'+h(inv.no||'—')+'</b></div></div><div class="fld"><span>Date :</span><span class="v">'+dmy(inv.date)+'</span><span class="ar">التاريخ</span></div>'+
+   '<div class="fld"><span>Name</span><span class="v">'+h(inv.customer.name)+'</span><span class="ar">الاسم</span></div><div class="fld"><span>Tel.</span><span class="v">'+h(inv.customer.tel)+'</span><span class="ar">هاتف</span></div>'+
+   '<div class="fld"><span>Ref.</span><span class="v">'+h(inv.ref)+'</span></div><div class="fld"><span>VATIN :</span><span class="v">'+h(inv.customer.vatin)+'</span><span class="ar">الرقم الضريبي</span></div></div>'+
+   '<table class="it"><colgroup>'+(WT?'<col style="width:8%"><col><col style="width:12%"><col style="width:7%"><col style="width:9%"><col style="width:8%"><col style="width:12%"><col style="width:8%">':'<col style="width:8%"><col><col style="width:9%"><col style="width:14%"><col style="width:14%"><col style="width:9%">')+'</colgroup>'+
+   '<thead><tr>'+th('الرقم','Sr. No.')+th('التفاصيل','PARTICULARS')+(WT?'':th('الكمية','Qty.'))+th('السعر','Rate')+(WT?th('عيار','CT')+th('الوزن غرام','Weight<br>GR')+th('ملغرام','MG'):'')+th('المبلغ ريال عماني','Amount<br>R.O.')+th('بيسة','Bz.')+'</tr></thead>'+
+   '<tbody>'+rows+pad+'</tbody><tfoot>'+
+   '<tr><td colspan="2" rowspan="'+nR+'" class="words">TOTAL R.O. <span class="ar">المجموع ر.ع</span><br><span class="dots">'+h(Core.amountWords(T.total))+'</span></td><td colspan="'+(cols-4)+'">Net Amount <span class="ar" style="float:right">صافي المبلغ</span></td><td class="r">'+ra.ro+'</td><td class="c">'+String(ra.bz).padStart(3,'0')+'</td></tr>'+
+   '<tr><td colspan="'+(cols-4)+'">'+vlab+' <span class="ar" style="float:right">ضريبة القيمة المضافة</span></td><td class="r">'+rv.ro+'</td><td class="c">'+String(rv.bz).padStart(3,'0')+'</td></tr>'+
+   adjRows+'<tr><td colspan="'+(cols-4)+'">Total <span class="ar" style="float:right">المجموع</span></td><td class="r">'+rt.ro+'</td><td class="c">'+String(rt.bz).padStart(3,'0')+'</td></tr></tfoot></table>'+
+   rcHtml+signBlock+exNote+
+   '<div class="ft">'+(s.addrAr?'<div class="ar">'+h(s.addrAr)+'</div>':'')+'<div>'+addrEn+'</div>'+(s.vatin?'<div>VATIN - '+h(s.vatin)+'</div>':'')+'</div></div>';
+}
+
+
+/* ---- Tally voucher printout (for review) ---- */
+function voucherSheetHtml(inv){
+  const s=DB.settings,ap=inv.approvals||{};let V=null,err='';
+  try{V=Core.voucherView(inv,s,{items:itemsOf(inv)});}catch(e){err=e.message;}
+  const stTxt=inv.status==='posted'?'Posted to Tally'+(inv.postedAt?' on '+ldate(inv.postedAt):''):inv.status==='sent'?'Sent to Tally – awaiting confirmation':inv.status==='approved'?'Approved – not yet posted to Tally':inv.status==='void'?'Void':'Not yet approved ('+STATUS[inv.status]+')';
+  let body='',checks='',rcV=[];try{rcV=Core.receiptVouchers(inv,s);}catch(e){err=err||e.message;}
+  if(V){
+    const dr=V.T.total;let cr=0,drT=dr;
+    body='<tr><td><b>Dr</b> &nbsp;'+h(V.party)+'<div class="bill">Bill-wise: New Ref “'+h(inv.no||'—')+'” &nbsp;'+Core.fmtN(dr)+' Dr</div></td><td class="r">'+Core.fmtN(dr)+'</td><td></td></tr>';
+    V.stock.forEach(e=>{cr+=e.amount;body+='<tr><td><b>Cr</b> &nbsp;'+h(e.ledger)+'<div class="bill">Stock item: '+h(e.name)+' · '+Core.fmtQ(e.qty)+' '+h(e.unit)+' @ '+Core.fmtRate(e.rate5)+' / '+h(e.unit)+'</div></td><td></td><td class="r">'+Core.fmtN(e.amount)+'</td></tr>';});
+    V.groups.forEach(([l,a])=>{cr+=a;body+='<tr><td><b>Cr</b> &nbsp;'+h(l)+'</td><td></td><td class="r">'+Core.fmtN(a)+'</td></tr>';});
+    if(V.T.vat>0){cr+=V.T.vat;body+='<tr><td><b>Cr</b> &nbsp;'+h(V.vatLedger)+'</td><td></td><td class="r">'+Core.fmtN(V.T.vat)+'</td></tr>';}
+    if(V.T.discount>0){drT+=V.T.discount;body+='<tr><td><b>Dr</b> &nbsp;'+h(V.ledgerDiscount)+'<div class="bill">Discount</div></td><td class="r">'+Core.fmtN(V.T.discount)+'</td><td></td></tr>';}
+    if(V.T.round!==0){const a=Math.abs(V.T.round);if(V.T.round<0){drT+=a;body+='<tr><td><b>Dr</b> &nbsp;'+h(V.ledgerRound)+'<div class="bill">Round off</div></td><td class="r">'+Core.fmtN(a)+'</td><td></td></tr>';}else{cr+=a;body+='<tr><td><b>Cr</b> &nbsp;'+h(V.ledgerRound)+'<div class="bill">Round off</div></td><td></td><td class="r">'+Core.fmtN(a)+'</td></tr>';}}
+    body+='<tr class="tt"><td>Total</td><td class="r">'+Core.fmtN(drT)+'</td><td class="r">'+Core.fmtN(cr)+'</td></tr>';
+    const inMaster=DB.customers.some(c=>c.name.toLowerCase()===V.party.toLowerCase());
+    const inTally=DB.tally&&DB.tally.ledgers.some(x=>x.toLowerCase()===V.party.toLowerCase());
+    const unlinked=inv.lines.filter(l=>Core.lineCalc(l,s.layout).net>0&&!l.itemId).length;
+    const ck=(ok,t)=>'<div>'+(ok?'✔':'⚠')+' '+t+'</div>';
+    checks=ck(drT===cr,'Debit total equals credit total')+ck(dr===V.T.total,'Voucher total equals invoice total (OMR '+Core.fmtN(V.T.total)+')')+
+      ck(inMaster,inMaster?'Party ledger matches the customer master':'Party “'+h(V.party)+'” is not in the customer master')+
+      (DB.tally&&DB.tally.syncedAt?ck(!!inTally,inTally?'Party ledger exists in Tally (last sync '+stamp(DB.tally.syncedAt)+')':'Party ledger not found in the last Tally sync – create it before posting'):'')+
+      ck(Core.receiptIssue(inv,s)==='',Core.receiptIssue(inv,s)||'Receipts agree to the invoice total (due from customer OMR '+Core.fmtN(Core.dueSum(inv))+')')+
+      ck(!!(inv.customer.vatin||'').trim(),(inv.customer.vatin||'').trim()?'Customer VATIN captured':'Customer VATIN is blank')+
+      (s.postMode==='item'?ck(unlinked===0,unlinked===0?'Every priced line is linked to a stock item – Tally stock will be reduced':unlinked+' priced line(s) have no stock item – they post to the sales ledger only and will NOT reduce Tally stock'):'');
+  }else body='<tr><td colspan="3" style="color:#b3261e">Cannot build the voucher: '+h(err)+'</td></tr>';
+  const who=(k,l)=>'<div><b>'+l+':</b> '+(ap[k]?h(ap[k].by)+' · '+ldate(ap[k].at):'— pending')+'</div>';
+  return '<div class="vsheet" id="vsheet"><div class="vh"><div><div class="vt1">TALLY SALES VOUCHER – FOR REVIEW</div><div class="mut" style="color:#444">Preview of the voucher to be posted to Tally ('+(V&&V.stock.length?'item invoice with stock':'accounting view')+'). Not a tax invoice.</div></div><div class="vco">'+h(s.tallyCompany||s.nameEn)+'</div></div>'+
+   '<div class="vm"><div><b>Voucher type:</b> '+h(s.voucherType||'Sales')+'</div><div><b>No.:</b> '+h(inv.no||'(allocated on final approval)')+'</div><div><b>Date:</b> '+dmy(inv.date)+'</div>'+
+   '<div><b>Reference:</b> '+h(inv.ref||'—')+'</div><div><b>Party A/c:</b> '+h(inv.customer.name)+'</div><div><b>Status:</b> '+stTxt+'</div></div>'+
+   '<table class="vtb"><thead><tr><th>Particulars</th><th style="width:28mm">Debit (OMR)</th><th style="width:28mm">Credit (OMR)</th></tr></thead><tbody>'+body+'</tbody></table>'+
+   (rcV.length?'<table class="vtb" style="margin-top:3mm"><thead><tr><th>Receipt vouchers (type '+h(s.receiptVoucherType||'Receipt')+')</th><th style="width:28mm">Debit (OMR)</th><th style="width:28mm">Credit (OMR)</th></tr></thead><tbody>'+rcV.map(v=>'<tr><td><b>'+h(v.no)+'</b> · '+dmy(v.date)+(v.ref?' · Ref '+h(v.ref):'')+'<div class="bill"><b>Dr</b> '+h(v.ledger)+' &nbsp;/&nbsp; <b>Cr</b> '+h(inv.customer.name)+' (Agst Ref '+h(inv.no||'—')+')</div></td><td class="r">'+Core.fmtN(v.amount)+'</td><td class="r">'+Core.fmtN(v.amount)+'</td></tr>').join('')+'</tbody></table>':'')+
+   '<div class="vn"><b>Narration:</b> '+(V?h(V.narr):'')+'</div>'+
+   (checks?'<div class="vc"><b>Review checks</b>'+checks+'</div>':'')+
+   '<div class="vm" style="margin-top:4mm"><div><b>Prepared by:</b> '+h(inv.createdBy||'')+'</div>'+who('owner','Approved by Owner')+who('accountant','Approved by Accountant')+'</div></div>';
+}
+
+/* ---- customers ---- */
+let CE=null;
+function customersView(){
+  const fi=(id,lab,k,w)=>'<div'+(w?' style="flex:'+w+'"':'')+'><label>'+lab+'</label><input id="'+id+'" value="'+h(CE[k])+'"></div>';
+  const f=CE?'<div class="card"><h3 style="margin-top:0">'+(CE.id?'Edit':'Add')+' customer</h3><div class="row">'+fi('ce_n','Name'+(canTally()?' (= Tally ledger name)':''),'name',2)+fi('ce_v','VATIN','vatin')+fi('ce_t','Tel.','tel')+'</div>'+
+    '<div class="row" style="margin-top:8px">'+fi('ce_a','Address (printed in Tally ledger)','address',2)+fi('ce_s','Street (e-invoice)','street',2)+fi('ce_c','City','city')+fi('ce_p','Postal code','postal')+fi('ce_y','Country (2-letter)','country')+fi('ce_x','Peppol ID','peppol')+'</div>'+
+    '<div style="margin-top:10px"><button class="b pri" onclick="A.saveCust()">Save</button> <button class="b" onclick="A.ce(null)">Cancel</button></div></div>':'';
+  const blank={name:'',vatin:'',tel:'',address:'',street:'',city:'',postal:'',country:'OM',peppol:''};
+  return '<h2>Customers</h2><div class="bar"><button class="b pri" onclick="A.ce(0)">＋ Add customer</button> <button class="b" onclick="A.sheetImp(\'customers\')">⬇ Import from Google Sheet</button></div>'+f+
+   '<div class="card"><table class="t"><thead><tr><th>Name</th><th>VATIN</th><th>Tel.</th><th>Address</th>'+(canTally()?'<th>In Tally</th>':'')+'<th></th></tr></thead><tbody>'+
+   (DB.customers.map(c=>{const it=DB.tally&&DB.tally.ledgers.some(x=>x.toLowerCase()===c.name.toLowerCase());return '<tr><td><b>'+h(c.name)+'</b></td><td>'+h(c.vatin)+'</td><td>'+h(c.tel)+'</td><td>'+h(c.address||[c.street,c.city].filter(Boolean).join(', '))+'</td>'+(canTally()?'<td>'+(DB.tally&&DB.tally.syncedAt?(it?'✔':'⚠ not found'):'–')+'</td>':'')+'<td style="white-space:nowrap"><button class="b" onclick="A.ce(\''+c.id+'\')">Edit</button>'+(canTally()?' <button class="b" onclick="A.ledgerXml(\''+c.id+'\',false)">Ledger XML</button> '+(DB.settings.tallyMode==='live'?'<button class="b" onclick="A.ledgerXml(\''+c.id+'\',true)">Create in Tally</button>':'')+'':'')+(isAdmin()?' <button class="b bad" onclick="A.delCust(\''+c.id+'\')">✕</button>':'')+'</td></tr>';}).join('')||'<tr><td colspan="6" class="mut">No customers yet.</td></tr>')+'</tbody></table>'+
+   (canTally()?'<p class="mut">Customer ledgers must exist in Tally before vouchers are imported. Download the <b>Ledger XML</b> and import it in Tally (Import → Masters); an “already exists” result is harmless. Import the ledger list CSV on the Item master page to refresh the “In Tally” column.</p>':'')+'</div>';
+}
+
+/* ---- item master ---- */
+let IE=null;
+function itemsView(){
+  const fi=(id,lab,v,w,extra)=>'<div'+(w?' style="flex:'+w+'"':'')+'><label>'+lab+'</label><input id="'+id+'" value="'+h(v)+'" '+(extra||'')+'></div>';
+  const f=IE?'<div class="card"><h3 style="margin-top:0">'+(IE.id?'Edit':'Add')+' stock item</h3><div class="row">'+fi('ie_n','Name (must equal the Tally stock item)',IE.name,3,'list="tallyitems"')+fi('ie_u','Tally unit (e.g. gms)',IE.unit)+
+    '<div><label>Priced by</label><select id="ie_b"><option value="weight"'+(IE.basis==='weight'?' selected':'')+'>Weight (Rate × weight)</option><option value="qty"'+(IE.basis==='qty'?' selected':'')+'>Quantity (Rate × qty)</option></select></div>'+fi('ie_c','Default carat / CT',IE.ct)+'</div>'+
+    '<div class="row" style="margin-top:8px"><div><label>VAT category</label><select id="ie_k">'+CATS.map(c=>'<option value="'+c[0]+'"'+(c[0]===IE.taxCat?' selected':'')+'>'+c[0]+' – '+c[1]+'</option>').join('')+'</select></div>'+fi('ie_r','VAT %',IE.vatRate)+fi('ie_w','Reason (if Z / E / O)',IE.taxReason,2)+fi('ie_h','HS code (12 digits)',IE.hs,2)+(canTally()?fi('ie_l','Sales ledger for this item',IE.ledger,2,'list="ledgerlist"'):'')+'</div>'+
+    '<div style="margin-top:10px"><button class="b pri" onclick="A.saveItem()">Save</button> <button class="b" onclick="A.ie(null)">Cancel</button></div></div>':'';
+  const t=DB.tally;
+  return '<h2>Item master</h2>'+'<div class="bar"><button class="b pri" onclick="A.sheetImp(\'items\')">⬇ Import items from Google Sheet</button></div><p class="mut">Keep the list in the <b>Items</b> tab of the Google Sheet (columns: Name, Unit, Basis, Carat, Sales Ledger, VAT Category, VAT Rate, HS Code), then click Import. Existing items are updated by name; nothing is deleted.</p>'+(canTally()&&DB.settings.tallyMode!=='live'?'<div class="card"><b>Import from Tally exports</b><p class="mut">In Tally export <i>Stock Summary</i> / list of stock items to Excel and save as CSV with columns <b>Name, Unit</b>; do the same for ledgers with column <b>Name</b>. Existing items are updated by name; nothing is deleted.</p><label class="b" style="display:inline-block;cursor:pointer;margin:0">Stock items CSV<input type="file" accept=".csv" style="display:none" onchange="A.impCsv(this.files[0],\'items\')"></label> <label class="b" style="display:inline-block;cursor:pointer;margin:0">Ledgers CSV<input type="file" accept=".csv" style="display:none" onchange="A.impCsv(this.files[0],\'ledgers\')"></label> <span class="mut">'+(t&&t.syncedAt?'Last import '+stamp(t.syncedAt)+': '+t.items.length+' stock items, '+t.ledgers.length+' ledgers.':'Nothing imported yet.')+'</span></div>':'')+(canTally()&&DB.settings.tallyMode==='live'?'<div class="card"><button class="b pri" onclick="A.sync()">⟳ Sync from Tally</button> <span class="mut">'+(t&&t.syncedAt?'Last sync '+stamp(t.syncedAt)+': '+t.items.length+' stock items, '+t.ledgers.length+' ledgers in Tally.':'Not synced yet. The sync reads stock items (with units) and ledgers from TallyPrime and adds any new stock items here.')+'</span></div>':'')+
+   '<div class="bar"><button class="b pri" onclick="A.ie(0)">＋ Add item</button></div>'+f+
+   '<div class="card"><table class="t"><thead><tr><th>Item (Tally stock item)</th><th>Unit</th><th>Priced by</th><th>CT</th><th>VAT</th><th>HS</th>'+(canTally()?'<th>Sales ledger</th><th>In Tally</th>':'')+'<th></th></tr></thead><tbody>'+
+   (DB.items.map(x=>{const it=t&&t.items.some(n=>n.toLowerCase()===x.name.toLowerCase());return '<tr><td><b>'+h(x.name)+'</b></td><td>'+h(x.unit)+'</td><td>'+(x.basis==='qty'?'Quantity':'Weight')+'</td><td>'+h(x.ct)+'</td><td>'+h(x.taxCat)+(x.taxCat==='S'?' '+h(x.vatRate)+'%':'')+'</td><td>'+h(x.hs)+'</td>'+(canTally()?'<td>'+h(x.ledger)+'</td><td>'+(t&&t.syncedAt?(it?'✔':'⚠'):'–')+'</td>':'')+'<td style="white-space:nowrap"><button class="b" onclick="A.ie(\''+x.id+'\')">Edit</button> <button class="b bad" onclick="A.delItem(\''+x.id+'\')">✕</button></td></tr>';}).join('')||'<tr><td colspan="9" class="mut">No items yet. Run “Sync from Tally” or add items manually.</td></tr>')+'</tbody></table>'+
+   '<p class="mut">Lines linked to a stock item post to Tally as an item invoice (stock reduces and the sales ledger is credited). The item’s unit must match the unit in Tally. HS codes are stated as mandatory for goods in the draft Fawtara specification.</p></div>';
+}
+
+/* ---- audit ---- */
+function auditView(){
+  const rows=DB.audit.slice(0,500).map(e=>'<tr><td>'+e.n+'</td><td>'+stamp(e.t)+'</td><td>'+h(e.u)+'</td><td>'+h(e.a)+'</td><td>'+h(e.ref)+'</td><td>'+h(e.d)+'</td></tr>').join('');
+  return '<h2>Audit trail</h2><div class="bar"><button class="b" onclick="A.verify()">Verify log integrity</button><button class="b" onclick="A.exportAudit()">Export CSV</button><span class="mut">Entries are hash-chained on the server (tamper-evident, not tamper-proof). Showing the latest 500.</span></div>'+
+   '<div class="card"><table class="t"><thead><tr><th>#</th><th>Date/time</th><th>User</th><th>Action</th><th>Invoice</th><th>Detail</th></tr></thead><tbody>'+(rows||'<tr><td colspan="6" class="mut">No events.</td></tr>')+'</tbody></table></div>';
+}
+
+/* ---- settings ---- */
+const YN=[['false','Off – warn only'],['true','On – block final approval when mandatory data is missing']];
+const SG=[
+ ['Company (printed header & footer)',[['nameEn','Company name (English)'],['nameAr','Company name (Arabic)'],['subEn','Sub-title (English)'],['subAr','Sub-title (Arabic)'],['addrAr','Address line (Arabic)'],['crNo','C.R. No.'],['poBox','P.O. Box'],['postal','Postal code'],['city','City / Country'],['tel','Tel.'],['vatin','Company VATIN']]],
+ ['Layout & numbering',[['layout','Print layout','select',[['weight','Weight-based – as sample (Qty, Particulars, Rate, CT, Weight GR/MG, Amount)'],['standard','Standard (Qty, Particulars, Rate, Amount)']]],['minRows','Minimum body rows when printing','number'],['prefix','Invoice number prefix'],['nextNo','Next invoice number','number'],['pad','Number padding (digits)','number'],['defVat','Default VAT rate %','number']]],
+ ['Tally integration',[['tallyCompany','Tally company name (exact, as loaded)'],['voucherType','Sales voucher type'],['receiptVoucherType','Receipt voucher type'],['ledgerBankMuscat','Ledger: Bank Muscat'],['ledgerSohar','Ledger: Sohar International'],['ledgerCash','Ledger: Cash'],['ledgerDiscount','Ledger: Discount allowed (Dr)'],['ledgerRoundOff','Ledger: Round off'],['postMode','Posting mode','select',[['item','Item invoice – posts stock items (reduces stock)'],['accounting','Accounting invoice – ledgers only']]],['salesLedger','Default sales ledger'],['salesLedgers','Other sales ledgers (comma-separated)'],['vatLedger','Output VAT ledger'],['partyGroup','Customer ledger group'],['godown','Godown / location (blank = Tally default)'],['persistedView','Item-invoice view name']]],
+ ['E-invoicing (Oman Fawtara – readiness)',[['eStreet','Seller street / address'],['eCity','Seller city'],['eCountry','Seller country code'],['peppolId','Seller Peppol ID / e-address'],['einvCustId','Customization ID (from provider)'],['einvProfileId','Profile ID (from provider)'],['einvEnforce','Enforce mandatory e-invoice data at approval','select',YN]]]];
+function grpHtml(grp){const s=DB.settings;return '<div class="card"><h3 style="margin-top:0">'+grp[0]+'</h3><div class="row">'+grp[1].map(f=>{
+    const v=s[f[0]];let inp;
+    if(f[2]==='select')inp='<select onchange="A.s(\''+f[0]+'\',this.value)">'+f[3].map(o=>'<option value="'+o[0]+'"'+(o[0]===String(v)?' selected':'')+'>'+h(o[1])+'</option>').join('')+'</select>';
+    else inp='<input '+(f[2]==='number'?'type="number" step="1" ':'')+'value="'+h(v)+'" onchange="A.s(\''+f[0]+'\',this.value)">';
+    return '<div style="min-width:260px"><label>'+f[1]+'</label>'+inp+'</div>';}).join('')+'</div></div>';}
+function tallySettingsView(){return '<h2>Tally & e-invoice settings</h2>'+grpHtml(SG[2])+grpHtml(SG[3])+'<p class="mut">In this hosted version Tally is updated by file: use <b>Export approved → Tally XML</b> on the Invoices page. Ledger names must match Tally exactly. Customization/Profile IDs and the Peppol ID are issued by your accredited e-invoicing provider. Changes are recorded in the audit trail.</p>';}
+function settingsView(){
+  const g=SG.map(grpHtml).join('');
+  const us='<div class="card"><h3 style="margin-top:0">Users</h3>'+(['owner','accountant'].filter(r=>!DB.users.some(u=>u.role===r)).map(r=>'<div class="note warn">No <b>'+SLOT[r]+'</b> user exists yet – invoices cannot be fully approved until one is added.</div>').join(''))+'<p class="mut">Every invoice needs one approval from an Owner and one from an Accountant, both different from the preparer. Create one login per person (each PC user signs in with their own name). Administrators manage the system but cannot approve.</p><table class="t"><thead><tr><th>Name</th><th>Role</th><th></th></tr></thead><tbody>'+DB.users.map(u=>'<tr><td>'+h(u.name)+'</td><td>'+ROLE[u.role]+'</td><td><button class="b" onclick="A.resetPw(\''+u.id+'\')">Reset password</button> '+(u.id!==cur.id?'<button class="b bad" onclick="A.delUser(\''+u.id+'\')">Remove</button>':'')+'</td></tr>').join('')+'</tbody></table>'+
+   '<div class="row" style="margin-top:10px"><div><label>User name</label><input id="nu_n" autocomplete="off"></div><div><label>Role</label><select id="nu_r"><option value="preparer">Preparer (maker)</option><option value="owner">Owner (approver 1)</option><option value="accountant">Accountant (approver 2)</option><option value="admin">Administrator</option></select></div><div><label>Password (min 8)</label><input id="nu_p" type="password" autocomplete="new-password"></div><div style="flex:0"><button class="b pri" onclick="A.addUser()">Add</button></div></div></div>';
+  const bk='<div class="card"><h3 style="margin-top:0">Backup</h3><p class="mut">Your data is held in a Cloudflare D1 database. Download a backup <b>every week</b> and keep it somewhere other than this website (e-invoice and tax records must be retained – confirm the period with the Oman Tax Authority guidance).</p><button class="b" onclick="A.backup()">Download backup (JSON)</button></div>';
+  return '<h2>Settings & users</h2>'+g+us+bk;
+}
+
+/* ---- actions ---- */
+const A={};
+A.go=run(async v=>{route={view:v,id:null};CE=null;IE=null;if(v==='audit')await loadAudit();render();});
+A.fs=s=>{F.status=s;render();};
+A.q=v=>{F.q=v;const b=$('#regbody');if(b)b.innerHTML=regRows();};
+A.setup=run(async()=>{const n=$('#su_n').value.trim(),p=$('#su_p').value;if(!n||p.length<8)return toast('Enter a name and a password of at least 8 characters.','err');
+  await api('POST','/api/setup',{name:n,password:p});NEEDSETUP=false;await reload();render();});
+A.login=run(async()=>{await api('POST','/api/login',{name:$('#lg_u').value,password:$('#lg_p').value});await reload();route={view:'register',id:null};render();});
+A.logout=run(async()=>{try{await api('POST','/api/logout',{});}catch(e){}cur=null;DB=null;W=null;route={view:'register',id:null};render();});
+A.pw=run(async()=>{const o=await dlgPrompt('Current password:',true);if(o==null)return;const n=await dlgPrompt('New password (min 8 characters):',true);if(!n)return;await api('POST','/api/password',{old:o,new:n});toast('Password changed','ok');});
+
+A.newInv=()=>{if(!canPrepare())return;W={id:'',no:'',draftRef:'',date:todayStr(),dueDate:'',ref:'',narration:'',kind:'standard',customer:{name:'',vatin:'',tel:'',address:'',street:'',city:'',postal:'',country:'OM',peppol:''},receipts:[],discount:'',roundoff:'',lines:[blankLine()],status:'draft',createdBy:cur.name,createdById:cur.id};route={view:'invoice',id:''};render();};
+A.open=run(async id=>{const i=DB.invoices.find(x=>x.id===id);if(!i)return;W=clone(i);route={view:'invoice',id};await loadAudit();render();});
+A.f=(k,v)=>{if(k.startsWith('c.'))W.customer[k.slice(2)]=v;else W[k]=v;refreshPreview();};
+A.cust=v=>{W.customer.name=v;const c=DB.customers.find(x=>x.name.toLowerCase()===v.trim().toLowerCase());
+  if(c){W.customer=Object.assign({},W.customer,{name:c.name,vatin:c.vatin,tel:c.tel,address:c.address,street:c.street||'',city:c.city||'',postal:c.postal||'',country:c.country||'OM',peppol:c.peppol||''});
+    [['f_cv','vatin'],['f_ct','tel'],['f_cs','street'],['f_cc','city'],['f_cp','postal'],['f_cy','country'],['f_cx','peppol']].forEach(([id,k])=>{const e=$('#'+id);if(e)e.value=W.customer[k]||'';});}refreshPreview();};
+const rerc=()=>{const b=$('#rcbox');if(b)b.innerHTML=rcptCard(W,'');refreshPreview();};
+A.adj=(k,v)=>{W[k]=v;refreshPreview();};
+A.autoRound=()=>{const T=Core.totals(W.lines,DB.settings.layout,Object.assign({},W,{roundoff:''})),base=T.total;if(base<=0)return;const t=Math.round(base/10)*10;W.roundoff=t===base?'':Core.fmt3(t-base);const e=document.querySelector('input[oninput*="roundoff"]');if(e)e.value=W.roundoff;refreshPreview();};
+A.addRc=()=>{W.receipts=W.receipts||[];const T=Core.totals(W.lines,DB.settings.layout,W),d=T.total-Core.receiptSum(W);W.receipts.push({method:'',amount:d>0?Core.fmt3(d):'',date:W.date||todayStr(),ref:''});rerc();};
+A.delRc=n=>{W.receipts.splice(n,1);rerc();};
+A.rc=(n,k,v)=>{W.receipts[n][k]=v;if(k==='method'&&v==='due'&&!W.receipts[n].date)W.receipts[n].date=W.dueDate||'';refreshPreview();};
+A.rcRest=()=>{W.receipts=W.receipts||[];const T=Core.totals(W.lines,DB.settings.layout,W),d=T.total-Core.receiptSum(W);if(d<=0)return toast(d===0?'Receipts already equal the invoice total.':'Receipts exceed the invoice total – reduce a line.','err');
+  const x=W.receipts.find(r=>r.method==='due');if(x)x.amount=Core.fmt3(Core.toMilli(x.amount)+d);else W.receipts.push({method:'due',amount:Core.fmt3(d),date:W.dueDate||'',ref:''});rerc();};
+const relines=()=>{$('#lines').innerHTML=W.lines.map((l,n)=>lineRow(l,n,'',DB.settings.layout==='weight')).join('');refreshPreview();};
+A.l=(n,k,v)=>{W.lines[n][k]=v;refreshPreview();};
+A.pick=(n,v)=>{const l=W.lines[n],it=DB.items.find(x=>x.name.toLowerCase()===String(v).trim().toLowerCase());
+  if(it){l.itemId=it.id;l.desc=it.name;l.basis=it.basis||'';if(it.ct)l.ct=it.ct;l.taxCat=it.taxCat||'S';l.vatRate=it.taxCat==='S'?(it.vatRate||String(DB.settings.defVat)):'0';l.taxReason=it.taxReason||'';}
+  else{l.itemId='';l.basis='';}relines();};
+A.cat=(n,v)=>{const l=W.lines[n];l.taxCat=v;l.vatRate=v==='S'?String(DB.settings.defVat):'0';if(v==='S')l.taxReason='';relines();};
+A.addLine=()=>{W.lines.push(blankLine());relines();};
+A.delLine=n=>{W.lines.splice(n,1);if(!W.lines.length)W.lines.push(blankLine());relines();};
+
+function setInv(inv){const k=DB.invoices.findIndex(x=>x.id===inv.id);if(k<0)DB.invoices.push(inv);else DB.invoices[k]=inv;W=clone(inv);route={view:'invoice',id:inv.id};}
+async function saveRaw(){const r=await api('POST','/api/invoice/save',{invoice:W});setInv(r.invoice);await reload();W=clone(DB.invoices.find(x=>x.id===W.id)||W);}
+A.save=run(async()=>{if(!canEdit(W))return;if(!(W.customer.name||'').trim())return toast('Enter the customer name.','err');await saveRaw();await loadAudit();toast('Saved','ok');render();});
+A.submit=run(async()=>{if(!canEdit(W))return;const e=Core.validateInvoice(W,DB.settings);if(e)return toast(e,'err');
+  const bad=Core.eInvoiceIssues(W,DB.settings,{items:itemsOf(W),skipSeller:true}).filter(x=>x.level==='error');
+  if(bad.length&&!await dlgConfirm('E-invoice data is incomplete:\n- '+bad.map(x=>x.msg).join('\n- ')+'\n\nSubmit anyway?'))return;
+  if(!(W.customer.vatin||'').trim()&&!await dlgConfirm('Customer VATIN is blank. Submit anyway?'))return;
+  await saveRaw();const r=await api('POST','/api/invoice/submit',{id:W.id,ver:W.ver});setInv(r.invoice);await reload();W=clone(DB.invoices.find(x=>x.id===W.id));await loadAudit();toast('Submitted for review','ok');render();});
+const act=async(path,extra)=>{const r=await api('POST',path,Object.assign({id:W.id,ver:W.ver},extra||{}));await reload();W=clone(DB.invoices.find(x=>x.id===W.id)||r.invoice);await loadAudit();render();return r;};
+A.approve=run(async()=>{if(!canApprove())return;const T=Core.totals(W.lines,DB.settings.layout,W);
+  if(!await dlgConfirm('Approve as '+SLOT[cur.role]+'?\n'+W.customer.name+' – OMR '+Core.fmtN(T.total)))return;
+  await act('/api/invoice/approve');toast(W.status==='approved'?'Fully approved as '+W.no:'Approved as '+SLOT[cur.role]+'. Awaiting the other approver.','ok');});
+A.ret=run(async()=>{const r=(await dlgPrompt('Reason for returning to the preparer:')||'').trim();if(!r)return toast('A reason is required.','err');await act('/api/invoice/return',{reason:r});toast('Returned to preparer','ok');});
+A.saveLedgers=run(async()=>{await act('/api/invoice/ledgers',{ledgers:W.lines.map(l=>(l.ledger||'').trim())});toast('Sales ledgers saved','ok');});
+A.voidInv=run(async()=>{const r=(await dlgPrompt('Reason for voiding '+W.no+' (number stays used):')||'').trim();if(!r)return toast('A reason is required.','err');await act('/api/invoice/void',{reason:r});});
+A.pv=run(async v=>{await api('POST','/api/settings',{changes:{printVoucher:v}});DB.settings.printVoucher=v;refreshPreview();});
+A.print=run(async()=>{const t=document.title;document.title=(W.no||W.draftRef||'Invoice')+' - '+(W.customer.name||'');window.print();document.title=t;if(W.ver){try{await api('POST','/api/invoice/print',{id:W.id});}catch(e){}}});
+function dl(name,text,mime){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:mime||'text/plain'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);}
+A.dlXml=run(async kind=>{const r=await api('GET','/api/invoice/xml?id='+encodeURIComponent(W.id)+'&kind='+kind);dl(r.name,r.xml,'text/xml');});
+
+A.post=run(async()=>{const T=Core.totals(W.lines,DB.settings.layout,W);
+  if(!await dlgConfirm('Post voucher '+W.no+' to Tally?\nParty: '+W.customer.name+'\nAmount: OMR '+Core.fmtN(T.total)+'\nCompany: '+(DB.settings.tallyCompany||'(active company in Tally)')))return;
+  toast('Sending to Tally…');await act('/api/invoice/post');
+  if(W.status==='posted')toast('Posted to Tally','ok');else if(W.status==='sent')toast('No reply from Tally – verify in Tally and confirm.');else toast('Not posted: '+(W.lastError||'see details'),'err');});
+/* ---- Send to Tally through the helper program running on the Tally PC (no XML download) ---- */
+A.postLocal=run(async()=>{
+  const T=Core.totals(W.lines,DB.settings.layout,W);
+  if(!await dlgConfirm('Send voucher '+W.no+' to Tally?\nParty: '+W.customer.name+'\nAmount: OMR '+Core.fmtN(T.total)+'\nCompany: '+(DB.settings.tallyCompany||'(company open in Tally)')+'\n\nThe Tally helper on the Tally PC will post it within about 15 seconds.'))return;
+  const r=await api('POST','/api/invoice/queue',{id:W.id,ver:W.ver});
+  await reload();const f=DB.invoices.find(x=>x.id===W.id);W=clone(f||r.invoice);render();
+  toast('Queued. The Tally helper will post it shortly - this page updates by itself.','ok');
+});
+A.confirmPosted=run(async()=>{if(!await dlgConfirm('Confirm that voucher '+W.no+' is visible in Tally?'))return;await act('/api/invoice/confirm');});
+A.notInTally=run(async()=>{const r=(await dlgPrompt('Reason / observation (voucher not found in Tally):')||'').trim();if(!r)return;await act('/api/invoice/reset',{reason:r});});
+A.ledgerXml=run(async(id,push)=>{const r=await api('POST','/api/customer/ledger',{id,push});
+  if(!push){dl(r.name,r.xml,'text/xml');return;}
+  if(r.created>0&&!r.errors)toast('Ledger created in Tally','ok');else toast(r.message||'Tally replied: nothing created (it may already exist).',r.errors?'err':'');});
+A.batchXml=run(async()=>{if(!await dlgConfirm('Export all approved invoices to one Tally XML file?\nThey will be marked "Exported – confirm import". Do not export them again unless the import failed (re-importing can create duplicate vouchers).'))return;
+  const r=await api('POST','/api/tally/batch',{});await reload();dl(r.name,r.xml,'text/xml');toast(r.count+' invoice(s) exported','ok');render();});
+A.batchConfirm=run(async()=>{const n=DB.invoices.filter(i=>i.status==='sent').length;if(!n)return toast('Nothing awaiting confirmation.');
+  if(!await dlgConfirm('Confirm that all '+n+' exported invoice(s) were imported into Tally without errors and appear in the Sales Register?'))return;await api('POST','/api/tally/batch-confirm',{});await reload();render();toast('Marked as posted','ok');});
+function parseCsv(t){const rows=[];let r=[],c='',q=false;t=t.replace(/^\uFEFF/,'');for(let i=0;i<t.length;i++){const ch=t[i];if(q){if(ch==='"'){if(t[i+1]==='"'){c+='"';i++;}else q=false;}else c+=ch;}else if(ch==='"')q=true;else if(ch===','){r.push(c);c='';}else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&t[i+1]==='\n')i++;r.push(c);c='';if(r.some(x=>x.trim()))rows.push(r);r=[];}else c+=ch;}
+  if(c||r.length){r.push(c);if(r.some(x=>x.trim()))rows.push(r);}return rows;}
+A.impCsv=run(async(f,kind)=>{if(!f)return;const rows=parseCsv(await f.text());if(rows.length&&/name|particulars|item|ledger/i.test(rows[0][0]))rows.shift();
+  const list=rows.map(r=>({name:(r[0]||'').trim(),unit:(r[1]||'').trim()})).filter(x=>x.name);if(!list.length)return toast('No rows found. Column 1 must be the name.','err');
+  const r=await api('POST','/api/tally/import',{kind,list});await reload();toast('Imported '+r.count+' '+kind+(r.added?'; '+r.added+' new items added':''),'ok');render();});
+A.sync=run(async()=>{toast('Reading masters from Tally…');const r=await api('POST','/api/tally/sync');await reload();toast('Synced: '+r.items+' stock items, '+r.ledgers+' ledgers; '+r.added+' new items added.','ok');render();});
+
+/* ---- customers / items / settings / users ---- */
+A.ce=v=>{const blank={name:'',vatin:'',tel:'',address:'',street:'',city:'',postal:'',country:'OM',peppol:''};CE=v===null?null:(typeof v==='string'?Object.assign({},blank,clone(DB.customers.find(c=>c.id===v))):blank);render();};
+A.saveCust=run(async()=>{const g=id=>$('#'+id).value.trim(),c=CE;Object.assign(c,{name:g('ce_n'),vatin:g('ce_v'),tel:g('ce_t'),address:g('ce_a'),street:g('ce_s'),city:g('ce_c'),postal:g('ce_p'),country:g('ce_y'),peppol:g('ce_x')});
+  if(!c.name)return toast('Name is required.','err');await api('POST','/api/customer/save',{customer:c});await reload();CE=null;render();});
+A.delCust=run(async id=>{const c=DB.customers.find(x=>x.id===id);if(!await dlgConfirm('Remove '+c.name+'? Existing invoices are unaffected.'))return;await api('POST','/api/customer/delete',{id});await reload();render();});
+A.ie=v=>{const blank={name:'',unit:'',basis:'weight',ct:'',taxCat:'S',vatRate:String(DB.settings.defVat),taxReason:'',hs:'',ledger:''};IE=v===null?null:(typeof v==='string'?Object.assign({},blank,clone(DB.items.find(c=>c.id===v))):blank);render();};
+A.saveItem=run(async()=>{const g=id=>{const e=$('#'+id);return e?e.value.trim():'';},it=IE;
+  Object.assign(it,{name:g('ie_n'),unit:g('ie_u'),basis:g('ie_b'),ct:g('ie_c'),taxCat:g('ie_k'),vatRate:g('ie_r'),taxReason:g('ie_w'),hs:g('ie_h')});if($('#ie_l'))it.ledger=g('ie_l');
+  if(!it.name)return toast('Item name is required.','err');if(it.taxCat!=='S'&&!it.taxReason)return toast('Enter the reason for zero-rating / exemption.','err');
+  await api('POST','/api/item/save',{item:it});await reload();IE=null;render();});
+A.delItem=run(async id=>{const x=DB.items.find(i=>i.id===id);if(!await dlgConfirm('Remove item '+x.name+'? Existing invoices keep their own copy.'))return;await api('POST','/api/item/delete',{id});await reload();render();});
+A.s=run(async(k,v)=>{try{await api('POST','/api/settings',{changes:{[k]:v}});await reload();toast('Saved','ok');}catch(e){await reload();render();throw e;}});
+A.addUser=run(async()=>{const n=$('#nu_n').value.trim(),p=$('#nu_p').value,r=$('#nu_r').value;await api('POST','/api/user/add',{name:n,role:r,password:p});await reload();render();});
+A.resetPw=run(async id=>{const p=await dlgPrompt('New password for this user (min 8 characters):',true)||'';if(!p)return;await api('POST','/api/user/reset',{id,password:p});toast('Password reset','ok');});
+A.delUser=run(async id=>{const u=DB.users.find(x=>x.id===id);if(!await dlgConfirm('Remove user '+u.name+'? Their past audit entries remain.'))return;await api('POST','/api/user/delete',{id});await reload();render();});
+A.sheetImp=run(async(kind)=>{const r=await api('POST','/api/sheet/import',{kind});await reload();render();toast(r.msg,r.errors&&r.errors.length?'err':'ok');if(r.errors&&r.errors.length)alert('Rows not imported:\n'+r.errors.slice(0,25).join('\n'));});
+A.backup=run(async()=>{const r=await fetch('/api/backup',{headers:{'X-Requested-With':'invoicing'}});if(!r.ok)throw new Error('Backup failed.');dl('invoicing_backup_'+todayStr()+'.json',await r.text(),'application/json');});
+A.verify=run(async()=>{const r=await api('GET','/api/audit/verify');toast(r.ok?'Audit chain intact ('+r.entries+' entries)':'INTEGRITY FAILURE at entry #'+r.brokenAt,r.ok?'ok':'err');});
+const csvc=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
+A.exportReg=()=>{const s=DB.settings;dl('invoice_register_'+todayStr()+'.csv',['No,Draft ref,Date,Customer,VATIN,Net,VAT,Total,Received now,Due from customer,Status,Prepared by,Approved by,Posted at'].concat(DB.invoices.map(i=>{const T=Core.totals(i.lines,s.layout,i);return [i.no,i.draftRef,i.date,i.customer.name,i.customer.vatin,Core.fmt3(T.net),Core.fmt3(T.vat),Core.fmt3(T.total),Core.fmt3(T.total-Core.dueSum(i)),Core.fmt3(Core.dueSum(i)),STATUS[i.status],i.createdBy,i.approvedBy||'',i.postedAt||''].map(csvc).join(',');})).join('\n'),'text/csv');};
+A.exportAudit=()=>{dl('audit_trail_'+todayStr()+'.csv',['#,Time,User,Action,Invoice,Detail,Hash'].concat(DB.audit.map(e=>[e.n,e.t,e.u,e.a,e.ref,e.d,e.h].map(csvc).join(','))).join('\n'),'text/csv');};
+
+/* ---- start-up and live refresh across PCs ---- */
+async function boot(){
+  try{const s=await api('GET','/api/session');NEEDSETUP=s.setupNeeded;BOOTED=true;if(s.user){await reload();}}
+  catch(e){BOOTED=true;toast(e.message,'err');}
+  render();
+}
+/* ---- installable app (PWA) ---- */
+let DEFERRED=null;const IOS_HINT=/iphone|ipad|ipod/i.test(navigator.userAgent)&&!navigator.standalone&&!window.matchMedia('(display-mode: standalone)').matches;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();DEFERRED=e;try{render();}catch(x){}});
+window.addEventListener('appinstalled',()=>{DEFERRED=null;try{render();}catch(x){}});
+A.install=async()=>{if(!DEFERRED)return;DEFERRED.prompt();try{await DEFERRED.userChoice;}catch(e){}DEFERRED=null;render();};
+const setOnline=()=>{const o=$('#offline');if(o)o.classList.toggle('on',!navigator.onLine);};
+window.addEventListener('online',setOnline);window.addEventListener('offline',setOnline);setOnline();
+
+setInterval(async()=>{
+  if(!cur||document.hidden)return;
+  try{const r=await api('GET','/api/rev');if(r.rev===REV)return;
+    const ae=document.activeElement,typing=ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName),editing=(route.view==='invoice'&&W&&canEdit(W))||CE||IE;
+    const au=DB.audit;await reload();DB.audit=au;
+    if(route.view==='invoice'&&W&&W.ver){const f=DB.invoices.find(x=>x.id===W.id);if(f&&f.ver!==W.ver&&!canEdit(W))W=clone(f);}
+    if(!typing&&!editing)render();
+  }catch(e){}
+},20000);
+boot();
+</script>
+</body>
+</html>

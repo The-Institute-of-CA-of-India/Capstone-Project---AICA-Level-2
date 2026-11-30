@@ -1,0 +1,796 @@
+/**
+ * Tax Invoicing (Tally export, maker-checker, receipts) - Google Apps Script edition.
+ * Database: hidden sheet "_DB" in this spreadsheet.  Readable copies: "Invoice Register", "Receipts", "Audit Trail".
+ * Generated file - Core calculation/XML code is identical to the browser, Node and Cloudflare editions.
+ */
+const Core = (function () {
+const Core=(()=>{
+  // Money is integer thousandths of an OMR (baisa). Rates carry 5 decimals (x1e5). No floating-point in totals.
+  const toMilli=v=>{if(v===''||v==null)return 0;const n=Number(String(v).replace(/,/g,''));return Number.isFinite(n)?Math.round(n*1000):0;};
+  const toRate=v=>{if(v===''||v==null)return 0;const n=Number(String(v).replace(/,/g,''));return Number.isFinite(n)?Math.round(n*1e5):0;};
+  const mulRate=(r5,q3)=>{if(r5>=0&&q3>=0){const a=r5*Math.floor(q3/1000),b=r5*(q3%1000),A=Math.floor(a/100),a0=a%100;return A+Math.floor((a0*1000+b+50000)/100000);}return Math.trunc((r5*q3+50000)/100000);};          // rate(x1e5) * qty(x1e3) -> baisa, half-up
+  const split=m=>({ro:Math.floor(m/1000),bz:m%1000});
+  const fmt3=m=>{const neg=m<0;m=Math.abs(m);return (neg?'-':'')+Math.floor(m/1000)+'.'+String(m%1000).padStart(3,'0');};
+  const fmtN=m=>{const neg=m<0;m=Math.abs(m);return (neg?'-':'')+String(Math.floor(m/1000)).replace(/\B(?=(\d{3})+(?!\d))/g,',')+'.'+String(m%1000).padStart(3,'0');};
+  const fmtQ=m=>m%1000===0?String(m/1000):String(m/1000).replace(/0+$/,'');
+  const fmtRate=r=>{let s=Math.floor(r/1e5)+'.'+String(r%1e5).padStart(5,'0');while(s.length-s.indexOf('.')-1>3&&s.endsWith('0'))s=s.slice(0,-1);return s;};
+  const catOf=l=>l.taxCat||(Number(l.vatRate||0)>0?'S':'Z');                      // S standard, Z zero-rated, E exempt, O out of scope
+  const basisOf=(l,layout)=>l.basis||((layout==='weight'&&toMilli(l.wt)>0)?'weight':'qty');
+  const qtyOf=(l,layout)=>basisOf(l,layout)==='weight'?toMilli(l.wt):toMilli(l.qty);
+  function lineCalc(l,layout){
+    const qty=qtyOf(l,layout),net=mulRate(toRate(l.rate),qty),cat=catOf(l);
+    const bp=cat==='S'?Math.round(Number(l.vatRate||0)*100):0;
+    const vat=Math.floor((net*bp+5000)/10000);
+    return {net,vat,total:net+vat,qty,cat,bp};
+  }
+  function totals(lines,layout,adj){
+    let net=0,vat=0;const g=new Map();
+    lines.forEach(l=>{const c=lineCalc(l,layout);net+=c.net;vat+=c.vat;
+      if(c.net>0||c.vat>0){const rate=c.cat==='S'?Number(l.vatRate||0):0,k=c.cat+'|'+rate;
+        const o=g.get(k)||{cat:c.cat,rate,taxable:0,vat:0,reason:''};o.taxable+=c.net;o.vat+=c.vat;if(l.taxReason&&!o.reason)o.reason=l.taxReason;g.set(k,o);}});
+    const groups=[...g.values()];
+    const gross=net+vat,discount=adj?toMilli(adj.discount):0,round=adj?toMilli(adj.roundoff):0;
+    return {net,vat,gross,discount,round,total:gross-discount+round,groups,rates:[...new Set(groups.filter(x=>x.cat==='S').map(x=>x.rate))]};
+  }
+  const ONES=['','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen'];
+  const TENS=['','','Twenty','Thirty','Forty','Fifty','Sixty','Seventy','Eighty','Ninety'];
+  function w999(n){let s='';if(n>=100){s+=ONES[Math.floor(n/100)]+' Hundred';n%=100;if(n)s+=' ';}
+    if(n>=20){s+=TENS[Math.floor(n/10)];if(n%10)s+=' '+ONES[n%10];}else if(n>0)s+=ONES[n];return s;}
+  function words(n){if(n===0)return 'Zero';const p=[];[[1e9,'Billion'],[1e6,'Million'],[1e3,'Thousand']].forEach(([d,nm])=>{if(n>=d){p.push(w999(Math.floor(n/d))+' '+nm);n%=d;}});if(n>0)p.push(w999(n));return p.join(' ');}
+  function amountWords(m){const {ro,bz}=split(m);let s='';if(ro>0)s+=words(ro);if(bz>0)s+=(s?' and ':'')+words(bz)+' Baisa';if(!s)s='Zero';return s+' Only';}
+  const esc=s=>String(s==null?'':s).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
+  const unesc=s=>String(s||'').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&apos;/g,"'").replace(/&#(\d+);/g,(m,d)=>String.fromCharCode(+d)).replace(/&amp;/g,'&');
+  const ymd=d=>String(d).replace(/-/g,'');
+  const uomFromUnit=u=>{u=(u||'').trim().toLowerCase();if(/^(g|gm|gms|gram|grams|grm)$/.test(u))return 'GRM';if(/^(kg|kgs|kilogram|kilograms)$/.test(u))return 'KGM';if(/^(oz|ozt|troy oz)$/.test(u))return 'APZ';return 'C62';};
+
+  const defaultSettings=()=>({
+    nameEn:'COLOUR DIAMOND TRAD. L.L.C',nameAr:'\u0627\u0644\u0623\u0644\u0645\u0627\u0633\u0629 \u0627\u0644\u0645\u0644\u0648\u0646\u0629 \u0644\u0644\u062a\u062c\u0627\u0631\u0629 \u0634.\u0645.\u0645',subEn:'Gold & Jewellery - Ruwi',subAr:'\u0631\u0648\u064a',
+    addrAr:'\u0633.\u062a \u0631\u0642\u0645 : \u0661\u0667\u0667\u0667\u0661\u0664\u0669 - \u0635.\u0628 : \u0663\u0664\u0661 - \u0627\u0644\u0631\u0645\u0632 \u0627\u0644\u0628\u0631\u064a\u062f\u064a : \u0661\u0660\u0660 \u0645\u0633\u0642\u0637 - \u0633\u0644\u0637\u0646\u0629 \u0639\u0645\u0627\u0646 - \u0647\u0627\u062a\u0641 : \u0662\u0664\u0667\u0660\u0667\u0660\u0663\u0663',crNo:'1777149',poBox:'341',postal:'100',city:'Muscat - Sultanate of Oman',tel:'24707033',vatin:'OM1100032484',
+    layout:'weight',minRows:10,printVoucher:true,prefix:'INV-',nextNo:1,pad:5,defVat:5,
+    tallyUrl:'http://localhost:9000',tallyCompany:'',voucherType:'Sales',salesLedger:'Sales',salesLedgers:'',vatLedger:'Output VAT 5%',partyGroup:'Sundry Debtors',tallyMode:'manual',receiptVoucherType:'Receipt',ledgerBankMuscat:'Bank Muscat',ledgerSohar:'Sohar International',ledgerCash:'Cash',ledgerDiscount:'Discount Allowed',ledgerRoundOff:'Round Off',postMode:'item',godown:'',persistedView:'Invoice Voucher View',
+    eStreet:'P.O. Box 341',eCity:'Muscat',eCountry:'OM',peppolId:'',einvCustId:'',einvProfileId:'',einvEnforce:false});
+  const COMPANY_KEYS=['nameEn','nameAr','subEn','subAr','addrAr','crNo','poBox','postal','city','tel','vatin','layout','minRows','printVoucher','defVat'];
+  const NUM_KEYS=['prefix','nextNo','pad'];
+  const TALLY_KEYS=['tallyMode','receiptVoucherType','ledgerBankMuscat','ledgerSohar','ledgerCash','ledgerDiscount','ledgerRoundOff','tallyUrl','tallyCompany','voucherType','salesLedger','salesLedgers','vatLedger','partyGroup','postMode','godown','persistedView'];
+  const EINV_KEYS=['eStreet','eCity','eCountry','peppolId','einvCustId','einvProfileId','einvEnforce'];
+
+  const RCPT={bankmuscat:'Bank Muscat',sohar:'Sohar International',cash:'Cash',due:'Due from Customer'};
+  const rcptLedger=(m,s)=>m==='bankmuscat'?s.ledgerBankMuscat:m==='sohar'?s.ledgerSohar:m==='cash'?s.ledgerCash:'';
+  const receiptSum=i=>(i.receipts||[]).reduce((a,r)=>a+toMilli(r.amount),0);
+  const dueSum=i=>(i.receipts||[]).filter(r=>r.method==='due').reduce((a,r)=>a+toMilli(r.amount),0);
+  function receiptIssue(i,s){
+    const T=totals(i.lines,s.layout,i),rs=i.receipts||[];
+    if(!rs.length)return 'Enter the receipt details (use \u201cDue from Customer\u201d for credit sales).';
+    for(const r of rs){if(!RCPT[r.method])return 'Select the receipt type on every receipt line.';
+      if(toMilli(r.amount)<=0)return 'Every receipt line needs an amount greater than zero.';
+      if(r.method!=='due'){if(!r.date)return 'Enter the receipt date for '+RCPT[r.method]+'.';if(i.date&&r.date<i.date)return 'Receipt date for '+RCPT[r.method]+' cannot be before the invoice date.';}}
+    const sum=receiptSum(i);
+    return sum===T.total?'':'Receipts total OMR '+fmtN(sum)+' must equal the invoice total OMR '+fmtN(T.total)+' (difference OMR '+fmtN(T.total-sum)+').';
+  }
+  function receiptVouchers(i,s){
+    return (i.receipts||[]).filter(r=>r.method!=='due'&&toMilli(r.amount)>0).map((r,k)=>{const led=(rcptLedger(r.method,s)||'').trim();
+      if(!led)throw new Error('Ledger name for '+RCPT[r.method]+' is not configured (Tally settings).');
+      return {no:(i.no||'')+'/R'+(k+1),date:r.date,method:r.method,label:RCPT[r.method],ledger:led,amount:toMilli(r.amount),ref:r.ref||''};});
+  }
+  function receiptXml(i,s){
+    const vt=esc(s.receiptVoucherType||'Receipt'),party=esc((i.customer.name||'').trim());let x='';
+    receiptVouchers(i,s).forEach(v=>{const A=fmt3(v.amount),nar='Receipt against '+i.no+' \u2013 '+v.label+(v.ref?' \u2013 Ref: '+v.ref:'');
+      x+='     <VOUCHER VCHTYPE="'+vt+'" ACTION="Create" OBJVIEW="Accounting Voucher View">\n      <DATE>'+ymd(v.date)+'</DATE>\n      <VOUCHERTYPENAME>'+vt+'</VOUCHERTYPENAME>\n      <VOUCHERNUMBER>'+esc(v.no)+'</VOUCHERNUMBER>\n      <PARTYLEDGERNAME>'+party+'</PARTYLEDGERNAME>\n      <NARRATION>'+esc(nar)+'</NARRATION>\n'+
+        '      <ALLLEDGERENTRIES.LIST>\n       <LEDGERNAME>'+esc(v.ledger)+'</LEDGERNAME>\n       <ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>\n       <AMOUNT>-'+A+'</AMOUNT>\n      </ALLLEDGERENTRIES.LIST>\n'+
+        '      <ALLLEDGERENTRIES.LIST>\n       <LEDGERNAME>'+party+'</LEDGERNAME>\n       <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>\n       <ISPARTYLEDGER>Yes</ISPARTYLEDGER>\n       <AMOUNT>'+A+'</AMOUNT>\n       <BILLALLOCATIONS.LIST>\n        <NAME>'+esc(i.no)+'</NAME>\n        <BILLTYPE>Agst Ref</BILLTYPE>\n        <AMOUNT>'+A+'</AMOUNT>\n       </BILLALLOCATIONS.LIST>\n      </ALLLEDGERENTRIES.LIST>\n     </VOUCHER>\n';});
+    return x;
+  }
+  function validateInvoice(i,s){
+    if(!(i.customer.name||'').trim())return 'Customer name is required.';
+    if(!i.date)return 'Invoice date is required.';
+    let any=false;
+    for(const l of i.lines){const c=lineCalc(l,s.layout);
+      if([l.qty,l.wt].some(v=>toMilli(v)<0)||toRate(l.rate)<0||Number(l.vatRate||0)<0)return 'Negative values are not allowed.';
+      if(Number(l.vatRate||0)>100)return 'VAT rate cannot exceed 100%.';
+      if(c.net>0){any=true;if(!(l.desc||'').trim())return 'Every priced line needs a description.';}
+      else if((l.desc||'').trim()||toRate(l.rate))return 'Line \u201c'+(l.desc||'?')+'\u201d has a zero amount \u2013 check Qty/Rate/Weight.';}
+    if(!any)return 'Add at least one priced line.';
+    const T0=totals(i.lines,s.layout),dsc=toMilli(i.discount),rnd=toMilli(i.roundoff);
+    if(dsc<0)return 'Discount cannot be negative.';
+    if(dsc>T0.gross)return 'Discount cannot exceed the invoice amount (OMR '+fmtN(T0.gross)+').';
+    if(Math.abs(rnd)>1000)return 'Round off cannot exceed OMR 1.000 either way.';
+    return receiptIssue(i,s);
+  }
+
+  // ---- narration: combined text of every stock item ----
+  const itemsText=lines=>lines.map(l=>[(l.desc||'').trim(),(l.det||'').trim()]).filter(x=>x[0]||x[1]).map((x,i)=>(i+1)+') '+x.filter(Boolean).join(' - ')).join('; ');
+  function narrationOf(inv){
+    const it=itemsText(inv.lines),u=(inv.narration||'').trim();
+    const head=u||('Tax Invoice '+(inv.no||'(number on approval)')+(inv.ref?' / Ref: '+inv.ref:'')+(inv.dueDate?' / Due: '+inv.dueDate:''));
+    return head+(it?' | Items: '+it:'');
+  }
+
+  // ---- Tally voucher: shared by the XML and the printed review page ----
+  function voucherView(inv,s,ctx){
+    const items=(ctx&&ctx.items)||{};
+    const party=(inv.customer.name||'').trim();if(!party)throw new Error('Customer name is blank.');
+    const T=totals(inv.lines,s.layout,inv);if(T.total<=0)throw new Error('Invoice total must be greater than zero.');
+    if(T.vat>0&&!(s.vatLedger||'').trim())throw new Error('Output VAT ledger name is not configured.');
+    const itemMode=(s.postMode||'accounting')==='item';
+    const g=new Map(),stock=[];
+    inv.lines.forEach((l,n)=>{const c=lineCalc(l,s.layout);if(c.net===0)return;
+      const it=l.itemId?items[l.itemId]:null;
+      const led=((l.ledger||'').trim()||(it&&it.ledger)||s.salesLedger||'').trim();
+      if(!led)throw new Error('Sales ledger is not configured.');
+      if(itemMode&&it){
+        if(!(it.unit||'').trim())throw new Error('Line '+(n+1)+': stock item "'+it.name+'" has no Tally unit \u2013 run Tally sync.');
+        if(c.qty<=0)throw new Error('Line '+(n+1)+': quantity/weight is required for stock item "'+it.name+'".');
+        stock.push({name:it.name,unit:it.unit.trim(),qty:c.qty,rate5:toRate(l.rate),amount:c.net,ledger:led});
+      }else g.set(led,(g.get(led)||0)+c.net);});
+    const cr=[...g.values()].reduce((a,b)=>a+b,0)+stock.reduce((a,b)=>a+b.amount,0)+T.vat;
+    if(cr!==T.gross)throw new Error('Voucher does not balance (internal check).');
+    if(T.discount>0&&!(s.ledgerDiscount||'').trim())throw new Error('Discount ledger name is not configured (Tally settings).');
+    if(T.round!==0&&!(s.ledgerRoundOff||'').trim())throw new Error('Round-off ledger name is not configured (Tally settings).');
+    return {party,T,ledgerDiscount:(s.ledgerDiscount||'').trim(),ledgerRound:(s.ledgerRoundOff||'').trim(),groups:[...g.entries()],stock,narr:narrationOf(inv),vatLedger:s.vatLedger,voucherType:s.voucherType||'Sales'};
+  }
+  const wrap=(report,s,inner)=>'<?xml version="1.0" encoding="UTF-8"?>\n<ENVELOPE>\n <HEADER>\n  <TALLYREQUEST>Import Data</TALLYREQUEST>\n </HEADER>\n <BODY>\n  <IMPORTDATA>\n   <REQUESTDESC>\n    <REPORTNAME>'+report+'</REPORTNAME>\n'+
+    (s.tallyCompany?'    <STATICVARIABLES>\n     <SVCURRENTCOMPANY>'+esc(s.tallyCompany)+'</SVCURRENTCOMPANY>\n    </STATICVARIABLES>\n':'')+
+    '   </REQUESTDESC>\n   <REQUESTDATA>\n    <TALLYMESSAGE xmlns:UDF="TallyUDF">\n'+inner+'    </TALLYMESSAGE>\n   </REQUESTDATA>\n  </IMPORTDATA>\n </BODY>\n</ENVELOPE>\n';
+  function voucherXml(inv,s,ctx){
+    if(!inv.no)throw new Error('Invoice has not been numbered/approved.');
+    const V=voucherView(inv,s,ctx),T=V.T,party=V.party,vt=esc(V.voucherType),A=m=>fmt3(m);
+    const item=V.stock.length>0,view=esc(item?(s.persistedView||'Invoice Voucher View'):'Accounting Voucher View');
+    const LT=item?'LEDGERENTRIES.LIST':'ALLLEDGERENTRIES.LIST';       // Invoice Voucher View uses LEDGERENTRIES.LIST
+    let x='     <VOUCHER VCHTYPE="'+vt+'" ACTION="Create" OBJVIEW="'+view+'">\n'+
+      '      <DATE>'+ymd(inv.date)+'</DATE>\n      <VOUCHERTYPENAME>'+vt+'</VOUCHERTYPENAME>\n      <VOUCHERNUMBER>'+esc(inv.no)+'</VOUCHERNUMBER>\n'+
+      (inv.ref?'      <REFERENCE>'+esc(inv.ref)+'</REFERENCE>\n':'')+
+      '      <PARTYLEDGERNAME>'+esc(party)+'</PARTYLEDGERNAME>\n      <PERSISTEDVIEW>'+view+'</PERSISTEDVIEW>\n'+(item?'      <ISINVOICE>Yes</ISINVOICE>\n':'')+'      <NARRATION>'+esc(V.narr)+'</NARRATION>\n'+
+      '      <'+LT+'>\n       <LEDGERNAME>'+esc(party)+'</LEDGERNAME>\n       <ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>\n       <ISPARTYLEDGER>Yes</ISPARTYLEDGER>\n       <AMOUNT>-'+A(T.total)+'</AMOUNT>\n'+
+      '       <BILLALLOCATIONS.LIST>\n        <NAME>'+esc(inv.no)+'</NAME>\n        <BILLTYPE>New Ref</BILLTYPE>\n        <AMOUNT>-'+A(T.total)+'</AMOUNT>\n       </BILLALLOCATIONS.LIST>\n      </'+LT+'>\n';
+    V.stock.forEach(e=>{const q=fmtQ(e.qty)+' '+esc(e.unit);
+      x+='      <ALLINVENTORYENTRIES.LIST>\n       <STOCKITEMNAME>'+esc(e.name)+'</STOCKITEMNAME>\n       <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>\n       <RATE>'+fmtRate(e.rate5)+'/'+esc(e.unit)+'</RATE>\n       <AMOUNT>'+A(e.amount)+'</AMOUNT>\n       <ACTUALQTY>'+q+'</ACTUALQTY>\n       <BILLEDQTY>'+q+'</BILLEDQTY>\n'+
+        (s.godown?'       <BATCHALLOCATIONS.LIST>\n        <GODOWNNAME>'+esc(s.godown)+'</GODOWNNAME>\n        <BATCHNAME>Primary Batch</BATCHNAME>\n        <AMOUNT>'+A(e.amount)+'</AMOUNT>\n        <ACTUALQTY>'+q+'</ACTUALQTY>\n        <BILLEDQTY>'+q+'</BILLEDQTY>\n       </BATCHALLOCATIONS.LIST>\n':'')+
+        '       <ACCOUNTINGALLOCATIONS.LIST>\n        <LEDGERNAME>'+esc(e.ledger)+'</LEDGERNAME>\n        <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>\n        <AMOUNT>'+A(e.amount)+'</AMOUNT>\n       </ACCOUNTINGALLOCATIONS.LIST>\n      </ALLINVENTORYENTRIES.LIST>\n';});
+    V.groups.forEach(([led,amt])=>{x+='      <'+LT+'>\n       <LEDGERNAME>'+esc(led)+'</LEDGERNAME>\n       <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>\n       <AMOUNT>'+A(amt)+'</AMOUNT>\n      </'+LT+'>\n';});
+    if(T.vat>0)x+='      <'+LT+'>\n       <LEDGERNAME>'+esc(s.vatLedger)+'</LEDGERNAME>\n       <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>\n       <AMOUNT>'+A(T.vat)+'</AMOUNT>\n      </'+LT+'>\n';
+    if(T.discount>0)x+='      <'+LT+'>\n       <LEDGERNAME>'+esc(V.ledgerDiscount)+'</LEDGERNAME>\n       <ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>\n       <AMOUNT>-'+A(T.discount)+'</AMOUNT>\n      </'+LT+'>\n';
+    if(T.round!==0)x+='      <'+LT+'>\n       <LEDGERNAME>'+esc(V.ledgerRound)+'</LEDGERNAME>\n       <ISDEEMEDPOSITIVE>'+(T.round<0?'Yes':'No')+'</ISDEEMEDPOSITIVE>\n       <AMOUNT>'+(T.round<0?'-':'')+A(Math.abs(T.round))+'</AMOUNT>\n      </'+LT+'>\n';
+    return wrap('Vouchers',s,x+'     </VOUCHER>\n'+receiptXml(inv,s));
+  }
+  function vouchersXml(invs,s,itemsOf){
+    const parts=invs.map(i=>{const x=voucherXml(i,s,{items:itemsOf(i)});const a=x.indexOf('     <VOUCHER '),b=x.indexOf('    </TALLYMESSAGE>');return x.slice(a,b);});
+    return wrap('Vouchers',s,parts.join(''));
+  }
+  function ledgerXml(c,s){
+    const n=esc(c.name);
+    return wrap('All Masters',s,'     <LEDGER NAME="'+n+'" ACTION="Create">\n      <NAME>'+n+'</NAME>\n      <PARENT>'+esc(s.partyGroup||'Sundry Debtors')+'</PARENT>\n      <ISBILLWISEON>Yes</ISBILLWISEON>\n'+
+      (c.address?'      <ADDRESS.LIST>\n       <ADDRESS>'+esc(c.address)+'</ADDRESS>\n      </ADDRESS.LIST>\n':'')+'      <LANGUAGENAME.LIST>\n       <NAME.LIST>\n        <NAME>'+n+'</NAME>\n       </NAME.LIST>\n      </LANGUAGENAME.LIST>\n     </LEDGER>\n');
+  }
+  // ---- Tally master export (stock items / ledgers) via TDL collection request ----
+  function mastersRequest(kind,s){
+    const id='IM '+kind+' List';
+    return '<ENVELOPE><HEADER><VERSION>1</VERSION><TALLYREQUEST>Export</TALLYREQUEST><TYPE>Collection</TYPE><ID>'+id+'</ID></HEADER><BODY><DESC><STATICVARIABLES><SVEXPORTFORMAT>$$SysName:XML</SVEXPORTFORMAT>'+
+      (s.tallyCompany?'<SVCURRENTCOMPANY>'+esc(s.tallyCompany)+'</SVCURRENTCOMPANY>':'')+'</STATICVARIABLES><TDL><TDLMESSAGE><COLLECTION NAME="'+id+'" ISMODIFY="No"><TYPE>'+kind+'</TYPE><NATIVEMETHOD>Name</NATIVEMETHOD>'+
+      (kind==='StockItem'?'<NATIVEMETHOD>BaseUnits</NATIVEMETHOD>':'<NATIVEMETHOD>Parent</NATIVEMETHOD>')+'</COLLECTION></TDLMESSAGE></TDL></DESC></BODY></ENVELOPE>';
+  }
+  function parseMasters(xml,tag){
+    const out=[],re=new RegExp('<'+tag+'\\b([^>]*)>([\\s\\S]*?)</'+tag+'>','gi');let m;
+    while((m=re.exec(String(xml||'')))){
+      const nm=(/\bNAME="([^"]*)"/i.exec(m[1])||/<NAME[^>]*>([^<]*)</i.exec(m[2])||[])[1];if(!nm)continue;
+      const u=/<BASEUNITS[^>]*>([^<]*)</i.exec(m[2]),p=/<PARENT[^>]*>([^<]*)</i.exec(m[2]);
+      out.push({name:unesc(nm).trim(),unit:u?unesc(u[1]).trim():'',parent:p?unesc(p[1]).trim():''});}
+    return out;
+  }
+  function parseTallyResponse(t){
+    t=String(t||'');const n=k=>{const m=t.match(new RegExp('<'+k+'>\\s*(-?\\d+)\\s*</'+k+'>','i'));return m?+m[1]:0;};
+    const le=[...t.matchAll(/<LINEERROR>([\s\S]*?)<\/LINEERROR>/gi)].map(m=>m[1].trim());
+    const r={created:n('CREATED'),altered:n('ALTERED'),errors:n('ERRORS'),exceptions:n('EXCEPTIONS'),lineErrors:le,raw:t.slice(0,600)};
+    r.ok=r.created>0&&r.errors===0&&r.exceptions===0;return r;
+  }
+
+  // ---- Oman e-invoicing readiness (Fawtara / PINT-OM is still draft: data captured is a superset, mapping to be finalised with the accredited provider) ----
+  function eInvoiceIssues(inv,s,ctx){
+    const out=[],E=m=>out.push({level:'error',msg:m}),Wn=m=>out.push({level:'warn',msg:m});
+    const co=Object.assign({},s,inv.co||{}),items=inv.itemSnap||(ctx&&ctx.items)||{},c=inv.customer||{},kind=inv.kind||'standard';
+    if(!(ctx&&ctx.skipSeller)){if(!co.nameEn)E('Seller legal name');if(!co.vatin)E('Seller VATIN');
+    if(!co.eStreet||!co.eCity||!co.eCountry)E('Seller postal address (street, city, country code)');
+    if(!co.peppolId)Wn('Seller Peppol ID / electronic address (issued via the accredited service provider)');}
+    if(!c.name)E('Buyer name');
+    if(toMilli(inv.discount)>0)Wn('Discount is entered after VAT; PINT-OM expects discounts as line/document allowances before VAT - apply the discount in the line rates for a compliant e-invoice');
+    if(kind==='standard'){if(!c.vatin)E('Buyer VATIN (mandatory for B2B tax invoices)');if(!c.street||!c.city||!c.country)E('Buyer postal address (street, city, country code)');if(!c.peppol)Wn('Buyer Peppol ID / electronic address');}
+    else Wn('Simplified invoice: QR code and digital signature are mandatory \u2013 generated by the service provider');
+    inv.lines.forEach((l,n)=>{const k=lineCalc(l,s.layout);if(k.net===0)return;const it=l.itemId?items[l.itemId]:null,ln='Line '+(n+1)+': ';
+      if(!(l.desc||'').trim())E(ln+'description');if(k.qty<=0)E(ln+'quantity');
+      if(!(it&&(it.uom||it.unit)))Wn(ln+'unit of measure code (link a stock item with a unit)');
+      if(k.cat!=='S'&&!(l.taxReason||'').trim())E(ln+'VAT exemption / zero-rating reason (category '+k.cat+')');
+      if(!(it&&/^\d{12}$/.test(it.hs||'')))Wn(ln+'12-digit HS code (stated as mandatory for goods lines in the draft specification)');});
+    return out;
+  }
+  function eInvoiceXml(inv,s,ctx){
+    if(!inv.no)throw new Error('Invoice has not been numbered/approved.');
+    const co=Object.assign({},s,inv.co||{}),items=inv.itemSnap||(ctx&&ctx.items)||{},c=inv.customer||{},T=totals(inv.lines,s.layout,inv),cur='OMR';
+    const M=(tag,v)=>'<cbc:'+tag+' currencyID="'+cur+'">'+fmt3(v)+'</cbc:'+tag+'>';
+    const ep=id=>{if(!id)return '';const i=String(id).indexOf(':');return i>0?'<cbc:EndpointID schemeID="'+esc(id.slice(0,i))+'">'+esc(id.slice(i+1))+'</cbc:EndpointID>':'<cbc:EndpointID>'+esc(id)+'</cbc:EndpointID>';};
+    const party=(p,legalId)=>'<cac:Party>'+ep(p.peppol)+'<cac:PartyName><cbc:Name>'+esc(p.name)+'</cbc:Name></cac:PartyName><cac:PostalAddress><cbc:StreetName>'+esc(p.street)+'</cbc:StreetName><cbc:CityName>'+esc(p.city)+'</cbc:CityName>'+(p.postal?'<cbc:PostalZone>'+esc(p.postal)+'</cbc:PostalZone>':'')+'<cac:Country><cbc:IdentificationCode>'+esc(p.country||'OM')+'</cbc:IdentificationCode></cac:Country></cac:PostalAddress>'+
+      (p.vatin?'<cac:PartyTaxScheme><cbc:CompanyID>'+esc(p.vatin)+'</cbc:CompanyID><cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:PartyTaxScheme>':'')+'<cac:PartyLegalEntity><cbc:RegistrationName>'+esc(p.name)+'</cbc:RegistrationName>'+(legalId?'<cbc:CompanyID>'+esc(legalId)+'</cbc:CompanyID>':'')+'</cac:PartyLegalEntity></cac:Party>';
+    const cat=(k,r,why)=>'<cac:TaxCategory><cbc:ID>'+k+'</cbc:ID><cbc:Percent>'+r+'</cbc:Percent>'+(k!=='S'&&why?'<cbc:TaxExemptionReason>'+esc(why)+'</cbc:TaxExemptionReason>':'')+'<cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:TaxCategory>';
+    const issued=inv.issuedAt||new Date().toISOString();
+    let x='<?xml version="1.0" encoding="UTF-8"?>\n<!-- DRAFT e-invoice payload. UBL 2.1 / Peppol-style structure built from the invoice data. Oman Tax Authority (Fawtara / PINT-OM) customization IDs and BT-OM-* extensions are not final:\n     the line-level VAT total below follows an assumed pattern. Mapping and digital signature (BT-OM-28) / QR (BT-OM-14) must be finalised with the accredited service provider before submission. -->\n'+
+      '<Invoice xmlns="urn:oasis:names:specification:ubl:schema:xsd:Invoice-2" xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2" xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2">\n'+
+      '<cbc:CustomizationID>'+esc(co.einvCustId||'TO-BE-CONFIRMED-WITH-PROVIDER')+'</cbc:CustomizationID>\n<cbc:ProfileID>'+esc(co.einvProfileId||'TO-BE-CONFIRMED-WITH-PROVIDER')+'</cbc:ProfileID>\n'+
+      '<cbc:ID>'+esc(inv.no)+'</cbc:ID>\n<cbc:UUID>'+esc(inv.uuid||'')+'</cbc:UUID>\n<cbc:IssueDate>'+esc(inv.date)+'</cbc:IssueDate>\n<cbc:IssueTime>'+issued.slice(11,19)+'</cbc:IssueTime>\n'+(inv.dueDate?'<cbc:DueDate>'+esc(inv.dueDate)+'</cbc:DueDate>\n':'')+
+      '<cbc:InvoiceTypeCode>380</cbc:InvoiceTypeCode>\n'+(inv.narration?'<cbc:Note>'+esc(inv.narration)+'</cbc:Note>\n':'')+'<cbc:DocumentCurrencyCode>'+cur+'</cbc:DocumentCurrencyCode>\n'+(inv.ref?'<cbc:BuyerReference>'+esc(inv.ref)+'</cbc:BuyerReference>\n':'')+
+      '<cac:AccountingSupplierParty>'+party({name:co.nameEn,vatin:co.vatin,street:co.eStreet,city:co.eCity,postal:co.postal,country:co.eCountry,peppol:co.peppolId},co.crNo)+'</cac:AccountingSupplierParty>\n'+
+      '<cac:AccountingCustomerParty>'+party({name:c.name,vatin:c.vatin,street:c.street,city:c.city,postal:c.postal,country:c.country,peppol:c.peppol},'')+'</cac:AccountingCustomerParty>\n'+
+      (inv.payMeans?'<cac:PaymentMeans><cbc:PaymentMeansCode>'+esc(inv.payMeans)+'</cbc:PaymentMeansCode></cac:PaymentMeans>\n':'')+
+      '<cac:TaxTotal>'+M('TaxAmount',T.vat)+T.groups.map(g=>'<cac:TaxSubtotal>'+M('TaxableAmount',g.taxable)+M('TaxAmount',g.vat)+cat(g.cat,g.rate,g.reason)+'</cac:TaxSubtotal>').join('')+'</cac:TaxTotal>\n'+
+      '<cac:LegalMonetaryTotal>'+M('LineExtensionAmount',T.net)+M('TaxExclusiveAmount',T.net)+M('TaxInclusiveAmount',T.gross)+(T.round!==0?M('PayableRoundingAmount',T.round):'')+M('PayableAmount',T.total)+'</cac:LegalMonetaryTotal>\n';
+    let n=0;
+    inv.lines.forEach(l=>{const k=lineCalc(l,s.layout);if(k.net===0)return;n++;const it=l.itemId?items[l.itemId]:null,uom=(it&&(it.uom||uomFromUnit(it.unit)))||'C62',rate=k.cat==='S'?Number(l.vatRate||0):0;
+      x+='<cac:InvoiceLine><cbc:ID>'+n+'</cbc:ID><cbc:InvoicedQuantity unitCode="'+esc(uom)+'">'+fmtQ(k.qty)+'</cbc:InvoicedQuantity>'+M('LineExtensionAmount',k.net)+
+        '<cac:TaxTotal>'+M('TaxAmount',k.vat)+M('RoundingAmount',k.total)+'</cac:TaxTotal>'+
+        '<cac:Item>'+(l.det?'<cbc:Description>'+esc(l.det)+'</cbc:Description>':'')+'<cbc:Name>'+esc(l.desc)+'</cbc:Name>'+(it?'<cac:SellersItemIdentification><cbc:ID>'+esc(it.name)+'</cbc:ID></cac:SellersItemIdentification>':'')+
+        (it&&it.hs?'<cac:CommodityClassification><cbc:ItemClassificationCode listID="HS">'+esc(it.hs)+'</cbc:ItemClassificationCode></cac:CommodityClassification>':'')+
+        '<cac:ClassifiedTaxCategory><cbc:ID>'+k.cat+'</cbc:ID><cbc:Percent>'+rate+'</cbc:Percent><cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:ClassifiedTaxCategory></cac:Item>'+
+        '<cac:Price><cbc:PriceAmount currencyID="'+cur+'">'+fmtRate(toRate(l.rate))+'</cbc:PriceAmount></cac:Price></cac:InvoiceLine>\n';});
+    return x+'</Invoice>\n';
+  }
+  return {toMilli,toRate,mulRate,split,fmt3,fmtN,fmtQ,fmtRate,catOf,basisOf,lineCalc,totals,words,amountWords,esc,unesc,ymd,uomFromUnit,defaultSettings,COMPANY_KEYS,NUM_KEYS,TALLY_KEYS,EINV_KEYS,
+    RCPT,receiptSum,dueSum,receiptIssue,receiptVouchers,receiptXml,validateInvoice,itemsText,narrationOf,voucherView,voucherXml,vouchersXml,ledgerXml,mastersRequest,parseMasters,parseTallyResponse,eInvoiceIssues,eInvoiceXml};
+})();
+return Core;
+})();
+
+/* ================= Apps Script plumbing ================= */
+const DB_SHEET = '_DB', CHUNK = 40000;
+function ss_() {
+  try { const a = SpreadsheetApp.getActiveSpreadsheet(); if (a) return a; } catch (e) {}
+  const id = PropertiesService.getScriptProperties().getProperty('SSID');
+  if (!id) throw new Error('Run the function "setup" once from the Apps Script editor.');
+  return SpreadsheetApp.openById(id);
+}
+function sheet_(name, create) {
+  const s = ss_(); let sh = s.getSheetByName(name);
+  if (!sh && create) sh = s.insertSheet(name);
+  return sh;
+}
+const cache_ = () => CacheService.getScriptCache();
+const sha = s => Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, s, Utilities.Charset.UTF_8).map(b => ('0' + (b < 0 ? b + 256 : b).toString(16)).slice(-2)).join('');
+const rnd = n => { let o = ''; for (let i = 0; i < n; i++) o += ('0' + Math.floor(Math.random() * 256).toString(16)).slice(-2); return o; };
+const uid = p => p + rnd(6);
+
+let db = null;
+const fresh = () => ({ rev: 0, seq: 1, settings: Core.defaultSettings(), users: [], customers: [], items: [], invoices: [], audit: [], tally: { items: [], ledgers: [], syncedAt: null } });
+function loadDb() {
+  const sh = sheet_(DB_SHEET, false); let txt = '';
+  if (sh && sh.getLastRow() > 0) txt = sh.getRange(1, 1, sh.getLastRow(), 1).getValues().map(r => r[0]).join('');
+  db = txt ? JSON.parse(txt) : fresh();
+  db.settings = Object.assign(Core.defaultSettings(), db.settings);
+}
+function persist() {
+  if (typeof BATCH !== 'undefined' && BATCH) return;
+  db.rev++;
+  const sh = sheet_(DB_SHEET, true), txt = JSON.stringify(db), rows = [];
+  for (let i = 0; i < txt.length; i += CHUNK) rows.push([txt.slice(i, i + CHUNK)]);
+  sh.clearContents(); sh.getRange(1, 1, rows.length, 1).setNumberFormat('@').setValues(rows);
+  cache_().put('rev', String(db.rev), 21600);
+  try { mirror_(); } catch (e) { console.error('mirror failed: ' + e); }
+}
+function put_(name, head, rows) {
+  const sh = sheet_(name, true); sh.clearContents();
+  const all = [head].concat(rows); sh.getRange(1, 1, all.length, head.length).setValues(all);
+  sh.setFrozenRows(1); sh.getRange(1, 1, 1, head.length).setFontWeight('bold');
+}
+function mirror_() {
+  const m = v => Number(v) / 1000, st = Core.defaultSettings().layout, L = db.settings.layout || st;
+  const reg = [], rc = [];
+  db.invoices.slice().sort((a, b) => (a.noSeq || 1e9) - (b.noSeq || 1e9)).forEach(i => {
+    const T = Core.totals(i.lines, L, i), due = Core.dueSum(i);
+    reg.push([i.no || '', i.draftRef || '', i.date || '', i.customer.name || '', i.customer.vatin || '', m(T.net), m(T.vat), m(T.discount), m(T.round), m(T.total), m(T.total - due), m(due), i.status, i.createdBy || '', i.approvedBy || '', i.uuid || '']);
+    (i.receipts || []).forEach(r => rc.push([i.no || i.draftRef || '', i.status, i.customer.name || '', Core.RCPT[r.method] || '', r.date || '', r.ref || '', m(Core.toMilli(r.amount))]));
+  });
+  put_('Invoice Register', ['Invoice no.', 'Draft ref', 'Date', 'Customer', 'Customer VATIN', 'Net (OMR)', 'VAT (OMR)', 'Discount (OMR)', 'Round off (OMR)', 'Total (OMR)', 'Received now (OMR)', 'Due from customer (OMR)', 'Status', 'Prepared by', 'Approved by', 'E-invoice UUID'], reg);
+  put_('Receipts', ['Invoice no.', 'Invoice status', 'Customer', 'Received in / as', 'Receipt date', 'Reference', 'Amount (OMR)'], rc);
+  put_('Audit Trail', ['#', 'Time (UTC)', 'User', 'Action', 'Invoice', 'Detail', 'Hash'], db.audit.slice(-2000).map(e => [e.n, e.t, e.u, e.a, e.ref, e.d, e.h]));
+}
+
+/* ---- sessions (cache, 6 h rolling) and login throttle ---- */
+let CUR_TOKEN = '', OUT_TOKEN = null;
+const sessions = { delete: t => cache_().remove('s' + t), [Symbol.iterator]: () => [][Symbol.iterator]() }; /* cache cannot be listed; a removed user's sessions die because the user lookup fails */
+const cookieOf = () => ({ sid: CUR_TOKEN });
+const fails = { get: k => { const v = cache_().get('f_' + k); return v ? JSON.parse(v) : undefined; }, set: (k, v) => cache_().put('f_' + k, JSON.stringify(v), 300), delete: k => cache_().remove('f_' + k) };
+const hashPw = (pw, salt) => { let h = salt + '|' + pw; for (let i = 0; i < 1200; i++) h = sha(h + salt + pw); return h; };
+function mkUser(name, role, pw) { const salt = rnd(16); return { id: uid('u'), name, role, salt, hash: hashPw(pw, salt) }; }
+function checkPw(u, pw) { return hashPw(pw, u.salt) === u.hash; }
+function startSession(res, user) { const t = rnd(24); cache_().put('s' + t, user.id, 21600); OUT_TOKEN = t; }
+
+/* ================= business logic (same as the Node / Worker editions) ================= */
+/* ---------------- helpers ---------------- */
+class HttpErr extends Error { constructor(code, msg) { super(msg); this.code = code; } }
+const now = () => new Date().toISOString();
+const S = (v, n = 200) => String(v == null ? '' : v).slice(0, n);
+const clone = o => JSON.parse(JSON.stringify(o));
+const SLOT = { owner: 'Owner', accountant: 'Accountant' };
+const isAcct = u => u.role === 'accountant';
+const canPrepare = u => u.role === 'preparer' || u.role === 'admin';
+const canApprove = u => u.role === 'owner' || u.role === 'accountant';
+const canOps = u => ['owner', 'accountant', 'admin'].includes(u.role);
+const conflict = (u, i) => u.id === i.createdById || u.id === i.submittedById;
+const need = (ok, msg) => { if (!ok) throw new HttpErr(403, msg || 'Not permitted for your role.'); };
+const findInv = id => { const i = db.invoices.find(x => x.id === id); if (!i) throw new HttpErr(404, 'Invoice not found.'); return i; };
+
+/* ---------------- audit trail (hash chain) ---------------- */
+function audit(u, action, inv, detail) {
+  const prev = db.audit.length ? db.audit[db.audit.length - 1].h : 'GENESIS';
+  const e = { n: db.audit.length + 1, t: now(), u: u ? u.name : 'system', a: action, inv: inv ? inv.id : '', ref: inv ? (inv.no || inv.draftRef || '') : '', d: detail || '' };
+  e.h = sha(prev + JSON.stringify([e.n, e.t, e.u, e.a, e.inv, e.ref, e.d]));
+  db.audit.push(e);
+}
+function verifyChain() {
+  let prev = 'GENESIS';
+  for (const e of db.audit) { if (sha(prev + JSON.stringify([e.n, e.t, e.u, e.a, e.inv, e.ref, e.d])) !== e.h) return e.n; prev = e.h; }
+  return 0;
+}
+
+const pubUser = u => ({ id: u.id, name: u.name, role: u.role });
+const ROLES = ['preparer', 'owner', 'accountant', 'admin'];
+
+/* ---------------- role-filtered views ---------------- */
+function visibleSettings(u) {
+  const s = db.settings, out = {}, add = ks => ks.forEach(k => out[k] = s[k]);
+  add(Core.COMPANY_KEYS);
+  if (u.role !== 'preparer') { add(Core.NUM_KEYS); add(Core.EINV_KEYS); }
+  if (u.role === 'accountant' || u.role === 'admin') add(Core.TALLY_KEYS);
+  return out;
+}
+function viewInvoice(u, i) {
+  const o = clone(i);
+  if (!isAcct(u)) { delete o.lastError; delete o.tallyResp; o.lines.forEach(l => delete l.ledger); if (o.itemSnap) Object.values(o.itemSnap).forEach(it => delete it.ledger); }
+  if (u.role === 'preparer') delete o.einvHash;
+  return o;
+}
+const viewItem = (u, it) => { const o = clone(it); if (!isAcct(u)) delete o.ledger; return o; };
+function stateFor(u) {
+  return {
+    rev: db.rev, me: pubUser(u), settings: visibleSettings(u),
+    users: u.role === 'admin' ? db.users.map(pubUser) : [],
+    customers: db.customers, items: db.items.map(it => viewItem(u, it)), invoices: db.invoices.map(i => viewInvoice(u, i)),
+    tally: (isAcct(u) || u.role === 'admin') ? { items: db.tally.items.map(x => x.name), ledgers: db.tally.ledgers.map(x => x.name), syncedAt: db.tally.syncedAt } : null
+  };
+}
+const itemMap = () => Object.fromEntries(db.items.map(it => [it.id, it]));
+
+/* ---------------- sanitising input ---------------- */
+function cleanCustomer(c) {
+  c = c || {};
+  return { name: S(c.name), vatin: S(c.vatin, 40), tel: S(c.tel, 40), address: S(c.address, 300), street: S(c.street), city: S(c.city, 80), postal: S(c.postal, 20), country: S(c.country || 'OM', 2).toUpperCase(), peppol: S(c.peppol, 80) };
+}
+function cleanInvoice(b) {
+  return {
+    kind: b.kind === 'simplified' ? 'simplified' : 'standard', date: S(b.date, 10), dueDate: S(b.dueDate, 10), ref: S(b.ref), narration: S(b.narration, 1000), payMeans: S(b.payMeans, 3),
+    customer: cleanCustomer(b.customer),
+    discount: S(b.discount, 20), roundoff: S(b.roundoff, 20),
+    receipts: (Array.isArray(b.receipts) ? b.receipts : []).slice(0, 8).map(r => ({ method: ['bankmuscat', 'sohar', 'cash', 'due'].includes(r.method) ? r.method : '', amount: S(r.amount, 20), date: S(r.date, 10), ref: S(r.ref, 100) })),
+    lines: (Array.isArray(b.lines) ? b.lines : []).slice(0, 200).map(l => ({
+      itemId: S(l.itemId, 40), basis: ['weight', 'qty'].includes(l.basis) ? l.basis : '', qty: S(l.qty, 20), desc: S(l.desc), det: S(l.det, 500), rate: S(l.rate, 20), ct: S(l.ct, 10), wt: S(l.wt, 20),
+      taxCat: ['S', 'Z', 'E', 'O'].includes(l.taxCat) ? l.taxCat : 'S', vatRate: S(l.vatRate, 6), taxReason: S(l.taxReason, 200), ledger: ''
+    }))
+  };
+}
+
+/* ---------------- Tally gateway ---------------- */
+function tallyCall(){return {state:'unreachable',error:'Direct posting is not available in the Google Sheets version'};}
+
+/* ---------------- invoice workflow ---------------- */
+function saveInvoice(u, b) {
+  need(canPrepare(u), 'Only a Preparer can create or edit invoices.');
+  const raw = b.invoice || {}, c = cleanInvoice(raw);
+  let inv = raw.id ? db.invoices.find(x => x.id === raw.id) : null;
+  if (!inv) {
+    inv = Object.assign({ id: uid('i'), no: '', draftRef: 'D-' + String(db.seq++).padStart(4, '0'), status: 'draft', createdBy: u.name, createdById: u.id, createdAt: now(), ver: 1, approvals: {} }, c);
+    db.invoices.push(inv); audit(u, 'CREATE', inv, 'Draft created');
+  } else {
+    if (!['draft', 'returned'].includes(inv.status)) throw new HttpErr(409, 'This invoice can no longer be edited (status: ' + inv.status + ').');
+    need(inv.createdById === u.id || u.role === 'admin', 'Only the preparer who created the invoice can edit it.');
+    if (raw.ver !== inv.ver) throw new HttpErr(409, 'The invoice was changed by someone else. Reload and retry.');
+    c.lines.forEach((l, n) => { l.ledger = (inv.lines[n] || {}).ledger || ''; });
+    Object.assign(inv, c); inv.ver++; inv.updatedAt = now(); audit(u, 'EDIT', inv, 'Draft saved');
+  }
+  persist(); return { invoice: viewInvoice(u, inv) };
+}
+function submitInvoice(u, b) {
+  const inv = findInv(b.id);
+  need(canPrepare(u) && (inv.createdById === u.id || u.role === 'admin'), 'Only the preparer can submit.');
+  if (!['draft', 'returned'].includes(inv.status)) throw new HttpErr(409, 'Invoice is not a draft.');
+  if (b.ver !== inv.ver) throw new HttpErr(409, 'The invoice was changed by someone else. Reload and retry.');
+  const e = Core.validateInvoice(inv, db.settings); if (e) throw new HttpErr(422, e);
+  inv.status = 'submitted'; inv.approvals = {}; inv.submittedBy = u.name; inv.submittedById = u.id; inv.submittedAt = now(); inv.reviewNote = ''; inv.ver++;
+  audit(u, 'SUBMIT', inv, 'Total OMR ' + Core.fmt3(Core.totals(inv.lines, db.settings.layout).total)); persist();
+  return { invoice: viewInvoice(u, inv) };
+}
+const IDENT = ['nameEn', 'nameAr', 'subEn', 'subAr', 'addrAr', 'crNo', 'poBox', 'postal', 'city', 'tel', 'vatin', 'eStreet', 'eCity', 'eCountry', 'peppolId', 'einvCustId', 'einvProfileId'];
+function approveInvoice(u, b) {
+  const inv = findInv(b.id);
+  need(canApprove(u), 'Only the Owner or the Accountant can approve.');
+  if (inv.status !== 'submitted') throw new HttpErr(409, 'Invoice is not pending review.');
+  if (conflict(u, inv)) throw new HttpErr(403, 'Segregation of duties: the preparer/submitter cannot approve.');
+  if (b.ver !== inv.ver) throw new HttpErr(409, 'The invoice was changed. Reload and review again.');
+  const slot = u.role, other = slot === 'owner' ? 'accountant' : 'owner';
+  if (inv.approvals[slot]) throw new HttpErr(409, 'Already approved as ' + SLOT[slot] + '.');
+  const items = itemMap(), final = !!inv.approvals[other], s = db.settings;
+  if (final && s.einvEnforce) {
+    const errs = Core.eInvoiceIssues(inv, s, { items }).filter(x => x.level === 'error');
+    if (errs.length) throw new HttpErr(422, 'E-invoice data incomplete: ' + errs.map(x => x.msg).join('; '));
+  }
+  inv.approvals[slot] = { by: u.name, id: u.id, at: now() }; inv.ver++;
+  audit(u, 'APPROVE_' + slot.toUpperCase(), inv, 'Approved by ' + SLOT[slot]);
+  if (final) {                                   // both approvals in -> number, UUID, freeze company / item data
+    inv.noSeq = Number(s.nextNo) || 1; inv.no = (s.prefix || '') + String(inv.noSeq).padStart(Number(s.pad) || 1, '0'); s.nextNo = inv.noSeq + 1;
+    inv.uuid = Utilities.getUuid(); inv.issuedAt = now();
+    inv.co = Object.fromEntries(IDENT.map(k => [k, s[k]]));
+    inv.itemSnap = {}; inv.lines.forEach(l => { const it = items[l.itemId]; if (it) inv.itemSnap[it.id] = clone(it); });
+    const T = Core.totals(inv.lines, s.layout);
+    inv.einvHash = sha(JSON.stringify({ no: inv.no, uuid: inv.uuid, date: inv.date, customer: inv.customer, lines: inv.lines, co: inv.co, net: T.net, vat: T.vat, total: T.total }));
+    inv.status = 'approved'; inv.approvedBy = inv.approvals.owner.by + ' (Owner); ' + inv.approvals.accountant.by + ' (Accountant)'; inv.approvedAt = now(); inv.lastError = '';
+    audit(u, 'APPROVED_FINAL', inv, 'Number ' + inv.no + '; UUID ' + inv.uuid + '; total OMR ' + Core.fmt3(T.total));
+  }
+  persist(); return { invoice: viewInvoice(u, inv) };
+}
+function returnInvoice(u, b) {
+  const inv = findInv(b.id);
+  need(canApprove(u), 'Only the Owner or the Accountant can return an invoice.');
+  if (inv.status !== 'submitted') throw new HttpErr(409, 'Invoice is not pending review.');
+  if (conflict(u, inv)) throw new HttpErr(403, 'Segregation of duties.');
+  const r = S(b.reason, 500).trim(); if (!r) throw new HttpErr(422, 'A reason is required.');
+  inv.status = 'returned'; inv.approvals = {}; inv.reviewNote = r; inv.returnedBy = u.name; inv.ver++;
+  audit(u, 'RETURN', inv, r); persist(); return { invoice: viewInvoice(u, inv) };
+}
+function voidInvoice(u, b) {
+  const inv = findInv(b.id);
+  need(canOps(u)); if (inv.status !== 'approved') throw new HttpErr(409, 'Only an approved, unposted invoice can be voided here. A posted invoice needs a credit note.');
+  const r = S(b.reason, 500).trim(); if (!r) throw new HttpErr(422, 'A reason is required.');
+  inv.status = 'void'; inv.voidReason = r; inv.ver++; audit(u, 'VOID', inv, r + ' (number ' + inv.no + ' stays used)'); persist();
+  return { invoice: viewInvoice(u, inv) };
+}
+function saveLedgers(u, b) {
+  need(isAcct(u), 'Only the Accountant maps sales ledgers.'); const inv = findInv(b.id);
+  if (inv.status !== 'submitted') throw new HttpErr(409, 'Ledgers can be mapped while the invoice is pending review.');
+  inv.lines.forEach((l, n) => { l.ledger = S((b.ledgers || [])[n], 200).trim(); }); inv.ver++;
+  audit(u, 'LEDGER_MAP', inv, inv.lines.map((l, n) => (n + 1) + ':' + (l.ledger || '(default)')).join(', ')); persist();
+  return { invoice: viewInvoice(u, inv) };
+}
+function postInvoice(u, b) {
+  need(isAcct(u), 'Only the Accountant posts to Tally.'); const inv = findInv(b.id);
+  if (db.settings.tallyMode !== 'live') throw new HttpErr(409, 'Tally is in manual mode: export the XML and import it in Tally.');
+  if (inv.status !== 'approved') throw new HttpErr(409, 'Invoice is not approved or has already been sent.');
+  let xml; try { xml = Core.voucherXml(inv, db.settings, { items: inv.itemSnap || {} }); } catch (e) { throw new HttpErr(422, e.message); }
+  inv.status = 'sent'; inv.sentAt = now(); inv.lastError = ''; inv.ver++; persist();       // lock before the network call: no double posting
+  const r = tallyCall(xml);
+  if (r.state === 'unreachable') { inv.status = 'approved'; inv.lastError = 'Tally not reachable at ' + db.settings.tallyUrl + ' (' + r.error + ')'; audit(u, 'POST_FAILED', inv, inv.lastError); }
+  else if (r.state === 'timeout') { inv.lastError = 'No reply from Tally within 60 s \u2013 check Tally, then confirm or reset.'; audit(u, 'POST_TIMEOUT', inv, inv.lastError); }
+  else {
+    const p = Core.parseTallyResponse(r.text); inv.tallyResp = p.raw;
+    if (p.ok) { inv.status = 'posted'; inv.postedAt = now(); audit(u, 'POSTED', inv, 'Tally reply: created=' + p.created); }
+    else { inv.status = 'approved'; inv.lastError = (p.lineErrors.join(' | ') || p.raw || 'Tally rejected the voucher').slice(0, 500); audit(u, 'POST_REJECTED', inv, inv.lastError); }
+  }
+  inv.ver++; persist(); return { invoice: viewInvoice(u, inv) };
+}
+function queueInvoice(u, b) {                        // Accountant asks the Tally helper (running on the Tally PC) to post this voucher
+  need(isAcct(u), 'Only the Accountant posts to Tally.'); const inv = findInv(b.id);
+  if (inv.status !== 'approved') throw new HttpErr(409, 'Invoice is not approved or has already been sent.');
+  try { Core.voucherXml(inv, db.settings, { items: inv.itemSnap || {} }); } catch (e) { throw new HttpErr(422, e.message); }
+  inv.status = 'sent'; inv.sentAt = now(); inv.queued = true; inv.lastError = ''; inv.ver++; audit(u, 'QUEUED_FOR_TALLY', inv, 'Waiting for the Tally helper'); persist();
+  return { invoice: viewInvoice(u, inv) };
+}
+function helperPending(u) {                          // called by the helper: claim queued vouchers (at most once each)
+  need(isAcct(u), 'Only the Accountant account can run the Tally helper.'); const jobs = [];
+  db.invoices.filter(i => i.status === 'sent' && i.queued).forEach(i => {
+    try { const cu = db.customers.find(x => (x.name || '').trim().toLowerCase() === (i.customer.name || '').trim().toLowerCase()) || i.customer, cc = Object.assign({}, cu, { name: (i.customer.name || '').trim(), address: cu.address || [cu.street, cu.city].filter(Boolean).join(', ') });
+      jobs.push({ id: i.id, no: i.no, party: cc.name, xml: Core.voucherXml(i, db.settings, { items: i.itemSnap || {} }), ledgerXml: Core.ledgerXml(cc, db.settings), ledgersRequest: Core.mastersRequest('Ledger', db.settings) }); i.queued = false; i.claimedAt = now(); audit(u, 'HELPER_CLAIMED', i, 'Helper picked up the voucher'); }
+    catch (e) { i.queued = false; i.status = 'approved'; i.lastError = ('Cannot build voucher: ' + e.message).slice(0, 300); i.ver++; }
+  });
+  if (jobs.length || db.invoices.some(i => i.status === 'approved' && i.lastError && i.lastError.startsWith('Cannot build'))) persist();
+  return { jobs };
+}
+function localEnd(u, b) {
+  need(isAcct(u), 'Only the Accountant posts to Tally.'); const inv = findInv(b.id);
+  if (inv.status !== 'sent') throw new HttpErr(409, 'Invoice is not awaiting a Tally result.');
+  const st = S(b.state, 20); inv.queued = false;
+  if (st === 'unreachable') { inv.status = 'approved'; inv.lastError = ('Tally not reachable from this PC (' + S(b.error, 200) + ')').slice(0, 300); audit(u, 'POST_FAILED', inv, inv.lastError); }
+  else if (st === 'timeout') { inv.lastError = 'No reply from Tally within 60 s - check Tally, then confirm or reset.'; audit(u, 'POST_TIMEOUT', inv, inv.lastError); }
+  else {
+    const p = Core.parseTallyResponse(S(b.text, 20000)); inv.tallyResp = p.raw;
+    if (p.ok) { inv.status = 'posted'; inv.postedAt = now(); inv.lastError = ''; audit(u, 'POSTED', inv, 'Tally reply: created=' + p.created + ' (posted from the Accountant browser)'); }
+    else { inv.status = 'approved'; inv.lastError = (p.lineErrors.join(' | ') || p.raw || 'Tally rejected the voucher').slice(0, 500); audit(u, 'POST_REJECTED', inv, inv.lastError); }
+  }
+  inv.ver++; persist(); return { invoice: viewInvoice(u, inv) };
+}
+function confirmPosted(u, b) {
+  need(isAcct(u)); const inv = findInv(b.id); if (inv.status !== 'sent') throw new HttpErr(409, 'Invoice is not awaiting confirmation.');
+  inv.queued = false; inv.status = 'posted'; inv.postedAt = now(); inv.lastError = ''; inv.ver++; audit(u, 'POST_CONFIRMED', inv, 'Manually confirmed in Tally'); persist(); return { invoice: viewInvoice(u, inv) };
+}
+function resetSent(u, b) {
+  need(isAcct(u)); const inv = findInv(b.id); if (inv.status !== 'sent') throw new HttpErr(409, 'Invoice is not awaiting confirmation.');
+  const r = S(b.reason, 500).trim(); if (!r) throw new HttpErr(422, 'A reason is required.');
+  inv.queued = false; inv.status = 'approved'; inv.lastError = 'Not found in Tally: ' + r; inv.ver++; audit(u, 'POST_RESET', inv, r); persist(); return { invoice: viewInvoice(u, inv) };
+}
+function invoiceXml(u, q) {
+  const inv = findInv(q.id), kind = q.kind;
+  if (!['approved', 'sent', 'posted'].includes(inv.status)) throw new HttpErr(409, 'XML is available after final approval.');
+  if (kind === 'tally') { need(isAcct(u)); try { return { name: 'Tally_' + inv.no.replace(/[^\w.-]/g, '_') + '.xml', xml: Core.voucherXml(inv, db.settings, { items: inv.itemSnap || {} }) }; } catch (e) { throw new HttpErr(422, e.message); } }
+  need(isAcct(u) || u.role === 'owner' || u.role === 'admin');
+  audit(u, 'EINV_XML_DOWNLOAD', inv, ''); persist();
+  return { name: 'EInvoice_' + inv.no.replace(/[^\w.-]/g, '_') + '.xml', xml: Core.eInvoiceXml(inv, db.settings, { items: inv.itemSnap || {} }) };
+}
+
+/* ---------------- masters, settings, users ---------------- */
+function saveCustomer(u, b) {
+  const c = cleanCustomer(b.customer); if (!c.name.trim()) throw new HttpErr(422, 'Name is required.');
+  const id = S(b.customer.id, 40);
+  if (db.customers.some(x => x.id !== id && x.name.toLowerCase() === c.name.toLowerCase())) throw new HttpErr(409, 'A customer with this name exists.');
+  const ex = id && db.customers.find(x => x.id === id);
+  if (ex) { Object.assign(ex, c); audit(u, 'CUSTOMER_EDIT', null, c.name); } else { db.customers.push(Object.assign({ id: uid('c') }, c)); audit(u, 'CUSTOMER_ADD', null, c.name); }
+  persist(); return { ok: true };
+}
+function saveItem(u, b) {
+  need(isAcct(u) || u.role === 'admin', 'Only the Accountant maintains the item master.');
+  const r = b.item || {}, name = S(r.name).trim(); if (!name) throw new HttpErr(422, 'Item name is required.');
+  const id = S(r.id, 40), ex = id && db.items.find(x => x.id === id);
+  if (db.items.some(x => x.id !== id && x.name.toLowerCase() === name.toLowerCase())) throw new HttpErr(409, 'An item with this name exists.');
+  const unit = S(r.unit, 20).trim();
+  const o = { name, unit, uom: S(r.uom || Core.uomFromUnit(unit), 3).toUpperCase(), basis: r.basis === 'qty' ? 'qty' : 'weight', ct: S(r.ct, 10), ledger: isAcct(u) ? S(r.ledger) : (ex ? ex.ledger : ''),
+    taxCat: ['S', 'Z', 'E', 'O'].includes(r.taxCat) ? r.taxCat : 'S', vatRate: S(r.vatRate, 6), taxReason: S(r.taxReason, 200), hs: S(r.hs, 12).replace(/\s/g, '') };
+  if (ex) { Object.assign(ex, o); audit(u, 'ITEM_EDIT', null, name); } else { db.items.push(Object.assign({ id: uid('t') }, o)); audit(u, 'ITEM_ADD', null, name); }
+  persist(); return { ok: true };
+}
+function tallySync(u) {
+  need(isAcct(u), 'Only the Accountant syncs with Tally.'); const s = db.settings;
+  if (s.tallyMode !== 'live') throw new HttpErr(409, 'Tally is in manual mode: use the CSV import on the Item master page.');
+  const a = tallyCall(Core.mastersRequest('StockItem', s), 90000);
+  if (a.state !== 'reply') throw new HttpErr(502, a.state === 'timeout' ? 'Tally did not reply in time.' : 'Tally not reachable at ' + s.tallyUrl + ' (' + a.error + ').');
+  const l = tallyCall(Core.mastersRequest('Ledger', s), 90000);
+  const items = Core.parseMasters(a.text, 'STOCKITEM'), ledgers = l.state === 'reply' ? Core.parseMasters(l.text, 'LEDGER') : [];
+  if (!items.length && !ledgers.length) throw new HttpErr(502, 'Tally replied but no masters were found. Check the company name and that the company is open. Reply starts: ' + a.text.slice(0, 200));
+  db.tally = { items, ledgers, syncedAt: now() }; let added = 0, updated = 0;
+  items.forEach(t => {
+    const ex = db.items.find(x => x.name.toLowerCase() === t.name.toLowerCase());
+    if (ex) { if (t.unit && ex.unit !== t.unit) { ex.unit = t.unit; ex.uom = Core.uomFromUnit(t.unit); updated++; } }
+    else { const uom = Core.uomFromUnit(t.unit); db.items.push({ id: uid('t'), name: t.name, unit: t.unit, uom, basis: (uom === 'GRM' || uom === 'KGM' || uom === 'APZ') ? 'weight' : 'qty', ct: '', ledger: '', taxCat: 'S', vatRate: String(s.defVat), taxReason: '', hs: '' }); added++; }
+  });
+  audit(u, 'TALLY_SYNC', null, items.length + ' stock items, ' + ledgers.length + ' ledgers; ' + added + ' new, ' + updated + ' unit updates'); persist();
+  return { items: items.length, ledgers: ledgers.length, added, updated };
+}
+function tallyBatch(u) {
+  need(isAcct(u), 'Only the Accountant exports to Tally.');
+  const list = db.invoices.filter(i => i.status === 'approved').sort((a, b) => (a.noSeq || 0) - (b.noSeq || 0));
+  if (!list.length) throw new HttpErr(409, 'No approved invoices waiting for export.');
+  let xml; try { xml = Core.vouchersXml(list, db.settings, i => i.itemSnap || {}); } catch (e) { throw new HttpErr(422, e.message); }
+  list.forEach(i => { i.status = 'sent'; i.sentAt = now(); i.lastError = ''; i.ver++; audit(u, 'EXPORTED_XML', i, 'Included in batch export'); });
+  persist(); return { name: 'Tally_Sales_' + now().slice(0, 10) + '_' + list[0].no + '-' + list[list.length - 1].no + '.xml', xml, count: list.length };
+}
+function tallyBatchConfirm(u) {
+  need(isAcct(u), 'Only the Accountant confirms imports.');
+  const list = db.invoices.filter(i => i.status === 'sent');
+  list.forEach(i => { i.status = 'posted'; i.postedAt = now(); i.lastError = ''; i.ver++; audit(u, 'POST_CONFIRMED', i, 'Confirmed imported in Tally'); });
+  persist(); return { count: list.length };
+}
+function tallyImport(u, b) {
+  need(isAcct(u), 'Only the Accountant imports Tally lists.');
+  const kind = b.kind === 'ledgers' ? 'ledgers' : 'items', rows = (Array.isArray(b.list) ? b.list : []).slice(0, 20000).map(x => ({ name: S(x.name).trim(), unit: S(x.unit, 20).trim(), parent: '' })).filter(x => x.name);
+  if (!rows.length) throw new HttpErr(422, 'No rows to import.');
+  db.tally.syncedAt = now(); let added = 0;
+  if (kind === 'ledgers') db.tally.ledgers = rows;
+  else {
+    db.tally.items = rows;
+    rows.forEach(t => {
+      const ex = db.items.find(x => x.name.toLowerCase() === t.name.toLowerCase());
+      if (ex) { if (t.unit && ex.unit !== t.unit) { ex.unit = t.unit; ex.uom = Core.uomFromUnit(t.unit); } }
+      else { const uom = Core.uomFromUnit(t.unit); db.items.push({ id: uid('t'), name: t.name, unit: t.unit, uom, basis: (uom === 'GRM' || uom === 'KGM' || uom === 'APZ') ? 'weight' : 'qty', ct: '', ledger: '', taxCat: 'S', vatRate: String(db.settings.defVat), taxReason: '', hs: '' }); added++; }
+    });
+  }
+  audit(u, 'TALLY_LIST_IMPORT', null, kind + ': ' + rows.length + ' rows, ' + added + ' new items'); persist(); return { count: rows.length, added };
+}
+function customerLedger(u, b) {
+  need(isAcct(u)); const c = db.customers.find(x => x.id === b.id); if (!c) throw new HttpErr(404, 'Customer not found.');
+  const xml = Core.ledgerXml(c, db.settings);
+  if (b.push && db.settings.tallyMode !== 'live') throw new HttpErr(409, 'Tally is in manual mode: download the ledger XML and import it in Tally.');
+  if (!b.push) return { name: 'Tally_Ledger_' + c.name.replace(/[^\w.-]/g, '_') + '.xml', xml };
+  const r = tallyCall(xml);
+  if (r.state !== 'reply') throw new HttpErr(502, r.state === 'timeout' ? 'Tally did not reply in time.' : 'Tally not reachable (' + r.error + ').');
+  const p = Core.parseTallyResponse(r.text);
+  audit(u, p.created > 0 ? 'LEDGER_CREATED' : 'LEDGER_PUSH', null, c.name + ' ' + (p.lineErrors[0] || '')); persist();
+  return { created: p.created, errors: p.errors, message: p.lineErrors.join(' | ') };
+}
+function updateSettings(u, b) {
+  const ch = b.changes || {}, s = db.settings;
+  const allowed = u.role === 'admin' ? Object.keys(Core.defaultSettings()) : isAcct(u) ? [...Core.TALLY_KEYS, ...Core.EINV_KEYS, 'printVoucher'] : [];
+  need(allowed.length, 'Settings are restricted.');
+  for (const [k, v0] of Object.entries(ch)) {
+    if (!allowed.includes(k)) throw new HttpErr(403, 'You cannot change "' + k + '".');
+    let v = v0; const def = Core.defaultSettings()[k];
+    if (typeof def === 'number') { v = Number(v); if (!Number.isFinite(v) || v < 0) throw new HttpErr(422, k + ' must be a number.'); }
+    else if (typeof def === 'boolean') v = v === true || v === 'true';
+    else v = S(v, 300);
+    if (k === 'nextNo') { const mx = Math.max(0, ...db.invoices.map(i => i.noSeq || 0)); if (v <= mx) throw new HttpErr(422, 'Next number must exceed the last issued (' + mx + ') to keep the sequence gap-free.'); }
+    audit(u, 'SETTING', null, k + ': ' + s[k] + ' \u2192 ' + v); s[k] = v;
+  }
+  persist(); return { ok: true };
+}
+
+/* ---------------- routes ---------------- */
+const routes = {
+  'GET /api/session': (u, b, q) => ({ user: u ? pubUser(u) : null, setupNeeded: db.users.length === 0 }),
+  'GET /api/rev': u => { need(u, 'Sign in required.'); return { rev: db.rev }; },
+  'GET /api/state': u => stateFor(u),
+  'POST /api/setup': (u, b, q, req, res) => {
+    if (db.users.length) throw new HttpErr(409, 'Setup is already complete.');
+    const name = S(b.name, 60).trim(), pw = S(b.password, 200); if (!name || pw.length < 8) throw new HttpErr(422, 'Enter a name and a password of at least 8 characters.');
+    const nu = mkUser(name, 'admin', pw); db.users.push(nu); audit(nu, 'USER_ADDED', null, 'Administrator created: ' + name); persist(); startSession(res, nu); return { user: pubUser(nu) };
+  },
+  'POST /api/login': (u, b, q, req, res) => {
+    const name = S(b.name, 60).trim().toLowerCase(), f = fails.get(name) || { n: 0, until: 0 };
+    if (Date.now() < f.until) throw new HttpErr(429, 'Too many attempts. Try again in a minute.');
+    const usr = db.users.find(x => x.name.toLowerCase() === name);
+    if (!usr || !checkPw(usr, S(b.password, 200))) { f.n++; if (f.n >= 5) { f.until = Date.now() + 60000; f.n = 0; } fails.set(name, f); audit(null, 'LOGIN_FAILED', null, name); persist(); throw new HttpErr(401, 'Incorrect user name or password.'); }
+    fails.delete(name); startSession(res, usr); audit(usr, 'LOGIN', null, ''); persist(); return { user: pubUser(usr) };
+  },
+  'POST /api/logout': (u, b, q, req, res) => { const t = cookieOf(req).sid; if (t) sessions.delete(t); res.setHeader('Set-Cookie', 'sid=; Max-Age=0; Path=/; HttpOnly; SameSite=Strict'); return { ok: true }; },
+  'POST /api/password': (u, b) => { if (!checkPw(u, S(b.old, 200))) throw new HttpErr(403, 'Current password is incorrect.'); const n = S(b.new, 200); if (n.length < 8) throw new HttpErr(422, 'Minimum 8 characters.'); u.salt = rnd(16); u.hash = hashPw(n, u.salt); audit(u, 'PASSWORD_CHANGED', null, ''); persist(); return { ok: true }; },
+  'POST /api/invoice/save': (u, b) => saveInvoice(u, b),
+  'POST /api/invoice/submit': (u, b) => submitInvoice(u, b),
+  'POST /api/invoice/approve': (u, b) => approveInvoice(u, b),
+  'POST /api/invoice/return': (u, b) => returnInvoice(u, b),
+  'POST /api/invoice/void': (u, b) => voidInvoice(u, b),
+  'POST /api/invoice/ledgers': (u, b) => saveLedgers(u, b),
+  'POST /api/invoice/post': (u, b) => postInvoice(u, b),
+  'POST /api/invoice/queue': (u, b) => queueInvoice(u, b),
+  'GET /api/helper/pending': (u) => helperPending(u),
+  'POST /api/invoice/local-end': (u, b) => localEnd(u, b),
+  'POST /api/invoice/confirm': (u, b) => confirmPosted(u, b),
+  'POST /api/invoice/reset': (u, b) => resetSent(u, b),
+  'POST /api/invoice/print': (u, b) => { const i = findInv(b.id); audit(u, 'PRINT', i, i.status); persist(); return { ok: true }; },
+  'GET /api/invoice/xml': (u, b, q) => invoiceXml(u, q),
+  'POST /api/customer/save': (u, b) => saveCustomer(u, b),
+  'POST /api/customer/delete': (u, b) => { need(u.role === 'admin'); const c = db.customers.find(x => x.id === b.id); if (c) { db.customers = db.customers.filter(x => x.id !== b.id); audit(u, 'CUSTOMER_DEL', null, c.name); persist(); } return { ok: true }; },
+  'POST /api/customer/ledger': (u, b) => customerLedger(u, b),
+  'POST /api/item/save': (u, b) => saveItem(u, b),
+  'POST /api/item/delete': (u, b) => { need(isAcct(u) || u.role === 'admin'); const t = db.items.find(x => x.id === b.id); if (t) { db.items = db.items.filter(x => x.id !== b.id); audit(u, 'ITEM_DEL', null, t.name); persist(); } return { ok: true }; },
+  'POST /api/tally/sync': (u) => tallySync(u),
+  'POST /api/tally/batch': (u) => tallyBatch(u),
+  'POST /api/tally/batch-confirm': (u) => tallyBatchConfirm(u),
+  'POST /api/tally/import': (u, b) => tallyImport(u, b),
+  'POST /api/settings': (u, b) => updateSettings(u, b),
+  'POST /api/user/add': (u, b) => {
+    need(u.role === 'admin'); const name = S(b.name, 60).trim(), role = b.role, pw = S(b.password, 200);
+    if (!name || !ROLES.includes(role) || pw.length < 8) throw new HttpErr(422, 'Name, role and a password of at least 8 characters are required.');
+    if (db.users.some(x => x.name.toLowerCase() === name.toLowerCase())) throw new HttpErr(409, 'User exists.');
+    db.users.push(mkUser(name, role, pw)); audit(u, 'USER_ADDED', null, name + ' (' + role + ')'); persist(); return { ok: true };
+  },
+  'POST /api/user/reset': (u, b) => { need(u.role === 'admin'); const t = db.users.find(x => x.id === b.id); if (!t) throw new HttpErr(404, 'User not found.'); const pw = S(b.password, 200); if (pw.length < 8) throw new HttpErr(422, 'Minimum 8 characters.'); t.salt = rnd(16); t.hash = hashPw(pw, t.salt); audit(u, 'PASSWORD_RESET', null, t.name); persist(); return { ok: true }; },
+  'POST /api/user/delete': (u, b) => { need(u.role === 'admin'); if (b.id === u.id) throw new HttpErr(422, 'You cannot remove yourself.'); const t = db.users.find(x => x.id === b.id); if (t) { db.users = db.users.filter(x => x.id !== b.id); for (const [k, s] of sessions) if (s.uid === b.id) sessions.delete(k); audit(u, 'USER_REMOVED', null, t.name); persist(); } return { ok: true }; },
+  'GET /api/audit': u => { need(u.role !== 'preparer', 'Not permitted.'); return { audit: db.audit.slice(-500).reverse() }; },
+  'GET /api/audit/verify': u => { need(u.role !== 'preparer', 'Not permitted.'); const b = verifyChain(); return { ok: b === 0, brokenAt: b, entries: db.audit.length }; },
+  'GET /api/backup': u => { need(u.role === 'admin'); return { raw: JSON.stringify(db, null, 1), name: 'invoicing_backup_' + new Date().toISOString().slice(0, 10) + '.json' }; }
+};
+const PUBLIC = new Set(['GET /api/session', 'POST /api/setup', 'POST /api/login', 'POST /api/logout']);
+
+
+
+/* ================= import customers / items from tabs of this spreadsheet ================= */
+let BATCH = false;
+const norm_ = v => String(v == null ? '' : v).toLowerCase().replace(/[^a-z0-9]/g, '');
+const COLS = {
+  customers: { name: ['name', 'customername', 'customer', 'party', 'partyname', 'ledgername'], vatin: ['vatin', 'vatno', 'vatnumber', 'vatregistration', 'taxno', 'taxnumber', 'trn'], tel: ['tel', 'phone', 'mobile', 'telephone', 'contact', 'contactno'], address: ['address', 'streetaddress', 'street'], city: ['city', 'town'], postal: ['postal', 'postalcode', 'zip', 'pobox', 'pocode'], country: ['country', 'countrycode'], peppol: ['peppol', 'peppolid'] },
+  items: { name: ['name', 'item', 'itemname', 'description', 'particulars', 'stockitem'], unit: ['unit', 'uom', 'units'], basis: ['basis', 'pricingbasis'], ct: ['ct', 'carat', 'purity', 'karat'], ledger: ['ledger', 'salesledger', 'tallyledger', 'saleledger'], taxCat: ['vatcategory', 'taxcat', 'taxcategory', 'vatcat', 'category'], vatRate: ['vatrate', 'vat', 'taxrate', 'rate'], hs: ['hs', 'hscode', 'hsn'] }
+};
+const TEMPLATE = { customers: ['Name', 'VATIN', 'Phone', 'Address', 'City', 'Postal Code', 'Country', 'Peppol ID'], items: ['Name', 'Unit', 'Basis', 'Carat', 'Sales Ledger', 'VAT Category', 'VAT Rate', 'HS Code'] };
+function tab_(kind) {
+  const name = kind === 'customers' ? 'Customers' : 'Items'; let sh = sheet_(name, false);
+  if (!sh) { sh = sheet_(name, true); sh.getRange(1, 1, 1, TEMPLATE[kind].length).setValues([TEMPLATE[kind]]); sh.setFrozenRows(1); return null; }
+  return sh;
+}
+function readTab_(kind) {
+  const sh = tab_(kind); if (!sh) return null;
+  const n = sh.getLastRow(); if (n < 2) return [];
+  const vals = sh.getRange(1, 1, n, Math.max(sh.getLastColumn ? sh.getLastColumn() : 12, 1)).getValues(), head = vals[0].map(norm_), map = {};
+  for (const [k, names] of Object.entries(COLS[kind])) { const ix = head.findIndex(h => names.includes(h)); if (ix >= 0) map[k] = ix; }
+  if (map.name === undefined) throw new HttpErr(422, 'The "' + (kind === 'customers' ? 'Customers' : 'Items') + '" tab needs a column headed "Name" in row 1.');
+  return vals.slice(1).map((r, i) => { const o = { _row: i + 2 }; for (const k in map) o[k] = String(r[map[k]] == null ? '' : r[map[k]]).trim(); return o; }).filter(o => o.name);
+}
+routes['POST /api/sheet/import'] = (u, b) => {
+  const kind = b.kind === 'items' ? 'items' : 'customers';
+  need(kind === 'items' ? (isAcct(u) || u.role === 'admin') : (u.role !== 'owner'), 'Not permitted for your role.');
+  const rows = readTab_(kind);
+  if (rows === null) return { msg: 'Created the "' + (kind === 'customers' ? 'Customers' : 'Items') + '" tab in the Google Sheet. Paste your list under the headings, then click Import again.', errors: [], added: 0, updated: 0 };
+  let added = 0, updated = 0; const errors = [];
+  BATCH = true;
+  try {
+    rows.forEach(r => {
+      try {
+        if (kind === 'customers') {
+          const ex = db.customers.find(c => c.name.toLowerCase() === r.name.toLowerCase());
+          const cc = String(r.country || 'OM').trim(); const country = /^oman$/i.test(cc) ? 'OM' : cc.slice(0, 2).toUpperCase();
+          const addr = r.address || ''; const cust = { id: ex ? ex.id : '', name: r.name, vatin: r.vatin || '', tel: r.tel || '', address: addr, street: addr.slice(0, 200), city: r.city || '', postal: r.postal || '', country, peppol: r.peppol || '' };
+          saveCustomer(u, { customer: cust }); ex ? updated++ : added++;
+        } else {
+          const ex = db.items.find(t => t.name.toLowerCase() === r.name.toLowerCase());
+          const unit = r.unit || (ex ? ex.unit : 'gms'), isW = /^(g|gm|gms|gram|grams|gr)$/i.test(unit);
+          const rate = r.vatRate !== undefined && r.vatRate !== '' ? String(r.vatRate).replace('%', '') : String(db.settings.defVat);
+          let cat = String(r.taxCat || '').trim().toUpperCase().charAt(0); if (!['S', 'Z', 'E', 'O'].includes(cat)) cat = Number(rate) > 0 ? 'S' : 'Z';
+          const basis = /qty|quant|pcs|piece/i.test(r.basis || '') ? 'qty' : (/weight|wt/i.test(r.basis || '') ? 'weight' : (isW ? 'weight' : 'qty'));
+          saveItem(u, { item: { id: ex ? ex.id : '', name: r.name, unit, basis, ct: r.ct || '', ledger: isAcct(u) ? (r.ledger || (ex ? ex.ledger : '')) : '', taxCat: cat, vatRate: rate, taxReason: ex ? ex.taxReason : '', hs: r.hs || '' } }); ex ? updated++ : added++;
+        }
+      } catch (e) { errors.push('Row ' + r._row + ' (' + r.name + '): ' + (e.message || e)); }
+    });
+  } finally { BATCH = false; }
+  audit(u, 'SHEET_IMPORT', null, kind + ': ' + added + ' added, ' + updated + ' updated, ' + errors.length + ' rejected');
+  persist();
+  return { msg: (kind === 'customers' ? 'Customers' : 'Items') + ' imported from the Google Sheet: ' + added + ' added, ' + updated + ' updated' + (errors.length ? ', ' + errors.length + ' not imported' : '') + '.', errors, added, updated };
+};
+
+
+/* ================= keep the Customers / Items tabs in step with changes made in the app (append / update only, never delete) ================= */
+function syncRow_(kind, rec, oldName) {
+  const sh = tab_(kind); const sheet = sh || sheet_(kind === 'customers' ? 'Customers' : 'Items', false);
+  if (!sheet) return;
+  const n = Math.max(sheet.getLastRow(), 1), w = Math.max(sheet.getLastColumn(), TEMPLATE[kind].length);
+  const vals = sheet.getRange(1, 1, n, w).getValues(), head = vals[0].map(norm_), map = {};
+  for (const [k, names] of Object.entries(COLS[kind])) { const ix = head.findIndex(h => names.includes(h)); if (ix >= 0) map[k] = ix; }
+  if (map.name === undefined) return;
+  const data = kind === 'customers'
+    ? { name: rec.name, vatin: rec.vatin, tel: rec.tel, address: rec.address || rec.street, city: rec.city, postal: rec.postal, country: rec.country, peppol: rec.peppol }
+    : { name: rec.name, unit: rec.unit, basis: rec.basis, ct: rec.ct, ledger: rec.ledger, taxCat: rec.taxCat, vatRate: rec.vatRate, hs: rec.hs };
+  const find = nm => { const t = String(nm || '').trim().toLowerCase(); if (!t) return -1; for (let i = 1; i < vals.length; i++) if (String(vals[i][map.name]).trim().toLowerCase() === t) return i; return -1; };
+  let i = find(oldName); if (i < 0) i = find(rec.name);
+  const row = i >= 0 ? vals[i].slice() : new Array(w).fill('');
+  for (const k in map) { if (data[k] !== undefined) row[map[k]] = String(data[k] == null ? '' : data[k]); }
+  const r = i >= 0 ? i + 1 : vals.length + 1;
+  const rg = sheet.getRange(r, 1, 1, w); rg.setNumberFormat('@'); rg.setValues([row]);
+}
+const _custSave = routes['POST /api/customer/save'], _itemSave = routes['POST /api/item/save'];
+routes['POST /api/customer/save'] = (u, b) => {
+  const id = b.customer && b.customer.id, old = id ? db.customers.find(x => x.id === id) : null, oldName = old ? old.name : '', before = db.customers.length;
+  const res = _custSave(u, b);
+  try { const rec = old ? db.customers.find(x => x.id === id) : (db.customers.length > before ? db.customers[db.customers.length - 1] : null); if (rec) syncRow_('customers', rec, oldName); } catch (e) { console.error('sheet sync failed: ' + e); }
+  return res;
+};
+routes['POST /api/item/save'] = (u, b) => {
+  const id = b.item && b.item.id, old = id ? db.items.find(x => x.id === id) : null, oldName = old ? old.name : '', before = db.items.length;
+  const res = _itemSave(u, b);
+  try { const rec = old ? db.items.find(x => x.id === id) : (db.items.length > before ? db.items[db.items.length - 1] : null); if (rec) syncRow_('items', rec, oldName); } catch (e) { console.error('sheet sync failed: ' + e); }
+  return res;
+};
+
+/* ================= entry points ================= */
+function doGet() {
+  return HtmlService.createHtmlOutputFromFile('Index').setTitle('Tax Invoicing').addMetaTag('viewport', 'width=device-width, initial-scale=1').setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
+}
+function doPost(e) {          // used only by the Tally helper program (JSON in, JSON out): {token, method, path, body}
+  let r; try { const b = JSON.parse((e && e.postData && e.postData.contents) || '{}'); r = api(String(b.token || ''), String(b.method || 'GET'), String(b.path || ''), JSON.stringify(b.body || {})); }
+  catch (err) { r = JSON.stringify({ code: 400, body: { error: 'Bad request' } }); }
+  return ContentService.createTextOutput(r).setMimeType(ContentService.MimeType.JSON);
+}
+function setup() {            // run once from the editor: authorises access to the sheet and prepares the tabs
+  const s = SpreadsheetApp.getActiveSpreadsheet(); if (s) PropertiesService.getScriptProperties().setProperty('SSID', s.getId());
+  loadDb(); if (!db.rev) persist();
+  const sh = sheet_(DB_SHEET, true); try { sh.hideSheet(); } catch (e) {} tab_('customers'); tab_('items');
+  return 'Ready. Now deploy as a web app.';
+}
+function api(token, method, path, bodyStr) {
+  const parts = String(path).split('?'), p = parts[0], key = method + ' ' + p;
+  if (key === 'GET /api/rev' && token && cache_().get('s' + token) && cache_().get('rev')) return JSON.stringify({ code: 200, body: { rev: Number(cache_().get('rev')) } });
+  const lock = LockService.getScriptLock(); lock.waitLock(30000);
+  try {
+    CUR_TOKEN = token || ''; OUT_TOKEN = null;
+    const h = routes[key]; if (!h) return JSON.stringify({ code: 404, body: { error: 'Not found' } });
+    let body = {}; if (method === 'POST') { try { body = bodyStr ? JSON.parse(bodyStr) : {}; } catch (e) { throw new HttpErr(400, 'Invalid JSON.'); } }
+    const q = {}; if (parts[1]) parts[1].split('&').forEach(kv => { const a = kv.split('='); q[decodeURIComponent(a[0])] = decodeURIComponent(a[1] || ''); });
+    loadDb();
+    let usr = null;
+    if (token) { const id = cache_().get('s' + token); if (id) { usr = db.users.find(u => u.id === id) || null; if (usr) cache_().put('s' + token, id, 21600); } }
+    if (!PUBLIC.has(key) && !usr) throw new HttpErr(401, 'Please sign in.');
+    let out = h(usr, body, q, { headers: {} }, { setHeader() {} });
+    if (out && typeof out.then === 'function') throw new HttpErr(409, 'Not available in the Google Sheets version.');
+    if (out && out.raw !== undefined) return JSON.stringify({ code: 200, raw: true, body: { raw: out.raw, name: out.name } });
+    if (OUT_TOKEN) out = Object.assign({}, out, { token: OUT_TOKEN });
+    return JSON.stringify({ code: 200, body: out });
+  } catch (e) {
+    if (e instanceof HttpErr) return JSON.stringify({ code: e.code, body: { error: e.message } });
+    console.error(e); return JSON.stringify({ code: 500, body: { error: 'Server error: ' + e.message } });
+  } finally { lock.releaseLock(); }
+}

@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ENVELOPE>
+ <HEADER>
+  <TALLYREQUEST>Import Data</TALLYREQUEST>
+ </HEADER>
+ <BODY>
+  <IMPORTDATA>
+   <REQUESTDESC>
+    <REPORTNAME>All Masters</REPORTNAME>
+   </REQUESTDESC>
+   <REQUESTDATA>
+    <TALLYMESSAGE xmlns:UDF="TallyUDF">
+     <UNIT NAME="gms" ACTION="Create">
+      <NAME>gms</NAME>
+      <ISSIMPLEUNIT>Yes</ISSIMPLEUNIT>
+     </UNIT>
+     <LEDGER NAME="Bank Muscat" ACTION="Create">
+      <NAME>Bank Muscat</NAME>
+      <PARENT>Bank Accounts</PARENT>
+      <LANGUAGENAME.LIST>
+       <NAME.LIST>
+        <NAME>Bank Muscat</NAME>
+       </NAME.LIST>
+      </LANGUAGENAME.LIST>
+     </LEDGER>
+     <LEDGER NAME="Sohar International" ACTION="Create">
+      <NAME>Sohar International</NAME>
+      <PARENT>Bank Accounts</PARENT>
+      <LANGUAGENAME.LIST>
+       <NAME.LIST>
+        <NAME>Sohar International</NAME>
+       </NAME.LIST>
+      </LANGUAGENAME.LIST>
+     </LEDGER>
+     <LEDGER NAME="Cash" ACTION="Create">
+      <NAME>Cash</NAME>
+      <PARENT>Cash-in-Hand</PARENT>
+      <LANGUAGENAME.LIST>
+       <NAME.LIST>
+        <NAME>Cash</NAME>
+       </NAME.LIST>
+      </LANGUAGENAME.LIST>
+     </LEDGER>
+     <LEDGER NAME="Sales" ACTION="Create">
+      <NAME>Sales</NAME>
+      <PARENT>Sales Accounts</PARENT>
+      <AFFECTSSTOCK>Yes</AFFECTSSTOCK>
+      <LANGUAGENAME.LIST>
+       <NAME.LIST>
+        <NAME>Sales</NAME>
+       </NAME.LIST>
+      </LANGUAGENAME.LIST>
+     </LEDGER>
+     <LEDGER NAME="Output VAT 5%" ACTION="Create">
+      <NAME>Output VAT 5%</NAME>
+      <PARENT>Duties &amp; Taxes</PARENT>
+      <LANGUAGENAME.LIST>
+       <NAME.LIST>
+        <NAME>Output VAT 5%</NAME>
+       </NAME.LIST>
+      </LANGUAGENAME.LIST>
+     </LEDGER>
+     <LEDGER NAME="Discount Allowed" ACTION="Create">
+      <NAME>Discount Allowed</NAME>
+      <PARENT>Indirect Expenses</PARENT>
+      <LANGUAGENAME.LIST>
+       <NAME.LIST>
+        <NAME>Discount Allowed</NAME>
+       </NAME.LIST>
+      </LANGUAGENAME.LIST>
+     </LEDGER>
+     <LEDGER NAME="Round Off" ACTION="Create">
+      <NAME>Round Off</NAME>
+      <PARENT>Indirect Expenses</PARENT>
+      <LANGUAGENAME.LIST>
+       <NAME.LIST>
+        <NAME>Round Off</NAME>
+       </NAME.LIST>
+      </LANGUAGENAME.LIST>
+     </LEDGER>
+    </TALLYMESSAGE>
+   </REQUESTDATA>
+  </IMPORTDATA>
+ </BODY>
+</ENVELOPE>
