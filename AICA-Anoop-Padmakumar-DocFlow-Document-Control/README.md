@@ -34,8 +34,9 @@ Control practices reflected: segregation of duties (maker-checker), three-way ma
 
 ## Run it
 
-**Option 1: the Windows program (no Python needed).** Download `DocFlow.exe` from this folder (click the file,
-then the download icon), put it in a normal folder such as `C:\DocFlow` and double-click it. A black window opens,
+**Option 1: the Windows program (no Python needed).** Download `DocFlow.exe` from this Google Drive folder
+https://drive.google.com/drive/folders/14MjcIa8-9MH194kJpYJVoky9dbVn-2Q9?usp=sharing
+(click the file, then the download icon), put it in a normal folder such as `C:\DocFlow` and double-click it. A black window opens,
 then your browser. Keep the black window open while you use the program. Sample users and documents are created
 on the first start, in a `DocFlow_Data` folder next to the exe.
 
