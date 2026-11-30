@@ -34,8 +34,14 @@ Control practices reflected: segregation of duties (maker-checker), three-way ma
 
 ## Run it
 
-**Option 1: the Windows program.** Download `DocFlow.exe` from the repository's *Releases* page (or build it
-yourself, see below), double-click it and your browser opens. Sample users and documents are created on first start.
+**Option 1: the Windows program (no Python needed).** Download `DocFlow.exe` from this folder (click the file,
+then the download icon), put it in a normal folder such as `C:\DocFlow` and double-click it. A black window opens,
+then your browser. Keep the black window open while you use the program. Sample users and documents are created
+on the first start, in a `DocFlow_Data` folder next to the exe.
+
+> Windows SmartScreen may warn because the program is not code-signed: click **More info**, then **Run anyway**.
+> If you prefer not to trust a downloaded exe, build it yourself (see below) or run from source (Option 2).
+> It works offline: everything runs on your own computer.
 
 **Option 2: from source** (Python 3.11 or newer)
 
@@ -59,10 +65,15 @@ Sign in with the *Demo mode* box on the login screen, or any sample user (`sampl
 |---|---|
 | `app.py` | Streamlit screens |
 | `docflow/` | Business logic: workflow engine, approval limits, reports, audit, storage |
+| `DocFlow.exe` | Ready-to-run Windows program (built with `build_exe.bat`) |
 | `launcher.py`, `build_exe.*` | Packaging into an EXE |
 | `tests/` | 50 automated tests, including screen-level tests of the Streamlit app |
-| `docs/` | Manual, demo script, prompts, test results, presentation outline, screenshots |
+| `docs/` | Manual, demo script, prompts, test results, release notes, screenshots |
 | `sample_data/` | Fictional PDFs and users for the demo |
+
+## Release notes
+
+See [`docs/RELEASE_NOTES.md`](docs/RELEASE_NOTES.md).
 
 ## Tests
 
