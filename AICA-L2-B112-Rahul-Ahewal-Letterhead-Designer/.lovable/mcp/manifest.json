@@ -1,0 +1,108 @@
+{
+  "version": 1,
+  "sdk_version": "0.22.2",
+  "path": "/mcp",
+  "auth": {
+    "type": "none"
+  },
+  "mcp": {
+    "server": {
+      "name": "letterhead-mcp",
+      "version": "0.1.0",
+      "title": "Letterhead Designer MCP"
+    },
+    "tools": [
+      {
+        "name": "list_header_presets",
+        "title": "List header presets",
+        "description": "List the built-in letterhead header presets (id, name, description) available in the designer.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {}
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "list_footer_presets",
+        "title": "List footer presets",
+        "description": "List the built-in letterhead footer presets (id, name, description) available in the designer.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {}
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "list_blocks",
+        "title": "List professional blocks",
+        "description": "List professional letterhead blocks (Commercial, Compliance, Legal, Closing, Signature, Decorative) available for insertion. Optionally filter by category.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {
+            "category": {
+              "description": "Filter by a single category id.",
+              "type": "string",
+              "enum": [
+                "decorative",
+                "commercial",
+                "compliance",
+                "legal",
+                "closing",
+                "signature"
+              ]
+            }
+          }
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "get_block_html",
+        "title": "Get block HTML",
+        "description": "Return the HTML snippet for a professional letterhead block by its id (as returned by list_blocks). Useful for previewing or reusing the block's markup.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "description": "The block id, e.g. 'pb-fees'."
+            },
+            "contentWidthMm": {
+              "description": "Content width in millimetres (default 170).",
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          },
+          "required": [
+            "id"
+          ]
+        },
+        "outputSchema": null
+      }
+    ]
+  }
+}
