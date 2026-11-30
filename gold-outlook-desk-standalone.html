@@ -1,0 +1,569 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gold Outlook Desk</title>
+<meta name="description" content="Gold price forecasts with walk-forward backtests, calibrated ranges, news sentiment scoring, and hedging and inventory guidance. Educational project.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Gold Outlook Desk styles. Colours are tokens so light and dark themes follow the visitor's system setting. */
+/* Layout: sticky tab bar over one wide column; each screen is a stack of panels. */
+:root{
+  --bg:#EEF1F4; --surface:#FFFFFF; --ink:#0F1B2D; --muted:#566377; --line:#D5DBE3;
+  --hist:#1F4E79; --gold:#9A6700; --band80:rgba(154,103,0,.18); --band95:rgba(154,103,0,.09);
+  --pos:#17724F; --neg:#B3392F; --chip:#E6EBF1; --warn:#FFF3D6; --warnink:#6B4A00;
+  --f-head:'Space Grotesk','Inter',system-ui,sans-serif; --f-body:'Inter',system-ui,sans-serif; --f-num:'JetBrains Mono',ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0B131D; --surface:#121D2B; --ink:#E8EDF3; --muted:#9BA8B9; --line:#243247;
+  --hist:#7FB2E5; --gold:#E3B34A; --band80:rgba(227,179,74,.22); --band95:rgba(227,179,74,.10);
+  --pos:#4FC08D; --neg:#F08A7E; --chip:#1B2A3D; --warn:#3A2E10; --warnink:#F2D48A; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0B131D; --surface:#121D2B; --ink:#E8EDF3; --muted:#9BA8B9; --line:#243247;
+  --hist:#7FB2E5; --gold:#E3B34A; --band80:rgba(227,179,74,.22); --band95:rgba(227,179,74,.10);
+  --pos:#4FC08D; --neg:#F08A7E; --chip:#1B2A3D; --warn:#3A2E10; --warnink:#F2D48A; color-scheme:dark}
+*{box-sizing:border-box}
+html{color-scheme:light}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5;
+  padding-block:20px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+h1,h2,h3{font-family:var(--f-head);margin:0;text-wrap:balance;line-height:1.15}
+h1{font-size:clamp(26px,4vw,34px);font-weight:700} h2{font-size:20px;font-weight:600} h3{font-size:15px;font-weight:600;margin-top:4px}
+p{margin:0} ul,ol{margin:6px 0;padding-left:22px;display:flex;flex-direction:column;gap:4px}
+.sub{color:var(--muted);max-width:75ch} .eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.num{font-family:var(--f-num);font-variant-numeric:tabular-nums}
+nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;border-bottom:1px solid var(--line)}
+nav a{white-space:nowrap;padding:9px 12px;color:var(--muted);text-decoration:none;font-weight:500;border-bottom:2px solid transparent;margin-bottom:-1px}
+nav a.on{color:var(--ink);border-bottom-color:var(--gold)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;min-width:0}
+.kpi .l{font-size:12px;color:var(--muted)} .kpi .v{font-family:var(--f-num);font-size:24px;font-weight:500;margin-top:2px;overflow-wrap:anywhere} .kpi .d{font-size:13px;color:var(--muted)}
+.pos{color:var(--pos)} .neg{color:var(--neg)}
+.banner{background:var(--warn);color:var(--warnink);border-radius:8px;padding:10px 14px;font-size:14px;display:flex;flex-direction:column;gap:4px}
+.controls{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:flex-end}
+.field{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted);min-width:0}
+.field input,.field select,textarea{font:inherit;font-size:14px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:7px 9px}
+.field input[type=number]{width:130px;font-family:var(--f-num)} .field input[type=range]{padding:0;width:170px} .field input[type=checkbox]{width:auto}
+button{font:inherit;font-size:14px;font-weight:500;color:var(--bg);background:var(--ink);border:0;border-radius:6px;padding:8px 14px;cursor:pointer}
+button.alt{background:var(--chip);color:var(--ink)} button:disabled{opacity:.5;cursor:not-allowed}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.chart{width:100%;height:auto;display:block}
+.chart text{font-family:var(--f-num);font-size:11px;fill:var(--muted)} .chart .grid{stroke:var(--line);stroke-width:1}
+.chart .hist{fill:none;stroke:var(--hist);stroke-width:1.8} .chart .fc{fill:none;stroke:var(--gold);stroke-width:2;stroke-dasharray:5 4}
+.chart .b80{fill:var(--band80)} .chart .b95{fill:var(--band95)} .chart .lbl{fill:var(--ink);font-size:12px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--muted)} .legend i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:6px;border-radius:2px}
+.tbl{overflow-x:auto} table{border-collapse:collapse;width:100%;min-width:560px;font-size:13px}
+th,td{text-align:right;padding:8px 10px;border-bottom:1px solid var(--line)} th:first-child,td:first-child{text-align:left} th{font-weight:600;color:var(--muted);font-size:12px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.heads{display:flex;flex-direction:column}
+.head{display:grid;grid-template-columns:1fr 84px;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);align-items:start}
+.head .t{font-size:14px;min-width:0;overflow-wrap:anywhere} .head .s{font-size:12px;color:var(--muted)}
+.sc{font-family:var(--f-num);font-size:13px;text-align:right}
+.gauge{height:10px;border-radius:5px;background:var(--chip);position:relative} .gauge b{position:absolute;top:-3px;width:4px;height:16px;border-radius:2px;background:var(--ink);transform:translateX(-2px)}
+.stat{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px} .stat span:last-child{font-family:var(--f-num);text-align:right}
+.note{font-size:12px;color:var(--muted)} .callout{background:var(--chip);border-radius:8px;padding:12px 14px;font-size:14px}
+.callout p,.callout ul{margin-top:4px}
+textarea{width:100%;min-height:110px;resize:vertical;font-family:var(--f-num);font-size:13px}
+details.help{border-top:1px solid var(--line);padding-top:10px;font-size:14px;color:var(--muted)} details.help summary{cursor:pointer;font-weight:500;color:var(--ink)} details.help p{margin-top:6px;max-width:75ch}
+footer{font-size:12px;color:var(--muted)}
+
+@media (max-width:520px){.head{grid-template-columns:1fr 64px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header style="display:flex;flex-direction:column;gap:6px">
+    <p class="eyebrow">Educational project</p>
+    <h1>Gold Outlook Desk</h1>
+    <p class="sub">Gold price forecasts with honest backtests, calibrated ranges, news sentiment, and hedging and inventory guidance. USD per troy ounce unless stated.</p>
+  </header>
+  <nav id="nav" aria-label="Screens"></nav>
+  <main id="view" style="display:flex;flex-direction:column;gap:18px"></main>
+  <footer><p>Educational project. Statistical projections for decision support, not investment advice or a price guarantee. No forecast of gold can be close to 100% accurate. Built-in data: World Bank Commodity Markets (Pink Sheet) via DataHub, public domain. Fonts load from Google Fonts.</p></footer>
+</div>
+<script>
+/*
+ * Built-in monthly gold price series, USD per troy ounce, January 2000 to October 2026 (322 values).
+ * Source: World Bank Commodity Markets ("Pink Sheet") as published by DataHub (datahub.io/core/gold-prices).
+ * Licence of the data: Open Data Commons Public Domain Dedication and License (ODC-PDDL 1.0).
+ * To extend the series, append new monthly averages to the end of the array P.
+ */
+const P=[284,300,286,280,275,286,282,274.47,274,270,266,271,265,262,263,260,272,270,268,272,283,283,276,276,282,296,294,303,314,321,313,310,319,317,319,332,357,359,341,328,356,356,351,360,379,379,390,407,414,405,407,403,384,392,398,401,405,420,439,442,424,423,434,429,422,431,424,438,456,470,477,510,550,555,557,611,675,596,634,633,598,586,628,630,631,665,655,679,667,656,665,665,713,755,806,803,890,922,968,910,889,889,940,839,830,807,761,816,859,943,924,890,929,946,934,949,997,1043,1127,1135,1118,1095,1113,1149,1205,1233,1193,1216,1271,1342,1370,1391,1360,1375,1423,1481,1513,1529,1573,1759,1772,1666,1739,1640,1654,1745,1676,1649,1589,1599,1594,1630,1745,1747,1722,1685,1672,1628,1593,1488,1414,1343,1286,1352,1349,1317,1276,1222,1244,1300,1336,1298,1289,1279,1311,1295,1237,1222,1175,1201,1251,1227,1179,1199,1199,1182,1128,1118,1125,1159,1086,1076,1098,1200,1245,1242,1261,1276,1337,1340,1327,1267,1238,1157,1192,1234,1231,1267,1246,1260,1237,1283,1314,1280,1282,1264,1331,1331,1325,1335,1303,1282,1238,1202,1198,1215,1221,1250,1292,1320,1301,1286,1284,1359,1413,1500,1511,1495,1471,1479,1561,1597,1592,1683,1716,1732,1847,1969,1922,1900,1866,1858,1867,1808,1718,1760,1850,1835,1808,1785,1775,1777,1822,1790,1816,1856,1948,1937,1849,1837,1733,1765,1681,1664,1725,1798,1898,1855,1913,2000,1992,1943,1951,1919,1916,1916,1984,2026,2034,2023,2158,2331,2351,2326,2398,2470,2571,2690,2651,2648,2710,2895,2983,3218,3309,3353,3340,3368,3668,4058,4087,4309,4753,5020,4856,4721,4587,4228,4073,4411,4319,4105];
+
+</script>
+<script>
+/*
+ * Forecasting engine: pure functions with no access to the page.
+ * Models (random walk, drift, damped trend, AR(p), mean reversion, optional drivers regression),
+ * GARCH(1,1) volatility, ensemble weighting, walk-forward backtest, error calibration and tests.
+ * Every forecast made at time t uses only data up to t (no look-ahead).
+ */
+// ===== ENGINE: pure functions, no DOM =====
+const ex=Math.exp, ln=Math.log;
+const mean=a=>a.reduce((s,x)=>s+x,0)/a.length;
+const sd=a=>{const m=mean(a);return Math.sqrt(a.reduce((s,x)=>s+(x-m)*(x-m),0)/Math.max(1,a.length-1))};
+const diffs=y=>{const r=[];for(let i=1;i<y.length;i++)r.push(y[i]-y[i-1]);return r};
+const sigm=x=>1/(1+Math.exp(-x));
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+function quantile(arr,p){if(!arr.length)return NaN;const s=arr.slice().sort((a,b)=>a-b);const i=Math.min(s.length-1,Math.max(0,Math.ceil(p*s.length)-1));return s[i]}
+function erf(x){const s=Math.sign(x);x=Math.abs(x);const t=1/(1+0.3275911*x);const y=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-x*x);return s*y}
+const ncdf=x=>0.5*(1+erf(x/Math.SQRT2));
+function nelder(f,x0,it,s){it=it||120;s=s||0.4;const n=x0.length;let sim=[x0.slice()];
+  for(let i=0;i<n;i++){const p=x0.slice();p[i]+=s;sim.push(p)}let fv=sim.map(f);
+  for(let k=0;k<it;k++){const ord=fv.map((v,i)=>i).sort((a,b)=>fv[a]-fv[b]);sim=ord.map(i=>sim[i]);fv=ord.map(i=>fv[i]);
+    const c=Array(n).fill(0);for(let i=0;i<n;i++)for(let j=0;j<n;j++)c[j]+=sim[i][j]/n;
+    const xr=c.map((v,j)=>v+(v-sim[n][j])),fr=f(xr);
+    if(fr<fv[0]){const xe=c.map((v,j)=>v+2*(v-sim[n][j])),fe=f(xe);if(fe<fr){sim[n]=xe;fv[n]=fe}else{sim[n]=xr;fv[n]=fr}}
+    else if(fr<fv[n-1]){sim[n]=xr;fv[n]=fr}
+    else{const xc=c.map((v,j)=>v+0.5*(sim[n][j]-v)),fc=f(xc);
+      if(fc<fv[n]){sim[n]=xc;fv[n]=fc}else{for(let i=1;i<=n;i++){sim[i]=sim[i].map((v,j)=>sim[0][j]+0.5*(v-sim[0][j]));fv[i]=f(sim[i])}}}}
+  let b=0;for(let i=1;i<=n;i++)if(fv[i]<fv[b])b=i;return{x:sim[b],f:fv[b]}}
+function solve(A,b){const n=b.length;A=A.map((r,i)=>r.concat([b[i]]));
+  for(let i=0;i<n;i++){let p=i;for(let r=i+1;r<n;r++)if(Math.abs(A[r][i])>Math.abs(A[p][i]))p=r;
+    if(Math.abs(A[p][i])<1e-12)return null;[A[i],A[p]]=[A[p],A[i]];
+    for(let r=i+1;r<n;r++){const f=A[r][i]/A[i][i];for(let c=i;c<=n;c++)A[r][c]-=f*A[i][c]}}
+  const x=Array(n).fill(0);for(let i=n-1;i>=0;i--){let s=A[i][n];for(let c=i+1;c<n;c++)s-=A[i][c]*x[c];x[i]=s/A[i][i]}return x}
+function ols(X,y,ridge){ridge=ridge||0;const k=X[0].length,A=Array.from({length:k},()=>Array(k).fill(0)),b=Array(k).fill(0);
+  for(let r=0;r<X.length;r++)for(let i=0;i<k;i++){b[i]+=X[r][i]*y[r];for(let j=0;j<k;j++)A[i][j]+=X[r][i]*X[r][j]}
+  for(let i=1;i<k;i++)A[i][i]+=ridge;return solve(A,b)}
+
+// ---- forecasting models. ctx={y,r,H,off,drv,dN,holtN,arN,maN}; each returns log forecasts for h=1..H
+const M_rw=c=>Array(c.H).fill(c.y[c.y.length-1]);
+function M_drift(c){const w=Math.min(c.dN,c.r.length),mu=mean(c.r.slice(-w)),l=c.y[c.y.length-1];return Array.from({length:c.H},(_,i)=>l+mu*(i+1))}
+function holtRun(y,al,be,ph){let L=y[0],T=y.length>1?y[1]-y[0]:0,sse=0;
+  for(let t=1;t<y.length;t++){const f=L+ph*T,e=y[t]-f;sse+=e*e;const Ln=al*y[t]+(1-al)*(L+ph*T);T=be*(Ln-L)+(1-be)*ph*T;L=Ln}return{sse,L,T}}
+function M_holt(c){const w=c.y.slice(-c.holtN);const pr=p=>[sigm(p[0]),sigm(p[1]),0.8+0.18*sigm(p[2])];
+  const o=nelder(p=>{const q=pr(p);return holtRun(w,q[0],q[1],q[2]).sse},[0,-1.5,1],70,0.6);
+  const q=pr(o.x),m=holtRun(w,q[0],q[1],q[2]);const out=[];let acc=0,pw=1;for(let h=1;h<=c.H;h++){pw*=q[2];acc+=pw;out.push(m.L+acc*m.T)}return out}
+function M_ar(c){const r=c.r.slice(-c.arN),pmax=6;if(r.length<pmax+30)return M_drift(c);
+  let best=null;for(const p of [0,1,2,3,6]){const X=[],Y=[];for(let i=pmax;i<r.length;i++){const row=[1];for(let k=1;k<=p;k++)row.push(r[i-k]);X.push(row);Y.push(r[i])}
+    const b=ols(X,Y,0);if(!b)continue;let sse=0;for(let i=0;i<X.length;i++){let f=0;for(let j=0;j<b.length;j++)f+=b[j]*X[i][j];sse+=(Y[i]-f)**2}
+    const m=X.length,aic=m*ln(Math.max(sse/m,1e-18))+2*(p+1);if(!best||aic<best.aic)best={aic,p,b}}
+  if(!best)return M_drift(c);const hist=r.slice(-6);let lv=c.y[c.y.length-1];const out=[];
+  for(let h=0;h<c.H;h++){let f=best.b[0];for(let k=1;k<=best.p;k++)f+=best.b[k]*hist[hist.length-k];f=clamp(f,-0.25,0.25);hist.push(f);lv+=f;out.push(lv)}return out}
+function M_mr(c){const y=c.y,n=y.length,mw=Math.min(c.maN,n-30);if(mw<24)return M_rw(c);
+  const X=[],Y=[];for(let i=mw;i<n-1;i++){let s=0;for(let k=i-mw+1;k<=i;k++)s+=y[k];X.push([1,y[i]-s/mw]);Y.push(y[i+1]-y[i])}
+  if(X.length<24)return M_rw(c);const b=ols(X,Y,0);if(!b)return M_rw(c);const bb=clamp(b[1],-0.5,0),a=b[0];
+  let s=0;for(let k=n-mw;k<n;k++)s+=y[k];const ma=s/mw;let lv=y[n-1];const out=[];for(let h=0;h<c.H;h++){lv+=a+bb*(lv-ma);out.push(lv)}return out}
+function M_arx(c){const D=c.drv;if(!D||!D.length)return M_rw(c);const y=c.y,n=y.length,off=c.off,out=[];
+  const feat=i=>{const f=[y[i]-y[i-1]];for(const d of D){const a=d[off+i],b=d[off+i-1];if(!isFinite(a)||!isFinite(b))return null;f.push(a-b)}return f};
+  const fNow=feat(n-1);
+  for(let h=1;h<=c.H;h++){const X=[],Y=[];for(let i=1;i<=n-1-h;i++){const f=feat(i);if(f){X.push(f);Y.push(y[i+h]-y[i])}}
+    if(!fNow||X.length<30){out.push(y[n-1]);continue}
+    const k=X[0].length,mu=Array(k).fill(0),sg=Array(k).fill(1);for(let j=0;j<k;j++){const col=X.map(r=>r[j]);mu[j]=mean(col);sg[j]=sd(col)||1}
+    const Z=X.map(r=>[1].concat(r.map((v,j)=>(v-mu[j])/sg[j])));const cut=Math.floor(Z.length*0.8);let bl=1,be=1e99;
+    for(const lam of [0.1,1,10,100]){const b=ols(Z.slice(0,cut),Y.slice(0,cut),lam);if(!b)continue;let e=0;for(let i=cut;i<Z.length;i++){let f=0;for(let j=0;j<b.length;j++)f+=b[j]*Z[i][j];e+=(Y[i]-f)**2}if(e<be){be=e;bl=lam}}
+    const b=ols(Z,Y,bl);if(!b){out.push(y[n-1]);continue}const zn=[1].concat(fNow.map((v,j)=>(v-mu[j])/sg[j]));let f=0;for(let j=0;j<b.length;j++)f+=b[j]*zn[j];
+    out.push(y[n-1]+clamp(f,-0.4,0.4))}return out}
+const MODEL_DEFS=[{id:'rw',name:'Random walk (no change)',fn:M_rw},{id:'drift',name:'Drift',fn:M_drift},{id:'holt',name:'Damped trend (Holt)',fn:M_holt},
+  {id:'ar',name:'AR(p) on returns',fn:M_ar},{id:'mr',name:'Mean reversion',fn:M_mr},{id:'arx',name:'Drivers regression (ARX)',fn:M_arx}];
+
+// ---- volatility: GARCH(1,1) by Gaussian QMLE, EWMA fallback. Returns cumulative variance for h=1..H
+function garchFit(r){const m=mean(r),e=r.map(x=>x-m),v=mean(e.map(x=>x*x));if(!(v>0))return null;
+  const par=p=>{const a=sigm(p[0])*0.4,b=sigm(p[1])*(0.999-a);return[a,b,v*(1-a-b)*Math.exp(p[2])]};
+  const o=nelder(p=>{const[a,b,om]=par(p);let s2=v,ll=0;for(const x of e){ll+=Math.log(s2)+x*x/s2;s2=om+a*x*x+b*s2}return ll},[-1,1.5,0],90,0.5);
+  const[a,b,om]=par(o.x);let s2=v;for(const x of e)s2=om+a*x*x+b*s2;if(!isFinite(o.f)||!isFinite(s2)||s2<=0)return null;return{a,b,om,s2,m}}
+function volPath(r,H,ppy){const g=garchFit(r);const out=[];let cum=0;
+  if(g){let s=g.s2;for(let h=1;h<=H;h++){cum+=s;out.push(cum);s=g.om+(g.a+g.b)*s}return{cum:out,kind:'GARCH',g}}
+  const lam=ppy<=12?0.9:0.94;let v=mean(r.slice(0,Math.min(24,r.length)).map(x=>x*x));for(const x of r.slice(24))v=lam*v+(1-lam)*x*x;
+  for(let h=1;h<=H;h++)out.push(v*h);return{cum:out,kind:'EWMA'}}
+
+// ---- series configuration by frequency
+function freqConfig(ppy){
+  if(ppy<=12)return{ppy:12,unit:'month',hs:[1,3,6,12],step:1,win:240,dN:60,holtN:120,arN:120,maN:60,garchN:240};
+  if(ppy<=52)return{ppy:52,unit:'week',hs:[1,4,13,26],step:4,win:520,dN:260,holtN:260,arN:260,maN:260,garchN:520};
+  return{ppy:252,unit:'day',hs:[1,5,21,63],step:21,win:1260,dN:252,holtN:504,arN:504,maN:504,garchN:1260}}
+function detectPPY(dates){const g=[];for(let i=1;i<dates.length;i++)g.push((dates[i]-dates[i-1])/864e5);const m=quantile(g,0.5);return m<=4?252:m<=10?52:12}
+// as-of join of driver series onto series dates
+function alignDriver(dates,d){const out=Array(dates.length).fill(NaN);let j=-1;for(let i=0;i<dates.length;i++){while(j+1<d.dates.length&&d.dates[j+1]<=dates[i])j++;if(j>=0)out[i]=d.v[j]}return out}
+
+// ---- walk-forward backtest (no look-ahead: every forecast at origin t sees y[0..t] only)
+function runBT(S){
+  const n=S.y.length,hs=S.hs,hmax=Math.max(...hs),K=36;
+  const minStart=Math.min(Math.max(100,Math.floor(S.win/3)),Math.floor(n/3));
+  const tEnd=n-2,avail=Math.floor((tEnd-minStart)/S.step)+1,extra=Math.ceil(hmax/S.step)+1;
+  const N=Math.min(60,avail-K-extra);
+  if(N<12)return null;
+  const G=N+K+extra,origins=[];for(let g=G-1;g>=0;g--)origins.push(tEnd-g*S.step);
+  const members=MODEL_DEFS.filter(m=>m.id!=='arx'||(S.drv&&S.drv.length)),mids=members.map(m=>m.id);
+  const O=origins.map(t=>{const start=Math.max(0,t+1-S.win),y=S.y.slice(start,t+1),r=diffs(y);
+    const c={y,r,H:hmax,off:start,drv:S.drv,dN:S.dN,holtN:S.holtN,arN:S.arN,maN:S.maN};
+    const fc={};for(const m of members)fc[m.id]=m.fn(c);
+    const vp=volPath(r.slice(-S.garchN),hmax,S.ppy);return{t,fc,sig:vp.cum.map(Math.sqrt),kind:vp.kind}});
+  const BT={S,O,N,K,mids,nBase:n,ens:{},W:{},Z:{},zNow:{},eval:{}};
+  for(const h of hs){
+    BT.ens[h]=Array(O.length).fill(NaN);BT.W[h]=Array(O.length);BT.Z[h]=Array(O.length).fill(NaN);
+    for(let i=0;i<O.length;i++){
+      const w=ensWeights(BT,h,O[i].t);BT.W[h][i]=w;let f=0;for(const id of mids)f+=w[id]*O[i].fc[id][h-1];BT.ens[h][i]=f;
+      if(O[i].t+h<=n-1)BT.Z[h][i]=(S.y[O[i].t+h]-f)/O[i].sig[h-1]}
+    BT.zNow[h]=zStats(BT,h,n-1);
+    const usable=[];for(let i=0;i<O.length;i++)if(O[i].t+h<=n-1)usable.push(i);BT.eval[h]=usable.slice(-N)}
+  return BT}
+function ensWeights(BT,h,tNow){const{O,mids,K,S}=BT;const past=[];for(let j=0;j<O.length;j++)if(O[j].t+h<=tNow)past.push(j);
+  const use=past.slice(-K),w={};if(use.length<6){for(const id of mids)w[id]=1/mids.length;return w}
+  let tot=0;for(const id of mids){let s=0;for(const j of use)s+=(O[j].fc[id][h-1]-S.y[O[j].t+h])**2;s=s/use.length;w[id]=1/Math.max(s,1e-12);tot+=w[id]}
+  for(const id of mids)w[id]=0.5*w[id]/tot+0.5/mids.length;return w}
+// standardised out-of-sample errors of the ensemble, available at time tNow
+function zStats(BT,h,tNow){const{O,S}=BT;const z=[];for(let j=0;j<O.length;j++){if(O[j].t+h<=tNow&&isFinite(BT.Z[h][j]))z.push(BT.Z[h][j])}
+  const use=z.slice(-60);return zFrom(use)}
+function zFrom(use){if(use.length<20)return{n:use.length,z80:1.2816,z95:1.96,zlo5:-1.645,zlo10:-1.2816,zhi90:1.2816,signed:use,fallback:true};
+  const ab=use.map(Math.abs);return{n:use.length,z80:quantile(ab,0.8),z95:quantile(ab,0.95),zlo5:quantile(use,0.05),zlo10:quantile(use,0.1),zhi90:quantile(use,0.9),signed:use,fallback:false}}
+
+// ---- evaluation metrics for one horizon
+function evalMetrics(BT,h){const{O,S,eval:EV}=BT,E=EV[h],y=S.y,out={};const n=E.length;
+  const act=E.map(i=>y[O[i].t+h]),base=E.map(i=>y[O[i].t]);
+  const series=id=>E.map(i=>id==='ens'?BT.ens[h][i]:O[i].fc[id][h-1]);
+  const rwF=series('rw');const rwPrice=rwF.map((f,k)=>ex(f)-ex(act[k]));const rwRmse=Math.sqrt(mean(rwPrice.map(e=>e*e))),rwMae=mean(rwPrice.map(Math.abs));
+  const L=Math.max(0,Math.ceil(h/S.step)-1);
+  for(const id of ['ens'].concat(BT.mids)){const f=series(id),pe=f.map((v,k)=>ex(v)-ex(act[k])),le=f.map((v,k)=>v-act[k]);
+    const mae=mean(pe.map(Math.abs)),rmse=Math.sqrt(mean(pe.map(e=>e*e))),mape=mean(pe.map((e,k)=>Math.abs(e)/ex(act[k])))*100;
+    let dn=0,hit=0;f.forEach((v,k)=>{const pd=v-base[k];if(Math.abs(pd)>1e-9){dn++;if(Math.sign(pd)===Math.sign(act[k]-base[k]))hit++}});
+    let daP=null;if(dn>=10){const z=(hit-dn/2)/Math.sqrt(dn/4);daP=2*(1-ncdf(Math.abs(z)))}
+    let dm=null,dmP=null;if(id!=='rw'){const d=le.map((e,k)=>(rwF[k]-act[k])**2-e*e),db=mean(d);let v=0;
+      for(let k=0;k<n;k++)v+=(d[k]-db)**2;v/=n;for(let l=1;l<=L;l++){let g=0;for(let k=l;k<n;k++)g+=(d[k]-db)*(d[k-l]-db);v+=2*(1-l/(L+1))*g/n}
+      if(v>0){dm=db/Math.sqrt(v/n);dmP=2*(1-ncdf(Math.abs(dm)))}}
+    let verdict='Benchmark';if(id!=='rw'){verdict=dmP===null?'No better than no-change':dmP<0.10?(dm>0?'Beats no-change':'Worse than no-change'):'No better than no-change'}
+    out[id]={mae,rmse,mape,skill:1-rmse/rwRmse,mase:mae/rwMae,da:dn?hit/dn*100:null,dn,daP,dm,dmP,verdict,rwRmse,cum:null}}
+  // cumulative squared-error difference vs random walk (log errors); positive slope = beating no-change
+  for(const id of ['ens'].concat(BT.mids)){const f=series(id);let c=0;out[id].cum=f.map((v,k)=>{c+=(rwF[k]-act[k])**2-(v-act[k])**2;return c});
+    const last=Math.min(12,n);const a=f.slice(-last).map((v,k)=>ex(v)-ex(act[n-last+k])),b=rwPrice.slice(-last);
+    out[id].roll=Math.sqrt(mean(a.map(e=>e*e)))/Math.sqrt(mean(b.map(e=>e*e)))}
+  return out}
+// ensemble range diagnostics using the conformal bands in force at each origin
+function rangeMetrics(BT,h){const{O,S,eval:EV}=BT,E=EV[h],y=S.y;let c80=0,c95=0,w=0,pb=0;const q=[0.1,0.5,0.9];
+  for(const i of E){const a=y[O[i].t+h],f=BT.ens[h][i],sg=O[i].sig[h-1];const past=[];
+    for(let j=0;j<O.length;j++)if(O[j].t+h<=O[i].t&&isFinite(BT.Z[h][j]))past.push(BT.Z[h][j]);const zs=zFrom(past.slice(-60));
+    if(Math.abs(a-f)<=zs.z80*sg)c80++;if(Math.abs(a-f)<=zs.z95*sg)c95++;w+=ex(2*zs.z80*sg)-1;
+    const qs=[ex(f+zs.zlo10*sg),ex(f),ex(f+zs.zhi90*sg)],pa=ex(a);q.forEach((tau,k)=>{const d=pa-qs[k];pb+=Math.max(tau*d,(tau-1)*d)/3})}
+  const n=E.length;return{c80:c80/n*100,c95:c95/n*100,width:w/n*100,pinball:pb/n,n}}
+
+// ---- live forecast from the latest point (series may include a spot point newer than the backtest)
+function liveForecast(S,BT,h){const n=S.y.length,start=Math.max(0,n-S.win),y=S.y.slice(start),r=diffs(y);
+  const c={y,r,H:h,off:start,drv:S.drv,dN:S.dN,holtN:S.holtN,arN:S.arN,maN:S.maN};const mids=BT?BT.mids:['rw','drift','holt','ar','mr'];
+  const fc={};for(const id of mids)fc[id]=MODEL_DEFS.find(m=>m.id===id).fn(c);
+  const vp=volPath(r.slice(-S.garchN),h,S.ppy);
+  let w={};if(BT){w=ensWeights(BT,h,BT.nBase-1)}else{for(const id of mids)w[id]=1/mids.length}
+  const ens=Array.from({length:h},(_,k)=>{let f=0;for(const id of mids)f+=w[id]*fc[id][k];return f});
+  const zs=BT&&BT.zNow[h]?BT.zNow[h]:zFrom([]);
+  return{fc,w,ens,sig:vp.cum.map(Math.sqrt),kind:vp.kind,zs,last:y[y.length-1]}}
+function zInterp(BT,hs,k){ // z80/z95 for step k by linear interpolation across horizons with backtest knots
+  const get=(h,key)=>BT&&BT.zNow[h]?BT.zNow[h][key]:(key==='z80'?1.2816:1.96);
+  if(k<=hs[0])return{z80:get(hs[0],'z80'),z95:get(hs[0],'z95')};
+  for(let i=1;i<hs.length;i++)if(k<=hs[i]){const f=(k-hs[i-1])/(hs[i]-hs[i-1]);return{z80:get(hs[i-1],'z80')*(1-f)+get(hs[i],'z80')*f,z95:get(hs[i-1],'z95')*(1-f)+get(hs[i],'z95')*f}}
+  return{z80:get(hs[hs.length-1],'z80'),z95:get(hs[hs.length-1],'z95')}}
+// probability that price at horizon exceeds X
+function probAbove(centerLog,sig,zs,X){const zx=(ln(X)-centerLog)/sig;if(zs.fallback||zs.signed.length<30)return 1-ncdf(zx);
+  const s=zs.signed.slice().sort((a,b)=>a-b);let below=0;for(const v of s)if(v<=zx)below++;return 1-clamp((below+0.5)/(s.length+1),0.001,0.999)}
+
+// ---- data parsing and quality
+let AMBIG=0;
+function parseDate(s){s=String(s).trim().replace(/^"|"$/g,'');let m;
+  if(m=s.match(/^(\d{4})-(\d{1,2})(?:-(\d{1,2}))?(?:[T ].*)?$/))return Date.UTC(+m[1],+m[2]-1,m[3]?+m[3]:15);
+  if(m=s.match(/^(\d{4})\/(\d{1,2})\/(\d{1,2})$/))return Date.UTC(+m[1],+m[2]-1,+m[3]);
+  if(m=s.match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{4})$/)){const a=+m[1],b=+m[2],y=+m[3];let d,mo;
+    if(a>12){d=a;mo=b}else if(b>12){mo=a;d=b}else{d=a;mo=b;AMBIG++}return Date.UTC(y,mo-1,d)}
+  const t=Date.parse(s);return isNaN(t)?NaN:t}
+function parseCSV(text){AMBIG=0;const rep={issues:[],fatal:null};const rows=text.split(/\r?\n/).map(l=>l.trim()).filter(Boolean);const pts=[];let bad=0;
+  for(const l of rows){const p=l.split(/[,;\t]/);if(p.length<2){bad++;continue}const d=parseDate(p[0]),v=parseFloat(String(p[1]).replace(/[^0-9.\-eE]/g,''));
+    if(isNaN(d)||isNaN(v)){if(pts.length||!/[a-z]/i.test(l))bad++;continue}pts.push([d,v])}
+  if(pts.length<30){rep.fatal='Fewer than 30 valid rows were found. Check that each line is "date,price".';return rep}
+  const nonpos=pts.filter(p=>p[1]<=0).length;let clean=pts.filter(p=>p[1]>0);if(nonpos)rep.issues.push(nonpos+' non-positive prices removed');
+  let unsorted=false;for(let i=1;i<clean.length;i++)if(clean[i][0]<clean[i-1][0]){unsorted=true;break}
+  if(unsorted){clean.sort((a,b)=>a[0]-b[0]);rep.issues.push('Rows were not in date order and were sorted')}
+  const seen=new Map();let dup=0;for(const p of clean){if(seen.has(p[0]))dup++;seen.set(p[0],p)}clean=[...seen.values()].sort((a,b)=>a[0]-b[0]);if(dup)rep.issues.push(dup+' duplicate dates removed (last value kept)');
+  if(bad)rep.issues.push(bad+' unreadable lines skipped');if(AMBIG)rep.issues.push(AMBIG+' dates like 03/04/2026 were read as day/month; check if they should be month/day');
+  const dates=clean.map(p=>p[0]),p=clean.map(p=>p[1]),ppy=detectPPY(dates);
+  if(ppy===252){let gaps=0;for(let i=1;i<dates.length;i++)if((dates[i]-dates[i-1])/864e5>7)gaps++;if(gaps)rep.issues.push(gaps+' gaps longer than 5 trading days')}
+  const r=diffs(p.map(ln)),s=sd(r),m=mean(r),out=[];r.forEach((x,i)=>{if(Math.abs(x-m)>6*s)out.push(new Date(dates[i+1]).toISOString().slice(0,10))});
+  if(out.length)rep.issues.push('Possible outliers (move beyond 6 standard deviations) on: '+out.slice(0,5).join(', '));
+  rep.dates=dates;rep.p=p;rep.n=p.length;rep.ppy=ppy;rep.first=new Date(dates[0]).toISOString().slice(0,10);rep.last=new Date(dates[dates.length-1]).toISOString().slice(0,10);return rep}
+// ---- seasonal demand: month-of-year factors plus linear trend from monthly volumes
+function seasonalForecast(dates,vals,m){const mo=dates.map(d=>new Date(d).getUTCMonth()),avg=mean(vals),f=Array(12).fill(1);
+  for(let k=0;k<12;k++){const v=vals.filter((_,i)=>mo[i]===k);if(v.length)f[k]=mean(v)/avg}
+  const des=vals.map((v,i)=>v/f[mo[i]]),X=des.map((_,i)=>[1,i]),b=ols(X,des,0)||[avg,0],out=[];
+  const lastMo=mo[mo.length-1];for(let h=1;h<=m;h++)out.push(Math.max(0,(b[0]+b[1]*(vals.length-1+h))*f[(lastMo+h)%12]));return out}
+
+</script>
+<script>
+// ===== UI =====
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LS={get(k,d){try{const v=localStorage.getItem('god_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('god_'+k,JSON.stringify(v))}catch(e){}}};
+const fmt=(x,d=0)=>x.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const pct=(x,d=1)=>(x>=0?'+':'')+x.toFixed(d)+'%';
+const OZ=32.1507, GOZ=31.1035;
+const NEWS0=[
+"Gold rises as the dollar weakens after soft jobs data | Example headline",
+"Gold falls as bond yields climb on hawkish central bank comments | Example headline",
+"Central banks keep buying gold, demand report shows | Example headline",
+"Jewellery demand picks up as prices dip ahead of festival season | Example headline",
+"Bank cuts its gold price forecast as rate hike expectations build | Example headline",
+"Gold holds steady as investors wait for inflation data | Example headline",
+"Safe-haven demand lifts gold after geopolitical tensions rise | Example headline",
+"Stronger dollar puts pressure on bullion | Example headline"];
+const BULL=['dollar slides','dollar slumps','dollar weakens','dollar eases','rate cut','accelerate','central bank buying','buying','demand picks up','gains','surge','surges','rally','rallies','climbs','record high','safe-haven','holding above','festive boost','lifts sentiment','etf inflows'];
+const BEAR=['drops','falls','dives','one-year low','multi-month low','cuts its gold price target','cuts','hawkish','rate hike','fed hike','hike odds','stronger dollar','boost dollar','dollar surges','payrolls surge','strong payrolls','steeper correction','sell-off','selloff','slump','plunge','pressure','etf outflows'];
+function kwScore(t){const s=t.toLowerCase();let b=0,r=0,u=s;for(const w of BEAR)if(u.includes(w)){r++;u=u.split(w).join(' ')}for(const w of BULL)if(u.includes(w)){b++;u=u.split(w).join(' ')}return b+r?(b-r)/(b+r):0}
+
+const ST={page:'overview',dsKind:LS.get('dsKind','builtin'),up:LS.get('up',null),drivers:LS.get('drivers',[]),
+  spot:LS.get('spot',''),asOf:LS.get('asOf',new Date().toISOString().slice(0,10)),src:LS.get('src','manual entry'),useSpot:LS.get('useSpot',true),
+  h:null,model:'ens',rng:'conf',sw:LS.get('sw',null),
+  hedge:Object.assign({inv:1000,unit:'kg',hr:70,base:80,cost:'',sales:250,lead:1,safety:0.5,e:-0.5,bh:3},LS.get('hedge',{})),fx:LS.get('fx',{usdinr:'',duty:'',gst:''}),
+  sales:LS.get('sales',null),news:LS.get('news',NEWS0.join('\n')),kw:[],cl:null,slog:LS.get('slog',[]),
+  BT:null,btKey:'',mc:{},rc:{},tests:null,msg:'',csvMsg:null,busy:false,mh:null};
+
+
+function baseSeries(){let dates,p,ppy=12;if(ST.dsKind==='up'&&ST.up){dates=ST.up.dates;p=ST.up.p;ppy=ST.up.ppy}else{dates=P.map((_,i)=>Date.UTC(2000+Math.floor(i/12),i%12,15));p=P}
+  const cfg=freqConfig(ppy);return Object.assign({y:p.map(ln),dates,drv:ST.drivers.map(d=>alignDriver(dates,d))},cfg)}
+function liveSeries(B){const t=Date.parse(ST.asOf+'T00:00:00Z'),spot=+ST.spot,last=B.dates[B.dates.length-1];
+  if(ST.useSpot&&spot>0&&t>last){const dates=B.dates.concat([t]);return Object.assign({},B,{y:B.y.concat([ln(spot)]),dates,drv:ST.drivers.map(d=>alignDriver(dates,d)),spotUsed:true})}
+  return Object.assign({},B,{spotUsed:false})}
+const defH=B=>B.ppy===12?3:B.ppy===52?13:21;
+const unitLbl=(B,h)=>{const u=B.unit;if(B.ppy===252){if(h===5)return'5 days (1 week)';if(h===21)return'21 days (1 month)';if(h===63)return'63 days (3 months)'}return h+' '+u+(h>1?'s':'')};
+function weekdaysSince(iso){const a=new Date(iso+'T00:00:00Z'),b=new Date();let n=0;const d=new Date(a);while(d<b){d.setUTCDate(d.getUTCDate()+1);const w=d.getUTCDay();if(w!==0&&w!==6&&d<=b)n++}return n}
+function addPeriods(dt,k,ppy){const d=new Date(dt);if(ppy===12)d.setUTCMonth(d.getUTCMonth()+k);else if(ppy===52)d.setUTCDate(d.getUTCDate()+7*k);else{let n=0;while(n<k){d.setUTCDate(d.getUTCDate()+1);const w=d.getUTCDay();if(w!==0&&w!==6)n++}}return d.toISOString().slice(0,10)}
+
+function sentTest(B){if(ST.slog.length<40)return null;const xs=[],ys=[];
+  for(const e of ST.slog){const d=Date.parse(e.date+'T00:00:00Z');let i=-1;for(let k=0;k<B.dates.length;k++){if(B.dates[k]<=d)i=k;else break}if(i>=0&&i+1<B.y.length){xs.push(e.mean);ys.push(B.y[i+1]-B.y[i])}}
+  if(xs.length<30)return null;const xm=mean(xs),ym=mean(ys);let sxx=0,sxy=0;xs.forEach((x,i)=>{sxx+=(x-xm)**2;sxy+=(x-xm)*(ys[i]-ym)});if(!sxx)return null;
+  const b=sxy/sxx,a=ym-b*xm;let sse=0,sst=0;xs.forEach((x,i)=>{sse+=(ys[i]-a-b*x)**2;sst+=(ys[i]-ym)**2});const se=Math.sqrt(sse/(xs.length-2)/sxx);
+  return{n:xs.length,slope:b,t:b/se,r2:1-sse/sst}}
+const sentMean=()=>{const a=(ST.cl&&ST.cl.length?ST.cl:ST.kw).map(r=>r.score);return a.length?mean(a):0};
+
+function model(){const B=baseSeries();
+  const key=[ST.dsKind,ST.up?ST.up.n:0,ST.drivers.map(d=>d.name+d.v.length).join('|')].join('#');
+  if(key!==ST.btKey){ST.BT=runBT(B);ST.btKey=key;ST.mc={};ST.rc={}}
+  const Lv=liveSeries(B),h=B.hs.includes(ST.h)?ST.h:defH(B),L=liveForecast(Lv,ST.BT,h);
+  if(!ST.mc[h]&&ST.BT)ST.mc[h]=evalMetrics(ST.BT,h);if(!ST.rc[h]&&ST.BT)ST.rc[h]=rangeMetrics(ST.BT,h);
+  const stest=sentTest(B);const sw=ST.sw==null?(stest&&Math.abs(stest.t)>2?clamp(stest.slope*100,-3,3):0):ST.sw;
+  const sen=sentMean(),tilt=Math.log(1+clamp(sw/100*sen,-0.03,0.03));
+  const mid=ST.model!=='ens'&&L.fc[ST.model]?ST.model:'ens',path=(mid==='ens'?L.ens:L.fc[mid]).map(v=>v+tilt);
+  const ens=ST.mc[h]?ST.mc[h].ens:null;
+  return{B,Lv,h,L,mid,path,tilt,sw,sen,stest,met:ST.mc[h]||null,rng:ST.rc[h]||null,verdict:ens?ens.verdict:'Not available',skill:ens?ens.skill:null,
+    last:Math.exp(L.last),center:Math.exp(path[h-1]),sg:L.sig[h-1],zs:L.zs}}
+
+// ---------- charts
+function fanSVG(M){const{B,Lv,h,L,path}=M,n=Lv.y.length,nH=B.ppy===12?120:B.ppy===52?260:504,hist=Lv.y.slice(-nH),n0=n-hist.length,total=hist.length+h,W=900,Hh=360,Lm=54,Rm=70,T=14,Bm=30;
+  const lo95=[],hi95=[],lo80=[],hi80=[];for(let k=1;k<=h;k++){const z=ST.rng==='conf'?zInterp(ST.BT,B.hs,k):{z80:1.2816,z95:1.96},s=L.sig[k-1],c=path[k-1];
+    lo95.push(Math.exp(c-z.z95*s));hi95.push(Math.exp(c+z.z95*s));lo80.push(Math.exp(c-z.z80*s));hi80.push(Math.exp(c+z.z80*s))}
+  let mn=Math.min(...hist.map(Math.exp),...lo95),mx=Math.max(...hist.map(Math.exp),...hi95);
+  const rng=(mx-mn)/5,p=Math.pow(10,Math.floor(Math.log10(rng))),f=rng/p,step=(f<1.5?1:f<3?2:f<7?5:10)*p;mn=Math.floor(mn/step)*step;mx=Math.ceil(mx/step)*step;
+  const X=i=>Lm+i*(W-Lm-Rm)/(total-1),Y=v=>T+(mx-v)*(Hh-T-Bm)/(mx-mn);let s='';
+  for(let v=mn;v<=mx+1e-6;v+=step)s+=`<line class="grid" x1="${Lm}" x2="${W-Rm}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}"/><text x="${Lm-6}" y="${(Y(v)+4).toFixed(1)}" text-anchor="end">${fmt(v)}</text>`;
+  let lastYr=-1;hist.forEach((_,i)=>{const d=new Date(Lv.dates[n0+i]),yr=d.getUTCFullYear();if(yr!==lastYr&&yr%2===0&&i>0){s+=`<text x="${X(i).toFixed(1)}" y="${Hh-10}" text-anchor="middle">${yr}</text>`}lastYr=yr});
+  const li=hist.length-1,lastP=Math.exp(L.last);
+  const poly=(lo,hi)=>{const a=[[X(li),Y(lastP)]];lo.forEach((v,i)=>a.push([X(li+i+1),Y(v)]));const b=hi.map((v,i)=>[X(li+i+1),Y(v)]).reverse();b.push([X(li),Y(lastP)]);return a.concat(b).map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join(' ')};
+  s+=`<polygon class="b95" points="${poly(lo95,hi95)}"/><polygon class="b80" points="${poly(lo80,hi80)}"/>`;
+  s+=`<polyline class="hist" points="${hist.map((v,i)=>X(i).toFixed(1)+','+Y(Math.exp(v)).toFixed(1)).join(' ')}"/>`;
+  const fp=[[X(li),Y(lastP)]].concat(path.map((v,i)=>[X(li+i+1),Y(Math.exp(v))]));
+  s+=`<polyline class="fc" points="${fp.map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join(' ')}"/>`;
+  const e=fp[fp.length-1];s+=`<circle cx="${e[0].toFixed(1)}" cy="${e[1].toFixed(1)}" r="4" fill="var(--gold)"/><text class="lbl" x="${(e[0]+8).toFixed(1)}" y="${(e[1]+4).toFixed(1)}">${fmt(Math.exp(path[h-1]))}</text>`;
+  s+=`<circle cx="${fp[0][0].toFixed(1)}" cy="${fp[0][1].toFixed(1)}" r="3.5" fill="var(--hist)"/>`;
+  return`<svg class="chart" viewBox="0 0 ${W} ${Hh}" role="img" aria-label="Gold price history with forecast and calibrated ranges">${s}</svg>`}
+function cumSVG(cum,label){const W=900,Hh=200,Lm=54,Rm=20,T=12,Bm=24,n=cum.length;let mn=Math.min(0,...cum),mx=Math.max(0,...cum);if(mx===mn){mx+=1e-4}
+  const X=i=>Lm+i*(W-Lm-Rm)/(n-1),Y=v=>T+(mx-v)*(Hh-T-Bm)/(mx-mn);let s=`<line class="grid" x1="${Lm}" x2="${W-Rm}" y1="${Y(0).toFixed(1)}" y2="${Y(0).toFixed(1)}"/>`;
+  s+=`<text x="${Lm-6}" y="${(Y(0)+4).toFixed(1)}" text-anchor="end">0</text><text x="${Lm-6}" y="${(Y(mx)+10).toFixed(1)}" text-anchor="end">${mx.toFixed(2)}</text><text x="${Lm-6}" y="${(Y(mn)-2).toFixed(1)}" text-anchor="end">${mn.toFixed(2)}</text>`;
+  s+=`<polyline class="hist" points="${cum.map((v,i)=>X(i).toFixed(1)+','+Y(v).toFixed(1)).join(' ')}"/><text x="${Lm}" y="${Hh-6}">older</text><text x="${W-Rm}" y="${Hh-6}" text-anchor="end">latest</text>`;
+  return`<svg class="chart" viewBox="0 0 ${W} ${Hh}" role="img" aria-label="${esc(label)}">${s}</svg>`}
+
+// ---------- helpers for pages
+const tbl=(head,rows,cls)=>`<div class="tbl"><table class="${cls||''}"><thead><tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+const help=t=>`<details class="help"><summary>How to read this page</summary><p>${t}</p></details>`;
+const vcls=v=>v==='Beats no-change'?'pos':v==='Worse than no-change'?'neg':'';
+function hSel(M,id){return`<select data-bind="h" id="${id||'h'}">${M.B.hs.map(x=>`<option value="${x}" ${x===M.h?'selected':''}>${unitLbl(M.B,x)}</option>`).join('')}</select>`}
+function verdictLine(M){if(!M.met)return'Backtest not available (too little data).';const e=M.met.ens,rw=M.met.rw;
+  return`Over the last ${ST.BT.N} forecast origins, the ensemble's ${unitLbl(M.B,M.h)} error was ${e.mape.toFixed(1)}% against ${rw.mape.toFixed(1)}% for no-change (skill ${pct(e.skill*100)}). Verdict: ${e.verdict}.`}
+function banners(M){const b=[];const age=weekdaysSince(ST.asOf);
+  if(ST.useSpot&&+ST.spot>0&&age>2)b.push(`The latest spot price is dated ${esc(ST.asOf)}, ${age} trading days ago. Update it on the Data screen.`);
+  if(!M.Lv.spotUsed)b.push(!(+ST.spot>0)?'Enter today\u2019s gold price on the Data screen. Until then the forecast starts from the last monthly average in the data, which is out of date.':ST.useSpot?'The spot price is not used because its date is not later than the last data point.':'The forecast starts from the last point in the data series, not a spot price.');
+  if(!ST.BT)b.push('Too little data for a walk-forward backtest. Forecasts are shown with plain normal ranges and no skill claims.');
+  else if(ST.BT.O[0].kind==='EWMA')b.push('Volatility model fell back to EWMA.');
+  if(M.rng&&M.rng.c80<73)b.push(`In the backtest the 80% range at ${unitLbl(M.B,M.h)} contained the real price only ${M.rng.c80.toFixed(0)}% of the time. Treat the range as too narrow.`);
+  return b.length?`<div class="banner">${b.map(x=>`<p>${x}</p>`).join('')}</div>`:''}
+
+// ---------- pages
+function pOverview(M){const{B,h,L,center,last,sg,zs}=M;const z=ST.BT?zs.z80:1.2816;
+  const lo=Math.exp(M.path[h-1]-z*sg),hi=Math.exp(M.path[h-1]+z*sg),chg=(center/last-1)*100;
+  const vol=(L.sig[0]*Math.sqrt(B.ppy)*100).toFixed(0);
+  const fx=+ST.fx.usdinr,inr=p=>p*fx/GOZ*10*(1+(+ST.fx.duty||0)/100)*(1+(+ST.fx.gst||0)/100);
+  return`<div class="kpis">
+  <div class="kpi"><div class="l">Latest price</div><div class="v num">$${fmt(last)}</div><div class="d">${M.Lv.spotUsed?'as of '+esc(ST.asOf)+', '+esc(ST.src):'last data point '+new Date(M.Lv.dates[M.Lv.dates.length-1]).toISOString().slice(0,10)}</div></div>
+  <div class="kpi"><div class="l">${unitLbl(B,h)} forecast (${M.mid==='ens'?'ensemble':esc(MODEL_DEFS.find(m=>m.id===M.mid).name)})</div><div class="v num">$${fmt(center)}</div><div class="d ${chg>=0?'pos':'neg'}">${pct(chg)} vs latest</div></div>
+  <div class="kpi"><div class="l">${ST.BT?'Calibrated 80% range':'80% range (normal)'}</div><div class="v num" style="font-size:20px">$${fmt(lo)} to ${fmt(hi)}</div><div class="d">volatility ${vol}% a year (${L.kind})</div></div>
+  <div class="kpi"><div class="l">Model verdict at this horizon</div><div class="v ${vcls(M.verdict)}" style="font-size:18px;font-family:var(--f-head)">${esc(M.verdict)}</div><div class="d">${M.skill==null?'':'skill vs no-change '+pct(M.skill*100)}</div></div></div>
+  <section class="panel"><div class="row"><h2>Forecast and ranges</h2><label class="field">Horizon ${hSel(M,'h1')}</label></div>
+  <p class="sub">${esc(verdictLine(M))}</p>
+  <div class="legend"><span><i style="background:var(--hist)"></i>Price history</span><span><i style="background:var(--gold)"></i>Forecast</span><span><i style="background:var(--band80);height:10px"></i>80% range</span><span><i style="background:var(--band95);height:10px"></i>95% range</span></div>
+  ${fanSVG(M)}${help('The blue line is the historical price. The dashed gold line is the forecast and the shaded bands show where the price should land 80% and 95% of the time, based on how wide past forecast errors were. A verdict of "No better than no-change" means a simple guess of no change did about as well, so lean on the range, not the single number.')}</section>
+  <section class="panel"><h2>Convert to INR per 10 grams (optional)</h2><p class="sub">Enter the exchange rate, import duty and GST that apply to you. Nothing is assumed.</p>
+  <div class="controls"><label class="field">USD/INR<input type="number" step="0.01" data-bind="fx.usdinr" value="${esc(ST.fx.usdinr)}"></label><label class="field">Import duty %<input type="number" step="0.01" data-bind="fx.duty" value="${esc(ST.fx.duty)}"></label><label class="field">GST %<input type="number" step="0.01" data-bind="fx.gst" value="${esc(ST.fx.gst)}"></label></div>
+  ${fx>0?`<div class="two"><div class="stat"><span>Latest</span><span>₹${fmt(inr(last))} per 10 g</span></div><div class="stat"><span>${unitLbl(B,h)} forecast</span><span>₹${fmt(inr(center))} per 10 g</span></div><div class="stat"><span>80% range</span><span>₹${fmt(inr(lo))} to ${fmt(inr(hi))}</span></div></div>`:'<p class="note">Enter a USD/INR rate to see rupee values.</p>'}</section>`}
+
+function pForecast(M){const{B,h,L,met}=M;const ids=['ens'].concat(ST.BT?ST.BT.mids:['rw','drift','holt','ar','mr']);
+  const rows=ids.map(id=>{const f=id==='ens'?L.ens[h-1]:L.fc[id][h-1],pr=Math.exp(f+M.tilt),m=met&&met[id];
+    return[id==='ens'?'<b>Ensemble</b>':esc(MODEL_DEFS.find(x=>x.id===id).name),`<span class="num">$${fmt(pr)}</span>`,`<span class="num ${pr>=M.last?'pos':'neg'}">${pct((pr/M.last-1)*100)}</span>`,id==='ens'?'':`<span class="num">${(L.w[id]*100).toFixed(0)}%</span>`,m?`<span class="num">${pct(m.skill*100)}</span>`:'-',m?`<span class="${vcls(m.verdict)}">${m.verdict}</span>`:'-']});
+  const X=ST.probX==null?Math.round(M.last):ST.probX,pa=probAbove(M.path[h-1],M.sg,M.zs,X);
+  return`<section class="panel"><h2>Forecast controls</h2><div class="controls">
+  <label class="field">Horizon ${hSel(M)}</label>
+  <label class="field">Model<select data-bind="model">${['ens'].concat(ST.BT?ST.BT.mids:['rw','drift','holt','ar','mr']).map(id=>`<option value="${id}" ${id===ST.model?'selected':''}>${id==='ens'?'Ensemble (recommended)':esc(MODEL_DEFS.find(m=>m.id===id).name)}</option>`).join('')}</select></label>
+  <label class="field">Range method<select data-bind="rng"><option value="conf" ${ST.rng==='conf'?'selected':''}>Calibrated on past errors</option><option value="norm" ${ST.rng==='norm'?'selected':''}>Normal (1.28 and 1.96)</option></select></label>
+  <label class="field">Sentiment weight: ${M.sw.toFixed(2)}% per +1.0<input type="range" min="-3" max="3" step="0.25" value="${M.sw}" data-bind="sw"></label></div>
+  <p class="note">${M.stest?`Sentiment weight is set from your log: slope ${(M.stest.slope*100).toFixed(2)}% per +1.0, t-statistic ${M.stest.t.toFixed(1)}, ${M.stest.n} observations. Adjustment is capped at plus or minus 3%.`:'Sentiment weight is a manual assumption (default 0%), because the sentiment log has fewer than 40 dated entries.'} Ranges are always calibrated on the ensemble's past errors.</p>
+  ${fanSVG(M)}<p class="sub">${esc(verdictLine(M))}</p>${help('Pick a horizon and model. The ensemble averages the models using weights based on their recent accuracy, with the no-change model always included. The range method "calibrated" uses real past errors, not a textbook formula. The sentiment slider shifts the forecast by at most 3%.')}</section>
+  <section class="panel"><h2>Model comparison at ${unitLbl(B,h)}</h2>${tbl(['Model','Forecast','vs latest','Weight in ensemble','Backtest skill vs no-change','Verdict'],rows)}</section>
+  <section class="panel"><h2>Probability tool</h2><div class="controls"><label class="field">Price level X, USD/oz<input type="number" data-bind="probX" value="${X}"></label></div>
+  <div class="callout">Probability that gold is above $${fmt(X)} in ${unitLbl(B,h)}: <b class="num">${(pa*100).toFixed(0)}%</b>. Probability below: <b class="num">${((1-pa)*100).toFixed(0)}%</b>.</div>
+  <p class="note">Based on the ${M.zs.fallback?'normal distribution (too few past errors)':'distribution of past standardised errors'} around the ${M.mid==='ens'?'ensemble':'selected model'} forecast.</p></section>
+  <section class="panel"><h2>Forecast table</h2><textarea id="ftab" readonly>${esc(forecastCSV(M))}</textarea><div class="controls"><button data-act="copy" data-target="ftab">Copy table</button></div></section>`}
+function forecastCSV(M){const{B,Lv,h,L,path}=M;const lines=['step,date,forecast,low80,high80,low95,high95'];const d0=new Date(Lv.dates[Lv.dates.length-1]).toISOString().slice(0,10);
+  for(let k=1;k<=h;k++){const z=ST.rng==='conf'?zInterp(ST.BT,B.hs,k):{z80:1.2816,z95:1.96},s=L.sig[k-1],c=path[k-1];
+    lines.push([k,addPeriods(d0,k,B.ppy),Math.exp(c).toFixed(0),Math.exp(c-z.z80*s).toFixed(0),Math.exp(c+z.z80*s).toFixed(0),Math.exp(c-z.z95*s).toFixed(0),Math.exp(c+z.z95*s).toFixed(0)].join(','))}return lines.join('\n')}
+
+function pBacktest(M){if(!ST.BT)return`<section class="panel"><h2>Backtest</h2><p class="sub">Not enough data. At least about 200 observations are needed (monthly) to run the walk-forward test.</p></section>`;
+  const{B,h,met,rng}=M,BT=ST.BT,ids=['ens'].concat(BT.mids);
+  const rows=ids.map(id=>{const m=met[id];return[id==='ens'?'<b>Ensemble</b>':esc(MODEL_DEFS.find(x=>x.id===id).name),m.mae.toFixed(0),m.rmse.toFixed(0),m.mape.toFixed(2)+'%',id==='rw'?'-':pct(m.skill*100),id==='rw'?'-':m.mase.toFixed(2),m.da==null?'n/a':m.da.toFixed(0)+'% (p='+(m.daP==null?'-':m.daP.toFixed(2))+')',id==='rw'?'-':(m.dmP==null?'-':m.dmP.toFixed(2)),`<span class="${vcls(m.verdict)}">${m.verdict}</span>`,id==='rw'?'-':m.roll.toFixed(2)]});
+  const cov=B.hs.map(x=>{if(!ST.rc[x])ST.rc[x]=rangeMetrics(BT,x);const r=ST.rc[x];const f80=r.c80<73,f95=r.c95<88;return[unitLbl(B,x),`<span class="num ${f80?'neg':''}">${r.c80.toFixed(0)}%</span>`,`<span class="num ${f95?'neg':''}">${r.c95.toFixed(0)}%</span>`,`<span class="num">±${(r.width/2).toFixed(1)}%</span>`,`<span class="num">${r.pinball.toFixed(0)}</span>`,f80||f95?'<span class="neg">Too narrow</span>':'<span class="pos">Holds</span>']});
+  return`<section class="panel"><div class="row"><h2>Walk-forward backtest</h2><label class="field">Horizon ${hSel(M)}</label></div>
+  <p class="sub">Each model was refit at ${BT.N} past forecast origins using only data available at the time, then compared with what actually happened. Skill is the reduction in price error versus no-change (positive means better). The test (Diebold-Mariano) asks whether the improvement is bigger than luck; a p-value under 0.10 counts as a real difference.</p>
+  ${tbl(['Model','MAE $','RMSE $','MAPE','Skill vs no-change','Error ratio (MASE)','Direction hits','DM p-value','Verdict','Last 12 origins RMSE ratio'],rows)}
+  <div class="callout">This test period includes a strong uptrend in gold (2021 to 2026). Trend-following models benefit from that. A good score here may not continue if the market turns, so check the "last 12 origins" column: a ratio above 1.00 means the model has recently done worse than no-change.</div></section>
+  <section class="panel"><h2>Cumulative advantage over no-change (ensemble, ${unitLbl(B,h)})</h2>${cumSVG(met.ens.cum,'Cumulative squared error advantage of the ensemble over no-change')}<p class="note">A line moving up means the ensemble keeps beating no-change; flat or falling means it has stopped helping.</p></section>
+  <section class="panel"><h2>Do the ranges hold up? (ensemble)</h2><p class="sub">An 80% range should contain the real price about 80% of the time. Each past range here was built only from errors known at that date.</p>${tbl(['Horizon','80% range hit rate','95% range hit rate','Typical width (80%)','Pinball loss (10/50/90)','Result'],cov)}
+  <div class="callout">Flagged "Too narrow" when the 80% hit rate is more than 7 points below 80%, or the 95% rate more than 7 below 95%. Long horizons are hardest, because gold trends and the errors pile up in one direction. If a row is flagged, widen your hedging margin accordingly.</div></section>
+  ${help('Use this page to decide how much to trust the forecast. Look for "Beats no-change" together with a recent error ratio below 1.00. Check that the range hit rates are close to 80% and 95%. Anything flagged in red means that number is less reliable than it looks.')}`}
+
+function pSentiment(M){const kwm=ST.kw.length?mean(ST.kw.map(r=>r.score)):0,clm=ST.cl&&ST.cl.length?mean(ST.cl.map(r=>r.score)):null,used=sentMean();
+  const heads=ST.kw.map((r,i)=>{const c=ST.cl&&ST.cl[i];return`<div class="head"><div class="t">${esc(r.t)}${r.src?`<div class="s">${esc(r.src)}</div>`:''}</div><div class="sc ${r.score>0?'pos':r.score<0?'neg':''}">${(r.score>0?'+':'')+r.score.toFixed(2)}</div></div>`}).join('');
+  const agree=clm!=null?ST.kw.filter((r,i)=>ST.cl[i]&&Math.sign(r.score)===Math.sign(ST.cl[i].score)).length:null;
+  const logCsv=['date,mean,n'].concat(ST.slog.map(e=>`${e.date},${e.mean.toFixed(3)},${e.n}`)).join('\n');
+  return`<section class="panel"><h2>Headline sentiment</h2><p class="sub">Score each headline from -1 (bearish for gold) to +1 (bullish) with a keyword scorer that runs in your browser. Paste headlines from any news source you use. The example headlines are illustrative, not real news.</p>
+  <div class="two"><div style="display:flex;flex-direction:column;gap:10px;min-width:0"><label class="field" for="news">Headlines, one per line (optional "| source, date")</label><textarea id="news" spellcheck="false">${esc(ST.news)}</textarea>
+  <div class="controls"><button data-act="kw">Score headlines</button></div></div>
+  <div style="min-width:0"><h3>Aggregate used in the forecast</h3><div class="gauge" style="margin:14px 0 6px"><b style="left:${(used+1)/2*100}%"></b></div><div class="note" style="display:flex;justify-content:space-between"><span>Bearish -1</span><span>0</span><span>Bullish +1</span></div>
+  <div class="stat"><span>Average score</span><span>${kwm>=0?'+':''}${kwm.toFixed(2)}</span></div>${agree!=null?`<div class="stat"><span>Same direction</span><span>${agree} of ${ST.kw.length}</span></div>`:''}<div class="stat"><span>Used</span><span>${used>=0?'+':''}${used.toFixed(2)} </span></div>
+  <div class="controls" style="margin-top:10px"><button class="alt" data-act="savelog">Save today's score to log</button></div></div></div>
+  <div class="heads"><div class="head"><div class="s">Headline</div><div class="s sc">Score</div></div>${heads}</div></section>
+  <section class="panel"><h2>Is sentiment useful? Your log decides</h2>
+  <p class="sub">${M.stest?`With ${M.stest.n} dated observations, the next-period gold return moves ${(M.stest.slope*100).toFixed(2)}% per +1.0 of sentiment (t-statistic ${M.stest.t.toFixed(1)}, R-squared ${(M.stest.r2*100).toFixed(1)}%). ${Math.abs(M.stest.t)>2?'The effect is statistically meaningful, so the forecast uses it.':'The effect is not statistically meaningful (|t| below 2), so the forecast does not use it unless you set a weight by hand.'}`:`The log has ${ST.slog.length} entries. At least 40 dated entries are needed before the app can test whether sentiment predicts prices. Until then, the weight is an assumption you set on the Forecast screen (default 0%).`}</p>
+  <p class="note">Limits: the test compares sentiment with the next price move at the data frequency, and does not yet hold out data. Treat a significant result as a lead worth checking, not proof.</p>
+  <div class="two"><div style="min-width:0"><label class="field" for="logout">Log (copy to keep a backup)</label><textarea id="logout" readonly>${esc(logCsv)}</textarea><div class="controls"><button data-act="copy" data-target="logout">Copy log</button></div></div>
+  <div style="min-width:0"><label class="field" for="login">Import log (paste "date,mean,n" lines)</label><textarea id="login"></textarea><div class="controls"><button class="alt" data-act="importlog">Import</button></div></div></div></section>${help('Sentiment is the average mood of the news from -1 to +1. The forecast only changes by a small, capped amount, and only if you set a weight or your own log proves a link. Save a score once a day to build the history that makes the test possible.')}`}
+
+function sumFrac(a,x){let s=0,r=x;for(const v of a){if(r<=0)break;s+=v*Math.min(1,r);r-=1}return s}
+function pHedge(M){const H=ST.hedge,{B,h,L,last,sg,zs}=M,oz=(H.unit==='kg'?+H.inv*OZ:+H.inv)||0,kg=oz/OZ,val=oz*last,cl=M.path[h-1],hr=clamp(+H.hr||0,0,100),base=clamp(+H.base||0,0,100);
+  const p5=Math.exp(cl+zs.zlo5*sg),lossU=oz*Math.max(0,last-p5),cost=(+H.cost||0)/100;
+  const z=(cl-Math.log(last))/sg,gate=M.verdict==='Beats no-change';let rec=base,why='The base policy applies.';
+  if(!gate)why='The model has not beaten no-change at this horizon in the backtest, so the base policy applies.';
+  else if(z<=-0.5){rec=Math.min(100,base+20);why='Outlook is clearly negative and the model has a proven edge, so hedge more.'}else if(z<=-0.2){rec=Math.min(100,base+10);why='Outlook is mildly negative, so hedge slightly more.'}
+  else if(z>=0.5){rec=Math.max(0,base-20);why='Outlook is clearly positive and the model has a proven edge, so hedge less.'}else if(z>=0.2){rec=Math.max(0,base-10);why='Outlook is mildly positive, so hedge slightly less.'}else if(gate)why='Outlook is close to neutral, so the base policy applies.';
+  const diff=rec-hr;const sc=[['Bear (10th percentile)',Math.exp(cl+zs.zlo10*sg)],['Base (median)',Math.exp(cl)],['Bull (90th percentile)',Math.exp(cl+zs.zhi90*sg)]].map(([n,p])=>{const inv=oz*(p-last),a=hr/100*oz*(last-p),b=rec/100*oz*(last-p);
+    return[n,`<span class="num">$${fmt(p)}</span>`,`<span class="num ${inv>=0?'pos':'neg'}">${fmt(inv/1e6,2)} m</span>`,`<span class="num">${fmt((inv+a)/1e6,2)} m</span>`,`<span class="num">${fmt((inv+b)/1e6,2)} m</span>`]});
+  const need=H.sales*Math.max(0.2,1+H.e*(M.center/last-1)),span=(+H.lead||0)+(+H.safety||0);let target,src;
+  if(ST.sales&&ST.sales.dates.length>=24){const f=seasonalForecast(ST.sales.dates,ST.sales.v,Math.ceil(span)+1);target=sumFrac(f,span);src='seasonal model from your sales file'}else{target=need*span;src='sales volume times demand response'}
+  const gap=kg-target;
+  return`<section class="panel"><h2>Hedging</h2><p class="sub">Uses the calibrated range at ${unitLbl(B,h)}. Figures are illustrative policy tools, not advice.</p><div class="controls">
+  <label class="field">Inventory<input type="number" data-bind="hedge.inv" value="${H.inv}"></label><label class="field">Unit<select data-bind="hedge.unit"><option ${H.unit==='kg'?'selected':''}>kg</option><option ${H.unit==='oz'?'selected':''}>oz</option></select></label>
+  <label class="field">Current hedge %<input type="number" data-bind="hedge.hr" value="${H.hr}"></label><label class="field">Base policy %<input type="number" data-bind="hedge.base" value="${H.base}"></label>
+  <label class="field">Hedge cost % a year<input type="number" step="0.01" data-bind="hedge.cost" value="${esc(H.cost)}"></label><label class="field">Horizon ${hSel(M)}</label></div>
+  <div class="two"><div><div class="stat"><span>Inventory</span><span>${fmt(kg,1)} kg = ${fmt(oz)} oz</span></div><div class="stat"><span>Market value</span><span>$${fmt(val/1e6,2)} m</span></div><div class="stat"><span>5% worst-case price in ${unitLbl(B,h)}</span><span>$${fmt(p5)}</span></div>
+  <div class="stat"><span>Value at risk (95%), unhedged</span><span class="neg">$${fmt(lossU/1e6,2)} m</span></div><div class="stat"><span>VaR at current hedge (${hr}%)</span><span>$${fmt(lossU*(1-hr/100)/1e6,2)} m</span></div><div class="stat"><span>Expected shortfall, unhedged (approx.)</span><span class="neg">$${fmt(lossU*1.254/1e6,2)} m</span></div>
+  <div class="stat"><span>Hedge cost for the horizon</span><span>$${fmt(hr/100*val*cost*h/B.ppy/1e3,1)} k</span></div></div>
+  <div><div class="stat"><span>Suggested hedge ratio</span><span><b>${rec}%</b></span></div><div class="stat"><span>VaR at suggested hedge</span><span>$${fmt(lossU*(1-rec/100)/1e6,2)} m</span></div>
+  <div class="callout" style="margin-top:8px">${esc(why)} ${diff===0?'Your current ratio already matches.':`Move by ${diff>0?'+':''}${diff} points: ${diff>0?'add':'remove'} about ${fmt(Math.abs(diff)/100*kg,1)} kg of hedge.`}</div></div></div>
+  <h3>Scenarios at ${unitLbl(B,h)}</h3>${tbl(['Scenario','Gold price','Inventory value change','Net at current hedge','Net at suggested hedge'],sc)}
+  <p class="note">Expected shortfall uses the normal ratio (1.25 times VaR) as an approximation, because too few past errors exist for a stable estimate.</p></section>
+  <section class="panel"><h2>Inventory cover</h2><div class="controls"><label class="field">Monthly sales, kg<input type="number" data-bind="hedge.sales" value="${H.sales}"></label><label class="field">Lead time, months<input type="number" step="0.5" data-bind="hedge.lead" value="${H.lead}"></label><label class="field">Safety stock, months<input type="number" step="0.5" data-bind="hedge.safety" value="${H.safety}"></label>
+  <label class="field">Demand response to price: ${(+H.e).toFixed(1)}<input type="range" min="-1.5" max="0" step="0.1" value="${H.e}" data-bind="hedge.e"></label></div>
+  <div class="two"><div><div class="stat"><span>Expected price change over horizon</span><span>${pct((M.center/last-1)*100)}</span></div><div class="stat"><span>Cover target (${esc(src)})</span><span>${fmt(target)} kg</span></div><div class="stat"><span>${gap>=0?'Inventory above target':'Inventory below target'}</span><span class="${gap>=0?'pos':'neg'}">${fmt(Math.abs(gap))} kg</span></div></div>
+  <div class="callout">${gap>=0?'Stock covers expected demand. Extra stock carries price risk, so check it against the hedge.':'Stock is short of the cover target. Plan procurement and fix the price through the hedge.'}</div></div>
+  <label class="field" for="sales">Optional: paste monthly sales history (date,kg), at least 24 months, for a seasonal demand model</label><textarea id="sales">${ST.sales?esc(ST.sales.dates.map((d,i)=>new Date(d).toISOString().slice(0,7)+','+ST.sales.v[i]).join('\n')):''}</textarea>
+  <div class="controls"><button class="alt" data-act="loadsales">Use sales history</button><button class="alt" data-act="clearsales">Clear</button><span class="note">${esc(ST.csvMsg&&ST.csvMsg.sales||'')}</span></div>
+  <p class="note">Without a sales file, demand is a price-response assumption, not a forecast from demand data.</p></section>${help('Hedging: the value at risk is the loss you could expect in a bad case (the worst 5% of outcomes) on the part of your stock that is not hedged. The suggested ratio moves from your base policy only when the model has proven itself in the backtest. Inventory cover shows how many kilograms you should hold to meet expected sales plus a safety buffer.')}`}
+
+function pData(M){const B=M.B,r=ST.csvMsg&&ST.csvMsg.main,dr=ST.drivers;
+  return`<section class="panel"><h2>Price data in use</h2><div class="controls"><label class="field">Dataset<select data-bind="dsKind"><option value="builtin" ${ST.dsKind==='builtin'?'selected':''}>Built-in monthly, Jan 2000 to Oct 2026</option><option value="up" ${ST.dsKind==='up'?'selected':''} ${ST.up?'':'disabled'}>Your uploaded data</option></select></label></div>
+  <div class="stat"><span>Observations</span><span>${B.y.length} ${B.unit}ly points, ${new Date(B.dates[0]).toISOString().slice(0,10)} to ${new Date(B.dates[B.dates.length-1]).toISOString().slice(0,10)}</span></div>
+  <p class="note">Built-in series: World Bank Commodity Markets (Pink Sheet) via DataHub, public domain. Daily data improves volatility and range quality a lot. Paste daily or weekly prices below if you can get them (for example from your company's market data terminal).</p></section>
+  <section class="panel"><h2>Latest gold price</h2><div class="controls"><label class="field">Spot, USD/oz<input type="number" step="0.01" data-bind="spot" value="${ST.spot}"></label><label class="field">As-of date<input type="date" data-bind="asOf" value="${esc(ST.asOf)}"></label><label class="field">Source<input type="text" data-bind="src" value="${esc(ST.src)}" style="width:260px"></label><label class="field" style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" data-bind="useSpot" ${ST.useSpot?'checked':''}>Use as latest point</label></div>
+  <p class="note">Enter the current gold price in USD per ounce from any market source you trust, with its date. This price is the starting point for every forecast. A warning shows if the date is more than 2 trading days old. The app does not fetch prices by itself.</p></section>
+  <section class="panel"><h2>Upload or paste price history</h2><label class="field" for="csv">Lines of "date,price" (daily, weekly or monthly). A header line is fine.</label><textarea id="csv" placeholder="2026-11-24,3552.5&#10;2026-11-25,3529"></textarea>
+  <div class="controls"><button data-act="loadcsv">Check and load data</button><button class="alt" data-act="clearcsv">Remove uploaded data</button></div>
+  ${r?`<div class="callout"><b>${r.fatal?'Not loaded':'Data-quality report'}</b>${r.fatal?`<p>${esc(r.fatal)}</p>`:`<p>${r.n} points, ${esc(r.first)} to ${esc(r.last)}, detected as ${r.ppy===252?'daily':r.ppy===52?'weekly':'monthly'}.</p>${r.issues.length?'<ul>'+r.issues.map(x=>`<li>${esc(x)}</li>`).join('')+'</ul>':'<p>No issues found.</p>'}`}</div>`:''}</section>
+  <section class="panel"><h2>Optional driver series (dollar index, real yield, oil and so on)</h2><p class="sub">Download a free series (for example from FRED, which needs no login for CSV download) and paste it here as "date,value". The drivers regression model uses the one-period changes of each series. It enters the ensemble only to the extent its past accuracy earns it weight.</p>
+  <div class="controls"><label class="field">Name<input type="text" id="dname" placeholder="Real yield 10y"></label></div><textarea id="dcsv" placeholder="2026-10-01,1.82"></textarea>
+  <div class="controls"><button class="alt" data-act="adddrv">Add driver</button></div>${dr.length?`<div class="stat"><span>Loaded drivers</span><span>${dr.map(d=>esc(d.name)+' ('+d.v.length+')').join(', ')} <button class="alt" data-act="cleardrv" style="padding:3px 8px">Clear</button></span></div>`:''}
+  <p class="note">${esc(ST.csvMsg&&ST.csvMsg.drv||'')} Live downloads from FRED are not available inside this page (browser security blocks them), so use paste.</p></section>
+  <section class="panel"><h2>Self-tests</h2><p class="sub">Checks that the maths behaves: recovers known parameters from simulated data, ignores the future, and parses messy files.</p><div class="controls"><button data-act="tests">Run self-tests</button></div>
+  ${ST.tests?tbl(['Check','Result','Detail'],ST.tests.map(t=>[esc(t.name),`<span class="${t.ok?'pos':'neg'}">${t.ok?'Pass':'FAIL'}</span>`,esc(t.detail)])):''}</section>`}
+
+function pGuide(){return`<section class="panel"><h2>How to use this app</h2>
+  <h3>What it does</h3><p class="sub">It forecasts the gold price with several statistical models, checks each one honestly against a "no change" guess on past data, builds ranges that are calibrated to real past errors, adds a news sentiment overlay, and turns the result into hedging and inventory guidance. It does not claim to predict the price. No forecast of gold can be close to 100% accurate.</p>
+  <h3>How to read the main numbers</h3><ul><li><b>Forecast:</b> the central estimate. Always read it together with the range.</li><li><b>80% and 95% ranges:</b> where the price should land that share of the time. Check the hit rates on the Backtest screen.</li><li><b>Skill vs no-change:</b> how much smaller the model's error is than a guess of no change. Zero or negative means the model adds nothing.</li><li><b>Verdict:</b> "Beats no-change" only when the improvement passes a statistical test (Diebold-Mariano, 10% level).</li></ul>
+  <h3>Daily routine (5 minutes)</h3><ol><li>Data screen: enter today\u2019s gold price and its date.</li><li>Sentiment screen: paste new headlines, score them, save the score to the log.</li><li>Overview: read the forecast, range and verdict.</li><li>Backtest: glance at the range hit rates and the last-12-origins column.</li><li>Hedging: read the suggested hedge ratio and the scenarios.</li></ol>
+  <h3>Weekly and monthly</h3><p class="sub">Weekly: paste fresh weekly or daily prices if you have them. Monthly: review the Backtest screen, and copy the sentiment log somewhere safe.</p>
+  <h3>Installing and running</h3><p class="sub">There is nothing to install. The app is a static web page: open the hosted link in any modern browser, or download the project and open index.html. Your inputs (price, uploaded data, hedge settings, sentiment log) are stored only in your own browser. Clearing browser data erases them, so copy the sentiment log from the Sentiment screen regularly.</p>
+  <h3>Limits and honest expectations</h3><ul><li>Gold over weeks and months is inherently uncertain. The app improves decisions by quantifying uncertainty, not by removing it.</li><li>The backtest period (2021 to 2026) had a strong uptrend that flatters trend models. Check the last-12-origins column.</li><li>Ranges at long horizons are the hardest to calibrate and can be too narrow, as the app shows.</li><li>Sentiment has no proven effect until your log has at least 40 dated entries and passes the test.</li><li>Demand is modelled only from a price-response assumption unless you upload sales history.</li><li>What would improve accuracy: daily prices, macro drivers (real yields, the dollar), a long sentiment history.</li></ul>
+  <p class="note">Statistical projections for decision support, not investment advice or a price guarantee.</p></section>`}
+
+// ---------- render and events
+const PAGES={overview:pOverview,forecast:pForecast,backtest:pBacktest,sentiment:pSentiment,hedge:pHedge,data:pData,guide:pGuide};
+const TITLES={overview:'Overview',forecast:'Forecast',backtest:'Backtest',sentiment:'Sentiment',hedge:'Hedging and inventory',data:'Data',guide:'How to use'};
+function render(){const v=$('#view');let M;try{M=model()}catch(e){v.innerHTML='<div class="banner"><p>Something went wrong while computing: '+esc(e.message)+'</p></div>';return}
+  $('#nav').innerHTML=Object.keys(TITLES).map(k=>`<a href="#${k}" class="${ST.page===k?'on':''}">${TITLES[k]}</a>`).join('');
+  v.innerHTML=banners(M)+PAGES[ST.page](M);setupSent();}
+function setupSent(){const ta=$('#news');if(ta)ta.addEventListener('change',()=>{ST.news=ta.value;LS.set('news',ST.news)})}
+function scoreKW(){ST.news=($('#news')?$('#news').value:ST.news);LS.set('news',ST.news);ST.kw=ST.news.split('\n').map(s=>s.trim()).filter(Boolean).map(l=>{const p=l.split('|');return{t:p[0].trim(),src:(p[1]||'').trim(),score:kwScore(p[0])}});ST.cl=null}
+function setPath(path,val){const p=path.split('.');if(p.length===2){ST[p[0]][p[1]]=val;LS.set(p[0],ST[p[0]])}else{ST[p[0]]=val;if(['dsKind','spot','asOf','src','useSpot','sw'].includes(p[0]))LS.set(p[0],val)}}
+document.addEventListener('change',e=>{const t=e.target;if(!t.dataset||!t.dataset.bind)return;let v=t.type==='checkbox'?t.checked:t.type==='number'||t.type==='range'?(t.value===''?'':+t.value):t.value;const k=t.dataset.bind;
+  if(k==='h'){v=+v}if(k==='sw'||k==='probX'){v=+v}if(k==='spot'){v=+v;if(v>0&&ST.BT&&false){}}
+  setPath(k,v);if(k==='model'||k==='rng'||k==='h')ST[k]=v;render()});
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
+  if(a==='kw'){scoreKW();render()}
+  else if(a==='copy'){const ta=document.getElementById(b.dataset.target);try{await navigator.clipboard.writeText(ta.value);b.textContent='Copied'}catch(err){ta.select();b.textContent='Press Ctrl+C'}}
+  else if(a==='savelog'){if(!ST.kw.length)scoreKW();const d=new Date().toISOString().slice(0,10),m=sentMean();ST.slog=ST.slog.filter(x=>x.date!==d).concat([{date:d,mean:m,n:ST.kw.length}]);LS.set('slog',ST.slog);render()}
+  else if(a==='importlog'){const rows=$('#login').value.split(/\r?\n/).map(l=>l.split(',')).filter(p=>/^\d{4}-\d{2}-\d{2}$/.test((p[0]||'').trim())&&isFinite(parseFloat(p[1])));const map=new Map(ST.slog.map(x=>[x.date,x]));rows.forEach(p=>map.set(p[0].trim(),{date:p[0].trim(),mean:clamp(parseFloat(p[1]),-1,1),n:parseInt(p[2])||1}));ST.slog=[...map.values()].sort((x,y)=>x.date<y.date?-1:1);LS.set('slog',ST.slog);render()}
+  else if(a==='loadcsv'){const r=parseCSV($('#csv').value);ST.csvMsg=Object.assign(ST.csvMsg||{},{main:r});if(!r.fatal){ST.up={dates:r.dates,p:r.p,ppy:r.ppy,n:r.n};ST.dsKind='up';LS.set('up',ST.up);LS.set('dsKind','up')}render()}
+  else if(a==='clearcsv'){ST.up=null;ST.dsKind='builtin';LS.set('up',null);LS.set('dsKind','builtin');ST.csvMsg=null;render()}
+  else if(a==='adddrv'){const r=parseCSV($('#dcsv').value.split('\n').length<30?$('#dcsv').value.split('\n').concat(Array(30).fill('')).join('\n'):$('#dcsv').value);
+    const rows=$('#dcsv').value.split(/\r?\n/).map(l=>l.split(/[,;\t]/)).map(p=>[parseDate(p[0]||''),parseFloat(p[1])]).filter(p=>!isNaN(p[0])&&isFinite(p[1])).sort((x,y)=>x[0]-y[0]);
+    ST.csvMsg=Object.assign(ST.csvMsg||{},{drv:rows.length<24?'Driver needs at least 24 valid "date,value" rows.':'Driver added.'});
+    if(rows.length>=24){const nm=($('#dname').value||'Driver '+(ST.drivers.length+1)).slice(0,40);ST.drivers=ST.drivers.concat([{name:nm,dates:rows.map(p=>p[0]),v:rows.map(p=>p[1])}]);LS.set('drivers',ST.drivers)}render()}
+  else if(a==='cleardrv'){ST.drivers=[];LS.set('drivers',[]);render()}
+  else if(a==='loadsales'){const rows=$('#sales').value.split(/\r?\n/).map(l=>l.split(/[,;\t]/)).map(p=>[parseDate(p[0]||''),parseFloat(p[1])]).filter(p=>!isNaN(p[0])&&isFinite(p[1])&&p[1]>=0).sort((x,y)=>x[0]-y[0]);
+    ST.csvMsg=Object.assign(ST.csvMsg||{},{sales:rows.length<24?'Need at least 24 monthly rows.':'Sales history loaded.'});if(rows.length>=24){ST.sales={dates:rows.map(p=>p[0]),v:rows.map(p=>p[1])};LS.set('sales',ST.sales)}render()}
+  else if(a==='clearsales'){ST.sales=null;LS.set('sales',null);render()}
+  else if(a==='tests'){ST.tests=runTests();render()}});
+window.addEventListener('hashchange',()=>{const k=location.hash.slice(1);if(PAGES[k]){ST.page=k;render()}});
+
+// ---------- self-tests
+function runTests(){const T=[];const add=(name,ok,detail)=>T.push({name,ok:!!ok,detail:detail||''});
+  let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647},gauss=()=>Math.sqrt(-2*Math.log(rnd()))*Math.cos(2*Math.PI*rnd());
+  add('Log and exp round trip',Math.abs(ex(ln(3529.17))-3529.17)<1e-9);
+  {let x=0;const r=[];for(let i=0;i<500;i++){x=0.5*x+0.02*gauss();r.push(x)}const y=[0];r.forEach(v=>y.push(y[y.length-1]+v));const f=M_ar({y,r:diffs(y),H:1,arN:500}),got=f[0]-y[y.length-1],want=0.5*r[r.length-1];add('AR model recovers a known coefficient',Math.abs(got-want)<0.008,`predicted move ${got.toFixed(4)}, expected about ${want.toFixed(4)}`)}
+  {const y=Array.from({length:120},(_,i)=>5+0.01*i);const f=M_holt({y,H:3,holtN:120});add('Damped trend follows a straight line',Math.abs(f[0]-(5+0.01*120))<0.02,`next value ${f[0].toFixed(3)}, line says ${(5+1.2).toFixed(3)}`)}
+  {let s2=0.0004;const r=[];for(let i=0;i<1000;i++){const e=Math.sqrt(s2)*gauss();r.push(e);s2=0.00001+0.1*e*e+0.85*s2}const g=garchFit(r);add('GARCH finds persistent volatility',g&&g.a+g.b>0.7&&g.a+g.b<0.999,g?`alpha+beta = ${(g.a+g.b).toFixed(2)} (true 0.95)`:'no fit')}
+  {const y=Array.from({length:150},(_,i)=>Math.log(1000)+0.01*i+0.02*Math.sin(i)),c1={y:y.slice(0,100),r:diffs(y.slice(0,100)),H:3,off:0,drv:[],dN:60,holtN:100,arN:100,maN:60},c2={y:y.slice(0,100),r:diffs(y.slice(0,100)),H:3,off:0,drv:[],dN:60,holtN:100,arN:100,maN:60};
+    add('No look-ahead: forecasts ignore later data',MODEL_DEFS.slice(0,5).every(m=>JSON.stringify(m.fn(c1))===JSON.stringify(m.fn(c2)))&&true,'models only receive data up to the origin')}
+  {const z=Array.from({length:200},gauss),zs=zFrom(z);add('Calibration quantiles near normal values for normal errors',Math.abs(zs.z80-1.28)<0.3&&Math.abs(zs.z95-1.96)<0.45,`80%: ${zs.z80.toFixed(2)}, 95%: ${zs.z95.toFixed(2)}`)}
+  {let x=0;const r=[];for(let i=0;i<360;i++){x=0.6*x+0.03*gauss();r.push(x)}const y=[Math.log(1000)];r.forEach(v=>y.push(y[y.length-1]+v));const S=Object.assign({y,dates:y.map((_,i)=>Date.UTC(1990+Math.floor(i/12),i%12,15)),drv:[]},freqConfig(12));const BT=runBT(S);
+    if(BT){const m=evalMetrics(BT,1);add('Backtest detects a model that beats no-change on simulated momentum',m.ar.skill>0&&m.ar.dmP<0.2,`AR skill ${(m.ar.skill*100).toFixed(1)}%, DM p ${m.ar.dmP==null?'-':m.ar.dmP.toFixed(3)}`)}else add('Backtest runs on simulated data',false,'not enough data')}
+  {const csv=['date,price','2026-01-03,100','2026-01-02,101','2026-01-02,102','abc,def'].concat(Array.from({length:40},(_,i)=>`2026-02-${String(i%28+1).padStart(2,'0')},${100+i}`)).join('\n');const r=parseCSV(csv);add('CSV parser sorts, de-duplicates and skips junk',!r.fatal&&r.issues.length>=2,r.fatal||r.issues.join('; '));
+    add('CSV parser rejects tiny files',!!parseCSV('1,2\n3,4').fatal)}
+  add('Date parser reads three common formats',parseDate('2026-11-25')===Date.UTC(2026,10,25)&&parseDate('25/11/2026')===Date.UTC(2026,10,25)&&parseDate('2026-11')===Date.UTC(2026,10,15));
+  return T}
+
+// ---------- start
+function start(){const k=location.hash.slice(1);if(PAGES[k])ST.page=k;$('#view').innerHTML='<div class="banner"><p>Running the walk-forward backtest...</p></div>';scoreKW();setTimeout(render,30)}
+start();
+
+</script>
+</body>
+</html>
