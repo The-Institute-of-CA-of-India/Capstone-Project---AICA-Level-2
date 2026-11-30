@@ -1,0 +1,58 @@
+source_row,voucher_no,date,ledger,amount,expected_category,note
+2,PV/25-26/0001,2025-03-28,Office Expenses,1036.17,OUT_OF_PERIOD,Dated outside FY 2025-26
+3,PV/25-26/0002,2025-03-31,Office Expenses,2191.99,OUT_OF_PERIOD,Dated outside FY 2025-26
+7,PV/25-26/0005,2025-04-02,Purchases - Fabric,150000.0,ROUND_AMOUNT,Round amount
+41,PV/25-26/0035,2025-04-28,Purchases - Fabric,87984.49,DUPLICATE,Duplicate of an existing Purchases - Fabric entry
+51,SV/25-26/0006,2025-05-08,Sales - Domestic,50000.0,ROUND_AMOUNT,Round amount
+53,PV/25-26/0046,2025-05-09,Freight Inward,2817.62,MISSING_NARRATION,Narration removed
+59,PV/25-26/0051,2025-05-18,Professional Fees,17151.85,WEEKEND,Posted on a weekend
+68,PV/25-26/0057,2025-05-23,Repairs & Maintenance,58725.1,LARGE_AMOUNT,Amount far above typical Repairs & Maintenance entries
+69,SV/25-26/0011,2025-05-23,Sales - Domestic,200000.0,ROUND_AMOUNT,Round amount
+70,PV/25-26/0058,2025-05-25,Freight Inward,3591.97,WEEKEND,Posted on a weekend
+81,PV/25-26/0067,2025-05-29,Office Expenses,18450.75,LARGE_AMOUNT,Amount far above typical Office Expenses entries
+115,PV/25-26/0094,2025-06-16,Sales - Domestic,112231.21,BOTH_DR_CR,Both debit and credit on one line
+133,PV/25-26/0109,2025-06-28,Advertisement,7519.93,WEEKEND,Posted on a weekend
+135,PV/25-26/0111,2025-06-30,Purchases - Fabric,65774.17,BOTH_DR_CR,Both debit and credit on one line
+142,(blank),2025-07-04,Repairs & Maintenance,2661.03,MISSING_VOUCHER,Voucher number left blank
+149,PV/25-26/0122,2025-07-09,Travelling Expenses,64380.4,LARGE_AMOUNT,Amount far above typical Travelling Expenses entries
+152,PV/25-26/0125,2025-07-10,Staff Welfare,18500.0,LARGE_AMOUNT,Personal-looking narration
+152,PV/25-26/0125,2025-07-10,Staff Welfare,18500.0,PERSONAL_EXPENSE,Personal-looking narration
+157,PV/25-26/0129,2025-07-11,Purchases - Fabric,100000.0,ROUND_AMOUNT,Round amount
+167,(blank),2025-07-17,Advertisement,6783.77,MISSING_VOUCHER,Voucher number left blank
+187,PV/25-26/0152,2025-08-05,Staff Welfare,21990.35,LARGE_AMOUNT,Amount far above typical Staff Welfare entries
+188,PV/25-26/0153,2025-08-05,Purchases - Fabric,120000.0,ROUND_AMOUNT,Round amount
+193,PV/25-26/0158,2025-08-08,Freight Inward,2889.26,NEGATIVE_AMOUNT,Negative debit instead of reversal
+194,PV/25-26/0159,2025-08-11,Staff Welfare,1832.45,MISSING_NARRATION,Narration removed
+200,PV/25-26/0165,2025-08-12,Travelling Expenses,42750.5,LARGE_AMOUNT,Personal-looking narration
+200,PV/25-26/0165,2025-08-12,Travelling Expenses,42750.5,PERSONAL_EXPENSE,Personal-looking narration
+202,(blank),2025-08-13,Repairs & Maintenance,6033.83,MISSING_VOUCHER,Voucher number left blank
+208,(blank),2025-08-15,Repairs & Maintenance,150000.0,LARGE_AMOUNT,Large round repair without voucher
+208,(blank),2025-08-15,Repairs & Maintenance,150000.0,MISSING_VOUCHER,Large round repair without voucher
+208,(blank),2025-08-15,Repairs & Maintenance,150000.0,ROUND_AMOUNT,Large round repair without voucher
+218,PV/25-26/0178,2025-08-22,Advertisement,300000.0,LARGE_AMOUNT,Large round advertisement payment
+218,PV/25-26/0178,2025-08-22,Advertisement,300000.0,ROUND_AMOUNT,Large round advertisement payment
+223,PV/25-26/0183,2025-08-27,Bank Charges,195.91,NEGATIVE_AMOUNT,Negative debit instead of reversal
+237,PV/25-26/0195,2025-09-04,Telephone & Internet,1499.0,PERSONAL_EXPENSE,Personal-looking narration
+245,PV/25-26/0199,2025-09-14,Purchases - Fabric,250000.0,MISSING_NARRATION,"Sunday, round, no narration"
+245,PV/25-26/0199,2025-09-14,Purchases - Fabric,250000.0,ROUND_AMOUNT,"Sunday, round, no narration"
+245,PV/25-26/0199,2025-09-14,Purchases - Fabric,250000.0,WEEKEND,"Sunday, round, no narration"
+256,(blank),2025-09-23,Advertisement,8021.92,MISSING_VOUCHER,Voucher number left blank
+272,PV/25-26/0225,2025-10-06,Office Expenses,894.46,MISSING_NARRATION,Narration removed
+288,PV/25-26/0236,2025-10-15,Staff Welfare,2400.75,PERSONAL_EXPENSE,Personal-looking narration
+294,SV/25-26/0054,2025-10-20,Sales - Domestic,92535.46,DUPLICATE,Duplicate of an existing Sales - Domestic entry
+304,PV/25-26/0247,2025-10-24,Staff Welfare,1259.24,MISSING_NARRATION,Narration removed
+305,(blank),2025-10-24,Electricity Charges,8536.81,MISSING_VOUCHER,Voucher number left blank
+306,PV/25-26/0249,2025-10-25,Salaries,33996.1,WEEKEND,Posted on a weekend
+313,PV/25-26/0255,2025-10-28,Staff Welfare,2823.76,MISSING_NARRATION,Narration removed
+316,PV/25-26/0257,2025-11-03,Travelling Expenses,8144.43,MISSING_NARRATION,Narration removed
+355,PV/25-26/0289,2025-12-03,Office Expenses,1915.91,NEGATIVE_AMOUNT,Negative debit instead of reversal
+382,PV/25-26/0310,2025-12-22,Travelling Expenses,6193.05,DUPLICATE,Duplicate of an existing Travelling Expenses entry
+386,PV/25-26/0313,2025-12-24,Office Expenses,9850.25,PERSONAL_EXPENSE,Personal-looking narration
+388,PV/25-26/0314,2025-12-27,Travelling Expenses,8650.8,PERSONAL_EXPENSE,Saturday personal expense
+388,PV/25-26/0314,2025-12-27,Travelling Expenses,8650.8,WEEKEND,Saturday personal expense
+401,PV/25-26/0325,2026-01-05,Advertisement,10956.71,DUPLICATE,Duplicate of an existing Advertisement entry
+441,PV/25-26/0353,2026-02-07,Purchases - Fabric,43109.35,WEEKEND,Posted on a weekend
+461,PV/25-26/0371,2026-02-27,Freight Inward,5038.22,BOTH_DR_CR,Both debit and credit on one line
+492,PV/25-26/0394,2026-03-22,Rent,44541.12,WEEKEND,Posted on a weekend
+504,PV/25-26/0405,2026-04-02,Office Expenses,1721.58,OUT_OF_PERIOD,Dated outside FY 2025-26
+505,PV/25-26/0406,2026-04-07,Salaries,34185.98,OUT_OF_PERIOD,Dated outside FY 2025-26
