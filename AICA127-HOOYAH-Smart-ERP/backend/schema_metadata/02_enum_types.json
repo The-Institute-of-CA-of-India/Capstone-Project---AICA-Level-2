@@ -1,0 +1,462 @@
+[
+  {
+    "value": "PURCHASE_STOREKEEPER",
+    "type_name": "app_role",
+    "sort_order": 1
+  },
+  {
+    "value": "TECHNICIAN",
+    "type_name": "app_role",
+    "sort_order": 2
+  },
+  {
+    "value": "SALES_DISPATCH",
+    "type_name": "app_role",
+    "sort_order": 3
+  },
+  {
+    "value": "OWNER",
+    "type_name": "app_role",
+    "sort_order": 4
+  },
+  {
+    "value": "PROFORMA",
+    "type_name": "document_type",
+    "sort_order": 1
+  },
+  {
+    "value": "QUOTATION",
+    "type_name": "document_type",
+    "sort_order": 2
+  },
+  {
+    "value": "GOODS_RECEIPT",
+    "type_name": "document_type",
+    "sort_order": 3
+  },
+  {
+    "value": "TAX_INVOICE",
+    "type_name": "document_type",
+    "sort_order": 4
+  },
+  {
+    "value": "DRAFT",
+    "type_name": "invoice_status",
+    "sort_order": 1
+  },
+  {
+    "value": "CONFIRMED",
+    "type_name": "invoice_status",
+    "sort_order": 2
+  },
+  {
+    "value": "CANCELLED",
+    "type_name": "invoice_status",
+    "sort_order": 3
+  },
+  {
+    "value": "OPENING",
+    "type_name": "raw_material_tx_type",
+    "sort_order": 1
+  },
+  {
+    "value": "PURCHASE_RECEIPT",
+    "type_name": "raw_material_tx_type",
+    "sort_order": 2
+  },
+  {
+    "value": "ISSUE",
+    "type_name": "raw_material_tx_type",
+    "sort_order": 3
+  },
+  {
+    "value": "RETURN",
+    "type_name": "raw_material_tx_type",
+    "sort_order": 4
+  },
+  {
+    "value": "OPENING",
+    "type_name": "finished_goods_tx_type",
+    "sort_order": 1
+  },
+  {
+    "value": "PRODUCTION_ADD",
+    "type_name": "finished_goods_tx_type",
+    "sort_order": 2
+  },
+  {
+    "value": "SALE_DISPATCH",
+    "type_name": "finished_goods_tx_type",
+    "sort_order": 3
+  },
+  {
+    "value": "PAID_BANK",
+    "type_name": "payment_mode",
+    "sort_order": 1
+  },
+  {
+    "value": "PAID_CASH",
+    "type_name": "payment_mode",
+    "sort_order": 2
+  },
+  {
+    "value": "OWNER_PERSONAL",
+    "type_name": "payment_mode",
+    "sort_order": 3
+  },
+  {
+    "value": "CREDIT",
+    "type_name": "payment_mode",
+    "sort_order": 4
+  },
+  {
+    "value": "OPENING_BANK",
+    "type_name": "financial_tx_type",
+    "sort_order": 1
+  },
+  {
+    "value": "OPENING_CASH",
+    "type_name": "financial_tx_type",
+    "sort_order": 2
+  },
+  {
+    "value": "CUSTOMER_RECEIPT",
+    "type_name": "financial_tx_type",
+    "sort_order": 3
+  },
+  {
+    "value": "SUPPLIER_PAYMENT",
+    "type_name": "financial_tx_type",
+    "sort_order": 4
+  },
+  {
+    "value": "SUPPLIER_ADVANCE",
+    "type_name": "financial_tx_type",
+    "sort_order": 5
+  },
+  {
+    "value": "CUSTOMER_ADVANCE",
+    "type_name": "financial_tx_type",
+    "sort_order": 6
+  },
+  {
+    "value": "FACTORY_EXPENSE",
+    "type_name": "financial_tx_type",
+    "sort_order": 7
+  },
+  {
+    "value": "SALARY_ADVANCE",
+    "type_name": "financial_tx_type",
+    "sort_order": 8
+  },
+  {
+    "value": "SALARY_PAYMENT",
+    "type_name": "financial_tx_type",
+    "sort_order": 9
+  },
+  {
+    "value": "MACHINERY_DEPRECIATION",
+    "type_name": "financial_tx_type",
+    "sort_order": 10
+  },
+  {
+    "value": "OPENING_OTHER_ASSET",
+    "type_name": "financial_tx_type",
+    "sort_order": 11
+  },
+  {
+    "value": "OPENING_OTHER_LIABILITY",
+    "type_name": "financial_tx_type",
+    "sort_order": 12
+  },
+  {
+    "value": "BANK",
+    "type_name": "money_account",
+    "sort_order": 1
+  },
+  {
+    "value": "CASH",
+    "type_name": "money_account",
+    "sort_order": 2
+  },
+  {
+    "value": "OWNER_PERSONAL",
+    "type_name": "money_account",
+    "sort_order": 3
+  },
+  {
+    "value": "ASSET",
+    "type_name": "account_category",
+    "sort_order": 1
+  },
+  {
+    "value": "LIABILITY",
+    "type_name": "account_category",
+    "sort_order": 2
+  },
+  {
+    "value": "EQUITY",
+    "type_name": "account_category",
+    "sort_order": 3
+  },
+  {
+    "value": "REVENUE",
+    "type_name": "account_category",
+    "sort_order": 4
+  },
+  {
+    "value": "EXPENSE",
+    "type_name": "account_category",
+    "sort_order": 5
+  },
+  {
+    "value": "RM",
+    "type_name": "opening_category",
+    "sort_order": 1
+  },
+  {
+    "value": "FG",
+    "type_name": "opening_category",
+    "sort_order": 2
+  },
+  {
+    "value": "SUPPLIER_PAYABLE",
+    "type_name": "opening_category",
+    "sort_order": 3
+  },
+  {
+    "value": "SUPPLIER_ADVANCE",
+    "type_name": "opening_category",
+    "sort_order": 4
+  },
+  {
+    "value": "CUSTOMER_RECEIVABLE",
+    "type_name": "opening_category",
+    "sort_order": 5
+  },
+  {
+    "value": "CUSTOMER_ADVANCE",
+    "type_name": "opening_category",
+    "sort_order": 6
+  },
+  {
+    "value": "BANK",
+    "type_name": "opening_category",
+    "sort_order": 7
+  },
+  {
+    "value": "CASH",
+    "type_name": "opening_category",
+    "sort_order": 8
+  },
+  {
+    "value": "CAPITAL",
+    "type_name": "opening_category",
+    "sort_order": 9
+  },
+  {
+    "value": "OWNER_CURRENT",
+    "type_name": "opening_category",
+    "sort_order": 10
+  },
+  {
+    "value": "OTHER_ASSET",
+    "type_name": "opening_category",
+    "sort_order": 11
+  },
+  {
+    "value": "OTHER_LIABILITY",
+    "type_name": "opening_category",
+    "sort_order": 12
+  },
+  {
+    "value": "PRODUCTION_ELECTRICITY",
+    "type_name": "expense_category",
+    "sort_order": 1
+  },
+  {
+    "value": "FACTORY_RENT",
+    "type_name": "expense_category",
+    "sort_order": 2
+  },
+  {
+    "value": "PACKING_MATERIALS",
+    "type_name": "expense_category",
+    "sort_order": 3
+  },
+  {
+    "value": "OTHER_PRODUCTION_OH",
+    "type_name": "expense_category",
+    "sort_order": 4
+  },
+  {
+    "value": "MACHINERY_DEPRECIATION",
+    "type_name": "expense_category",
+    "sort_order": 5
+  },
+  {
+    "value": "GENERAL_PROD_OVERHEAD",
+    "type_name": "expense_category",
+    "sort_order": 6
+  },
+  {
+    "value": "ADMIN_AND_SELLING",
+    "type_name": "expense_category",
+    "sort_order": 7
+  },
+  {
+    "value": "ACTIVE",
+    "type_name": "employment_status",
+    "sort_order": 1
+  },
+  {
+    "value": "ON_LEAVE",
+    "type_name": "employment_status",
+    "sort_order": 2
+  },
+  {
+    "value": "INACTIVE",
+    "type_name": "employment_status",
+    "sort_order": 3
+  },
+  {
+    "value": "MON_SAT",
+    "type_name": "working_calendar_type",
+    "sort_order": 1
+  },
+  {
+    "value": "MON_FRI",
+    "type_name": "working_calendar_type",
+    "sort_order": 2
+  },
+  {
+    "value": "SHIFT_26",
+    "type_name": "working_calendar_type",
+    "sort_order": 3
+  },
+  {
+    "value": "CALENDAR_DAYS_IN_MONTH",
+    "type_name": "salary_divisor_policy",
+    "sort_order": 1
+  },
+  {
+    "value": "SCHEDULED_WORKING_DAYS",
+    "type_name": "salary_divisor_policy",
+    "sort_order": 2
+  },
+  {
+    "value": "CONFIGURED_DAYS",
+    "type_name": "salary_divisor_policy",
+    "sort_order": 3
+  },
+  {
+    "value": "PRESENT",
+    "type_name": "attendance_status",
+    "sort_order": 1
+  },
+  {
+    "value": "HALF_DAY",
+    "type_name": "attendance_status",
+    "sort_order": 2
+  },
+  {
+    "value": "PAID_LEAVE",
+    "type_name": "attendance_status",
+    "sort_order": 3
+  },
+  {
+    "value": "UNPAID_LEAVE",
+    "type_name": "attendance_status",
+    "sort_order": 4
+  },
+  {
+    "value": "WEEKLY_HOLIDAY",
+    "type_name": "attendance_status",
+    "sort_order": 5
+  },
+  {
+    "value": "PUBLIC_HOLIDAY",
+    "type_name": "attendance_status",
+    "sort_order": 6
+  },
+  {
+    "value": "DRAFT",
+    "type_name": "payroll_status",
+    "sort_order": 1
+  },
+  {
+    "value": "APPROVED",
+    "type_name": "payroll_status",
+    "sort_order": 2
+  },
+  {
+    "value": "POSTED",
+    "type_name": "payroll_status",
+    "sort_order": 3
+  },
+  {
+    "value": "PAID",
+    "type_name": "payroll_status",
+    "sort_order": 4
+  },
+  {
+    "value": "RAW_MATERIAL",
+    "type_name": "bom_item_type",
+    "sort_order": 1
+  },
+  {
+    "value": "PACKAGING",
+    "type_name": "bom_item_type",
+    "sort_order": 2
+  },
+  {
+    "value": "CONSUMABLE",
+    "type_name": "bom_item_type",
+    "sort_order": 3
+  },
+  {
+    "value": "KG",
+    "type_name": "bom_uom",
+    "sort_order": 1
+  },
+  {
+    "value": "GRAM",
+    "type_name": "bom_uom",
+    "sort_order": 2
+  },
+  {
+    "value": "PIECE",
+    "type_name": "bom_uom",
+    "sort_order": 3
+  },
+  {
+    "value": "PAIR",
+    "type_name": "bom_uom",
+    "sort_order": 4
+  },
+  {
+    "value": "NORMAL_CAPACITY_PAIRS",
+    "type_name": "overhead_allocation_basis",
+    "sort_order": 1
+  },
+  {
+    "value": "MACHINE_HOURS",
+    "type_name": "overhead_allocation_basis",
+    "sort_order": 2
+  },
+  {
+    "value": "OPEN",
+    "type_name": "production_batch_status",
+    "sort_order": 1
+  },
+  {
+    "value": "COMPLETED",
+    "type_name": "production_batch_status",
+    "sort_order": 2
+  },
+  {
+    "value": "CLOSED_RECONCILED",
+    "type_name": "production_batch_status",
+    "sort_order": 3
+  }
+]

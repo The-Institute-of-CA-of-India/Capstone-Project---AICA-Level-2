@@ -1,0 +1,134 @@
+[
+  {
+    "enabled": "O",
+    "definition": "CREATE TRIGGER trg_guard_rm_calc BEFORE UPDATE ON public.raw_materials FOR EACH ROW EXECUTE FUNCTION fn_guard_calculated_master_columns()",
+    "table_name": "raw_materials",
+    "trigger_name": "trg_guard_rm_calc"
+  },
+  {
+    "enabled": "O",
+    "definition": "CREATE TRIGGER trg_guard_fg_calc BEFORE UPDATE ON public.finished_products FOR EACH ROW EXECUTE FUNCTION fn_guard_calculated_master_columns()",
+    "table_name": "finished_products",
+    "trigger_name": "trg_guard_fg_calc"
+  },
+  {
+    "enabled": "O",
+    "definition": "CREATE TRIGGER trg_guard_sup_calc BEFORE UPDATE ON public.suppliers FOR EACH ROW EXECUTE FUNCTION fn_guard_calculated_master_columns()",
+    "table_name": "suppliers",
+    "trigger_name": "trg_guard_sup_calc"
+  },
+  {
+    "enabled": "O",
+    "definition": "CREATE TRIGGER trg_guard_cust_calc BEFORE UPDATE ON public.customers FOR EACH ROW EXECUTE FUNCTION fn_guard_calculated_master_columns()",
+    "table_name": "customers",
+    "trigger_name": "trg_guard_cust_calc"
+  },
+  {
+    "enabled": "O",
+    "definition": "CREATE TRIGGER trg_guard_emp_calc BEFORE UPDATE ON public.employees FOR EACH ROW EXECUTE FUNCTION fn_guard_calculated_master_columns()",
+    "table_name": "employees",
+    "trigger_name": "trg_guard_emp_calc"
+  },
+  {
+    "enabled": "O",
+    "definition": "CREATE TRIGGER trg_guard_opening_batch_lock BEFORE DELETE OR UPDATE ON public.opening_balance_batches FOR EACH ROW EXECUTE FUNCTION fn_guard_locked_opening()",
+    "table_name": "opening_balance_batches",
+    "trigger_name": "trg_guard_opening_batch_lock"
+  },
+  {
+    "enabled": "O",
+    "definition": "CREATE TRIGGER trg_guard_opening_line_lock BEFORE INSERT OR DELETE OR UPDATE ON public.opening_balance_lines FOR EACH ROW EXECUTE FUNCTION fn_guard_locked_opening()",
+    "table_name": "opening_balance_lines",
+    "trigger_name": "trg_guard_opening_line_lock"
+  },
+  {
+    "enabled": "O",
+    "definition": "CREATE CONSTRAINT TRIGGER trg_verify_journal_lines_balanced AFTER INSERT OR DELETE OR UPDATE ON public.journal_lines DEFERRABLE INITIALLY DEFERRED FOR EACH ROW EXECUTE FUNCTION fn_verify_journal_balanced()",
+    "table_name": "journal_lines",
+    "trigger_name": "trg_verify_journal_lines_balanced"
+  },
+  {
+    "enabled": "O",
+    "definition": "CREATE CONSTRAINT TRIGGER trg_verify_journal_entry_balanced AFTER INSERT ON public.journal_entries DEFERRABLE INITIALLY DEFERRED FOR EACH ROW EXECUTE FUNCTION fn_verify_journal_balanced()",
+    "table_name": "journal_entries",
+    "trigger_name": "trg_verify_journal_entry_balanced"
+  },
+  {
+    "enabled": "O",
+    "definition": "CREATE TRIGGER trg_rm_tx_immutable BEFORE DELETE OR UPDATE ON public.raw_material_transactions FOR EACH ROW EXECUTE FUNCTION fn_prevent_ledger_mutation()",
+    "table_name": "raw_material_transactions",
+    "trigger_name": "trg_rm_tx_immutable"
+  },
+  {
+    "enabled": "O",
+    "definition": "CREATE TRIGGER trg_fg_tx_immutable BEFORE DELETE OR UPDATE ON public.finished_goods_transactions FOR EACH ROW EXECUTE FUNCTION fn_prevent_ledger_mutation()",
+    "table_name": "finished_goods_transactions",
+    "trigger_name": "trg_fg_tx_immutable"
+  },
+  {
+    "enabled": "O",
+    "definition": "CREATE TRIGGER trg_fin_tx_immutable BEFORE DELETE OR UPDATE ON public.financial_transactions FOR EACH ROW EXECUTE FUNCTION fn_prevent_ledger_mutation()",
+    "table_name": "financial_transactions",
+    "trigger_name": "trg_fin_tx_immutable"
+  },
+  {
+    "enabled": "O",
+    "definition": "CREATE TRIGGER trg_je_immutable BEFORE DELETE OR UPDATE ON public.journal_entries FOR EACH ROW EXECUTE FUNCTION fn_prevent_ledger_mutation()",
+    "table_name": "journal_entries",
+    "trigger_name": "trg_je_immutable"
+  },
+  {
+    "enabled": "O",
+    "definition": "CREATE TRIGGER trg_jl_immutable BEFORE DELETE OR UPDATE ON public.journal_lines FOR EACH ROW EXECUTE FUNCTION fn_prevent_ledger_mutation()",
+    "table_name": "journal_lines",
+    "trigger_name": "trg_jl_immutable"
+  },
+  {
+    "enabled": "O",
+    "definition": "CREATE TRIGGER trg_sal_adv_immutable BEFORE DELETE OR UPDATE ON public.salary_advances FOR EACH ROW EXECUTE FUNCTION fn_prevent_ledger_mutation()",
+    "table_name": "salary_advances",
+    "trigger_name": "trg_sal_adv_immutable"
+  },
+  {
+    "enabled": "O",
+    "definition": "CREATE TRIGGER trg_sal_pay_immutable BEFORE DELETE OR UPDATE ON public.salary_payments FOR EACH ROW EXECUTE FUNCTION fn_prevent_ledger_mutation()",
+    "table_name": "salary_payments",
+    "trigger_name": "trg_sal_pay_immutable"
+  },
+  {
+    "enabled": "O",
+    "definition": "CREATE TRIGGER trg_month_close_immutable BEFORE DELETE OR UPDATE ON public.month_end_costing_closes FOR EACH ROW EXECUTE FUNCTION fn_prevent_ledger_mutation()",
+    "table_name": "month_end_costing_closes",
+    "trigger_name": "trg_month_close_immutable"
+  },
+  {
+    "enabled": "O",
+    "definition": "CREATE TRIGGER trg_rm_tx_before_insert BEFORE INSERT ON public.raw_material_transactions FOR EACH ROW EXECUTE FUNCTION fn_before_rm_tx()",
+    "table_name": "raw_material_transactions",
+    "trigger_name": "trg_rm_tx_before_insert"
+  },
+  {
+    "enabled": "O",
+    "definition": "CREATE TRIGGER trg_rm_tx_after_insert AFTER INSERT ON public.raw_material_transactions FOR EACH ROW EXECUTE FUNCTION fn_after_rm_tx()",
+    "table_name": "raw_material_transactions",
+    "trigger_name": "trg_rm_tx_after_insert"
+  },
+  {
+    "enabled": "O",
+    "definition": "CREATE TRIGGER trg_fg_tx_before_insert BEFORE INSERT ON public.finished_goods_transactions FOR EACH ROW EXECUTE FUNCTION fn_before_fg_tx()",
+    "table_name": "finished_goods_transactions",
+    "trigger_name": "trg_fg_tx_before_insert"
+  },
+  {
+    "enabled": "O",
+    "definition": "CREATE TRIGGER trg_fg_tx_after_insert AFTER INSERT ON public.finished_goods_transactions FOR EACH ROW EXECUTE FUNCTION fn_after_fg_tx()",
+    "table_name": "finished_goods_transactions",
+    "trigger_name": "trg_fg_tx_after_insert"
+  },
+  {
+    "enabled": "O",
+    "definition": "CREATE TRIGGER trg_fin_tx_after_insert AFTER INSERT ON public.financial_transactions FOR EACH ROW EXECUTE FUNCTION fn_after_fin_tx()",
+    "table_name": "financial_transactions",
+    "trigger_name": "trg_fin_tx_after_insert"
+  }
+]
