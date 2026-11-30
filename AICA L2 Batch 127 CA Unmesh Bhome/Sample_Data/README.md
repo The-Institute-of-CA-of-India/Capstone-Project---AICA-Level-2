@@ -1,0 +1,2 @@
+# Fictional seed extracts
+These CSVs were extracted from a clean Build 7 initialized SQLite database. They are examples for reviewers, not files required to import. First launch generates equivalent date-relative sample data. The competitor intelligence table may be empty on first seed; the outcome competitor column and competitor master provide initial examples. No real client data. Do not distribute the local runtime DB.
