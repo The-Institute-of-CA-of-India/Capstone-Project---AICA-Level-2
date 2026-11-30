@@ -1,0 +1,61 @@
+DAQEEQ 3.2.0
+Fawtara Master Data Control: find and fix the customer, supplier and group-company
+master data errors that will make Oman e-invoices fail, before go-live.
+================================================================================
+
+WHAT YOU RECEIVED
+  READ ME FIRST.txt            This page. Start here.
+  Licence terms.txt            The terms for using Daqeeq.
+  Daqeeq User Manual.pdf       Full guide with screenshots of every screen.
+  Daqeeq User Manual.md        The same guide as plain text (opens in Notepad).
+  Daqeeq.exe                   The program. One file, nothing else to install.
+
+INSTALL
+  1. Create a folder on your PC, for example C:\Daqeeq, and copy Daqeeq.exe into it.
+     Do not run it from inside the zip, and avoid OneDrive-synced folders.
+  2. Double-click Daqeeq.exe. The first start takes 10 to 20 seconds while Windows
+     unpacks it; later starts are faster.
+  3. If Windows shows "Windows protected your PC", click "More info", then "Run anyway".
+     The program is not code-signed yet.
+  4. The window opens sized to your screen and a short guided tour starts. Click Next
+     to follow it, or Skip. Untick "Show this tour at startup" to stop it appearing.
+  5. To close Daqeeq, close its window. If you have unexported duplicate decisions or
+     approved fixes, it asks you first.
+
+TRY IT WITHOUT REAL DATA
+  Use the synthetic test files supplied with the AICA submission (folder 03 Example
+  Files). They contain fictitious parties only. Start with the 300-row customer file:
+  Analyse tab > Browse for file > choose the file > Customer > Run analysis.
+  When you move to real data, use a masked or test extract first.
+
+YOUR PC NEEDS
+  Windows 10 or 11, 64-bit.
+  8 GB RAM (16 GB for masters above 50,000 records).
+  About 600 MB of free disk space.
+  Excel or another spreadsheet program to open the reports, and a PDF reader.
+  Internet only for the VAT Check tab (the OTA lookup page). Everything else is offline.
+
+UPDATES (PATCHES)
+  Later fixes may arrive as a small patch file, for example Daqeeq-patch-3.2.1.dqp.
+  Install it in Settings > Software updates > Install patch..., then restart Daqeeq.
+  Daqeeq checks the patch's digital seal and refuses any file that was changed or not
+  made for it. Remove patch returns to the version built into Daqeeq.exe.
+
+LICENCE
+  No licence key is needed. This release is provided under an evaluation licence for
+  review and internal testing; see Licence terms.txt.
+
+SUPPORT
+  Questions and feedback: contact the author through the AICA faculty or the project
+  folder in the AICA-Level-2-Projects GitHub repository. Include the version (shown on
+  the About tab) and, if something failed, the last lines of the message shown.
+  There are no passwords or master keys to recover. If the New Party Check reference
+  copy cannot be opened (for example after a Windows profile change), use Settings >
+  Clear New Party Check reference data and analyse the master again.
+
+YOUR DATA
+  Daqeeq runs entirely on your PC and blocks network access while an analysis runs.
+  Your master files are read, not changed. Reports, settings, run history and the
+  encrypted New Party Check reference copy stay in your Documents\Daqeeq folder and
+  your user profile. Nothing is sent anywhere. The only page that uses the internet is
+  the OTA's own VAT lookup on the VAT Check tab, and you enter each VAT number yourself.

@@ -1,0 +1,46 @@
+DAQEEQ 3.2.0: LICENCE TERMS
+DRAFT: have a lawyer review this before any commercial use or sale.
+
+1. Parties
+   These terms are between the author of Daqeeq ("the author") and the person or
+   organisation using it ("you").
+
+2. What you get
+   A non-exclusive, non-transferable, free licence to install and use Daqeeq on your own
+   computers for evaluation, academic review and internal testing of your master data.
+   You may not sell, rent or redistribute the program, or remove its notices.
+
+3. Licence keys
+   This release needs no licence key and does not expire. A commercial version, if
+   offered later, may use licence keys under separate terms.
+
+4. Your data
+   Daqeeq processes your data only on your computer. It does not upload, share or sell
+   your data, and it has no telemetry. You remain the controller of your data under
+   Oman's Personal Data Protection Law (Royal Decree 6/2022) and any other law that
+   applies to you. Daqeeq is independent and is not affiliated with, endorsed by or
+   connected to the Oman Tax Authority.
+
+5. Your responsibilities
+   You are responsible for the files you analyse, for who sees the reports (use masked
+   output when sharing), for checking results before changing your ERP, and for your
+   own tax and e-invoicing compliance. Daqeeq's results support decisions; they are
+   not tax, legal or accounting advice.
+
+6. Updates and support
+   Updates and support are offered on a best-effort basis with no response-time
+   commitment. The rule set included is OTA PINT OM 1.0.1 (development build dated
+   12 August 2026); replace it with the production release before relying on it.
+
+7. Warranty and liability
+   Daqeeq is provided "as is", without warranty of any kind. To the extent the law
+   allows, the author is not liable for any loss arising from its use, including
+   rejected invoices, penalties, lost data or business interruption.
+
+8. Termination
+   This licence ends automatically if you breach these terms. When it ends, stop using
+   Daqeeq and delete your copies.
+
+9. Governing law
+   These terms are governed by the laws of the Sultanate of Oman, and the courts of
+   Muscat have jurisdiction.

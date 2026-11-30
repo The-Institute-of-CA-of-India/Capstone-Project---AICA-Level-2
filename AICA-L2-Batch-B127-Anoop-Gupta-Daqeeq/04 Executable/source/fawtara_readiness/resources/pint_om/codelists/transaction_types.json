@@ -1,0 +1,102 @@
+[
+ {
+  "id": "10000000000000000000",
+  "name": "Full Tax Invoice",
+  "description": "A normal full tax invoice as per Oman VAT regulations."
+ },
+ {
+  "id": "01000000000000000000",
+  "name": "Simplified Tax Invoice",
+  "description": "A simplified tax invoice contains a lower number of fields compared to a Tax Invoice and is generally issued in case of B2C transactions."
+ },
+ {
+  "id": "00100000000000000000",
+  "name": "Self-billed Invoice",
+  "description": "The invoice/credit note issued by the buyer on behalf of the supplier only when there is an agreement in place between the seller and buyer to do so."
+ },
+ {
+  "id": "00010000000000000000",
+  "name": "Third-party Invoice",
+  "description": "An invoice created by an authorised third party on behalf of the supplier."
+ },
+ {
+  "id": "00001000000000000000",
+  "name": "Summary Invoice",
+  "description": "The invoice is issued for sales made to a single customer in a calendar month."
+ },
+ {
+  "id": "00000100000000000000",
+  "name": "Continuous Supply",
+  "description": "Invoice issued for supplies made on a continuous basis."
+ },
+ {
+  "id": "00000010000000000000",
+  "name": "Export Invoice",
+  "description": "The invoice is issued to a customer outside Oman. Export invoices can be issued in case of direct, indirect or re-export of goods and export of services."
+ },
+ {
+  "id": "00000001000000000000",
+  "name": "Deemed Supply Invoice",
+  "description": "The invoice is issued for supplies that are sold without consideration."
+ },
+ {
+  "id": "00000000100000000000",
+  "name": "Import of Services (RCM)",
+  "description": "Invoice issued by the importer of services under the Reverse Charge Mechanism (RCM) ."
+ },
+ {
+  "id": "00000000010000000000",
+  "name": "Profit Margin Invoice",
+  "description": "Invoice issued for supply of goods under the profit margin scheme."
+ },
+ {
+  "id": "00000000001000000000",
+  "name": "Profit Margin Self-Invoice",
+  "description": "Self invoice issued by the buyer on behalf of the original seller (not registered for VAT) on the purchase of goods that will be sold under the profit margin scheme."
+ },
+ {
+  "id": "00000000000100000000",
+  "name": "E-commerce Transaction",
+  "description": "Invoice issued for e-commerce supplies."
+ },
+ {
+  "id": "00000000000010000000",
+  "name": "Import of Goods",
+  "description": "Invoice issued by the importer of goods for goods imported into Oman."
+ },
+ {
+  "id": "00000000000001000000",
+  "name": "Special Zone Supplies",
+  "description": "Invoice issued for supplies made to or from or within Special Zones. Supplies are considered to be special zone supplies if goods are supplied in the following cases:\n\n- Special zone to Special zone\n- Within special zone \n- Special zone to mainland \n- Mainland to Special zone \n- Customs Duty Suspension Statuses to a Special Zone\n- Special Zone to Customs Duty Suspension Statuses"
+ },
+ {
+  "id": "00000000000000100000",
+  "name": "Prepayment Invoice.",
+  "description": "An invoice issued to collect an advance, deposit, instalment, or prepayment against a future supply."
+ },
+ {
+  "id": "00000000000000010000",
+  "name": "Placeholder (1).",
+  "description": "Reserved for future use."
+ },
+ {
+  "id": "00000000000000001000",
+  "name": "Placeholder (2).",
+  "description": "Reserved for future use."
+ },
+ {
+  "id": "00000000000000000100",
+  "name": "Placeholder (3).",
+  "description": "Reserved for future use."
+ },
+ {
+  "id": "00000000000000000010",
+  "name": "Placeholder (4).",
+  "description": "Reserved for future use."
+ },
+ {
+  "id": "00000000000000000001",
+  "name": "Placeholder (5).",
+  "description": "Reserved for future use."
+ }
+]

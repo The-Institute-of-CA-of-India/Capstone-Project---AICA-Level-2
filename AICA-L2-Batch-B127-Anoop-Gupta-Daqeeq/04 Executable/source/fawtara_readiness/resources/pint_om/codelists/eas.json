@@ -1,0 +1,362 @@
+[
+ {
+  "id": "0002",
+  "name": "System Information et Repertoire des Entreprise et des Etablissements: SIRENE"
+ },
+ {
+  "id": "0007",
+  "name": "Organisationsnummer (Swedish legal entities)"
+ },
+ {
+  "id": "0009",
+  "name": "SIRET-CODE"
+ },
+ {
+  "id": "0037",
+  "name": "LY-tunnus"
+ },
+ {
+  "id": "0060",
+  "name": "Data Universal Numbering System (D-U-N-S Number)"
+ },
+ {
+  "id": "0088",
+  "name": "EAN Location Code"
+ },
+ {
+  "id": "0096",
+  "name": "The Danish Business Authority - P-number (DK:P)"
+ },
+ {
+  "id": "0097",
+  "name": "FTI - Ediforum Italia, (EDIRA compliant)"
+ },
+ {
+  "id": "0106",
+  "name": "Vereniging van Kamers van Koophandel en Fabrieken in Nederland (Association of Chambers of Commerce and Industry in the Netherlands), Scheme (EDIRA compliant)"
+ },
+ {
+  "id": "0130",
+  "name": "Directorates of the European Commission"
+ },
+ {
+  "id": "0135",
+  "name": "SIA Object Identifiers"
+ },
+ {
+  "id": "0142",
+  "name": "SECETI Object Identifiers"
+ },
+ {
+  "id": "0151",
+  "name": "Australian Business Number (ABN) Scheme"
+ },
+ {
+  "id": "0154",
+  "name": "Identification number of economic subjects (ICO)"
+ },
+ {
+  "id": "0158",
+  "name": "Identification number of economic subject (ICO) Act on State Statistics of 29 November 2001, § 27"
+ },
+ {
+  "id": "0177",
+  "name": "Odette International Limited"
+ },
+ {
+  "id": "0183",
+  "name": "Numéro d'identification suisse des enterprises (IDE), Swiss Unique Business Identification Number (UIDB)"
+ },
+ {
+  "id": "0184",
+  "name": "DIGSTORG"
+ },
+ {
+  "id": "0188",
+  "name": "Corporate Number of The Social Security and Tax Number System"
+ },
+ {
+  "id": "0190",
+  "name": "Dutch Originator's Identification Number"
+ },
+ {
+  "id": "0191",
+  "name": "Centre of Registers and Information Systems of the Ministry of Justice"
+ },
+ {
+  "id": "0192",
+  "name": "Enhetsregisteret ved Bronnoysundregisterne"
+ },
+ {
+  "id": "0193",
+  "name": "UBL.BE party identifier"
+ },
+ {
+  "id": "0195",
+  "name": "Singapore UEN identifier"
+ },
+ {
+  "id": "0196",
+  "name": "Kennitala - Iceland legal id for individuals and legal entities"
+ },
+ {
+  "id": "0198",
+  "name": "ERSTORG"
+ },
+ {
+  "id": "0199",
+  "name": "Legal Entity Identifier (LEI)"
+ },
+ {
+  "id": "0200",
+  "name": "Legal entity code (Lithuania)"
+ },
+ {
+  "id": "0201",
+  "name": "Codice Univoco Unità Organizzativa iPA"
+ },
+ {
+  "id": "0202",
+  "name": "Indirizzo di Posta Elettronica Certificata"
+ },
+ {
+  "id": "0204",
+  "name": "Leitweg-ID"
+ },
+ {
+  "id": "0208",
+  "name": "Numero d'entreprise / ondernemingsnummer / Unternehmensnummer"
+ },
+ {
+  "id": "0209",
+  "name": "GS1 identification keys"
+ },
+ {
+  "id": "0210",
+  "name": "CODICE FISCALE"
+ },
+ {
+  "id": "0211",
+  "name": "PARTITA IVA"
+ },
+ {
+  "id": "0212",
+  "name": "Finnish Organization Identifier"
+ },
+ {
+  "id": "0213",
+  "name": "Finnish Organization Value Add Tax Identifier"
+ },
+ {
+  "id": "0215",
+  "name": "Net service ID"
+ },
+ {
+  "id": "0216",
+  "name": "OVTcode"
+ },
+ {
+  "id": "0218",
+  "name": "Unified registration number (Latvia)"
+ },
+ {
+  "id": "0221",
+  "name": "The registered number of the qualified invoice issuer (Japan)"
+ },
+ {
+  "id": "0230",
+  "name": "National e-Invoicing Framework (Malaysia)"
+ },
+ {
+  "id": "0235",
+  "name": "UAE Tax Identification Number (TIN)"
+ },
+ {
+  "id": "0240",
+  "name": "Register of legal persons (in French, Répertoire des personnes morales)"
+ },
+ {
+  "id": "0242",
+  "name": "OpenPeppol Service Provider Identification Scheme (SPIS)"
+ },
+ {
+  "id": "0244",
+  "name": "Tax Identification (Tax ID), Nigeria"
+ },
+ {
+  "id": "0245",
+  "name": "Tax identification number (DIČ, Slovakia)"
+ },
+ {
+  "id": "0246",
+  "name": "German Electronic Business Address"
+ },
+ {
+  "id": "0248",
+  "name": "Oman Value Added Tax Identification Number (VATIN)"
+ },
+ {
+  "id": "9910",
+  "name": "Hungary VAT number"
+ },
+ {
+  "id": "9913",
+  "name": "Business Registers Network"
+ },
+ {
+  "id": "9914",
+  "name": "Österreichische Umsatzsteuer-Identifikationsnummer"
+ },
+ {
+  "id": "9915",
+  "name": "Österreichisches Verwaltungs bzw. Organisationskennzeichen"
+ },
+ {
+  "id": "9918",
+  "name": "SOCIETY FOR WORLDWIDE INTERBANK FINANCIAL, TELECOMMUNICATION S.W.I.F.T"
+ },
+ {
+  "id": "9919",
+  "name": "Kennziffer des Unternehmensregisters"
+ },
+ {
+  "id": "9920",
+  "name": "Agencia Española de Administración Tributaria"
+ },
+ {
+  "id": "9922",
+  "name": "Andorra VAT number"
+ },
+ {
+  "id": "9923",
+  "name": "Albania VAT number"
+ },
+ {
+  "id": "9924",
+  "name": "Bosnia and Herzegovina VAT number"
+ },
+ {
+  "id": "9925",
+  "name": "Belgium VAT number"
+ },
+ {
+  "id": "9926",
+  "name": "Bulgaria VAT number"
+ },
+ {
+  "id": "9927",
+  "name": "Switzerland VAT number"
+ },
+ {
+  "id": "9928",
+  "name": "Cyprus VAT number"
+ },
+ {
+  "id": "9929",
+  "name": "Czech Republic VAT number"
+ },
+ {
+  "id": "9930",
+  "name": "Germany VAT number"
+ },
+ {
+  "id": "9931",
+  "name": "Estonia VAT number"
+ },
+ {
+  "id": "9932",
+  "name": "United Kingdom VAT number"
+ },
+ {
+  "id": "9933",
+  "name": "Greece VAT number"
+ },
+ {
+  "id": "9934",
+  "name": "Croatia VAT number"
+ },
+ {
+  "id": "9935",
+  "name": "Ireland VAT number"
+ },
+ {
+  "id": "9936",
+  "name": "Liechtenstein VAT number"
+ },
+ {
+  "id": "9937",
+  "name": "Lithuania VAT number"
+ },
+ {
+  "id": "9938",
+  "name": "Luxemburg VAT number"
+ },
+ {
+  "id": "9939",
+  "name": "Latvia VAT number"
+ },
+ {
+  "id": "9940",
+  "name": "Monaco VAT number"
+ },
+ {
+  "id": "9941",
+  "name": "Montenegro VAT number"
+ },
+ {
+  "id": "9942",
+  "name": "Macedonia, the former Yugoslav Republic of VAT number"
+ },
+ {
+  "id": "9943",
+  "name": "Malta VAT number"
+ },
+ {
+  "id": "9944",
+  "name": "Netherlands VAT number"
+ },
+ {
+  "id": "9945",
+  "name": "Poland VAT number"
+ },
+ {
+  "id": "9946",
+  "name": "Portugal VAT number"
+ },
+ {
+  "id": "9947",
+  "name": "Romania VAT number"
+ },
+ {
+  "id": "9948",
+  "name": "Serbia VAT number"
+ },
+ {
+  "id": "9949",
+  "name": "Slovenia VAT number"
+ },
+ {
+  "id": "9950",
+  "name": "Slovakia VAT number"
+ },
+ {
+  "id": "9951",
+  "name": "San Marino VAT number"
+ },
+ {
+  "id": "9952",
+  "name": "Turkey VAT number"
+ },
+ {
+  "id": "9953",
+  "name": "Holy See (Vatican City State) VAT number"
+ },
+ {
+  "id": "9957",
+  "name": "French VAT number"
+ },
+ {
+  "id": "9959",
+  "name": "Employer Identification Number (EIN, USA)"
+ }
+]

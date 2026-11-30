@@ -1,0 +1,13 @@
+Daqeeq.exe download
+===================
+
+Daqeeq.exe is about 290 MB, above GitHub's 100 MB file limit, so it is not stored in this repository.
+
+Download the complete project package (about 300 MB) from Google Drive:
+https://drive.google.com/file/d/1ahJZyydDRNRefcHYQ7AsyXve76MihUB2/view?usp=drive_link
+
+It is AnoopGupta-Daqeeq_AICA-L2_v3.2.zip. Inside, open 04 Executable and extract Daqeeq-3_2_0.zip
+(Daqeeq.exe, READ ME FIRST, Licence terms, User Manual), then double-click Daqeeq.exe.
+Extract to a short folder such as C:\AICA to avoid Windows path-length errors.
+
+Or build it yourself: open the "source" folder on Windows 10/11 and double-click "Make Release Package.bat".

@@ -1,0 +1,31 @@
+[
+ {
+  "id": "AFZ",
+  "name": "Al Mazunah Free Zone.",
+  "description": "Designated free zone located in Al Mazunah, Oman."
+ },
+ {
+  "id": "MO",
+  "name": "Mainland Oman.",
+  "description": "Territory of Oman outside designated Special Economic Zones and Free Zones."
+ },
+ {
+  "id": "OTH",
+  "name": "Other."
+ },
+ {
+  "id": "SHRFZ",
+  "name": "Sohar Free Zone.",
+  "description": "Designated free zone located in Sohar, Oman."
+ },
+ {
+  "id": "SEZAD",
+  "name": "Special Economic Zone at Duqm.",
+  "description": "Special Economic Zone located at Duqm, Oman."
+ },
+ {
+  "id": "SLLFZ",
+  "name": "Salalah Free Zone.",
+  "description": "Designated free zone located in Salalah, Oman."
+ }
+]
