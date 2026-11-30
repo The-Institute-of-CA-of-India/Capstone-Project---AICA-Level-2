@@ -1,0 +1,9 @@
+Daqeeq.exe download
+===================
+
+Daqeeq.exe is about 290 MB, above GitHub's 100 MB file limit, so it is not stored in this repository.
+
+Download the release package Daqeeq-3_2_0.zip (Daqeeq.exe, READ ME FIRST, Licence terms, User Manual):
+[Paste the Google Drive / OneDrive link here]
+
+Or build it yourself: open the "source" folder on Windows 10/11 and double-click "Make Release Package.bat".

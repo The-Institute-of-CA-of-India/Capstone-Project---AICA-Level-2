@@ -1,0 +1,23 @@
+HOW TO BUILD Daqeeq.exe (version 3.2)
+=====================================
+
+The ready-built program is Daqeeq-3_2_0.zip in this folder. Build it yourself only if you want to
+check that the source produces it, or after changing the code.
+
+1. Extract the submission zip to a SHORT folder such as C:\AICA (not deep inside Desktop or OneDrive),
+   otherwise Windows stops with "Path too long".
+2. Python: the build uses Python 3.13, 3.12 or 3.11. If only a newer Python (for example 3.15) is installed,
+   the script installs Python 3.13 automatically with winget. Both versions can stay on the PC.
+3. Open the "source" folder and double-click "Make Release Package.bat".
+   A black window shows progress. The first run downloads the libraries and takes 5 to 10 minutes.
+4. When it finishes you will find:
+   - dist\Daqeeq.exe          the single-file program
+   - Daqeeq-3_2_0.zip         the release package (READ ME FIRST, Licence terms, User Manual .md and .pdf, Daqeeq.exe)
+5. The build runs in C:\DaqeeqBuild to avoid the Windows 260-character path limit;
+   the finished exe is copied back into this folder's dist\ subfolder.
+6. The first build also creates the patch signing key in %USERPROFILE%\.daqeeq-signing. Back it up
+   and keep it private: it seals future patches (Make Patch.bat) for exes built on this PC.
+7. If Windows SmartScreen shows "Windows protected your PC", click "More info" then "Run anyway".
+
+The sample data is kept separately in "03 Example Files\Input sample data" so the build kit stays small.
+To run the engine tests, copy that folder into source as "sample_data" first.

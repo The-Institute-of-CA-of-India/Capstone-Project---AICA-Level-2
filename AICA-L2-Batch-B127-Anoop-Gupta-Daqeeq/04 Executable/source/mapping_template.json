@@ -1,0 +1,20 @@
+{
+  "_comment": "Optional. Map each canonical field to the exact column header in your export. Leave a value empty to let the tool guess. Delete this line before use if your JSON tool complains.",
+  "entity": "",
+  "customer_code": "",
+  "name_en": "",
+  "name_ar": "",
+  "vatin": "",
+  "cr_number": "",
+  "party_type": "",
+  "country": "",
+  "governorate": "",
+  "city": "",
+  "address": "",
+  "postal_code": "",
+  "phone": "",
+  "email": "",
+  "created_date": "",
+  "last_txn_date": "",
+  "status": ""
+}
