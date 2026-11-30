@@ -1,0 +1,3513 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f766e">
+<title>Expense Tracker</title>
+<style>
+  /* ---------- Colours and sizes (one accent colour) ---------- */
+  :root {
+    --accent: #0f766e;
+    --accent-soft: #e3f2f0;
+    --bg: #f6f8f7;
+    --card: #ffffff;
+    --text: #1b2422;
+    --muted: #5d6b67;
+    --border: #dbe3e0;
+    --danger: #b3261e;
+    --danger-soft: #fdecea;
+    --on-accent: #ffffff;
+    --ok: #15803d;
+    --near: #a85a00;
+    --warn-bg: #fff3dc;
+    --warn-text: #7a4100;
+    --message-bg: #1b2422;
+    --message-text: #ffffff;
+    --nav-height: 60px;
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+    color-scheme: light;
+  }
+  :root[data-theme="dark"] {
+    --accent: #48c7b5;
+    --accent-soft: #15332f;
+    --bg: #101413;
+    --card: #1a201e;
+    --text: #edf2f0;
+    --muted: #a5b2ae;
+    --border: #303b38;
+    --danger: #ff8f85;
+    --danger-soft: #3b1c1a;
+    --on-accent: #05221e;
+    --ok: #55d68a;
+    --near: #f2ad45;
+    --warn-bg: #3a2b0f;
+    --warn-text: #ffd58c;
+    --message-bg: #e8eeec;
+    --message-text: #14201d;
+    color-scheme: dark;
+  }
+
+  /* ---------- Basics ---------- */
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 16px;
+    line-height: 1.45;
+    overflow-wrap: break-word;    /* a very long word wraps instead of widening the page */
+    padding-bottom: calc(var(--nav-height) + var(--safe-bottom));
+  }
+  button, input, select { font: inherit; color: inherit; }
+  button {
+    min-height: 44px;
+    padding: 8px 14px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--card);
+    cursor: pointer;
+  }
+  button.primary {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--on-accent);
+    font-weight: 600;
+  }
+  button:disabled { opacity: .5; cursor: default; }
+  input:not([type="checkbox"]):not([type="radio"]), select {
+    width: 100%;
+    min-width: 0;
+    min-height: 46px;
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--card);
+  }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+  header, main { max-width: 640px; margin: 0 auto; padding: 0 16px; }
+  header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 10px; }
+  #theme-button { min-height: 40px; padding: 4px 12px; font-size: .85rem; }
+  h1 { margin: 0; font-size: 1.05rem; color: var(--accent); }
+  h2 { margin: 14px 0 12px; font-size: 1.4rem; }
+
+  /* ---------- Navigation: bottom bar on phones, tabs on wider screens ---------- */
+  nav {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    z-index: 20;
+    display: flex;
+    height: calc(var(--nav-height) + var(--safe-bottom));
+    padding-bottom: var(--safe-bottom);
+    background: var(--card);
+    border-top: 1px solid var(--border);
+  }
+  nav a {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted);
+    font-size: .8rem;
+    font-weight: 600;
+    text-decoration: none;
+    border-top: 3px solid transparent;
+  }
+  nav a[aria-current="page"] { color: var(--accent); border-top-color: var(--accent); }
+
+  /* ---------- Messages ---------- */
+  .banner {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 12px 16px;
+    background: var(--danger-soft);
+    color: var(--danger);
+    border-bottom: 1px solid var(--danger);
+    font-weight: 600;
+  }
+  .floating {
+    position: fixed;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 25;
+    width: calc(100% - 32px);
+    max-width: 608px;
+  }
+  .message {
+    bottom: calc(var(--nav-height) + var(--safe-bottom) + 84px);
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 8px 8px 16px;
+    min-height: 56px;
+    border-radius: 12px;
+    background: var(--message-bg);
+    color: var(--message-text);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, .2);
+  }
+  .message button { border-color: var(--message-text); background: transparent; color: var(--message-text); font-weight: 700; }
+  .message span { min-width: 0; overflow-wrap: anywhere; }
+  .message button { flex: none; }
+  #toast { pointer-events: none; overflow-wrap: anywhere; }
+  /* If both messages are showing, lift the confirmation above the undo bar */
+  #undo-bar:not([hidden]) ~ #toast { bottom: calc(var(--nav-height) + var(--safe-bottom) + 150px); }
+
+  /* ---------- Add / edit form ---------- */
+  .field { margin: 0 0 16px; padding: 0; border: 0; min-width: 0; }
+  .field > label, .field > legend { display: block; margin-bottom: 6px; padding: 0; font-weight: 600; }
+  .amount-box { position: relative; }
+  .amount-box span {
+    position: absolute;
+    left: 14px; top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.6rem;
+    color: var(--muted);
+  }
+  .amount-box input#amount {
+    min-height: 62px;
+    padding-left: 42px;
+    font-size: 1.8rem;
+    font-weight: 600;
+  }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { position: relative; max-width: 100%; }
+  .chip input { position: absolute; opacity: 0; pointer-events: none; }
+  .chip span {
+    display: flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 6px 13px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--card);
+    font-size: .93rem;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+    user-select: none;
+  }
+  .chip input:checked + span { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
+  .chip input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .date-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .date-row input#date { flex: 1 1 150px; width: auto; }
+  .check { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 8px; cursor: pointer; }
+  .check input { width: 22px; height: 22px; margin: 0; accent-color: var(--accent); flex: none; }
+  .check small { display: block; color: var(--muted); }
+  .hint { margin: 6px 0 0; color: var(--muted); font-size: .9rem; }
+  .error { margin: 6px 0 0; color: var(--danger); font-size: .93rem; font-weight: 600; }
+  .error:empty { display: none; }
+  .form-actions {
+    position: sticky;
+    bottom: calc(var(--nav-height) + var(--safe-bottom));
+    display: flex;
+    gap: 10px;
+    margin: 0 -16px;              /* stretch to the edges of the form area */
+    padding: 12px 16px;
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+  }
+  .form-actions button { min-height: 54px; }
+  .form-actions .primary { flex: 1; font-size: 1.1rem; }
+
+  /* ---------- Expense list ---------- */
+  #view-dashboard, #view-expenses, #view-budgets, #view-reports { padding-bottom: 90px; /* room for the floating button */ }
+  details { margin-top: 10px; border: 1px solid var(--border); border-radius: 10px; background: var(--card); }
+  summary { padding: 11px 12px; font-weight: 600; cursor: pointer; }
+  .filter-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 0 12px 12px; }
+  .filter-grid label { display: block; min-width: 0; font-size: .88rem; color: var(--muted); }
+  .filter-grid button { grid-column: 1 / -1; }
+  #list-summary { margin: 14px 0 4px; font-weight: 600; }
+  .day-heading {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 18px 4px 6px;
+    font-size: .9rem;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .day-list { margin: 0; padding: 0; list-style: none; background: var(--card); border: 1px solid var(--border); border-radius: 12px; }
+  .expense { padding: 12px 12px 8px; }
+  .expense + .expense { border-top: 1px solid var(--border); }
+  .expense-top { display: flex; justify-content: space-between; gap: 12px; }
+  .expense-info { min-width: 0; overflow-wrap: anywhere; }
+  .expense-category { font-weight: 600; }
+  .expense-meta { color: var(--muted); font-size: .9rem; }
+  .expense-amount { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .tag { display: inline-block; margin-left: 6px; padding: 0 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: .8rem; font-weight: 600; }
+  .expense-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 4px; }
+  .expense-actions button { min-height: 40px; padding: 4px 16px; font-size: .9rem; }
+  .expense-actions .delete { color: var(--danger); }
+  .empty { margin-top: 24px; padding: 32px 20px; text-align: center; color: var(--muted); background: var(--card); border: 1px dashed var(--border); border-radius: 12px; }
+
+  #add-button {
+    bottom: calc(var(--nav-height) + var(--safe-bottom) + 14px);
+    min-height: 56px;
+    font-size: 1.15rem;
+    box-shadow: 0 6px 18px rgba(15, 118, 110, .35);
+  }
+
+  /* ---------- Budgets ---------- */
+  .month-picker { margin-bottom: 12px; }
+  .month-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .month-bar button { min-width: 52px; font-size: 1.3rem; }
+  .month-bar strong { font-size: 1.1rem; }
+  .month-current { display: block; margin: 8px auto 0; color: var(--accent); }
+  .summary { margin: 14px 0; padding: 14px 16px; border-radius: 12px; background: var(--accent-soft); font-weight: 600; }
+  .budget-card { margin-bottom: 10px; padding: 12px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; }
+  .budget-card.over { border-color: var(--danger); }
+  .card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .card-head h3 { margin: 0; min-width: 0; font-size: 1rem; overflow-wrap: anywhere; }
+  .card-head button { flex: none; min-height: 40px; padding: 4px 14px; font-size: .9rem; color: var(--accent); }
+  .figures { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; margin: 10px 0; }
+  .figures div { min-width: 0; }
+  .figures dt { color: var(--muted); font-size: .8rem; }
+  .figures dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  .bar { height: 10px; overflow: hidden; border-radius: 999px; background: var(--border); }
+  .bar div { height: 100%; }
+  .ok { --status: var(--ok); }
+  .near { --status: var(--near); }
+  .over { --status: var(--danger); }
+  .bar div { background: var(--status); }
+  .status { margin: 6px 0 0; color: var(--status); font-size: .9rem; font-weight: 700; }
+  .figures dd.over-text { color: var(--danger); }
+  .pace { margin: 8px 0 0; padding: 8px 10px; border-radius: 8px; background: var(--warn-bg); color: var(--warn-text); font-size: .9rem; font-weight: 600; }
+  .note { margin: 8px 0 0; color: var(--muted); font-size: .9rem; }
+  .section-title { margin: 20px 4px 8px; font-size: .95rem; color: var(--muted); }
+  .plain-list { margin: 0; padding: 0; list-style: none; background: var(--card); border: 1px solid var(--border); border-radius: 12px; }
+  .plain-list li { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 8px 8px 12px; }
+  .plain-list li + li { border-top: 1px solid var(--border); }
+  .plain-list .name { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  .plain-list small { display: block; color: var(--muted); }
+  .plain-list button { flex: none; min-height: 40px; padding: 4px 12px; font-size: .9rem; }
+  .plain-list .delete { color: var(--danger); }
+  #manage-categories { margin-top: 20px; }
+  #manage-categories .plain-list { border-width: 1px 0; border-radius: 0; }
+  #add-category-form { padding: 12px; }
+  #add-category-form label { display: block; margin-bottom: 6px; font-weight: 600; }
+  .input-row { display: flex; gap: 8px; }
+  .input-row input { flex: 1; }
+
+  /* ---------- Pop-up boxes ---------- */
+  dialog { width: calc(100% - 32px); max-width: 420px; padding: 18px; border: 1px solid var(--border); border-radius: 14px; background: var(--card); color: var(--text); }
+  dialog::backdrop { background: rgba(0, 0, 0, .45); }
+  dialog h2 { margin-top: 0; font-size: 1.15rem; overflow-wrap: anywhere; }
+  .dialog-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px; }
+
+  @media (min-width: 480px) { .figures { grid-template-columns: repeat(4, 1fr); } }
+
+  /* ---------- Dashboard and reports ---------- */
+  .card { margin-bottom: 10px; padding: 14px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; }
+  .card h3 { margin: 0 0 8px; font-size: 1rem; }
+  .card p { margin: 6px 0 0; }
+  .label { color: var(--muted); font-size: .9rem; }
+  .hero-value { font-size: clamp(2.2rem, 12vw, 3rem); font-weight: 700; line-height: 1.15; overflow-wrap: anywhere; }
+  .big { font-size: 1.3rem; font-weight: 700; overflow-wrap: anywhere; }
+  .figures.three { grid-template-columns: repeat(3, 1fr); margin-bottom: 8px; }
+  .chart { position: relative; margin-top: 8px; }
+  .chart-message { display: flex; align-items: center; justify-content: center; padding: 20px; text-align: center; color: var(--muted); border: 1px dashed var(--border); border-radius: 10px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 4px 0 0; padding: 0; list-style: none; color: var(--muted); font-size: .85rem; }
+  .swatch { display: inline-block; flex: none; width: 12px; height: 12px; margin-right: 6px; border-radius: 3px; }
+  .swatch.line { height: 3px; vertical-align: middle; }
+  .rows { margin: 8px 0 0; padding: 0; list-style: none; }
+  .rows li { padding: 8px 0; }
+  .rows li + li { border-top: 1px solid var(--border); }
+  .row-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .row-name { display: flex; align-items: center; min-width: 0; overflow-wrap: anywhere; }
+  .row-value { font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .row-detail { color: var(--muted); font-size: .85rem; overflow-wrap: anywhere; }
+  .rows .bar { height: 6px; margin-top: 4px; }
+  .rows .bar div { background: var(--accent); }
+  .change-more { color: var(--danger); font-weight: 600; }
+  .change-less { color: var(--ok); font-weight: 600; }
+
+  /* ---------- Sample data notice, backup and import ---------- */
+  .sample-notice { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px; padding: 8px 8px 8px 14px; border-radius: 12px; background: var(--warn-bg); color: var(--warn-text); font-weight: 600; font-size: .92rem; }
+  .sample-notice button { min-height: 40px; padding: 4px 12px; font-size: .9rem; color: var(--text); }
+  .export-bar { margin-bottom: 12px; }
+  .export-bar button { width: 100%; }
+  #data-tools { margin-top: 10px; }
+  #data-tools h4 { margin: 16px 0 6px; font-size: .95rem; }
+  .button-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .button-row button { flex: 1 1 150px; }
+  button.danger { border-color: var(--danger); color: var(--danger); }
+  .preview-list { margin: 0 0 10px; padding-left: 20px; }
+  .preview-list li { margin-bottom: 4px; overflow-wrap: anywhere; }
+  .preview-table { max-height: 220px; overflow: auto; }
+  .preview-table td { vertical-align: top; }
+  .preview-table th:nth-child(2), .preview-table td:nth-child(2) { text-align: left; overflow-wrap: anywhere; }
+  .preview-table td:first-child, .preview-table td:last-child { white-space: nowrap; }
+  .table-view { margin-top: 10px; border: 0; }
+  .table-view summary { padding: 8px 0; color: var(--accent); font-size: .9rem; }
+  .table-scroll { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: .85rem; font-variant-numeric: tabular-nums; }
+  th, td { padding: 6px 4px; text-align: right; border-bottom: 1px solid var(--border); }
+  th:first-child, td:first-child { text-align: left; }
+
+  /* ---------- Wider screens ---------- */
+  @media (min-width: 700px) {
+    :root { --nav-height: 0px; }
+    nav {
+      position: static;
+      max-width: 608px;
+      height: auto;
+      margin: 10px auto 0;
+      padding: 0;
+      border: 0;
+      border-bottom: 1px solid var(--border);
+      background: transparent;
+    }
+    nav a { flex: none; padding: 10px 18px; font-size: 1rem; border-top: 0; border-bottom: 3px solid transparent; }
+    nav a[aria-current="page"] { border-bottom-color: var(--accent); }
+  }
+</style>
+</head>
+<body>
+
+<div id="banner" class="banner" role="alert" hidden>
+  <span id="banner-text"></span>
+  <button type="button" id="banner-close">Close</button>
+</div>
+
+<noscript><p style="padding:16px">This expense tracker needs JavaScript to be switched on.</p></noscript>
+
+<header>
+  <h1>Expense Tracker</h1>
+  <button type="button" id="theme-button">Dark mode</button>
+</header>
+
+<nav aria-label="Main">
+  <a href="#dashboard" data-view="dashboard">Dashboard</a>
+  <a href="#add" data-view="add">Add</a>
+  <a href="#expenses" data-view="expenses">Expenses</a>
+  <a href="#budgets" data-view="budgets">Budgets</a>
+  <a href="#reports" data-view="reports">Reports</a>
+</nav>
+
+<main>
+  <div id="sample-notice" class="sample-notice" hidden>
+    <span>Showing sample data</span>
+    <button type="button" data-clear-sample>Clear sample data</button>
+  </div>
+
+  <!-- ===== Dashboard screen ===== -->
+  <section id="view-dashboard" hidden>
+    <h2>Dashboard</h2>
+    <div class="month-picker"></div>
+    <div id="dashboard"></div>
+  </section>
+
+  <!-- ===== Add / edit screen ===== -->
+  <section id="view-add" hidden>
+    <h2 id="form-title">Add expense</h2>
+    <form id="expense-form" novalidate>
+      <div class="field">
+        <label for="amount">Amount</label>
+        <div class="amount-box">
+          <span aria-hidden="true">₹</span>
+          <input id="amount" type="text" inputmode="decimal" autocomplete="off" placeholder="0" aria-describedby="error-amount">
+        </div>
+        <p class="error" id="error-amount" role="alert"></p>
+      </div>
+
+      <fieldset class="field">
+        <legend>Category</legend>
+        <div class="chips" id="category-chips"></div>
+        <p class="error" id="error-category" role="alert"></p>
+      </fieldset>
+
+      <fieldset class="field">
+        <legend>Paid by</legend>
+        <div class="chips" id="payment-chips"></div>
+        <p class="error" id="error-payment" role="alert"></p>
+      </fieldset>
+
+      <div class="field">
+        <label for="date">Date</label>
+        <div class="date-row">
+          <input id="date" type="date" aria-describedby="date-preview error-date">
+          <button type="button" data-days-from-today="0">Today</button>
+          <button type="button" data-days-from-today="-1">Yesterday</button>
+        </div>
+        <p class="hint" id="date-preview"></p>
+        <p class="error" id="error-date" role="alert"></p>
+      </div>
+
+      <div class="field">
+        <label for="note">Note (optional)</label>
+        <input id="note" type="text" autocomplete="off" placeholder="e.g. Dinner with friends">
+      </div>
+
+      <label class="check">
+        <input id="recurring" type="checkbox">
+        <span>Recurring monthly cost
+          <small>For rent or subscriptions. This is a label only; next month is not added for you.</small>
+        </span>
+      </label>
+
+      <div class="form-actions">
+        <button type="button" id="cancel-button" hidden>Cancel</button>
+        <button type="submit" class="primary" id="save-button">Save expense</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- ===== Expense list screen ===== -->
+  <section id="view-expenses" hidden>
+    <h2>Expenses</h2>
+    <input id="search" type="search" placeholder="Search notes" aria-label="Search notes">
+    <details>
+      <summary id="filters-label">Filters</summary>
+      <div class="filter-grid">
+        <label>From date <input id="filter-from" type="date"></label>
+        <label>To date <input id="filter-to" type="date"></label>
+        <label>Category <select id="filter-category"></select></label>
+        <label>Paid by <select id="filter-payment"></select></label>
+        <button type="button" id="clear-filters">Clear search and filters</button>
+      </div>
+    </details>
+    <p id="list-summary" aria-live="polite"></p>
+    <div id="expense-list"></div>
+  </section>
+
+  <!-- ===== Budgets screen ===== -->
+  <section id="view-budgets" hidden>
+    <h2>Budgets</h2>
+    <div class="month-picker"></div>
+    <p id="budget-summary" class="summary" aria-live="polite"></p>
+    <div id="budget-overall"></div>
+    <div id="budget-categories"></div>
+
+    <details id="manage-categories">
+      <summary>Manage categories</summary>
+      <ul class="plain-list" id="category-list"></ul>
+      <form id="add-category-form" novalidate>
+        <label for="new-category">New category</label>
+        <div class="input-row">
+          <input id="new-category" type="text" autocomplete="off">
+          <button type="submit" class="primary">Add</button>
+        </div>
+        <p class="error" id="error-new-category" role="alert"></p>
+      </form>
+    </details>
+  </section>
+
+  <!-- ===== Reports screen ===== -->
+  <section id="view-reports" hidden>
+    <h2>Reports</h2>
+    <div class="month-picker"></div>
+    <div id="excel-export" class="export-bar" hidden>
+      <button type="button" id="export-excel" class="primary">Export report to Excel</button>
+      <p class="hint">An Excel file for the month shown above: summary, budget vs actual, comparison, last 12 months and that month’s expenses.</p>
+    </div>
+    <div id="reports"></div>
+
+    <article class="card" id="data-tools">
+      <h3>Backup and data</h3>
+      <p class="label">Your data is saved only in this browser. Download a backup now and then.</p>
+
+      <h4>Download a copy</h4>
+      <div class="button-row">
+        <button type="button" id="export-json" class="primary">Full backup (JSON)</button>
+        <button type="button" id="export-csv">Expenses (CSV)</button>
+      </div>
+
+      <h4>Import from a file</h4>
+      <div class="button-row">
+        <button type="button" id="import-json">Import JSON backup</button>
+        <button type="button" id="import-csv">Import CSV</button>
+      </div>
+      <input type="file" id="file-json" accept=".json,application/json" hidden>
+      <input type="file" id="file-csv" accept=".csv,text/csv" hidden>
+      <p class="hint">You will see a preview first, and duplicates are skipped. CSV columns: date, amount, category, payment_method, note. Dates as YYYY-MM-DD or DD-MM-YYYY.</p>
+      <p class="error" id="error-import" role="alert"></p>
+
+      <h4>Sample data</h4>
+      <div class="button-row">
+        <button type="button" id="load-sample">Load sample data</button>
+        <button type="button" id="clear-sample" data-clear-sample>Clear sample data</button>
+      </div>
+      <p class="hint" id="sample-hint">Sample data can be loaded only when there are no expenses or budgets.</p>
+
+      <h4>Start over</h4>
+      <div class="button-row">
+        <button type="button" id="reset-all" class="danger">Reset all data</button>
+      </div>
+    </article>
+  </section>
+</main>
+
+<dialog id="import-dialog" aria-labelledby="import-title">
+  <h2 id="import-title">Check before importing</h2>
+  <div id="import-preview"></div>
+  <p class="error" id="error-import-save" role="alert"></p>
+  <div class="dialog-actions">
+    <button type="button" data-close>Cancel</button>
+    <button type="button" class="primary" id="import-confirm">Import</button>
+  </div>
+</dialog>
+
+<dialog id="budget-dialog" aria-labelledby="budget-title">
+  <form id="budget-form" novalidate>
+    <h2 id="budget-title">Budget</h2>
+    <div class="field">
+      <label for="budget-amount">Monthly budget (₹)</label>
+      <input id="budget-amount" type="text" inputmode="decimal" autocomplete="off" placeholder="No budget">
+      <p class="hint">Leave empty for no budget.</p>
+      <p class="error" id="error-budget" role="alert"></p>
+    </div>
+    <fieldset class="field">
+      <legend>Apply to</legend>
+      <label class="check">
+        <input type="radio" name="scope" value="onwards">
+        <span><span id="scope-onwards-label"></span><small id="scope-onwards-hint"></small></span>
+      </label>
+      <label class="check">
+        <input type="radio" name="scope" value="only">
+        <span><span id="scope-only-label"></span><small>Other months are not changed.</small></span>
+      </label>
+    </fieldset>
+    <div class="dialog-actions">
+      <button type="button" data-close>Cancel</button>
+      <button type="submit" class="primary">Save budget</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="rename-dialog" aria-labelledby="rename-title">
+  <form id="rename-form" novalidate>
+    <h2 id="rename-title">Rename category</h2>
+    <div class="field">
+      <label for="rename-name">Name</label>
+      <input id="rename-name" type="text" autocomplete="off">
+      <p class="error" id="error-rename" role="alert"></p>
+    </div>
+    <div class="dialog-actions">
+      <button type="button" data-close>Cancel</button>
+      <button type="submit" class="primary">Save name</button>
+    </div>
+  </form>
+</dialog>
+
+<button type="button" id="add-button" class="primary floating" hidden>+ Add expense</button>
+
+<div id="undo-bar" class="floating message" role="status" hidden>
+  <span id="undo-text"></span>
+  <button type="button" id="undo-button">Undo</button>
+</div>
+<div id="toast" class="floating message" role="status" hidden></div>
+
+<script>
+'use strict';
+
+/* =====================================================================
+   1. DATA STRUCTURES AND SETTINGS (each defined once, here)
+   ===================================================================== */
+
+/**
+ * @typedef  {Object} Category
+ * @property {string} id    Stable id, so a category can be renamed safely
+ * @property {string} name  Name shown on screen
+ *
+ * @typedef  {Object}  Expense
+ * @property {string}  id
+ * @property {number}  amountPaise    Whole paise (₹250.50 is stored as 25050)
+ * @property {string}  date           YYYY-MM-DD
+ * @property {string}  categoryId     Matches Category.id
+ * @property {string}  paymentMethod  One of PAYMENT_METHODS
+ * @property {string}  note           May be empty
+ * @property {boolean} recurring      Fixed monthly cost
+ * @property {number}  createdAt      Time first saved (milliseconds)
+ * @property {number}  updatedAt      Time last changed (milliseconds)
+ * @property {boolean} [sample]       True for an untouched example expense
+ *
+ * Budget amounts for one month, keyed by Category.id (or OVERALL_KEY).
+ * The value is whole paise, or null meaning "no budget".
+ * @typedef  {Object<string, (number|null)>} BudgetValues
+ *
+ * @typedef  {Object} Budgets
+ * @property {Object<string, BudgetValues>} fromMonth  Keyed YYYY-MM; carries forward until changed
+ * @property {Object<string, BudgetValues>} onlyMonth  Keyed YYYY-MM; applies to that month alone
+ *
+ * @typedef  {Object}     AppData      Everything that is saved in the browser
+ * @property {number}     version
+ * @property {Category[]} categories
+ * @property {Expense[]}  expenses
+ * @property {Budgets}    budgets
+ * @property {{lastPaymentMethod: string}} settings
+ * @property {{budgets: SampleBudget[]}} [sample]  Remembers which budgets are examples
+ *
+ * @typedef  {Object} SampleBudget
+ * @property {'fromMonth'|'onlyMonth'} map
+ * @property {string} month
+ * @property {string} key
+ * @property {number} paise
+ */
+
+const STORAGE_KEY = 'expenseTracker.data';
+const DATA_VERSION = 1;
+
+const PAYMENT_METHODS = ['UPI', 'Cash', 'Debit Card', 'Credit Card', 'Net Banking', 'Other'];
+
+const DEFAULT_CATEGORIES = [
+  { id: 'rent',          name: 'Rent/Housing' },
+  { id: 'groceries',     name: 'Groceries' },
+  { id: 'food',          name: 'Food & Dining' },
+  { id: 'transport',     name: 'Transport/Fuel' },
+  { id: 'utilities',     name: 'Utilities (electricity, water, gas)' },
+  { id: 'mobile',        name: 'Mobile & Internet' },
+  { id: 'shopping',      name: 'Shopping' },
+  { id: 'health',        name: 'Health & Medical' },
+  { id: 'entertainment', name: 'Entertainment & Subscriptions' },
+  { id: 'travel',        name: 'Travel' },
+  { id: 'education',     name: 'Education' },
+  { id: 'personal',      name: 'Personal Care' },
+  { id: 'gifts',         name: 'Gifts & Donations' },
+  { id: 'insurance',     name: 'Insurance' },
+  { id: 'emi',           name: 'EMIs/Loans' },
+  { id: 'investments',   name: 'Investments/Savings' },
+  { id: 'misc',          name: 'Miscellaneous' }
+];
+
+const MAX_AMOUNT_PAISE = 99999999999;   // ₹99,99,99,999.99
+const MAX_NOTE_LENGTH = 100;
+const EARLIEST_DATE = '2000-01-01';
+const MAX_DAYS_AHEAD = 1;
+const UNDO_TIME_MS = 10000;
+const TOAST_TIME_MS = 3000;
+const MONTH_NAMES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+const MISC_ID = 'misc';                 // cannot be deleted; receives moved expenses
+const OVERALL_KEY = '_overall';         // budget key for the overall monthly budget
+const MAX_CATEGORY_LENGTH = 40;
+const NEAR_LIMIT_PERCENT = 75;          // amber from here up to 100%, red above 100%
+const PACE_MARGIN_POINTS = 15;          // warn when spending is this far ahead of the month
+const EARLIEST_MONTH = EARLIEST_DATE.slice(0, 7);
+
+const TOP_COUNT = 5;                    // top categories and largest expenses shown
+const YEAR_MONTHS = 12;
+const AVERAGE_MONTHS = 3;
+const EARLY_DAYS = 5;                   // projections are shaky this early in a month
+
+// Charts are drawn by Chart.js, loaded from the internet. The "integrity" value makes
+// the browser refuse the file if it is ever different from the one expected.
+const CHART_LIBRARY = {
+  url: 'https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js',
+  integrity: 'sha384-dug+JxfBvklEQdJ4AYuBBAIScUz0bVN73xpy273gcAwHjb3qI0fXmuYNaNfdyYJG'
+};
+// "categories" holds one colour per donut slice, chosen with colour-blind readers in mind
+const CHART_THEMES = {
+  light: {
+    spent: '#0f766e', budget: '#a9a79e', over: '#b3261e', pace: '#706e66',
+    grid: '#e1e0d9', axis: '#c3c2b7', text: '#52514e', surface: '#ffffff', others: '#c3c2b7',
+    categories: ['#2a78d6', '#eb6834', '#1baf7a', '#eda100', '#e87ba4', '#008300', '#6250d6', '#e34948']
+  },
+  dark: {
+    spent: '#48c7b5', budget: '#75766f', over: '#e66767', pace: '#b4b2a8',
+    grid: '#2c3633', axis: '#4a5652', text: '#c3cdc9', surface: '#1a201e', others: '#5d6864',
+    categories: ['#3987e5', '#d95926', '#199e70', '#c98500', '#d55181', '#0ca30c', '#9085e9', '#e66767']
+  }
+};
+const CHART_COLOURS = { ...CHART_THEMES.light };   // the colours in use now
+
+const THEME_KEY = 'expenseTracker.theme';
+const APP_NAME = 'expense-tracker';                // written into backup files
+const MAX_IMPORT_BYTES = 5 * 1024 * 1024;
+const PREVIEW_ROWS = 50;
+const PROBLEM_ROWS = 15;
+const CSV_COLUMNS = ['date', 'amount', 'category', 'payment_method', 'note', 'recurring'];
+
+// Sample expenses: [day, rupees, categoryId, paymentMethod, note, recurring]
+const SAMPLE_FIXED = [
+  [1, 25000, 'rent', 'Net Banking', 'House rent', true],
+  [2, 10000, 'investments', 'Net Banking', 'Monthly SIP', true],
+  [3, 8000, 'emi', 'Net Banking', 'Car loan EMI', true],
+  [3, 649, 'entertainment', 'Credit Card', 'Streaming subscription', true],
+  [5, 999, 'mobile', 'Credit Card', 'Home broadband', true],
+  [13, 199, 'mobile', 'UPI', 'Mobile recharge', true]
+];
+const SAMPLE_THIS_MONTH = [
+  [4, 1850, 'groceries', 'UPI', 'Vegetables and staples'],
+  [6, 480, 'food', 'UPI', 'Lunch with colleagues'],
+  [7, 1200, 'transport', 'UPI', 'Petrol'],
+  [8, 1650, 'utilities', 'UPI', 'Electricity bill'],
+  [9, 2200, 'shopping', 'Credit Card', 'Shirts'],
+  [11, 2100, 'groceries', 'Debit Card', 'Monthly staples'],
+  [12, 1850, 'food', 'Credit Card', 'Dinner with friends'],
+  [14, 850, 'health', 'Cash', 'Pharmacy'],
+  [16, 2600, 'shopping', 'Credit Card', 'Kitchen appliances'],
+  [17, 750, 'utilities', 'UPI', 'Gas cylinder'],
+  [18, 1100, 'transport', 'UPI', 'Petrol'],
+  [19, 1450, 'food', 'UPI', 'Weekend brunch'],
+  [21, 1500, 'travel', 'Debit Card', 'Train tickets'],
+  [22, 1620, 'groceries', 'UPI', 'Weekly groceries'],
+  [23, 700, 'personal', 'Cash', 'Haircut'],
+  [25, 1380, 'food', 'UPI', 'Family dinner'],
+  [26, 1040, 'food', 'UPI', 'Food delivery']
+];
+const SAMPLE_LAST_MONTH = [
+  [4, 2050, 'groceries', 'UPI', 'Vegetables and staples'],
+  [7, 1300, 'transport', 'UPI', 'Petrol'],
+  [8, 1820, 'utilities', 'UPI', 'Electricity bill'],
+  [10, 620, 'food', 'Cash', 'Snacks and tea'],
+  [12, 2300, 'groceries', 'Debit Card', 'Monthly staples'],
+  [15, 1350, 'food', 'Credit Card', 'Birthday dinner'],
+  [17, 1750, 'shopping', 'Credit Card', 'Shoes'],
+  [19, 1200, 'health', 'UPI', 'Doctor visit'],
+  [21, 950, 'transport', 'UPI', 'Cab rides'],
+  [24, 1900, 'groceries', 'UPI', 'Weekly groceries'],
+  [26, 1480, 'food', 'UPI', 'Weekend lunch'],
+  [28, 2500, 'gifts', 'UPI', 'Festival gifts']
+];
+// Early in a month little has been "spent" yet, so small everyday expenses are added
+// to last month, as many as needed to reach the number below
+const SAMPLE_TARGET_COUNT = 40;
+const SAMPLE_EXTRA_LAST_MONTH = [
+  [2, 90, 'food', 'UPI', 'Tea and snacks'],
+  [5, 140, 'groceries', 'Cash', 'Milk and bread'],
+  [9, 80, 'transport', 'UPI', 'Auto fare'],
+  [13, 160, 'food', 'UPI', 'Office lunch'],
+  [16, 260, 'groceries', 'UPI', 'Fruits'],
+  [20, 150, 'transport', 'UPI', 'Metro card top-up'],
+  [23, 210, 'food', 'Cash', 'Street food'],
+  [25, 250, 'personal', 'UPI', 'Toiletries'],
+  [27, 95, 'groceries', 'Cash', 'Eggs'],
+  [3, 240, 'health', 'UPI', 'Vitamins'],
+  [6, 120, 'food', 'UPI', 'Coffee'],
+  [11, 60, 'transport', 'Cash', 'Parking'],
+  [14, 100, 'misc', 'Cash', 'Courier charges'],
+  [18, 310, 'groceries', 'Debit Card', 'Cooking oil'],
+  [22, 180, 'food', 'UPI', 'Bakery'],
+  [1, 220, 'transport', 'UPI', 'Cab to station'],
+  [8, 180, 'personal', 'Cash', 'Salon'],
+  [15, 180, 'groceries', 'UPI', 'Vegetables'],
+  [19, 140, 'food', 'UPI', 'Evening snacks'],
+  [24, 150, 'misc', 'UPI', 'Photocopies and printing'],
+  [28, 110, 'transport', 'UPI', 'Auto fare']
+];
+// Monthly sample budgets in rupees, applying from last month onwards
+const SAMPLE_BUDGETS = {
+  [OVERALL_KEY]: 80000, rent: 25000, investments: 10000, emi: 8000, groceries: 8000,
+  food: 5000, transport: 4000, shopping: 4000, utilities: 3500, health: 2000,
+  entertainment: 1500, mobile: 1500, personal: 1500
+};
+const SAMPLE_NEXT_MONTH_TRAVEL = 15000;            // shows a one-month-only budget
+
+/** @returns {Budgets} */
+const emptyBudgets = () => ({ fromMonth: {}, onlyMonth: {} });
+
+/** @returns {AppData} A fresh, empty set of data */
+function emptyData() {
+  return {
+    version: DATA_VERSION,
+    categories: DEFAULT_CATEGORIES.map(c => ({ ...c })),
+    expenses: [],
+    budgets: emptyBudgets(),
+    settings: { lastPaymentMethod: PAYMENT_METHODS[0] }
+  };
+}
+
+/* =====================================================================
+   2. MONEY AND DATE HELPERS
+   ===================================================================== */
+
+/**
+ * Turns typed text into whole paise without using decimal arithmetic.
+ * Accepts 250, 250.5, 1,25,000 and 125,000.
+ * @returns {{paise: number} | {error: string}}
+ */
+function parseAmount(text) {
+  const typed = text.replace(/[₹\s]/g, '');
+  if (typed === '') return { error: 'Enter an amount.' };
+  if (typed.startsWith('-')) return { error: 'The amount must be more than zero.' };
+
+  const pattern = /^(\d+|\d{1,2}(,\d{2})*,\d{3}|\d{1,3}(,\d{3})+)?(\.\d*)?$/;
+  if (!pattern.test(typed) || typed === '.') {
+    return { error: 'Enter a number, for example 250 or 250.50.' };
+  }
+  const [whole, fraction = ''] = typed.replace(/,/g, '').split('.');
+  if (fraction.length > 2) return { error: 'Use no more than 2 decimal places.' };
+
+  const paise = Number(whole || '0') * 100 + Number(fraction.padEnd(2, '0'));
+  if (paise <= 0) return { error: 'The amount must be more than zero.' };
+  if (paise > MAX_AMOUNT_PAISE) return { error: 'That amount is too large.' };
+  return { paise };
+}
+
+const rupeeFormat = new Intl.NumberFormat('en-IN');
+
+/** 12500000 paise → "₹1,25,000"; 25050 paise → "₹250.50" */
+function formatMoney(paise) {
+  const rupees = Math.floor(paise / 100);
+  const rest = paise % 100;
+  return '₹' + rupeeFormat.format(rupees) + (rest ? '.' + String(rest).padStart(2, '0') : '');
+}
+
+/** Paise as plain text for the amount box: 25050 → "250.50" */
+function paiseToInput(paise) {
+  const rest = paise % 100;
+  return Math.floor(paise / 100) + (rest ? '.' + String(rest).padStart(2, '0') : '');
+}
+
+/** Today (or a day near it) as YYYY-MM-DD in the device's own time zone */
+function dateFromToday(days = 0) {
+  const d = new Date();
+  d.setDate(d.getDate() + days);
+  return [d.getFullYear(), String(d.getMonth() + 1).padStart(2, '0'), String(d.getDate()).padStart(2, '0')].join('-');
+}
+
+/** True only for a date that exists, written as YYYY-MM-DD */
+function isRealDate(text) {
+  if (typeof text !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(text)) return false;
+  const [y, m, d] = text.split('-').map(Number);
+  const date = new Date(Date.UTC(y, m - 1, d));
+  return date.getUTCFullYear() === y && date.getUTCMonth() === m - 1 && date.getUTCDate() === d;
+}
+
+/** "2026-11-29" → "29 Nov 2026" */
+function formatDate(text) {
+  const [y, m, d] = text.split('-');
+  return `${d} ${MONTH_NAMES[Number(m) - 1]} ${y}`;
+}
+
+/** Months are written as YYYY-MM */
+const currentMonth = () => dateFromToday().slice(0, 7);
+
+function shiftMonth(month, by) {
+  const [y, m] = month.split('-').map(Number);
+  const d = new Date(Date.UTC(y, m - 1 + by, 1));
+  return d.toISOString().slice(0, 7);
+}
+
+function daysInMonth(month) {
+  const [y, m] = month.split('-').map(Number);
+  return new Date(Date.UTC(y, m, 0)).getUTCDate();
+}
+
+/** "2026-11" → "Nov 2026" */
+function formatMonth(month) {
+  const [y, m] = month.split('-');
+  return `${MONTH_NAMES[Number(m) - 1]} ${y}`;
+}
+
+/* =====================================================================
+   3. SAVING AND LOADING (browser storage)
+   ===================================================================== */
+
+/** The data currently on screen */
+let data = emptyData();
+
+function isBudgetMap(map) {
+  return !!map && typeof map === 'object' && !Array.isArray(map) &&
+    Object.entries(map).every(([month, values]) =>
+      /^\d{4}-\d{2}$/.test(month) && !!values && typeof values === 'object' &&
+      Object.values(values).every(v => v === null || (Number.isSafeInteger(v) && v > 0)));
+}
+
+function isValidData(d) {
+  return !!d && d.version === DATA_VERSION &&
+    // Data saved before budgets existed has no "budgets" entry, which is fine
+    (d.budgets === undefined ||
+      (!!d.budgets && isBudgetMap(d.budgets.fromMonth) && isBudgetMap(d.budgets.onlyMonth))) &&
+    Array.isArray(d.categories) &&
+    d.categories.every(c => c && typeof c.id === 'string' && typeof c.name === 'string') &&
+    Array.isArray(d.expenses) &&
+    d.expenses.every(e => e &&
+      typeof e.id === 'string' &&
+      Number.isSafeInteger(e.amountPaise) && e.amountPaise > 0 &&
+      isRealDate(e.date) &&
+      typeof e.categoryId === 'string' &&
+      typeof e.paymentMethod === 'string' &&
+      typeof e.note === 'string') &&
+    !!d.settings;
+}
+
+/** @returns {{ok: true, data: AppData} | {ok: false, message: string}} */
+function readStoredData() {
+  let raw;
+  try {
+    raw = localStorage.getItem(STORAGE_KEY);
+  } catch (err) {
+    return { ok: false, message: 'Your browser is blocking storage, so expenses cannot be saved. Check that you are not in private mode and that site data is allowed.' };
+  }
+  if (raw === null) return { ok: true, data: emptyData() };
+  try {
+    const parsed = JSON.parse(raw);
+    if (isValidData(parsed)) {
+      if (!parsed.budgets) parsed.budgets = emptyBudgets();
+      return { ok: true, data: parsed };
+    }
+  } catch (err) {
+    // Falls through to the message below
+  }
+  return { ok: false, message: 'Your saved expenses could not be read. Nothing has been overwritten, and new changes will not be saved until this is fixed.' };
+}
+
+/**
+ * The only place data is written. It starts from the latest saved copy (so a
+ * second open tab is not overwritten), applies the change, then saves.
+ * The screen is updated only if saving worked.
+ * @param {(draft: AppData) => (boolean|void)} change  Return false to cancel
+ * @returns {boolean} true if the change was saved
+ */
+function saveChange(change) {
+  const stored = readStoredData();
+  if (!stored.ok) {
+    showBanner(stored.message);
+    return false;
+  }
+  const draft = stored.data;
+  if (change(draft) === false) return false;
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(draft));
+  } catch (err) {
+    showBanner('Saving failed, so your last change was not kept. Your browser storage may be full or blocked.');
+    return false;
+  }
+  const categoriesChanged = JSON.stringify(draft.categories) !== JSON.stringify(data.categories);
+  data = draft;
+  hideBanner();
+  if (categoriesChanged) buildChoices();
+  render();
+  return true;
+}
+
+function newId() {
+  return Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
+}
+
+/* =====================================================================
+   4. SCREEN HELPERS
+   ===================================================================== */
+
+const $ = selector => document.querySelector(selector);
+
+/** Creates an element. Text is always inserted safely as plain text. */
+function el(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+
+function categoryName(id) {
+  const found = data.categories.find(c => c.id === id) || data.categories.find(c => c.id === MISC_ID);
+  return found ? found.name : 'Miscellaneous';
+}
+
+function showBanner(message) {
+  $('#banner-text').textContent = message;
+  $('#banner').hidden = false;
+}
+
+function hideBanner() {
+  $('#banner').hidden = true;
+}
+
+let toastTimer;
+function showToast(message) {
+  $('#toast').textContent = message;
+  $('#toast').hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { $('#toast').hidden = true; }, TOAST_TIME_MS);
+}
+
+/* =====================================================================
+   5. ADD AND EDIT FORM
+   ===================================================================== */
+
+let editingId = null;      // id of the expense being edited, or null when adding
+let dateChosen = false;    // false means the date should keep following "today"
+
+function buildChips(container, name, options) {
+  container.replaceChildren(...options.map(([value, label]) => {
+    const chip = el('label', 'chip');
+    const radio = el('input');
+    radio.type = 'radio';
+    radio.name = name;
+    radio.value = value;
+    chip.append(radio, el('span', '', label));
+    return chip;
+  }));
+}
+
+function fillSelect(select, allLabel, options) {
+  const previous = select.value;
+  select.replaceChildren(new Option(allLabel, ''), ...options.map(([value, label]) => new Option(label, value)));
+  select.value = previous;
+  if (select.selectedIndex < 0) select.value = '';
+}
+
+function buildChoices() {
+  const selected = chosen('category');
+  const categories = data.categories.map(c => [c.id, c.name]);
+  const payments = PAYMENT_METHODS.map(p => [p, p]);
+  buildChips($('#category-chips'), 'category', categories);
+  choose('category', selected);
+  if (!$('#payment-chips').childElementCount) buildChips($('#payment-chips'), 'payment', payments);
+  fillSelect($('#filter-category'), 'All categories', categories);
+  fillSelect($('#filter-payment'), 'All methods', payments);
+}
+
+function chosen(name) {
+  const radio = document.querySelector(`input[name="${name}"]:checked`);
+  return radio ? radio.value : '';
+}
+
+function choose(name, value) {
+  document.querySelectorAll(`input[name="${name}"]`).forEach(r => { r.checked = r.value === value; });
+}
+
+function setDate(value) {
+  $('#date').value = value;
+  $('#date-preview').textContent = isRealDate(value) ? formatDate(value) : '';
+}
+
+function clearErrors() {
+  document.querySelectorAll('.error').forEach(p => { p.textContent = ''; });
+  $('#amount').removeAttribute('aria-invalid');
+}
+
+/** Puts the form back to a blank "Add expense" */
+function resetForm() {
+  editingId = null;
+  dateChosen = false;
+  clearErrors();
+  $('#amount').value = '';
+  $('#note').value = '';
+  $('#recurring').checked = false;
+  choose('category', '');
+  choose('payment', data.settings.lastPaymentMethod || PAYMENT_METHODS[0]);
+  setDate(dateFromToday());
+  $('#form-title').textContent = 'Add expense';
+  $('#save-button').textContent = 'Save expense';
+  $('#cancel-button').hidden = true;
+}
+
+function startEdit(id) {
+  const expense = data.expenses.find(e => e.id === id);
+  if (!expense) return;
+  resetForm();
+  editingId = id;
+  dateChosen = true;
+  $('#amount').value = paiseToInput(expense.amountPaise);
+  $('#note').value = expense.note;
+  $('#recurring').checked = !!expense.recurring;
+  choose('category', expense.categoryId);
+  choose('payment', expense.paymentMethod);
+  setDate(expense.date);
+  $('#form-title').textContent = 'Edit expense';
+  $('#save-button').textContent = 'Save changes';
+  $('#cancel-button').hidden = false;
+  goTo('add');
+}
+
+/** Checks every field. Returns the clean values, or null if something is wrong. */
+function readForm() {
+  clearErrors();
+  const problems = [];
+  const fail = (field, message, target) => {
+    $('#error-' + field).textContent = message;
+    problems.push(target);
+  };
+
+  const amount = parseAmount($('#amount').value);
+  if (amount.error) {
+    fail('amount', amount.error, $('#amount'));
+    $('#amount').setAttribute('aria-invalid', 'true');
+  }
+
+  const categoryId = chosen('category');
+  if (!categoryId) fail('category', 'Pick a category.', $('#category-chips input'));
+
+  const paymentMethod = chosen('payment');
+  if (!paymentMethod) fail('payment', 'Pick how you paid.', $('#payment-chips input'));
+
+  const date = $('#date').value;
+  const latest = dateFromToday(MAX_DAYS_AHEAD);
+  if (!isRealDate(date)) {
+    fail('date', 'Enter a complete, valid date.', $('#date'));
+  } else if (date > latest) {
+    fail('date', `The date cannot be later than ${formatDate(latest)} (tomorrow).`, $('#date'));
+  } else if (date < EARLIEST_DATE) {
+    fail('date', `The date cannot be earlier than ${formatDate(EARLIEST_DATE)}.`, $('#date'));
+  }
+
+  if (problems.length) {
+    problems[0].focus();
+    problems[0].closest('.field').scrollIntoView({ block: 'center' });
+    return null;
+  }
+  return {
+    amountPaise: amount.paise,
+    date,
+    categoryId,
+    paymentMethod,
+    note: $('#note').value.trim().slice(0, MAX_NOTE_LENGTH),
+    recurring: $('#recurring').checked
+  };
+}
+
+function submitForm(event) {
+  event.preventDefault();
+  const values = readForm();
+  if (!values) return;
+  const now = Date.now();
+
+  if (editingId) {
+    const id = editingId;
+    const saved = saveChange(draft => {
+      const expense = draft.expenses.find(e => e.id === id);
+      if (!expense) {
+        showBanner('This expense no longer exists. It may have been deleted in another tab.');
+        return false;
+      }
+      Object.assign(expense, values, { updatedAt: now });
+      delete expense.sample;        // once edited it is yours, so "Clear sample data" keeps it
+    });
+    if (!saved) return;             // keep what was typed so it can be retried
+    resetForm();
+    goTo('expenses');
+    showToast('Changes saved');
+  } else {
+    const saved = saveChange(draft => {
+      draft.expenses.push({ id: newId(), ...values, createdAt: now, updatedAt: now });
+      draft.settings.lastPaymentMethod = values.paymentMethod;
+    });
+    if (!saved) return;
+    resetForm();
+    $('#amount').focus();
+    window.scrollTo(0, 0);
+    showToast(`Saved ${formatMoney(values.amountPaise)} · ${categoryName(values.categoryId)}`);
+  }
+}
+
+/* =====================================================================
+   6. DELETE AND UNDO
+   ===================================================================== */
+
+let recentlyDeleted = [];   // expenses that can still be brought back
+let undoTimer;
+
+function deleteExpense(id) {
+  let removed;
+  const saved = saveChange(draft => {
+    const index = draft.expenses.findIndex(e => e.id === id);
+    if (index < 0) return false;
+    removed = draft.expenses.splice(index, 1)[0];
+  });
+  if (!saved) return;
+  recentlyDeleted.push(removed);
+  $('#toast').hidden = true;
+  $('#undo-text').textContent = recentlyDeleted.length === 1
+    ? `Deleted ${formatMoney(removed.amountPaise)} · ${categoryName(removed.categoryId)}`
+    : `Deleted ${recentlyDeleted.length} expenses`;
+  $('#undo-bar').hidden = false;
+  clearTimeout(undoTimer);
+  undoTimer = setTimeout(endUndo, UNDO_TIME_MS);
+}
+
+function undoDelete() {
+  const count = recentlyDeleted.length;
+  if (!count) return;
+  const saved = saveChange(draft => {
+    for (const expense of recentlyDeleted) {
+      if (draft.expenses.some(e => e.id === expense.id)) continue;
+      // Its category may have been deleted in the meantime
+      const categoryExists = draft.categories.some(c => c.id === expense.categoryId);
+      draft.expenses.push(categoryExists ? expense : { ...expense, categoryId: MISC_ID });
+    }
+  });
+  if (!saved) return;
+  endUndo();
+  showToast(count === 1 ? 'Expense restored' : `${count} expenses restored`);
+}
+
+function endUndo() {
+  clearTimeout(undoTimer);
+  recentlyDeleted = [];
+  $('#undo-bar').hidden = true;
+}
+
+/* =====================================================================
+   7. EXPENSE LIST AND FILTERS
+   ===================================================================== */
+
+function readFilters() {
+  return {
+    search: $('#search').value.trim().toLowerCase(),
+    from: $('#filter-from').value,
+    to: $('#filter-to').value,
+    categoryId: $('#filter-category').value,
+    paymentMethod: $('#filter-payment').value
+  };
+}
+
+function matches(expense, f) {
+  return (!f.search || expense.note.toLowerCase().includes(f.search)) &&
+    (!f.from || expense.date >= f.from) &&
+    (!f.to || expense.date <= f.to) &&
+    (!f.categoryId || expense.categoryId === f.categoryId) &&
+    (!f.paymentMethod || expense.paymentMethod === f.paymentMethod);
+}
+
+const sumPaise = expenses => expenses.reduce((sum, e) => sum + e.amountPaise, 0);
+
+function expenseRow(expense) {
+  const row = el('li', 'expense');
+  const category = categoryName(expense.categoryId);
+  const label = `${formatMoney(expense.amountPaise)} ${category}, ${formatDate(expense.date)}`;
+
+  const info = el('div', 'expense-info');
+  info.append(el('div', 'expense-category', category));
+  if (expense.note) info.append(el('div', '', expense.note));
+  const meta = el('div', 'expense-meta', expense.paymentMethod);
+  if (expense.recurring) meta.append(el('span', 'tag', 'Recurring'));
+  info.append(meta);
+
+  const top = el('div', 'expense-top');
+  top.append(info, el('div', 'expense-amount', formatMoney(expense.amountPaise)));
+
+  const actions = el('div', 'expense-actions');
+  for (const [text, className, action] of [['Edit', 'edit', startEdit], ['Delete', 'delete', deleteExpense]]) {
+    const button = el('button', className, text);
+    button.type = 'button';
+    button.setAttribute('aria-label', `${text} ${label}`);
+    button.addEventListener('click', () => action(expense.id));
+    actions.append(button);
+  }
+
+  row.append(top, actions);
+  return row;
+}
+
+function renderList() {
+  const filters = readFilters();
+  const activeCount = [filters.from, filters.to, filters.categoryId, filters.paymentMethod].filter(Boolean).length;
+  $('#filters-label').textContent = activeCount ? `Filters (${activeCount} on)` : 'Filters';
+
+  const list = $('#expense-list');
+  const summary = $('#list-summary');
+  list.replaceChildren();
+  summary.textContent = '';
+
+  if (!data.expenses.length) {
+    list.append(el('div', 'empty', 'No expenses yet. Add your first one.'));
+    return;
+  }
+  if (filters.from && filters.to && filters.from > filters.to) {
+    list.append(el('div', 'empty', 'The "From" date is after the "To" date. Change one of them.'));
+    return;
+  }
+
+  // Newest date first; within a day, the most recently added first
+  const shown = data.expenses
+    .filter(e => matches(e, filters))
+    .sort((a, b) => b.date.localeCompare(a.date) || b.createdAt - a.createdAt);
+
+  if (!shown.length) {
+    list.append(el('div', 'empty', 'No expenses match your search or filters.'));
+    return;
+  }
+
+  const filtered = activeCount > 0 || filters.search !== '';
+  const countText = filtered
+    ? `${shown.length} of ${data.expenses.length} expenses`
+    : `${shown.length} ${shown.length === 1 ? 'expense' : 'expenses'}`;
+  summary.textContent = `${countText} · Total ${formatMoney(sumPaise(shown))}`;
+
+  const days = new Map();
+  for (const expense of shown) {
+    if (!days.has(expense.date)) days.set(expense.date, []);
+    days.get(expense.date).push(expense);
+  }
+  for (const [date, expenses] of days) {
+    const heading = el('h3', 'day-heading');
+    heading.append(el('span', '', formatDate(date)), el('span', '', formatMoney(sumPaise(expenses))));
+    const dayList = el('ul', 'day-list');
+    dayList.append(...expenses.map(expenseRow));
+    list.append(heading, dayList);
+  }
+}
+
+/* =====================================================================
+   8. BUDGET CALCULATIONS (no screen code in this section)
+   ===================================================================== */
+
+const has = (object, key) => Object.prototype.hasOwnProperty.call(object, key);
+
+/** The budget carried forward into a month, ignoring "this month only" amounts */
+function carriedBudget(d, key, month) {
+  let latest = '';
+  let paise = null;
+  for (const [from, values] of Object.entries(d.budgets.fromMonth)) {
+    if (from <= month && from > latest && has(values, key)) {
+      latest = from;
+      paise = values[key];
+    }
+  }
+  return paise;
+}
+
+/** The budget that applies in a month */
+function budgetFor(d, key, month) {
+  const only = d.budgets.onlyMonth[month];
+  if (only && has(only, key)) return { paise: only[key], onlyThisMonth: true };
+  return { paise: carriedBudget(d, key, month), onlyThisMonth: false };
+}
+
+/** The next later month where a carried-forward amount was changed, or null */
+function nextBudgetChange(d, key, month) {
+  return Object.keys(d.budgets.fromMonth)
+    .filter(m => m > month && has(d.budgets.fromMonth[m], key))
+    .sort()[0] || null;
+}
+
+function putBudget(map, month, key, paise) {
+  if (!map[month]) map[month] = {};
+  map[month][key] = paise;
+}
+
+function dropBudget(map, month, key) {
+  if (!map[month]) return;
+  delete map[month][key];
+  if (!Object.keys(map[month]).length) delete map[month];
+}
+
+/** @param {'onwards'|'only'} scope */
+function setBudget(d, key, month, paise, scope) {
+  const { fromMonth, onlyMonth } = d.budgets;
+  if (scope === 'only') {
+    // Nothing to remember if it matches what would be carried forward anyway
+    if (paise === carriedBudget(d, key, month)) dropBudget(onlyMonth, month, key);
+    else putBudget(onlyMonth, month, key, paise);
+  } else {
+    dropBudget(onlyMonth, month, key);
+    if (paise === carriedBudget(d, key, shiftMonth(month, -1))) dropBudget(fromMonth, month, key);
+    else putBudget(fromMonth, month, key, paise);
+  }
+}
+
+function removeBudgets(d, key) {
+  for (const map of [d.budgets.fromMonth, d.budgets.onlyMonth]) {
+    Object.keys(map).forEach(month => dropBudget(map, month, key));
+  }
+}
+
+/**
+ * Compares spending with one budget.
+ * @param {number|null} budget      Paise, or null for no budget
+ * @param {Expense[]}   expenses    The spending that counts against it
+ * @param {{day: number, days: number}|null} today  Given only for the current month
+ */
+function compare(budget, expenses, today) {
+  const spent = sumPaise(expenses);
+  const result = { budget, spent, remaining: null, percent: null, status: 'none', paceWarning: false };
+  if (budget === null) return result;
+
+  result.remaining = budget - spent;
+  // Round down while within budget and up when over, so the figure matches the colour
+  result.percent = (spent > budget ? Math.ceil : Math.floor)(spent * 100 / budget);
+  result.status = spent > budget ? 'over'
+    : spent * 100 >= budget * NEAR_LIMIT_PERCENT ? 'near' : 'ok';
+
+  if (today && result.status !== 'over') {
+    // Recurring costs such as rent are expected early, so they do not count towards pace.
+    // Same as: (flexible / budget %) - (day / days %) > margin, using whole numbers
+    const flexible = sumPaise(expenses.filter(e => !e.recurring));
+    result.paceWarning = flexible * 100 * today.days > budget * (today.day * 100 + PACE_MARGIN_POINTS * today.days);
+  }
+  return result;
+}
+
+/** Everything the Budgets screen shows for one month */
+function monthReport(month) {
+  const thisMonth = currentMonth();
+  const timing = month < thisMonth ? 'past' : month > thisMonth ? 'future' : 'current';
+  const today = timing === 'current'
+    ? { day: Number(dateFromToday().slice(8)), days: daysInMonth(month) }
+    : null;
+  const expenses = data.expenses.filter(e => e.date.startsWith(month + '-'));
+
+  // An expense with an unknown category counts as Miscellaneous, so totals always match
+  const known = new Set(data.categories.map(c => c.id));
+  const groups = new Map(data.categories.map(c => [c.id, []]));
+  for (const e of expenses) groups.get(known.has(e.categoryId) ? e.categoryId : MISC_ID).push(e);
+
+  const rows = data.categories.map(c => {
+    const budget = budgetFor(data, c.id, month);
+    return { id: c.id, name: c.name, onlyThisMonth: budget.onlyThisMonth, ...compare(budget.paise, groups.get(c.id), today) };
+  });
+
+  const overall = budgetFor(data, OVERALL_KEY, month);
+  const categoryTotal = rows.reduce((sum, r) => sum + (r.budget || 0), 0);
+  // Without an overall budget, the category budgets added together stand in for it
+  const totalBudget = overall.paise !== null ? overall.paise : (categoryTotal || null);
+
+  return {
+    month,
+    timing,
+    monthPercent: today ? Math.round(today.day * 100 / today.days) : null,
+    rows,
+    total: { ownBudget: overall.paise !== null, onlyThisMonth: overall.onlyThisMonth, ...compare(totalBudget, expenses, today) },
+    categoryTotal,
+    unbudgeted: rows.filter(r => r.budget === null).reduce((sum, r) => sum + r.spent, 0)
+  };
+}
+
+/** "A", "A and B", "A, B and C" */
+function joinNames(names) {
+  return names.length < 2 ? names.join('') : `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`;
+}
+
+/** The plain-language sentence at the top of the Budgets screen */
+function summaryText(report) {
+  const { total, timing, rows } = report;
+  const past = timing === 'past';
+
+  if (total.budget === null) {
+    const spent = total.spent ? ` Spending recorded: ${formatMoney(total.spent)}.` : '';
+    const hint = past
+      ? ' Budgets count from the month you set them, so set one for this month to compare it.'
+      : ' Set a budget to start comparing.';
+    return `No budgets are set for ${formatMonth(report.month)}.${spent}${hint}`;
+  }
+  if (timing === 'future' && !total.spent) {
+    return `Your budget for ${formatMonth(report.month)} is ${formatMoney(total.budget)}. Nothing is recorded yet.`;
+  }
+
+  const sentences = [];
+  const lead = past ? 'You finished' : 'You’re';
+  if (total.remaining > 0) sentences.push(`${lead} ${formatMoney(total.remaining)} under budget overall.`);
+  else if (total.remaining < 0) sentences.push(`${lead} ${formatMoney(-total.remaining)} over budget overall.`);
+  else sentences.push(past ? 'You used exactly your whole budget.' : 'You’ve used exactly your whole budget.');
+
+  const budgeted = rows.filter(r => r.budget !== null);
+  const over = budgeted.filter(r => r.status === 'over').map(r => r.name);
+  const fast = budgeted.filter(r => r.paceWarning).map(r => r.name);
+  const parts = [];
+  if (over.length) parts.push(`${joinNames(over)} ${over.length > 1 ? (past ? 'were' : 'are') : (past ? 'was' : 'is')} over`);
+  if (fast.length) parts.push(`${joinNames(fast)} ${fast.length > 1 ? 'are' : 'is'} spending too fast`);
+
+  if (parts.length) {
+    if (budgeted.length > over.length + fast.length) {
+      parts.push(past ? 'everything else stayed within budget' : 'everything else is on track');
+    }
+    sentences.push(parts.join('; ') + '.');
+  } else if (budgeted.length) {
+    sentences.push(past ? 'Every category stayed within its budget.' : 'Every category with a budget is on track.');
+  }
+  if (budgeted.length && report.unbudgeted) {
+    sentences.push(`${formatMoney(report.unbudgeted)} is in categories with no budget.`);
+  }
+  return sentences.join(' ');
+}
+
+/* =====================================================================
+   9. BUDGETS SCREEN
+   ===================================================================== */
+
+let pickedMonth = null;          // null means "follow the current month"
+let budgetTarget = null;         // {key, month} while the budget box is open
+
+const shownMonth = () => pickedMonth || currentMonth();
+
+function changeMonth(by) {
+  const month = shiftMonth(shownMonth(), by);
+  if (month < EARLIEST_MONTH) return;
+  pickedMonth = month === currentMonth() ? null : month;
+  render();
+}
+
+/** The same month selector is used on Dashboard, Budgets and Reports */
+function buildMonthPickers() {
+  document.querySelectorAll('.month-picker').forEach(box => {
+    const bar = el('div', 'month-bar');
+    const label = el('strong', 'month-label');
+    label.setAttribute('aria-live', 'polite');
+    bar.append(
+      actionButton('‹', 'Previous month', () => changeMonth(-1), 'month-prev'),
+      label,
+      actionButton('›', 'Next month', () => changeMonth(1), 'month-next'));
+    const back = actionButton('Back to this month', 'Back to this month', () => { pickedMonth = null; render(); }, 'month-current');
+    box.replaceChildren(bar, back);
+  });
+}
+
+function updateMonthPickers() {
+  const month = shownMonth();
+  document.querySelectorAll('.month-label').forEach(label => {
+    if (label.textContent !== formatMonth(month)) label.textContent = formatMonth(month);
+  });
+  document.querySelectorAll('.month-current').forEach(b => { b.hidden = month === currentMonth(); });
+  document.querySelectorAll('.month-prev').forEach(b => { b.disabled = month <= EARLIEST_MONTH; });
+}
+
+function actionButton(text, label, onClick, className) {
+  const button = el('button', className, text);
+  button.type = 'button';
+  button.setAttribute('aria-label', label);
+  button.addEventListener('click', onClick);
+  return button;
+}
+
+function budgetCard(key, name, item, report) {
+  const card = el('article', 'budget-card' + (item.status === 'over' ? ' over' : ''));
+  const hasBudget = item.budget !== null;
+
+  const head = el('div', 'card-head');
+  const title = el('h3', '', name);
+  if (item.onlyThisMonth) title.append(el('span', 'tag', 'This month only'));
+  const isDerived = key === OVERALL_KEY && !item.ownBudget;
+  const buttonText = hasBudget && !isDerived ? 'Edit' : 'Set budget';
+  head.append(title, actionButton(buttonText, `${buttonText}: ${name}`, () => openBudgetDialog(key)));
+
+  const over = item.status === 'over';
+  const figures = el('dl', 'figures');
+  for (const [label, value, className] of [
+    ['Budget', hasBudget ? formatMoney(item.budget) : 'No budget set'],
+    ['Spent', formatMoney(item.spent)],
+    ['Remaining', !hasBudget ? '–' : over ? `${formatMoney(-item.remaining)} over` : formatMoney(item.remaining), over ? 'over-text' : ''],
+    ['% Used', hasBudget ? `${item.percent}%` : '–']
+  ]) {
+    const cell = el('div');
+    cell.append(el('dt', '', label), el('dd', className || '', value));
+    figures.append(cell);
+  }
+  card.append(head, figures);
+
+  if (hasBudget) {
+    const state = el('div', item.status);
+    const bar = el('div', 'bar');
+    bar.setAttribute('role', 'progressbar');
+    bar.setAttribute('aria-label', `${name} budget used`);
+    bar.setAttribute('aria-valuemin', '0');
+    bar.setAttribute('aria-valuemax', '100');
+    bar.setAttribute('aria-valuenow', String(Math.min(item.percent, 100)));
+    bar.setAttribute('aria-valuetext', `${item.percent}% used`);
+    const fill = el('div');
+    fill.style.width = Math.min(item.spent * 100 / item.budget, 100) + '%';
+    bar.append(fill);
+    // Words as well as colour, so the status is clear to everyone
+    const words = over ? `Over budget by ${formatMoney(-item.remaining)}`
+      : item.status === 'near' ? 'Near the limit' : 'Within budget';
+    state.append(bar, el('p', 'status', words));
+    card.append(state);
+  }
+  if (item.paceWarning) {
+    const what = key === OVERALL_KEY ? 'overall' : name;
+    card.append(el('p', 'pace', `You’ve used ${item.percent}% of your ${what} budget but only ${report.monthPercent}% of the month has passed.`));
+  }
+  return card;
+}
+
+function renderBudgets() {
+  const report = monthReport(shownMonth());
+  updateMonthPickers();
+  $('#budget-summary').textContent = summaryText(report);
+
+  const overall = budgetCard(OVERALL_KEY, 'Overall', report.total, report);
+  if (!report.total.ownBudget && report.total.budget !== null) {
+    overall.append(el('p', 'note', 'No overall budget set, so this is the total of your category budgets.'));
+  } else if (report.total.ownBudget && report.categoryTotal > report.total.budget) {
+    overall.append(el('p', 'note', `Your category budgets add up to ${formatMoney(report.categoryTotal)}, which is ${formatMoney(report.categoryTotal - report.total.budget)} more than your overall budget.`));
+  }
+  $('#budget-overall').replaceChildren(overall);
+
+  // Budgeted categories (most used first), then spending without a budget, then the rest
+  const budgeted = report.rows.filter(r => r.budget !== null)
+    .sort((a, b) => b.spent / b.budget - a.spent / a.budget);
+  const spending = report.rows.filter(r => r.budget === null && r.spent > 0)
+    .sort((a, b) => b.spent - a.spent);
+  const unused = report.rows.filter(r => r.budget === null && !r.spent);
+
+  const area = $('#budget-categories');
+  area.replaceChildren();
+  if (budgeted.length || spending.length) {
+    area.append(el('h3', 'section-title', 'Categories'));
+    area.append(...[...budgeted, ...spending].map(r => budgetCard(r.id, r.name, r, report)));
+  }
+  if (unused.length) {
+    const list = el('ul', 'plain-list');
+    for (const r of unused) {
+      const item = el('li');
+      const name = el('span', 'name', r.name);
+      name.append(el('small', '', 'No budget set · nothing spent'));
+      item.append(name, actionButton('Set budget', `Set budget: ${r.name}`, () => openBudgetDialog(r.id)));
+      list.append(item);
+    }
+    area.append(el('h3', 'section-title', 'Other categories'), list);
+  }
+}
+
+function openBudgetDialog(key) {
+  const month = shownMonth();
+  budgetTarget = { key, month };
+  const current = budgetFor(data, key, month);
+  const next = nextBudgetChange(data, key, month);
+  clearErrors();
+  $('#budget-title').textContent = `${key === OVERALL_KEY ? 'Overall' : categoryName(key)} budget · ${formatMonth(month)}`;
+  $('#budget-amount').value = current.paise === null ? '' : paiseToInput(current.paise);
+  $('#scope-onwards-label').textContent = `${formatMonth(month)} onwards`;
+  $('#scope-onwards-hint').textContent = next
+    ? `Carries forward until ${formatMonth(next)}, where you already set a change.`
+    : 'Carries forward every month until you change it.';
+  $('#scope-only-label').textContent = `${formatMonth(month)} only`;
+  choose('scope', current.onlyThisMonth ? 'only' : 'onwards');
+  $('#budget-dialog').showModal();
+  $('#budget-amount').select();
+}
+
+function submitBudget(event) {
+  event.preventDefault();
+  clearErrors();
+  const { key, month } = budgetTarget;
+  let paise = null;
+  const typed = $('#budget-amount').value.trim();
+  if (typed !== '') {
+    const amount = parseAmount(typed);
+    if (amount.error) {
+      $('#error-budget').textContent = `${amount.error} Leave it empty for no budget.`;
+      $('#budget-amount').focus();
+      return;
+    }
+    paise = amount.paise;
+  }
+  const scope = chosen('scope');
+  const saved = saveChange(draft => {
+    if (key !== OVERALL_KEY && !draft.categories.some(c => c.id === key)) {
+      showBanner('That category no longer exists. It may have been deleted in another tab.');
+      return false;
+    }
+    setBudget(draft, key, month, paise, scope);
+  });
+  if (!saved) {                    // the pop-up covers the top banner, so repeat it here
+    $('#error-budget').textContent = $('#banner-text').textContent;
+    return;
+  }
+  $('#budget-dialog').close();
+  showToast('Budget saved');
+}
+
+/* =====================================================================
+   10. MANAGING CATEGORIES
+   ===================================================================== */
+
+let renamingId = null;
+
+/** @returns {string} What is wrong with a category name, or '' if it is fine */
+function categoryNameProblem(categories, name, ownId) {
+  if (!name) return 'Enter a name.';
+  if (name.length > MAX_CATEGORY_LENGTH) return `Use ${MAX_CATEGORY_LENGTH} characters or fewer.`;
+  const taken = categories.some(c => c.id !== ownId && c.name.toLowerCase() === name.toLowerCase());
+  return taken ? 'You already have a category with that name.' : '';
+}
+
+function renderCategories() {
+  const counts = new Map();
+  for (const e of data.expenses) counts.set(e.categoryId, (counts.get(e.categoryId) || 0) + 1);
+
+  $('#category-list').replaceChildren(...data.categories.map(c => {
+    const item = el('li');
+    const count = counts.get(c.id) || 0;
+    const name = el('span', 'name', c.name);
+    let detail = `${count} ${count === 1 ? 'expense' : 'expenses'}`;
+    if (c.id === MISC_ID) detail += ' · cannot be deleted';
+    name.append(el('small', '', detail));
+    item.append(name, actionButton('Rename', `Rename ${c.name}`, () => openRenameDialog(c.id)));
+    if (c.id !== MISC_ID) {
+      item.append(actionButton('Delete', `Delete ${c.name}`, () => deleteCategory(c.id), 'delete'));
+    }
+    return item;
+  }));
+}
+
+function addCategory(event) {
+  event.preventDefault();
+  clearErrors();
+  const name = $('#new-category').value.trim();
+  let problem = '';
+  const saved = saveChange(draft => {
+    problem = categoryNameProblem(draft.categories, name);
+    if (problem) return false;
+    // New categories go just above Miscellaneous
+    const misc = draft.categories.findIndex(c => c.id === MISC_ID);
+    draft.categories.splice(misc < 0 ? draft.categories.length : misc, 0, { id: newId(), name });
+  });
+  if (problem) {
+    $('#error-new-category').textContent = problem;
+    $('#new-category').focus();
+  }
+  if (!saved) return;
+  $('#new-category').value = '';
+  showToast(`Added category "${name}"`);
+}
+
+function openRenameDialog(id) {
+  renamingId = id;
+  clearErrors();
+  $('#rename-name').value = categoryName(id);
+  $('#rename-dialog').showModal();
+  $('#rename-name').select();
+}
+
+function submitRename(event) {
+  event.preventDefault();
+  clearErrors();
+  const name = $('#rename-name').value.trim();
+  let problem = '';
+  const saved = saveChange(draft => {
+    const category = draft.categories.find(c => c.id === renamingId);
+    problem = category ? categoryNameProblem(draft.categories, name, renamingId) : 'That category no longer exists.';
+    if (problem) return false;
+    category.name = name;
+  });
+  if (!saved) {
+    $('#error-rename').textContent = problem || $('#banner-text').textContent;
+    return;
+  }
+  $('#rename-dialog').close();
+  showToast('Category renamed');
+}
+
+function deleteCategory(id) {
+  if (id === MISC_ID) return;
+  const name = categoryName(id);
+  const count = data.expenses.filter(e => e.categoryId === id).length;
+  const moved = count === 0 ? 'It has no expenses.'
+    : `${count === 1 ? 'Its 1 expense' : `Its ${count} expenses`} will move to ${categoryName(MISC_ID)}.`;
+  if (!confirm(`Delete the category "${name}"?\n\n${moved}\nAny budgets for it will be removed.\n\nThis cannot be undone.`)) return;
+
+  const now = Date.now();
+  const saved = saveChange(draft => {
+    draft.categories = draft.categories.filter(c => c.id !== id);
+    for (const e of draft.expenses) {
+      if (e.categoryId === id) Object.assign(e, { categoryId: MISC_ID, updatedAt: now });
+    }
+    removeBudgets(draft, id);
+  });
+  if (saved) showToast(`Deleted category "${name}"`);
+}
+
+/* =====================================================================
+   11. DASHBOARD AND REPORT CALCULATIONS (no screen code in this section)
+   ===================================================================== */
+
+const expensesIn = month => data.expenses.filter(e => e.date.startsWith(month + '-'));
+
+/** Where we are in a month: past, current or future, and the days left (today included) */
+function monthProgress(month) {
+  const days = daysInMonth(month);
+  const thisMonth = currentMonth();
+  if (month < thisMonth) return { timing: 'past', day: days, days, daysLeft: 0 };
+  if (month > thisMonth) return { timing: 'future', day: 0, days, daysLeft: days };
+  const day = Number(dateFromToday().slice(8));
+  return { timing: 'current', day, days, daysLeft: days - day + 1 };
+}
+
+/** Money left per remaining day, rounded down so it never overstates. Null if not applicable. */
+function dailyAllowance(remaining, daysLeft) {
+  if (remaining === null || remaining <= 0 || !daysLeft) return null;
+  const exact = Math.floor(remaining / daysLeft);
+  return exact >= 100 ? exact - (exact % 100) : exact;     // whole rupees where possible
+}
+
+/**
+ * Expected month-end spend. Recurring costs count once; other spending up to today
+ * continues at the same daily pace. Anything already dated after today is added once.
+ */
+function projectedSpend(month) {
+  const progress = monthProgress(month);
+  const expenses = expensesIn(month);
+  if (progress.timing === 'past') return sumPaise(expenses);
+  if (progress.timing === 'future') return null;
+  const today = dateFromToday();
+  const paced = e => !e.recurring && e.date <= today;
+  const soFar = sumPaise(expenses.filter(paced));
+  const once = sumPaise(expenses.filter(e => !paced(e)));
+  return once + Math.round(soFar * progress.days / progress.day);
+}
+
+/** Running total for each day of the month, with the straight-line budget pace */
+function cumulativeSpend(month, budget) {
+  const progress = monthProgress(month);
+  const byDay = new Array(progress.days).fill(0);
+  for (const e of expensesIn(month)) byDay[Number(e.date.slice(8)) - 1] += e.amountPaise;
+  const lastSpendDay = byDay.reduce((last, paise, i) => (paise ? i + 1 : last), 0);
+  // Show the actual line up to today, or further if something is dated later
+  const lastDay = Math.max(progress.day, lastSpendDay);
+  let running = 0;
+  return byDay.map((paise, i) => {
+    running += paise;
+    return {
+      date: `${month}-${String(i + 1).padStart(2, '0')}`,
+      spent: i < lastDay ? running : null,
+      pace: budget === null ? null : Math.round(budget * (i + 1) / progress.days)
+    };
+  });
+}
+
+/** Totals by payment method, largest first */
+function paymentTotals(expenses) {
+  const totals = new Map();
+  for (const e of expenses) totals.set(e.paymentMethod, (totals.get(e.paymentMethod) || 0) + e.amountPaise);
+  return [...totals].sort((a, b) => b[1] - a[1]);
+}
+
+function largestExpenses(expenses) {
+  return [...expenses].sort((a, b) => b.amountPaise - a.amountPaise || b.date.localeCompare(a.date)).slice(0, TOP_COUNT);
+}
+
+/** The 12 months ending with the given month, oldest first */
+function monthlyTotals(endMonth) {
+  return Array.from({ length: YEAR_MONTHS }, (unused, i) => {
+    const month = shiftMonth(endMonth, i - YEAR_MONTHS + 1);
+    return { month, spent: sumPaise(expensesIn(month)) };
+  });
+}
+
+/**
+ * This month against last month and against the average of the three months before.
+ * Months before your first ever expense are left out, so they don't count as zero.
+ */
+function monthComparison(month) {
+  const first = data.expenses.reduce((min, e) => (!min || e.date < min ? e.date : min), '').slice(0, 7);
+  const earlier = Array.from({ length: AVERAGE_MONTHS }, (unused, i) => shiftMonth(month, -(i + 1)))
+    .filter(m => first && m >= first);
+  const spentIn = m => new Map(monthReport(m).rows.map(r => [r.id, r.spent]));
+  const current = spentIn(month);
+  const history = earlier.map(spentIn);
+  const hasLast = earlier.includes(shiftMonth(month, -1));
+
+  const line = (id, name, pick) => ({
+    id,
+    name,
+    current: pick(current),
+    last: hasLast ? pick(history[0]) : null,
+    average: history.length ? Math.round(history.reduce((sum, m) => sum + pick(m), 0) / history.length) : null
+  });
+  const rows = data.categories
+    .map(c => line(c.id, c.name, m => m.get(c.id) || 0))
+    .filter(r => r.current || r.last || r.average)
+    .sort((a, b) => b.current - a.current);
+  const total = line('', 'All spending', m => [...m.values()].reduce((a, b) => a + b, 0));
+  return { rows, total, monthsAveraged: earlier.length };
+}
+
+/** "25%" of a whole, or "<1%" for very small parts */
+function share(part, whole) {
+  if (!whole) return '0%';
+  const percent = part * 100 / whole;
+  return percent > 0 && percent < 1 ? '<1%' : Math.round(percent) + '%';
+}
+
+/* =====================================================================
+   12. CHARTS
+   ===================================================================== */
+
+let charts = [];             // charts currently on screen
+let chartQueue = [];         // charts waiting for their canvas to be on the page
+let chartsFailed = false;
+
+function loadChartLibrary() {
+  const script = document.createElement('script');
+  script.src = CHART_LIBRARY.url;
+  if (CHART_LIBRARY.integrity) {
+    script.integrity = CHART_LIBRARY.integrity;
+    script.crossOrigin = 'anonymous';
+  }
+  script.onload = () => { chartsFailed = false; render(); };
+  script.onerror = () => { chartsFailed = true; script.remove(); render(); };
+  document.head.append(script);
+}
+
+/** A space for one chart. `label` describes it for screen readers. */
+function chartArea(height, label, config) {
+  if (!window.Chart) {
+    return el('div', 'chart chart-message', chartsFailed
+      ? 'This chart needs an internet connection. Your numbers are still correct.'
+      : 'Loading chart…');
+  }
+  const box = el('div', 'chart');
+  box.style.height = height + 'px';
+  const canvas = el('canvas');
+  canvas.setAttribute('role', 'img');
+  canvas.setAttribute('aria-label', label);
+  box.append(canvas);
+  chartQueue.push({ canvas, config });
+  return box;
+}
+
+function clearCharts() {
+  charts.forEach(chart => chart.destroy());
+  charts = [];
+  chartQueue = [];
+}
+
+function drawCharts() {
+  charts = chartQueue.map(({ canvas, config }) => new Chart(canvas, config));
+  chartQueue = [];
+}
+
+/** ₹ short form for axis labels: ₹5k, ₹1.5L, ₹2Cr */
+function shortMoney(rupees) {
+  for (const [size, unit] of [[1e7, 'Cr'], [1e5, 'L'], [1e3, 'k']]) {
+    if (rupees >= size) return '₹' + Number((rupees / size).toFixed(2)) + unit;
+  }
+  return '₹' + rupees;
+}
+
+// Charts are given rupees; this turns a chart value back into exact money text
+const chartMoney = rupees => formatMoney(Math.round(rupees * 100));
+const toRupees = paise => (paise === null ? null : paise / 100);
+
+function moneyAxis(title) {
+  return {
+    beginAtZero: true,
+    title: { display: true, text: title, color: CHART_COLOURS.text },
+    ticks: { color: CHART_COLOURS.text, maxTicksLimit: 6, callback: value => shortMoney(value) },
+    grid: { color: CHART_COLOURS.grid },
+    border: { color: CHART_COLOURS.axis }
+  };
+}
+
+function nameAxis(title, extraTicks = {}) {
+  return {
+    title: { display: true, text: title, color: CHART_COLOURS.text },
+    ticks: { color: CHART_COLOURS.text, ...extraTicks },
+    grid: { display: false },
+    border: { color: CHART_COLOURS.axis }
+  };
+}
+
+function chartOptions(extra) {
+  return { responsive: true, maintainAspectRatio: false, animation: false, ...extra };
+}
+
+/** Splits a long category name over several lines so a phone chart stays readable */
+function wrapLabel(text, width = 14) {
+  const lines = [''];
+  // A word longer than a line is broken after any "/", and cut into pieces only if still
+  // too long, so it cannot squash the chart
+  const pieces = new RegExp(`.{1,${width}}`, 'gu');
+  const words = text.split(' ').flatMap(word => (word.length <= width ? [word]
+    : word.split(/(?<=\/)/).flatMap(part => part.match(pieces))));
+  for (const word of words) {
+    const last = lines[lines.length - 1];
+    if (last && (last + ' ' + word).length > width) lines.push(word);
+    else lines[lines.length - 1] = last ? last + ' ' + word : word;
+  }
+  return lines;
+}
+
+function paceChart(points) {
+  const lastIndex = points.reduce((last, p, i) => (p.spent === null ? last : i), -1);
+  const datasets = [{
+    label: 'Spent so far',
+    data: points.map(p => toRupees(p.spent)),
+    borderColor: CHART_COLOURS.spent,
+    backgroundColor: CHART_COLOURS.spent,
+    borderWidth: 2,
+    // A single dot marks where spending has reached
+    pointRadius: context => (context.dataIndex === lastIndex ? 4 : 0),
+    pointHoverRadius: 5
+  }];
+  if (points[0].pace !== null) {
+    datasets.push({
+      label: 'Budget pace',
+      data: points.map(p => toRupees(p.pace)),
+      borderColor: CHART_COLOURS.pace,
+      backgroundColor: CHART_COLOURS.pace,
+      borderWidth: 2,
+      borderDash: [6, 4],
+      pointRadius: 0,
+      pointHoverRadius: 4
+    });
+  }
+  return {
+    type: 'line',
+    data: { labels: points.map((p, i) => i + 1), datasets },
+    options: chartOptions({
+      interaction: { mode: 'index', intersect: false },
+      scales: { x: nameAxis('Day of month', { maxRotation: 0, autoSkipPadding: 8 }), y: moneyAxis('Total spent (₹)') },
+      plugins: {
+        legend: { display: false },
+        tooltip: { callbacks: {
+          title: items => formatDate(points[items[0].dataIndex].date),
+          label: item => `${item.dataset.label}: ${chartMoney(item.raw)}`
+        } }
+      }
+    })
+  };
+}
+
+function donutChart(parts, whole) {
+  return {
+    type: 'doughnut',
+    data: {
+      labels: parts.map(p => p.name),
+      datasets: [{
+        data: parts.map(p => toRupees(p.spent)),
+        backgroundColor: parts.map(p => p.colour),
+        borderColor: CHART_COLOURS.surface,
+        borderWidth: 2
+      }]
+    },
+    options: chartOptions({
+      cutout: '64%',
+      plugins: {
+        legend: { display: false },
+        tooltip: { callbacks: {
+          label: item => `${chartMoney(item.raw)} (${share(Math.round(item.raw * 100), whole)})`
+        } }
+      }
+    })
+  };
+}
+
+function budgetChart(rows) {
+  const bar = { borderRadius: 4, maxBarThickness: 14, categoryPercentage: .8, barPercentage: .85 };
+  return {
+    type: 'bar',
+    data: {
+      labels: rows.map(r => wrapLabel(r.name)),
+      datasets: [
+        { label: 'Budget', data: rows.map(r => toRupees(r.budget)), backgroundColor: CHART_COLOURS.budget, ...bar },
+        { label: 'Spent', data: rows.map(r => toRupees(r.spent)),
+          backgroundColor: rows.map(r => (r.status === 'over' ? CHART_COLOURS.over : CHART_COLOURS.spent)), ...bar }
+      ]
+    },
+    options: chartOptions({
+      indexAxis: 'y',
+      interaction: { mode: 'index', axis: 'y', intersect: false },
+      scales: { x: moneyAxis('Amount (₹)'), y: nameAxis('Category', { autoSkip: false }) },
+      plugins: {
+        legend: { display: false },
+        tooltip: { callbacks: {
+          title: items => rows[items[0].dataIndex].name,
+          label: item => {
+            const row = rows[item.dataIndex];
+            if (item.datasetIndex === 0) return row.budget === null ? 'No budget set' : `Budget: ${formatMoney(row.budget)}`;
+            const over = row.status === 'over' ? ` (${formatMoney(-row.remaining)} over)` : '';
+            return `Spent: ${formatMoney(row.spent)}${over}`;
+          }
+        } }
+      }
+    })
+  };
+}
+
+function yearChart(totals) {
+  return {
+    type: 'bar',
+    data: {
+      // The year is shown under the first month and each January only, to save room
+      labels: totals.map((t, i) => {
+        const [name, year] = formatMonth(t.month).split(' ');
+        return i === 0 || t.month.endsWith('-01') ? [name, year.slice(2)] : name;
+      }),
+      datasets: [{
+        label: 'Total spent',
+        data: totals.map(t => toRupees(t.spent)),
+        backgroundColor: CHART_COLOURS.spent,
+        borderRadius: 4,
+        maxBarThickness: 24
+      }]
+    },
+    options: chartOptions({
+      interaction: { mode: 'index', intersect: false },
+      scales: { x: nameAxis('Month', { maxRotation: 0, autoSkip: false, font: { size: 10 } }), y: moneyAxis('Total spent (₹)') },
+      plugins: {
+        legend: { display: false },
+        tooltip: { callbacks: {
+          title: items => formatMonth(totals[items[0].dataIndex].month),
+          label: item => `Total spent: ${chartMoney(item.raw)}`
+        } }
+      }
+    })
+  };
+}
+
+/* =====================================================================
+   13. DASHBOARD AND REPORTS SCREENS
+   ===================================================================== */
+
+function card(title, ...content) {
+  const box = el('article', 'card');
+  if (title) box.append(el('h3', '', title));
+  box.append(...content.filter(Boolean));
+  return box;
+}
+
+function swatch(colour, extra = '') {
+  const mark = el('span', ('swatch ' + extra).trim());
+  mark.style.background = colour;
+  mark.setAttribute('aria-hidden', 'true');
+  return mark;
+}
+
+function legend(entries) {
+  const list = el('ul', 'legend');
+  for (const [label, colour, extra] of entries) {
+    const item = el('li');
+    item.append(swatch(colour, extra), label);
+    list.append(item);
+  }
+  return list;
+}
+
+/** The same figures as a chart, as a table that can be opened */
+function tableView(headings, rows) {
+  const details = el('details', 'table-view');
+  const table = el('table');
+  const addRow = (parent, cells, tag) => {
+    const row = el('tr');
+    row.append(...cells.map(text => el(tag, '', text)));
+    parent.append(row);
+  };
+  const head = el('thead');
+  addRow(head, headings, 'th');
+  const body = el('tbody');
+  rows.forEach(cells => addRow(body, cells, 'td'));
+  table.append(head, body);
+  const scroll = el('div', 'table-scroll');
+  scroll.append(table);
+  details.append(el('summary', '', 'Show as table'), scroll);
+  return details;
+}
+
+/** One line of a list: name and amount, optional detail text and share bar */
+function listRow({ name, value, detail, percent, colour }) {
+  const item = el('li');
+  const top = el('div', 'row-top');
+  const label = el('span', 'row-name');
+  if (colour) label.append(swatch(colour));
+  label.append(name);
+  top.append(label, el('span', 'row-value', value));
+  item.append(top);
+  if (detail) item.append(el('div', 'row-detail', detail));
+  if (percent !== undefined) {
+    const bar = el('div', 'bar');
+    const fill = el('div');
+    fill.style.width = percent + '%';
+    bar.append(fill);
+    bar.setAttribute('aria-hidden', 'true');
+    item.append(bar);
+  }
+  return item;
+}
+
+function rowList(rows) {
+  const list = el('ul', 'rows');
+  list.append(...rows.map(listRow));
+  return list;
+}
+
+function figures(entries) {
+  const list = el('dl', 'figures three');
+  for (const [label, value, className] of entries) {
+    const cell = el('div');
+    cell.append(el('dt', '', label), el('dd', className || '', value));
+    list.append(cell);
+  }
+  return list;
+}
+
+function totalCard(report) {
+  const { total } = report;
+  const hasBudget = total.budget !== null;
+  const over = total.status === 'over';
+  const box = card('', el('div', 'label', `Total spent in ${formatMonth(report.month)}`),
+    el('div', 'hero-value', formatMoney(total.spent)),
+    figures([
+      ['Total budget', hasBudget ? formatMoney(total.budget) : 'Not set'],
+      [over ? 'Over budget' : 'Remaining', hasBudget ? formatMoney(Math.abs(total.remaining)) : '–', over ? 'over-text' : ''],
+      ['Budget used', hasBudget ? `${total.percent}%` : '–']
+    ]));
+  if (hasBudget) {
+    const state = el('div', total.status);
+    const bar = el('div', 'bar');
+    bar.setAttribute('aria-hidden', 'true');
+    const fill = el('div');
+    fill.style.width = Math.min(total.spent * 100 / total.budget, 100) + '%';
+    bar.append(fill);
+    state.append(bar, el('p', 'status', over ? `Over budget by ${formatMoney(-total.remaining)}`
+      : total.status === 'near' ? 'Near the limit' : 'Within budget'));
+    box.append(state);
+  }
+  return box;
+}
+
+function allowanceCard(report, progress) {
+  const { budget, remaining } = report.total;
+  const daysText = progress.timing === 'past' ? 'This month has ended · 0 days left'
+    : progress.timing === 'future' ? `Month not started · ${progress.days} days`
+    : `${progress.daysLeft} ${progress.daysLeft === 1 ? 'day' : 'days'} left, including today`;
+  const perDay = dailyAllowance(remaining, progress.daysLeft);
+
+  let message;
+  if (progress.timing === 'past') {
+    message = budget === null ? 'No budget was set for this month.'
+      : remaining < 0 ? `You went ${formatMoney(-remaining)} over budget.`
+      : `You finished with ${formatMoney(remaining)} unspent.`;
+  } else if (budget === null) {
+    message = 'Set a budget to see how much you can spend per day.';
+  } else if (remaining < 0) {
+    message = `You’re ${formatMoney(-remaining)} over budget, so there is nothing left to spend this month.`;
+  } else if (remaining === 0) {
+    message = 'You’ve used your whole budget for this month.';
+  } else if (progress.timing === 'future') {
+    message = `You can plan on ${formatMoney(perDay)}/day across the month.`;
+  } else {
+    message = `You can spend ${formatMoney(perDay)}/day for the rest of the month.`;
+  }
+  return card('', el('div', 'label', daysText), el('p', 'big', message));
+}
+
+function projectionCard(report, progress) {
+  const projected = projectedSpend(report.month);
+  const past = progress.timing === 'past';
+  const box = card(past ? 'Month-end spend' : 'Projected month-end spend');
+  if (projected === null) {
+    box.append(el('p', 'label', 'The forecast starts when the month begins.'));
+    return box;
+  }
+  box.append(el('div', 'big', formatMoney(projected)));
+  const { budget } = report.total;
+  if (budget !== null) {
+    const gap = budget - projected;
+    const words = gap < 0 ? `${formatMoney(-gap)} over your budget`
+      : gap > 0 ? `${formatMoney(gap)} under your budget` : 'Exactly on your budget';
+    box.append(el('p', gap < 0 ? 'change-more' : 'change-less', words));
+  }
+  if (!past) {
+    const early = progress.day <= EARLY_DAYS ? ' It is early in the month, so this can change a lot.' : '';
+    box.append(el('p', 'label', `Based on your pace so far. Recurring costs you have entered count once.${early}`));
+  }
+  return box;
+}
+
+function paceCard(report, progress) {
+  const points = cumulativeSpend(report.month, report.total.budget);
+  const hasBudget = report.total.budget !== null;
+  const lines = [['Spent so far', CHART_COLOURS.spent, 'line']];
+  if (hasBudget) lines.push(['Budget pace (dashed)', CHART_COLOURS.pace, 'line']);
+
+  let caption = hasBudget ? '' : 'Set a budget to see the budget pace line.';
+  if (hasBudget && progress.timing === 'current') {
+    const today = points[progress.day - 1];
+    const gap = today.spent - today.pace;
+    caption = `By today you’ve spent ${formatMoney(today.spent)}. An even pace would be ${formatMoney(today.pace)}, so you’re ${formatMoney(Math.abs(gap))} ${gap > 0 ? 'ahead of' : 'below'} it.`;
+    if (!gap) caption = `By today you’ve spent ${formatMoney(today.spent)}, exactly on an even pace.`;
+  }
+  return card('Spending through the month',
+    legend(lines),
+    chartArea(240, `Running total of spending in ${formatMonth(report.month)}. The table below has the same figures.`, paceChart(points)),
+    caption && el('p', 'label', caption),
+    tableView(['Date', 'Spent so far', 'Budget pace'], points.map(p => [
+      formatDate(p.date),
+      p.spent === null ? '–' : formatMoney(p.spent),
+      p.pace === null ? '–' : formatMoney(p.pace)
+    ])));
+}
+
+/** Gives each category shown a steady colour of its own */
+function categoryColours(ids) {
+  const order = data.categories.map(c => c.id);
+  const palette = CHART_COLOURS.categories;
+  const used = new Set();
+  const colours = {};
+  for (const id of [...ids].sort((a, b) => order.indexOf(a) - order.indexOf(b))) {
+    let slot = order.indexOf(id) % palette.length;
+    while (used.has(slot)) slot = (slot + 1) % palette.length;
+    used.add(slot);
+    colours[id] = palette[slot];
+  }
+  return colours;
+}
+
+/** Donut of spending share, with the top categories listed underneath */
+function categoryCard(report) {
+  const spending = report.rows.filter(r => r.spent > 0).sort((a, b) => b.spent - a.spent);
+  const top = spending.slice(0, TOP_COUNT);
+  const colours = categoryColours(top.map(r => r.id));
+  const parts = top.map(r => ({ name: r.name, spent: r.spent, colour: colours[r.id] }));
+  const rest = spending.slice(TOP_COUNT);
+  if (rest.length) {
+    parts.push({
+      name: `All others (${rest.length} ${rest.length === 1 ? 'category' : 'categories'})`,
+      spent: rest.reduce((sum, r) => sum + r.spent, 0),
+      colour: CHART_COLOURS.others
+    });
+  }
+  const whole = report.total.spent;
+  return card(`Top ${TOP_COUNT} categories`,
+    chartArea(220, 'Share of spending by category, listed below', donutChart(parts, whole)),
+    rowList(parts.map(p => ({ name: p.name, value: formatMoney(p.spent), detail: `${share(p.spent, whole)} of spending`, colour: p.colour }))));
+}
+
+function budgetCompareCard(report) {
+  const rows = report.rows.filter(r => r.budget !== null || r.spent > 0)
+    .sort((a, b) => b.spent - a.spent || b.budget - a.budget);
+  const height = rows.reduce((sum, r) => sum + Math.max(46, wrapLabel(r.name).length * 16 + 14), 60);
+  return card('Budget vs actual',
+    legend([['Budget', CHART_COLOURS.budget], ['Spent', CHART_COLOURS.spent], ['Spent, over budget', CHART_COLOURS.over]]),
+    chartArea(height, 'Budget and actual spending for each category. The table below has the same figures.', budgetChart(rows)),
+    tableView(['Category', 'Budget', 'Spent'], rows.map(r => [
+      r.name,
+      r.budget === null ? 'None' : formatMoney(r.budget),
+      formatMoney(r.spent) + (r.status === 'over' ? ' (over)' : '')
+    ])));
+}
+
+function renderDashboard() {
+  const area = $('#dashboard');
+  const report = monthReport(shownMonth());
+  const progress = monthProgress(report.month);
+  const expenses = expensesIn(report.month);
+  const hasBudget = report.total.budget !== null;
+
+  if (!expenses.length && !hasBudget) {
+    area.replaceChildren(el('div', 'empty', data.expenses.length
+      ? `No expenses or budgets for ${formatMonth(report.month)}.`
+      : 'No expenses yet. Add your first one.'));
+    return;
+  }
+
+  const content = [
+    el('p', 'summary', summaryText(report)),
+    totalCard(report),
+    allowanceCard(report, progress),
+    projectionCard(report, progress),
+    paceCard(report, progress)
+  ];
+  if (expenses.length) content.push(categoryCard(report));
+  content.push(budgetCompareCard(report));
+
+  if (expenses.length) {
+    const whole = report.total.spent;
+    content.push(card('How you paid', rowList(paymentTotals(expenses).map(([method, paise]) => ({
+      name: method, value: formatMoney(paise), detail: share(paise, whole) + ' of spending', percent: paise * 100 / whole
+    })))));
+    content.push(card(`${TOP_COUNT} largest expenses`, rowList(largestExpenses(expenses).map(e => ({
+      name: categoryName(e.categoryId),
+      value: formatMoney(e.amountPaise),
+      detail: [formatDate(e.date), e.paymentMethod, e.note].filter(Boolean).join(' · ')
+    })))));
+  } else {
+    content.push(el('div', 'empty', `No expenses in ${formatMonth(report.month)} yet.`));
+  }
+  area.replaceChildren(...content);
+}
+
+/** "▲ ₹500 more (10%)" compared with an earlier figure */
+function changeLine(label, current, base) {
+  const line = el('div', 'row-detail');
+  if (base === null) {
+    line.textContent = `${label}: no earlier records`;
+    return line;
+  }
+  line.append(`${label} ${formatMoney(base)}: `);
+  const gap = current - base;
+  if (!gap) {
+    line.append('no change');
+    return line;
+  }
+  const percent = base ? ` (${Math.round(Math.abs(gap) * 100 / base)}%)` : '';
+  line.append(el('span', gap > 0 ? 'change-more' : 'change-less',
+    `${gap > 0 ? '▲' : '▼'} ${formatMoney(Math.abs(gap))} ${gap > 0 ? 'more' : 'less'}${percent}`));
+  return line;
+}
+
+function comparisonCard(month) {
+  const comparison = monthComparison(month);
+  const box = card('Compared with earlier months');
+  if (!comparison.rows.length) {
+    box.append(el('p', 'label', 'There is no spending to compare for this month.'));
+    return box;
+  }
+  const notes = [`Showing ${formatMonth(month)} against ${formatMonth(shiftMonth(month, -1))} and the average of earlier months.`];
+  if (monthProgress(month).timing === 'current') notes.push('This month is still in progress, so it is being compared with full months.');
+  if (comparison.monthsAveraged && comparison.monthsAveraged < AVERAGE_MONTHS) {
+    notes.push(`The average uses only ${comparison.monthsAveraged} ${comparison.monthsAveraged === 1 ? 'month' : 'months'}, because your records don’t go back further.`);
+  }
+  box.append(el('p', 'label', notes.join(' ')));
+
+  const list = el('ul', 'rows');
+  for (const row of [comparison.total, ...comparison.rows]) {
+    const item = listRow({ name: row.name, value: formatMoney(row.current) });
+    item.append(
+      changeLine('Last month', row.current, row.last),
+      changeLine(`${AVERAGE_MONTHS}-month average`, row.current, row.average));
+    list.append(item);
+  }
+  box.append(list);
+  return box;
+}
+
+function renderReports() {
+  const area = $('#reports');
+  if (!data.expenses.length) {
+    area.replaceChildren(el('div', 'empty', 'No expenses yet. Add your first one.'));
+    return;
+  }
+  const month = shownMonth();
+  const totals = monthlyTotals(month);
+  const yearTotal = totals.reduce((sum, t) => sum + t.spent, 0);
+  const span = `${formatMonth(totals[0].month)} to ${formatMonth(month)}`;
+  area.replaceChildren(
+    card('Last 12 months',
+      el('p', 'label', `${span} · Total ${formatMoney(yearTotal)}`),
+      chartArea(260, `Total spending for each month, ${span}. The table below has the same figures.`, yearChart(totals)),
+      tableView(['Month', 'Total spent'], [
+        ...totals.map(t => [formatMonth(t.month), formatMoney(t.spent)]),
+        ['Total', formatMoney(yearTotal)]
+      ])),
+    comparisonCard(month));
+}
+
+/* =====================================================================
+   14. DARK MODE
+   ===================================================================== */
+
+const prefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+
+/** The theme the user picked, or null to follow the device setting */
+function storedTheme() {
+  try {
+    const theme = localStorage.getItem(THEME_KEY);
+    return theme === 'light' || theme === 'dark' ? theme : null;
+  } catch (err) {
+    return null;
+  }
+}
+
+function applyTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  Object.assign(CHART_COLOURS, CHART_THEMES[theme]);
+  $('#theme-button').textContent = theme === 'dark' ? 'Light mode' : 'Dark mode';
+  $('meta[name="theme-color"]').content = theme === 'dark' ? '#101413' : '#0f766e';
+}
+
+function toggleTheme() {
+  const theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  try {
+    localStorage.setItem(THEME_KEY, theme);
+  } catch (err) {
+    showToast('This choice could not be saved for next time');
+  }
+  applyTheme(theme);
+  render();                        // redraws the charts in the new colours
+}
+
+/* =====================================================================
+   15. SAMPLE DATA AND RESET
+   ===================================================================== */
+
+const hasBudgets = d => [d.budgets.fromMonth, d.budgets.onlyMonth].some(map => Object.keys(map).length > 0);
+
+const hasSample = d => d.expenses.some(e => e.sample) ||
+  !!(d.sample && Array.isArray(d.sample.budgets) && d.sample.budgets.length);
+
+/** Adds example expenses for this month and last month, with example budgets */
+function addSample(d) {
+  const thisMonth = currentMonth();
+  const lastMonth = shiftMonth(thisMonth, -1);
+  const today = Number(dateFromToday().slice(8));
+  const known = new Set(d.categories.map(c => c.id));
+  const now = Date.now();
+
+  const addExpenses = (month, rows, latestDay) => {
+    for (const [day, rupees, categoryId, paymentMethod, note, recurring = false] of rows) {
+      if (day > latestDay) continue;               // nothing dated in the future
+      d.expenses.push({
+        id: newId(),
+        amountPaise: rupees * 100,
+        date: `${month}-${String(day).padStart(2, '0')}`,
+        categoryId: known.has(categoryId) ? categoryId : MISC_ID,
+        paymentMethod,
+        note,
+        recurring,
+        createdAt: now + d.expenses.length,
+        updatedAt: now,
+        sample: true
+      });
+    }
+  };
+  const before = d.expenses.length;
+  addExpenses(lastMonth, [...SAMPLE_FIXED, ...SAMPLE_LAST_MONTH], daysInMonth(lastMonth));
+  addExpenses(thisMonth, [...SAMPLE_FIXED, ...SAMPLE_THIS_MONTH], today);
+  const shortBy = Math.max(0, SAMPLE_TARGET_COUNT - (d.expenses.length - before));
+  addExpenses(lastMonth, SAMPLE_EXTRA_LAST_MONTH.slice(0, shortBy), daysInMonth(lastMonth));
+
+  const added = [];
+  const addBudget = (map, month, key, rupees) => {
+    if (key !== OVERALL_KEY && !known.has(key)) return;
+    putBudget(d.budgets[map], month, key, rupees * 100);
+    added.push({ map, month, key, paise: rupees * 100 });
+  };
+  for (const [key, rupees] of Object.entries(SAMPLE_BUDGETS)) addBudget('fromMonth', lastMonth, key, rupees);
+  addBudget('onlyMonth', shiftMonth(thisMonth, 1), 'travel', SAMPLE_NEXT_MONTH_TRAVEL);
+  d.sample = { budgets: added };
+}
+
+/** Removes example entries only. Anything you added or changed stays. */
+function removeSample(d) {
+  d.expenses = d.expenses.filter(e => !e.sample);
+  for (const b of (d.sample && d.sample.budgets) || []) {
+    const values = d.budgets[b.map] && d.budgets[b.map][b.month];
+    if (values && values[b.key] === b.paise) dropBudget(d.budgets[b.map], b.month, b.key);
+  }
+  delete d.sample;
+}
+
+function clearSample() {
+  if (!confirm('Remove the sample expenses and sample budgets?\n\nAnything you added or changed yourself stays.')) return;
+  const saved = saveChange(draft => { removeSample(draft); });
+  if (!saved) return;
+  endUndo();                       // a deleted sample expense should not come back
+  showToast('Sample data cleared');
+}
+
+function loadSample() {
+  const saved = saveChange(draft => {
+    if (draft.expenses.length || hasBudgets(draft)) return false;
+    addSample(draft);
+  });
+  if (saved) showToast('Sample data loaded');
+}
+
+/** Fills the app with sample data the very first time it is opened in a browser */
+function loadSampleOnFirstRun() {
+  try {
+    if (localStorage.getItem(STORAGE_KEY) !== null) return;
+    const first = emptyData();
+    addSample(first);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(first));
+  } catch (err) {
+    // Storage is blocked or full; the normal loading step explains this on screen
+  }
+}
+
+function clearFilters() {
+  for (const id of ['search', 'filter-from', 'filter-to', 'filter-category', 'filter-payment']) $('#' + id).value = '';
+}
+
+/** Starts again from nothing. Also the way out if saved data is damaged. */
+function resetAll() {
+  if (!confirm('Reset all data?\n\nThis deletes every expense, budget and category change in this browser. It cannot be undone.\n\nDownload a backup first if you might need them.')) return;
+  const fresh = emptyData();
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(fresh));
+  } catch (err) {
+    showBanner('Reset failed, so nothing was changed. Your browser storage may be blocked.');
+    return;
+  }
+  data = fresh;
+  pickedMonth = null;
+  endUndo();
+  resetForm();
+  clearFilters();
+  hideBanner();
+  buildChoices();
+  render();
+  showToast('All data has been reset');
+}
+
+function renderDataTools() {
+  const sample = hasSample(data);
+  const empty = !data.expenses.length && !hasBudgets(data);
+  $('#sample-notice').hidden = !sample || currentView() === 'add';
+  $('#clear-sample').hidden = !sample;
+  $('#load-sample').hidden = !empty;
+  $('#sample-hint').hidden = empty || sample;
+  $('#excel-export').hidden = !data.expenses.length;
+}
+
+/* =====================================================================
+   16. EXPORT (download a copy)
+   ===================================================================== */
+
+function saveFile(name, type, text) {
+  const link = el('a');
+  link.href = URL.createObjectURL(new Blob([text], { type }));
+  link.download = name;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(link.href), 10000);
+}
+
+/*
+ * Spreadsheet programs treat text starting with = + - @ as a formula. An apostrophe
+ * in front stops that; importing takes it off again.
+ */
+const protectText = text => (/^'*[=+\-@\t\r]/.test(text) ? "'" + text : text);
+const unprotectText = text => (/^'+[=+\-@\t\r]/.test(text) ? text.slice(1) : text);
+
+function csvCell(value) {
+  const text = String(value);
+  return /[",;\r\n]|^\s|\s$/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
+}
+
+function toCsv(d) {
+  const names = new Map(d.categories.map(c => [c.id, c.name]));
+  const rows = [...d.expenses]
+    .sort((a, b) => a.date.localeCompare(b.date) || a.createdAt - b.createdAt)
+    .map(e => [
+      e.date,
+      paiseToInput(e.amountPaise),
+      protectText(names.get(e.categoryId) || names.get(MISC_ID) || 'Miscellaneous'),
+      e.paymentMethod,
+      protectText(e.note),
+      e.recurring ? 'yes' : 'no'
+    ]);
+  return [CSV_COLUMNS, ...rows].map(row => row.map(csvCell).join(',')).join('\r\n') + '\r\n';
+}
+
+const toBackup = d => JSON.stringify({ app: APP_NAME, exportedAt: new Date().toISOString(), ...d }, null, 2);
+
+function exportJson() {
+  const stored = readStoredData();
+  if (stored.ok) {
+    saveFile(`expense-tracker-backup-${dateFromToday()}.json`, 'application/json', toBackup(stored.data));
+    showToast('Backup sent to your downloads');
+    return;
+  }
+  showBanner(stored.message);
+  try {
+    // Saved data is damaged: hand over exactly what is there, so it can be rescued
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) saveFile(`expense-tracker-damaged-${dateFromToday()}.json`, 'application/json', raw);
+  } catch (err) {
+    // Storage cannot be read at all; the message above explains
+  }
+}
+
+function exportCsv() {
+  if (!data.expenses.length) {
+    showToast('There are no expenses to download yet');
+    return;
+  }
+  // The first character tells Excel the file uses Unicode, so ₹ and other symbols show correctly
+  saveFile(`expense-tracker-expenses-${dateFromToday()}.csv`, 'text/csv;charset=utf-8', '﻿' + toCsv(data));
+  showToast('CSV sent to your downloads');
+}
+
+/* ---------- Excel report: what goes on each sheet ---------- */
+
+// Cell looks, in the same order as the styles written into the Excel file
+const XL = { plain: 0, head: 1, money: 2, date: 3, percent: 4, bold: 5, boldMoney: 6, title: 7, boldPercent: 8, ok: 9, near: 10, over: 11 };
+const STATUS_WORDS = { ok: 'Within budget', near: 'Near the limit', over: 'Over budget', none: 'No budget set' };
+
+const xCell = (v, s = XL.plain, f) => ({ v, s, f });
+const xMoney = (paise, f, s = XL.money) => (paise === null ? null : xCell(paise / 100, s, f));
+const xHead = (...names) => names.map(name => xCell(name, XL.head));
+/** =SUM(C2:C9), or nothing when there are no rows to add up */
+const xSum = (column, first, last) => (last >= first ? `SUM(${column}${first}:${column}${last})` : undefined);
+/** Excel counts days from 30 Dec 1899 */
+const excelDate = date => (Date.parse(date + 'T00:00:00Z') - Date.UTC(1899, 11, 30)) / 86400000;
+
+function expenseSheet(expenses) {
+  const sorted = [...expenses].sort((a, b) => a.date.localeCompare(b.date) || a.createdAt - b.createdAt);
+  const rows = [xHead('Date', 'Category', 'Payment method', 'Note', 'Recurring', 'Amount (₹)')];
+  for (const e of sorted) {
+    rows.push([xCell(excelDate(e.date), XL.date), categoryName(e.categoryId), e.paymentMethod, e.note,
+      e.recurring ? 'Yes' : 'No', xMoney(e.amountPaise)]);
+  }
+  const last = rows.length;
+  // SUBTOTAL follows the filter buttons: filtered rows are left out of the total
+  rows.push([xCell('Total', XL.bold), null, null, null, null,
+    xMoney(sumPaise(sorted), sorted.length ? `SUBTOTAL(9,F2:F${last})` : undefined, XL.boldMoney)]);
+  return { name: 'Expenses', widths: [14, 32, 17, 40, 11, 16], rows, freeze: true, filter: `A1:F${last}` };
+}
+
+function budgetSheet(report) {
+  const shown = report.rows.filter(r => r.budget !== null || r.spent > 0)
+    .sort((a, b) => b.spent - a.spent || b.budget - a.budget);
+  const line = (name, item, rowNumber, bold) => {
+    const has = item.budget !== null;
+    return [
+      bold ? xCell(name, XL.bold) : name,
+      has ? xMoney(item.budget) : '',
+      xMoney(item.spent),
+      has ? xMoney(item.remaining, `B${rowNumber}-C${rowNumber}`) : '',
+      has ? xCell(item.spent / item.budget, XL.percent, `C${rowNumber}/B${rowNumber}`) : '',
+      xCell(STATUS_WORDS[item.status], has ? XL[item.status] : XL.plain)
+    ];
+  };
+  const rows = [xHead('Category', 'Budget (₹)', 'Spent (₹)', 'Remaining (₹)', '% Used', 'Status')];
+  shown.forEach(r => rows.push(line(r.name, r, rows.length + 1)));
+  const last = rows.length;
+  rows.push([xCell('All categories', XL.bold),
+    xMoney(report.categoryTotal, xSum('B', 2, last), XL.boldMoney),
+    xMoney(report.total.spent, xSum('C', 2, last), XL.boldMoney)]);
+  rows.push([]);
+  rows.push(line('Overall budget', report.total, rows.length + 1, true));
+  rows.push(['A negative "Remaining" figure means over budget.']);
+  return { name: 'Budget vs Actual', widths: [34, 16, 16, 17, 10, 18], rows, freeze: true };
+}
+
+function comparisonSheet(month) {
+  const comparison = monthComparison(month);
+  const rows = [xHead('Category', `${formatMonth(month)} (₹)`, `${formatMonth(shiftMonth(month, -1))} (₹)`,
+    'Change (₹)', '3-month average (₹)', 'Change vs average (₹)')];
+  const line = (r, n, bold, sums) => {
+    const style = bold ? XL.boldMoney : XL.money;
+    return [
+      bold ? xCell(r.name, XL.bold) : r.name,
+      xMoney(r.current, sums && xSum('B', 2, sums), style),
+      r.last === null ? 'No records' : xMoney(r.last, sums && xSum('C', 2, sums), style),
+      r.last === null ? '' : xMoney(r.current - r.last, `B${n}-C${n}`, style),
+      r.average === null ? 'No records' : xMoney(r.average, undefined, style),
+      r.average === null ? '' : xMoney(r.current - r.average, `B${n}-E${n}`, style)
+    ];
+  };
+  comparison.rows.forEach(r => rows.push(line(r, rows.length + 1)));
+  const last = rows.length;
+  rows.push(line(comparison.total, last + 1, true, last));
+  const count = comparison.monthsAveraged;
+  rows.push([], [count ? `The average covers ${plural(count, 'earlier month', 'earlier months')}.` : 'There are no earlier months to compare with.']);
+  return { name: 'Month Comparison', widths: [34, 18, 18, 15, 21, 23], rows, freeze: true };
+}
+
+function yearSheet(month) {
+  const totals = monthlyTotals(month);
+  const rows = [xHead('Month', 'Total spent (₹)'), ...totals.map(t => [formatMonth(t.month), xMoney(t.spent)])];
+  rows.push([xCell('Total', XL.bold),
+    xMoney(totals.reduce((sum, t) => sum + t.spent, 0), xSum('B', 2, rows.length), XL.boldMoney)]);
+  return { name: 'Last 12 Months', widths: [18, 18], rows, freeze: true };
+}
+
+function summarySheet(report, expenses) {
+  const { total, month, timing } = report;
+  const notes = [`Created ${formatDate(dateFromToday())}`];
+  if (timing === 'current') notes.push('month still in progress');
+  if (expenses.some(e => e.sample)) notes.push('includes sample data');
+
+  const rows = [[xCell(`Expense report: ${formatMonth(month)}`, XL.title)], [notes.join(' · ')], [], xHead('Item', 'Amount (₹)', '')];
+  const add = (label, value) => rows.push([label, value]);
+  const spentRow = rows.length + 1;
+  add('Total spent', xMoney(total.spent, expenses.length ? `SUM(Expenses!F2:F${expenses.length + 1})` : undefined));
+  if (total.budget === null) {
+    add('Total budget', 'No budget set');
+  } else {
+    add('Total budget', xMoney(total.budget));
+    add('Remaining (negative means over)', xMoney(total.remaining, `B${spentRow + 1}-B${spentRow}`));
+    add('Budget used', xCell(total.spent / total.budget, XL.percent, `B${spentRow}/B${spentRow + 1}`));
+  }
+  if (timing === 'current') add('Projected month-end spend', xMoney(projectedSpend(month)));
+  add('Number of expenses', expenses.length);
+
+  rows.push([], xHead('Payment method', 'Amount (₹)', 'Share'));
+  const first = rows.length + 1;
+  const payments = paymentTotals(expenses);
+  const totalRow = first + payments.length;
+  for (const [method, paise] of payments) {
+    const n = rows.length + 1;
+    rows.push([method, xMoney(paise), xCell(paise / total.spent, XL.percent, `B${n}/B${totalRow}`)]);
+  }
+  rows.push([xCell('Total', XL.bold), xMoney(total.spent, xSum('B', first, totalRow - 1), XL.boldMoney)]);
+  rows.push([], ...summaryText(report).split(/(?<=\.) /).map(sentence => [sentence]));   // one sentence per row
+  return { name: 'Summary', widths: [34, 18, 10], rows };
+}
+
+function reportSheets(month) {
+  const report = monthReport(month);
+  const expenses = expensesIn(month);
+  return [summarySheet(report, expenses), budgetSheet(report), comparisonSheet(month), yearSheet(month), expenseSheet(expenses)];
+}
+
+/* ---------- Excel report: writing the .xlsx file ---------- */
+
+/** Makes text safe to place inside the file's XML */
+function xmlText(text) {
+  return String(text)
+    .replace(/[^\t\n\r -퟿-�\u{10000}-\u{10FFFF}]/gu, '')
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+const XML_START = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+const XL_MAIN = 'http://schemas.openxmlformats.org/spreadsheetml/2006/main';
+const XL_LINK = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships';
+
+function sheetXml(sheet) {
+  const rows = sheet.rows.map((cells, r) => {
+    const content = cells.map((cell, c) => {
+      if (cell === null || cell === undefined || cell === '') return '';
+      const { v, s = 0, f } = typeof cell === 'object' ? cell : { v: cell };
+      const at = `r="${String.fromCharCode(65 + c)}${r + 1}" s="${s}"`;
+      // Text is stored as text, so a note such as "=1+1" is never run as a formula
+      if (typeof v === 'string') return `<c ${at} t="inlineStr"><is><t xml:space="preserve">${xmlText(v)}</t></is></c>`;
+      return `<c ${at}>${f ? `<f>${xmlText(f)}</f>` : ''}<v>${v}</v></c>`;
+    }).join('');
+    return `<row r="${r + 1}">${content}</row>`;
+  }).join('');
+  const frozen = sheet.freeze ? '<pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/>' : '';
+  const columns = sheet.widths.map((w, i) => `<col min="${i + 1}" max="${i + 1}" width="${w}" customWidth="1"/>`).join('');
+  return `${XML_START}<worksheet xmlns="${XL_MAIN}"><sheetViews><sheetView workbookViewId="0">${frozen}</sheetView></sheetViews>` +
+    `<cols>${columns}</cols><sheetData>${rows}</sheetData>${sheet.filter ? `<autoFilter ref="${sheet.filter}"/>` : ''}` +
+    '<pageMargins left="0.5" right="0.5" top="0.6" bottom="0.6" header="0.3" footer="0.3"/></worksheet>';
+}
+
+function stylesXml() {
+  // Indian digit grouping (1,25,000.00) for amounts of one lakh and above
+  const money = xmlText('[>=100000]#\\,##\\,##0.00;[<=-100000]-#\\,##\\,##0.00;#,##0.00');
+  const font = (extra = '', colour = '') => `<font>${extra}<sz val="11"/>${colour ? `<color rgb="FF${colour}"/>` : ''}<name val="Calibri"/></font>`;
+  const fill = colour => `<fill><patternFill patternType="solid"><fgColor rgb="FF${colour}"/><bgColor indexed="64"/></patternFill></fill>`;
+  const style = (number, fontId, fillId) => `<xf numFmtId="${number}" fontId="${fontId}" fillId="${fillId}" borderId="0" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1"/>`;
+  const fonts = [font(), font('<b/>'), font('<b/>', 'FFFFFF'), '<font><b/><sz val="15"/><color rgb="FF0F766E"/><name val="Calibri"/></font>',
+    font('', '11602F'), font('', '7A4100'), font('', '8F1D17')];
+  const fills = ['<fill><patternFill patternType="none"/></fill>', '<fill><patternFill patternType="gray125"/></fill>',
+    fill('0F766E'), fill('E2F3E7'), fill('FFF0D2'), fill('FCE3E1')];
+  const styles = [
+    style(0, 0, 0), style(0, 2, 2), style(164, 0, 0), style(165, 0, 0), style(166, 0, 0), style(0, 1, 0),
+    style(164, 1, 0), style(0, 3, 0), style(166, 1, 0), style(0, 4, 3), style(0, 5, 4), style(0, 6, 5)
+  ];
+  return `${XML_START}<styleSheet xmlns="${XL_MAIN}">` +
+    `<numFmts count="3"><numFmt numFmtId="164" formatCode="${money}"/><numFmt numFmtId="165" formatCode="dd mmm yyyy"/><numFmt numFmtId="166" formatCode="0.0%"/></numFmts>` +
+    `<fonts count="${fonts.length}">${fonts.join('')}</fonts><fills count="${fills.length}">${fills.join('')}</fills>` +
+    '<borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders>' +
+    '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>' +
+    `<cellXfs count="${styles.length}">${styles.join('')}</cellXfs>` +
+    '<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
+}
+
+/** The set of files that make up an .xlsx workbook */
+function workbookFiles(sheets) {
+  const type = 'application/vnd.openxmlformats-officedocument.spreadsheetml';
+  const rel = (id, kind, target) => `<Relationship Id="rId${id}" Type="${XL_LINK}/${kind}" Target="${target}"/>`;
+  const rels = list => `${XML_START}<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${list}</Relationships>`;
+  return [
+    ['[Content_Types].xml', `${XML_START}<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">` +
+      '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/>' +
+      `<Override PartName="/xl/workbook.xml" ContentType="${type}.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="${type}.styles+xml"/>` +
+      sheets.map((s, i) => `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="${type}.worksheet+xml"/>`).join('') + '</Types>'],
+    ['_rels/.rels', rels(rel(1, 'officeDocument', 'xl/workbook.xml'))],
+    ['xl/workbook.xml', `${XML_START}<workbook xmlns="${XL_MAIN}" xmlns:r="${XL_LINK}"><sheets>` +
+      sheets.map((s, i) => `<sheet name="${xmlText(s.name)}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join('') +
+      '</sheets><calcPr fullCalcOnLoad="1"/></workbook>'],
+    ['xl/_rels/workbook.xml.rels', rels(sheets.map((s, i) => rel(i + 1, 'worksheet', `worksheets/sheet${i + 1}.xml`)).join('') +
+      rel(sheets.length + 1, 'styles', 'styles.xml'))],
+    ['xl/styles.xml', stylesXml()],
+    ...sheets.map((s, i) => [`xl/worksheets/sheet${i + 1}.xml`, sheetXml(s)])
+  ];
+}
+
+/** A checksum that every file inside a zip must carry */
+function crc32(bytes) {
+  let crc = -1;
+  for (const byte of bytes) {
+    crc ^= byte;
+    for (let bit = 0; bit < 8; bit++) crc = (crc >>> 1) ^ (0xEDB88320 & -(crc & 1));
+  }
+  return (crc ^ -1) >>> 0;
+}
+
+/** Packs [name, text] pairs into a zip file (no compression), which is what .xlsx is */
+function zipFiles(files) {
+  const encoder = new TextEncoder();
+  const parts = [];
+  const directory = [];
+  let offset = 0;
+  // Builds a record from [size in bytes, value] pairs, lowest byte first
+  const record = fields => {
+    const bytes = new Uint8Array(fields.reduce((sum, [size]) => sum + size, 0));
+    const view = new DataView(bytes.buffer);
+    let at = 0;
+    for (const [size, value] of fields) {
+      if (size === 2) view.setUint16(at, value, true);
+      else view.setUint32(at, value, true);
+      at += size;
+    }
+    return bytes;
+  };
+  const DATE_1_JAN_1980 = 33;
+
+  for (const [name, text] of files) {
+    const path = encoder.encode(name);
+    const body = encoder.encode(text);
+    // version, flags (Unicode names), method, time, date, checksum, size, size, name length, extra length
+    const shared = [[2, 20], [2, 0x0800], [2, 0], [2, 0], [2, DATE_1_JAN_1980], [4, crc32(body)], [4, body.length], [4, body.length], [2, path.length], [2, 0]];
+    const header = record([[4, 0x04034b50], ...shared]);
+    directory.push(record([[4, 0x02014b50], [2, 20], ...shared, [2, 0], [2, 0], [2, 0], [4, 0], [4, offset]]), path);
+    parts.push(header, path, body);
+    offset += header.length + path.length + body.length;
+  }
+  const directorySize = directory.reduce((sum, p) => sum + p.length, 0);
+  const end = record([[4, 0x06054b50], [2, 0], [2, 0], [2, files.length], [2, files.length], [4, directorySize], [4, offset], [2, 0]]);
+
+  const all = [...parts, ...directory, end];
+  const zip = new Uint8Array(all.reduce((sum, p) => sum + p.length, 0));
+  all.reduce((at, part) => { zip.set(part, at); return at + part.length; }, 0);
+  return zip;
+}
+
+const toExcel = month => zipFiles(workbookFiles(reportSheets(month)));
+
+function exportExcel() {
+  const month = shownMonth();
+  try {
+    saveFile(`expense-report-${month}.xlsx`, 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', toExcel(month));
+  } catch (err) {
+    showBanner('The Excel file could not be created.');
+    return;
+  }
+  showToast(`Excel report for ${formatMonth(month)} sent to your downloads`);
+}
+
+/* =====================================================================
+   17. IMPORT: reading files (no screen code in this part)
+   ===================================================================== */
+
+/** Splits CSV text into rows of cells. Handles quotes, and commas or line breaks inside them. */
+function parseCsv(text) {
+  const clean = text.replace(/^﻿/, '');
+  const firstLine = clean.split(/\r?\n/, 1)[0];
+  // Some spreadsheet settings save with semicolons or tabs instead of commas
+  const separator = [',', ';', '\t'].reduce((best, c) =>
+    (firstLine.split(c).length > firstLine.split(best).length ? c : best));
+
+  const rows = [];
+  let row = [];
+  let cell = '';
+  let quoted = false;
+  for (let i = 0; i < clean.length; i++) {
+    const c = clean[i];
+    if (quoted) {
+      if (c !== '"') cell += c;
+      else if (clean[i + 1] === '"') { cell += '"'; i++; }
+      else quoted = false;
+    } else if (c === '"' && cell === '') {
+      quoted = true;
+    } else if (c === separator) {
+      row.push(cell);
+      cell = '';
+    } else if (c === '\n' || c === '\r') {
+      if (c === '\r' && clean[i + 1] === '\n') i++;
+      row.push(cell);
+      rows.push(row);
+      row = [];
+      cell = '';
+    } else {
+      cell += c;
+    }
+  }
+  if (quoted) throw new Error('The file has a quotation mark that is never closed.');
+  if (cell !== '' || row.length) rows.push([...row, cell]);
+  return rows;
+}
+
+/** Accepts 2026-11-29, 29-11-2026, 29/11/2026 (day first) and 29 Nov 2026 */
+function parseImportDate(text) {
+  const typed = text.trim();
+  const build = (y, m, d) => `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+  let found;
+  let date = '';
+  if ((found = typed.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/))) {
+    date = build(found[1], found[2], found[3]);
+  } else if ((found = typed.match(/^(\d{1,2})[-/.](\d{1,2})[-/.](\d{4})$/))) {
+    date = build(found[3], found[2], found[1]);
+  } else if ((found = typed.match(/^(\d{1,2})[- ]([A-Za-z]{3,9})[- ](\d{4})$/))) {
+    const month = MONTH_NAMES.findIndex(n => n.toLowerCase() === found[2].slice(0, 3).toLowerCase()) + 1;
+    if (month) date = build(found[3], month, found[1]);
+  }
+  return isRealDate(date) ? date : null;
+}
+
+function importDateProblem(date) {
+  if (!date) return 'the date is missing or not understood';
+  if (date > dateFromToday(MAX_DAYS_AHEAD)) return 'the date is in the future';
+  if (date < EARLIEST_DATE) return `the date is before ${formatDate(EARLIEST_DATE)}`;
+  return '';
+}
+
+/** "credit card", "CreditCard" → "Credit Card"; null if not recognised */
+function matchPaymentMethod(text) {
+  const plain = s => String(s).toLowerCase().replace(/[^a-z]/g, '');
+  return PAYMENT_METHODS.find(p => plain(p) === plain(text)) || null;
+}
+
+const oneLine = text => String(text).replace(/\s+/g, ' ').trim();
+
+/**
+ * Both kinds of file are turned into the same shape before importing:
+ * {kind, categories, expenses, budgets, sample, settings, problems, warnings}
+ */
+function readCsvFile(text) {
+  const rows = parseCsv(text);
+  const header = (rows[0] || []).map(h => h.trim().toLowerCase().replace(/[\s-]+/g, '_'));
+  const column = Object.fromEntries(CSV_COLUMNS.map(name => [name, header.indexOf(name)]));
+  if (column.date < 0 || column.amount < 0 || column.category < 0) {
+    throw new Error('The first row must name the columns: date, amount, category, payment_method, note.');
+  }
+
+  const categories = new Map();
+  const expenses = [];
+  const problems = [];
+  let unknownMethods = 0;
+  let shortened = 0;
+  const now = Date.now();
+
+  rows.slice(1).forEach((row, index) => {
+    if (row.every(cell => !cell.trim())) return;
+    const get = name => (column[name] >= 0 ? (row[column[name]] || '') : '').trim();
+    const fail = reason => problems.push(`Row ${index + 2}: ${reason}`);
+
+    const date = parseImportDate(get('date'));
+    const dateProblem = importDateProblem(date);
+    if (dateProblem) return fail(dateProblem);
+    const amount = parseAmount(get('amount'));
+    if (amount.error) return fail(`amount "${get('amount')}" is not a positive number with up to 2 decimals`);
+    const name = oneLine(unprotectText(get('category')));
+    if (!name) return fail('the category is empty');
+    if (name.length > MAX_CATEGORY_LENGTH) return fail(`the category name is longer than ${MAX_CATEGORY_LENGTH} characters`);
+
+    const typedMethod = get('payment_method');
+    const method = matchPaymentMethod(typedMethod);
+    if (typedMethod && !method) unknownMethods++;
+    const note = oneLine(unprotectText(get('note')));
+    if (note.length > MAX_NOTE_LENGTH) shortened++;
+
+    const lower = name.toLowerCase();
+    if (!categories.has(lower)) categories.set(lower, { id: newId(), name });
+    expenses.push({
+      amountPaise: amount.paise,
+      date,
+      categoryId: categories.get(lower).id,
+      paymentMethod: method || 'Other',
+      note: note.slice(0, MAX_NOTE_LENGTH),
+      recurring: /^(yes|y|true|1)$/i.test(get('recurring')),
+      createdAt: now + index,
+      updatedAt: now
+    });
+  });
+
+  const warnings = [];
+  if (unknownMethods) warnings.push(`${unknownMethods} unrecognised payment ${unknownMethods === 1 ? 'method' : 'methods'} will be saved as "Other".`);
+  if (shortened) warnings.push(`${shortened} long ${shortened === 1 ? 'note' : 'notes'} will be shortened to ${MAX_NOTE_LENGTH} characters.`);
+  return { kind: 'csv', categories: [...categories.values()], expenses, budgets: emptyBudgets(), problems, warnings };
+}
+
+function readBackupFile(text) {
+  let parsed;
+  try {
+    parsed = JSON.parse(text.replace(/^﻿/, ''));
+  } catch (err) {
+    parsed = null;
+  }
+  if (!isValidData(parsed)) throw new Error('This file is not a backup from this app, or it is damaged.');
+
+  // Tidy the categories: usable ids and names, each id only once
+  const categories = [];
+  const seen = new Set();
+  for (const c of parsed.categories) {
+    const name = oneLine(c.name).slice(0, MAX_CATEGORY_LENGTH);
+    if (!name || seen.has(c.id) || !/^[A-Za-z0-9-]{1,60}$/.test(c.id)) continue;
+    seen.add(c.id);
+    categories.push({ id: c.id, name });
+  }
+
+  const expenses = [];
+  const problems = [];
+  const now = Date.now();
+  parsed.expenses.forEach((e, index) => {
+    const reason = importDateProblem(e.date) || (e.amountPaise > MAX_AMOUNT_PAISE ? 'the amount is too large' : '');
+    if (reason) {
+      problems.push(`Expense ${index + 1}: ${reason}`);
+      return;
+    }
+    const expense = {
+      id: e.id,
+      amountPaise: e.amountPaise,
+      date: e.date,
+      categoryId: seen.has(e.categoryId) ? e.categoryId : MISC_ID,
+      paymentMethod: matchPaymentMethod(e.paymentMethod) || 'Other',
+      note: oneLine(e.note).slice(0, MAX_NOTE_LENGTH),
+      recurring: e.recurring === true,
+      createdAt: Number.isFinite(e.createdAt) ? e.createdAt : now + index,
+      updatedAt: Number.isFinite(e.updatedAt) ? e.updatedAt : now
+    };
+    if (e.sample === true) expense.sample = true;
+    expenses.push(expense);
+  });
+
+  const sampleBudgets = parsed.sample && Array.isArray(parsed.sample.budgets) ? parsed.sample.budgets.filter(Boolean) : [];
+  return {
+    kind: 'json',
+    categories,
+    expenses,
+    budgets: parsed.budgets || emptyBudgets(),
+    sample: sampleBudgets.length ? { budgets: sampleBudgets } : null,
+    settings: { lastPaymentMethod: matchPaymentMethod(parsed.settings.lastPaymentMethod) || PAYMENT_METHODS[0] },
+    problems,
+    warnings: []
+  };
+}
+
+/** Two expenses with the same key count as duplicates */
+const duplicateKey = e => [e.date, e.amountPaise, e.categoryId, e.paymentMethod, e.note.trim().toLowerCase()].join('\u0001');
+
+const isUnused = d => !d.expenses.length && !hasBudgets(d) &&
+  JSON.stringify(d.categories) === JSON.stringify(DEFAULT_CATEGORIES);
+
+/**
+ * Adds a file's contents to `target`. Existing entries are never changed or removed
+ * (apart from sample data). Used for both the preview and the real import.
+ */
+function mergeImport(target, source) {
+  const result = { added: [], duplicates: 0, newCategories: [], budgetsAdded: 0, budgetsKept: 0, sampleRemoved: false, sampleSkipped: 0 };
+  if (hasSample(target)) {
+    removeSample(target);
+    result.sampleRemoved = true;
+  }
+  // A backup going into an unused app is restored exactly, including category changes
+  const restore = source.kind === 'json' && isUnused(target);
+  if (restore) {
+    const misc = source.categories.some(c => c.id === MISC_ID) ? [] : [{ id: MISC_ID, name: 'Miscellaneous' }];
+    const standard = new Set(DEFAULT_CATEGORIES.map(c => c.name));
+    result.newCategories = source.categories.map(c => c.name).filter(name => !standard.has(name));
+    target.categories = [...source.categories.map(c => ({ ...c })), ...misc];
+    target.settings = { ...source.settings };
+    if (source.sample) target.sample = source.sample;
+  }
+
+  // Match the file's categories to yours, by name first and then by id
+  const idFor = new Map();
+  const unmatched = new Map();
+  for (const c of source.categories) {
+    const match = target.categories.find(t => t.name.toLowerCase() === c.name.toLowerCase()) ||
+      target.categories.find(t => t.id === c.id);
+    if (match) idFor.set(c.id, match.id);
+    else {
+      idFor.set(c.id, c.id);
+      unmatched.set(c.id, c);
+    }
+  }
+  idFor.set(OVERALL_KEY, OVERALL_KEY);
+
+  // Sample entries in a file are only brought back when restoring into an unused app
+  const incoming = source.expenses
+    .filter(e => {
+      if (restore || !e.sample) return true;
+      result.sampleSkipped++;
+      return false;
+    })
+    .map(e => ({ ...e, categoryId: idFor.get(e.categoryId) || MISC_ID }));
+
+  // First skip expenses with a matching id, then ones with matching details.
+  // Counting matches means two genuine identical purchases are both kept.
+  const mine = new Map(target.expenses.map(e => [e.id, e]));
+  const matched = new Set();
+  const rest = incoming.filter(e => {
+    if (!e.id || !mine.has(e.id) || matched.has(e.id)) return true;
+    matched.add(e.id);
+    result.duplicates++;
+    return false;
+  });
+  const available = new Map();
+  for (const e of target.expenses) {
+    if (matched.has(e.id)) continue;
+    const key = duplicateKey(e);
+    available.set(key, (available.get(key) || 0) + 1);
+  }
+  const usedIds = new Set(mine.keys());
+  for (const e of rest) {
+    const key = duplicateKey(e);
+    if (available.get(key) > 0) {
+      available.set(key, available.get(key) - 1);
+      result.duplicates++;
+      continue;
+    }
+    const id = e.id && !usedIds.has(e.id) ? e.id : newId();
+    usedIds.add(id);
+    const expense = { ...e, id };
+    target.expenses.push(expense);
+    result.added.push(expense);
+  }
+
+  // Budgets: add the ones you don't have; keep yours where they differ
+  const sampleEntries = new Set(((!restore && source.sample && source.sample.budgets) || [])
+    .map(b => `${b.map}|${b.month}|${b.key}|${b.paise}`));
+  const budgetCategories = new Set();
+  for (const map of ['fromMonth', 'onlyMonth']) {
+    for (const [month, values] of Object.entries(source.budgets[map])) {
+      for (const [key, paise] of Object.entries(values)) {
+        const mapped = idFor.get(key);
+        if (!mapped || (paise !== null && paise > MAX_AMOUNT_PAISE)) continue;
+        if (sampleEntries.has(`${map}|${month}|${key}|${paise}`)) continue;
+        const existing = target.budgets[map][month];
+        if (existing && has(existing, mapped)) {
+          if (existing[mapped] !== paise) result.budgetsKept++;
+          continue;
+        }
+        putBudget(target.budgets[map], month, mapped, paise);
+        budgetCategories.add(mapped);
+        result.budgetsAdded++;
+      }
+    }
+  }
+
+  // Create only the categories that something imported actually needs
+  for (const c of unmatched.values()) {
+    if (!budgetCategories.has(c.id) && !result.added.some(e => e.categoryId === c.id)) continue;
+    const misc = target.categories.findIndex(t => t.id === MISC_ID);
+    target.categories.splice(misc < 0 ? target.categories.length : misc, 0, { ...c });
+    result.newCategories.push(c.name);
+  }
+  return result;
+}
+
+/* =====================================================================
+   18. IMPORT: preview and confirm
+   ===================================================================== */
+
+let pendingImport = null;          // the file waiting for confirmation
+
+const plural = (count, one, many) => `${count} ${count === 1 ? one : many}`;
+
+/** Reads text saved as Unicode, or the older format some spreadsheets still use */
+async function readText(file) {
+  const bytes = await file.arrayBuffer();
+  try {
+    return new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+  } catch (err) {
+    return new TextDecoder('windows-1252').decode(bytes);
+  }
+}
+
+async function chooseImportFile(input, kind) {
+  const file = input.files[0];
+  input.value = '';                // allows the same file to be chosen again
+  if (!file) return;
+  clearErrors();
+  try {
+    if (file.size > MAX_IMPORT_BYTES) throw new Error('That file is too large to import.');
+    const text = await readText(file);
+    const source = kind === 'json' ? readBackupFile(text) : readCsvFile(text);
+    showImportPreview(file.name, source);
+  } catch (err) {
+    $('#error-import').textContent = err.message || 'That file could not be read.';
+  }
+}
+
+function showImportPreview(fileName, source) {
+  const stored = readStoredData();
+  if (!stored.ok) {
+    $('#error-import').textContent = `${stored.message} To start again, use "Reset all data", then import your backup.`;
+    return;
+  }
+  const trial = stored.data;       // a fresh copy, so nothing is changed yet
+  const result = mergeImport(trial, source);
+  pendingImport = source;
+
+  const points = [`${plural(result.added.length, 'new expense', 'new expenses')} will be added.`];
+  if (result.duplicates) points.push(`${plural(result.duplicates, 'duplicate', 'duplicates')} will be skipped.`);
+  if (result.newCategories.length) points.push(`New or renamed categories: ${result.newCategories.join(', ')}.`);
+  if (result.budgetsAdded) points.push(`${plural(result.budgetsAdded, 'budget setting', 'budget settings')} will be added.`);
+  if (result.budgetsKept) points.push(`${plural(result.budgetsKept, 'budget setting differs', 'budget settings differ')} from yours. Yours will be kept.`);
+  if (result.sampleRemoved) points.push('The sample data will be removed first.');
+  if (result.sampleSkipped) points.push(`${plural(result.sampleSkipped, 'sample expense', 'sample expenses')} in the file will be ignored.`);
+  points.push(...source.warnings);
+  if (source.problems.length) points.push(`${plural(source.problems.length, 'row has a problem', 'rows have problems')} and will be skipped:`);
+
+  const list = el('ul', 'preview-list');
+  list.append(...points.map(text => el('li', '', text)));
+  const content = [el('p', 'label', fileName), list];
+
+  if (source.problems.length) {
+    const problems = el('ul', 'preview-list error');
+    problems.append(...source.problems.slice(0, PROBLEM_ROWS).map(text => el('li', '', text)));
+    if (source.problems.length > PROBLEM_ROWS) problems.append(el('li', '', `…and ${source.problems.length - PROBLEM_ROWS} more`));
+    content.push(problems);
+  }
+  if (result.added.length) {
+    const names = new Map(trial.categories.map(c => [c.id, c.name]));
+    const table = tableView(['Date', 'Category and note', 'Amount'], result.added.slice(0, PREVIEW_ROWS).map(e => [
+      formatDate(e.date),
+      [names.get(e.categoryId), e.paymentMethod, e.note].filter(Boolean).join(' · '),
+      formatMoney(e.amountPaise)
+    ]));
+    table.open = true;
+    table.querySelector('summary').textContent = result.added.length > PREVIEW_ROWS
+      ? `First ${PREVIEW_ROWS} of ${result.added.length} new expenses` : 'New expenses';
+    table.querySelector('.table-scroll').classList.add('preview-table');
+    content.push(table);
+  }
+
+  const nothing = !result.added.length && !result.budgetsAdded && !result.newCategories.length;
+  if (nothing) content.push(el('p', 'label', 'There is nothing new to import.'));
+  $('#import-preview').replaceChildren(...content);
+  $('#error-import-save').textContent = '';
+  $('#import-confirm').disabled = nothing;
+  $('#import-confirm').textContent = result.added.length
+    ? `Import ${plural(result.added.length, 'expense', 'expenses')}` : 'Import';
+  $('#import-dialog').showModal();
+}
+
+function confirmImport() {
+  if (!pendingImport) return;
+  let result;
+  const saved = saveChange(draft => { result = mergeImport(draft, pendingImport); });
+  if (!saved) {
+    $('#error-import-save').textContent = $('#banner-text').textContent;
+    return;
+  }
+  pendingImport = null;
+  endUndo();
+  resetForm();                     // picks up the restored payment method
+  $('#import-dialog').close();
+  showToast(`Imported ${plural(result.added.length, 'expense', 'expenses')}`);
+}
+
+/* =====================================================================
+   19. NAVIGATION AND START-UP
+   ===================================================================== */
+
+/** Draws the Dashboard or Reports screen, whichever is open (charts need to be visible) */
+function renderOverview() {
+  const view = currentView();
+  if (view !== 'dashboard' && view !== 'reports') return;
+  clearCharts();
+  if (view === 'dashboard') renderDashboard();
+  else renderReports();
+  drawCharts();
+}
+
+function render() {
+  renderList();
+  renderBudgets();
+  renderCategories();
+  renderDataTools();
+  renderOverview();
+}
+
+const VIEWS = ['dashboard', 'add', 'expenses', 'budgets', 'reports'];
+const currentView = () => (VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'dashboard');
+
+function showView() {
+  const view = currentView();
+  if (view !== 'add' && editingId) resetForm();   // leaving the form abandons an edit
+  for (const name of VIEWS) $('#view-' + name).hidden = view !== name;
+  $('#add-button').hidden = view === 'add';
+  render();                        // also picks up a new day if the date has moved on
+  document.querySelectorAll('nav a').forEach(a => {
+    if (a.dataset.view === view) a.setAttribute('aria-current', 'page');
+    else a.removeAttribute('aria-current');
+  });
+  window.scrollTo(0, 0);
+  if (view === 'add') $('#amount').focus({ preventScroll: true });
+}
+
+function goTo(view) {
+  if (location.hash === '#' + view) showView();
+  else location.hash = view;
+}
+
+function start() {
+  applyTheme(storedTheme() || (prefersDark.matches ? 'dark' : 'light'));
+  loadSampleOnFirstRun();
+  const stored = readStoredData();
+  if (stored.ok) data = stored.data;
+  else showBanner(stored.message);
+
+  $('#note').maxLength = MAX_NOTE_LENGTH;
+  $('#date').min = EARLIEST_DATE;
+  buildChoices();
+  buildMonthPickers();
+  resetForm();
+
+  $('#expense-form').addEventListener('submit', submitForm);
+  $('#cancel-button').addEventListener('click', () => { resetForm(); goTo('expenses'); });
+  $('#date').addEventListener('input', () => { dateChosen = true; setDate($('#date').value); });
+  document.querySelectorAll('[data-days-from-today]').forEach(button => {
+    button.addEventListener('click', () => {
+      const days = Number(button.dataset.daysFromToday);
+      dateChosen = days !== 0;
+      setDate(dateFromToday(days));
+    });
+  });
+
+  // Tapping "Add" while editing starts a blank expense instead
+  const startBlank = () => { if (editingId) resetForm(); goTo('add'); };
+  $('nav a[data-view="add"]').addEventListener('click', event => { event.preventDefault(); startBlank(); });
+  $('#add-button').addEventListener('click', startBlank);
+
+  for (const id of ['search', 'filter-from', 'filter-to', 'filter-category', 'filter-payment']) {
+    $('#' + id).addEventListener('input', renderList);
+  }
+  $('#clear-filters').addEventListener('click', () => {
+    clearFilters();
+    renderList();
+  });
+
+  $('#theme-button').addEventListener('click', toggleTheme);
+  prefersDark.addEventListener('change', event => {
+    if (storedTheme()) return;     // your own choice wins over the device setting
+    applyTheme(event.matches ? 'dark' : 'light');
+    render();
+  });
+
+  document.querySelectorAll('[data-clear-sample]').forEach(b => b.addEventListener('click', clearSample));
+  $('#load-sample').addEventListener('click', loadSample);
+  $('#reset-all').addEventListener('click', resetAll);
+  $('#export-json').addEventListener('click', exportJson);
+  $('#export-csv').addEventListener('click', exportCsv);
+  $('#export-excel').addEventListener('click', exportExcel);
+  for (const kind of ['json', 'csv']) {
+    $('#import-' + kind).addEventListener('click', () => $('#file-' + kind).click());
+    $('#file-' + kind).addEventListener('change', event => chooseImportFile(event.target, kind));
+  }
+  $('#import-confirm').addEventListener('click', confirmImport);
+
+  window.addEventListener('online', () => { if (!window.Chart) loadChartLibrary(); });
+  $('#budget-form').addEventListener('submit', submitBudget);
+  $('#rename-form').addEventListener('submit', submitRename);
+  $('#add-category-form').addEventListener('submit', addCategory);
+  document.querySelectorAll('[data-close]').forEach(button => {
+    button.addEventListener('click', () => button.closest('dialog').close());
+  });
+  $('#new-category').maxLength = MAX_CATEGORY_LENGTH;
+  $('#rename-name').maxLength = MAX_CATEGORY_LENGTH;
+
+  $('#undo-button').addEventListener('click', undoDelete);
+  $('#banner-close').addEventListener('click', hideBanner);
+  window.addEventListener('hashchange', showView);
+
+  // Keep a second open tab in step with changes made elsewhere
+  window.addEventListener('storage', event => {
+    if (event.key !== STORAGE_KEY && event.key !== null) return;
+    const latest = readStoredData();
+    if (!latest.ok) { showBanner(latest.message); return; }
+    data = latest.data;
+    buildChoices();
+    if (editingId && !data.expenses.some(e => e.id === editingId)) {
+      resetForm();
+      showToast('The expense you were editing was deleted');
+    }
+    render();
+  });
+
+  // If the app is left open overnight, move on to the new day
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) return;
+    if (!dateChosen) setDate(dateFromToday());
+    render();
+  });
+
+  showView();
+  loadChartLibrary();             // the app works straight away; charts appear when ready
+}
+
+start();
+</script>
+</body>
+</html>
