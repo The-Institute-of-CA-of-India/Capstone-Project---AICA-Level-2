@@ -1,0 +1,37 @@
+[
+ {
+  "id": "CR",
+  "name": "Commercial Registration.",
+  "description": "Identifier assigned to a legal entity through commercial registration with the relevant authority."
+ },
+ {
+  "id": "TIN",
+  "name": "Tax Identification Number.",
+  "description": "Identifier assigned to a taxable person for VAT or tax purposes."
+ },
+ {
+  "id": "CID",
+  "name": "Civil ID.",
+  "description": "National identification number issued to individuals."
+ },
+ {
+  "id": "PASNUM",
+  "name": "Passport Number",
+  "description": "Passport number used to identify an individual"
+ },
+ {
+  "id": "OTHID",
+  "name": "Other Identifier",
+  "description": "Any other identifier not covered by the specified codes"
+ },
+ {
+  "id": "ICID",
+  "name": "Importer Customs ID.",
+  "description": "Identifier assigned to an importer by customs authorities."
+ },
+ {
+  "id": "SZLN",
+  "name": "Special Zone License Number.",
+  "description": "License number issued to entities operating within a Special Zone."
+ }
+]
