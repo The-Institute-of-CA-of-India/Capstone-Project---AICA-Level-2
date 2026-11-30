@@ -1,0 +1,6 @@
+{
+  "name": "Okos TalentIQ - CA Firm Resume Screener",
+  "description": "AI-powered resume intake, parsing, and candidate screening platform tailored for Chartered Accountancy & audit firms.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
