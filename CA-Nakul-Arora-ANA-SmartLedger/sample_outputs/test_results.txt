@@ -1,0 +1,75 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0 -- /usr/local/bin/python
+cachedir: .pytest_cache
+rootdir: /home/user/ANA_SmartLedger
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.15.1
+collecting ... collected 64 items
+
+tests/test_exception_engine.py::test_demo_matches_expected_results_exactly PASSED
+tests/test_exception_engine.py::test_every_category_present_in_demo PASSED
+tests/test_exception_engine.py::test_duplicate_detection PASSED
+tests/test_exception_engine.py::test_individual_rules PASSED
+tests/test_exception_engine.py::test_thresholds_are_configurable PASSED
+tests/test_exception_engine.py::test_risk_classification_escalates_at_materiality PASSED
+tests/test_exception_engine.py::test_finding_fields_complete PASSED
+tests/test_exception_engine.py::test_exposure_not_double_counted PASSED
+tests/test_exception_engine.py::test_demo_summary_metrics PASSED
+tests/test_privacy_ai.py::test_scrub_identifiers PASSED
+tests/test_privacy_ai.py::test_party_masker_consistent_and_reversible PASSED
+tests/test_privacy_ai.py::test_payload_masks_parties_and_excludes_narrations PASSED
+tests/test_privacy_ai.py::test_payload_with_authorised_narrations_is_scrubbed PASSED
+tests/test_privacy_ai.py::test_successful_ai_call_with_mock PASSED
+tests/test_privacy_ai.py::test_api_failure_raises_and_never_fabricates[error0] PASSED
+tests/test_privacy_ai.py::test_api_failure_raises_and_never_fabricates[error1] PASSED
+tests/test_privacy_ai.py::test_api_failure_raises_and_never_fabricates[error2] PASSED
+tests/test_privacy_ai.py::test_malformed_ai_response_rejected[] PASSED
+tests/test_privacy_ai.py::test_malformed_ai_response_rejected[not json at all] PASSED
+tests/test_privacy_ai.py::test_malformed_ai_response_rejected[{"executive_summary": "only one key"}] PASSED
+tests/test_privacy_ai.py::test_missing_api_key PASSED
+tests/test_privacy_ai.py::test_hallucination_guard PASSED
+tests/test_privacy_ai.py::test_offline_mode_clearly_labelled PASSED
+tests/test_providers_retry.py::test_openai_success_structured_output PASSED
+tests/test_providers_retry.py::test_openai_payload_contains_no_party_names PASSED
+tests/test_providers_retry.py::test_openai_malformed_response_rejected[] PASSED
+tests/test_providers_retry.py::test_openai_malformed_response_rejected[plain text] PASSED
+tests/test_providers_retry.py::test_openai_malformed_response_rejected[{"observations": []}] PASSED
+tests/test_providers_retry.py::test_openai_auth_error_not_retried PASSED
+tests/test_providers_retry.py::test_openai_missing_key PASSED
+tests/test_providers_retry.py::test_offline_provider_never_calls_api PASSED
+tests/test_providers_retry.py::test_env_configuration PASSED
+tests/test_providers_retry.py::test_transient_classification[exc0-True] PASSED
+tests/test_providers_retry.py::test_transient_classification[exc1-True] PASSED
+tests/test_providers_retry.py::test_transient_classification[exc2-True] PASSED
+tests/test_providers_retry.py::test_transient_classification[exc3-True] PASSED
+tests/test_providers_retry.py::test_transient_classification[exc4-True] PASSED
+tests/test_providers_retry.py::test_transient_classification[exc5-True] PASSED
+tests/test_providers_retry.py::test_transient_classification[exc6-False] PASSED
+tests/test_providers_retry.py::test_transient_classification[exc7-False] PASSED
+tests/test_providers_retry.py::test_transient_classification[exc8-False] PASSED
+tests/test_providers_retry.py::test_retry_recovers_from_503_gemini PASSED
+tests/test_providers_retry.py::test_retry_recovers_openai_rate_limit PASSED
+tests/test_providers_retry.py::test_retries_are_limited PASSED
+tests/test_providers_retry.py::test_call_with_retries_returns_attempt_count PASSED
+tests/test_reports.py::test_excel_without_ai PASSED
+tests/test_reports.py::test_excel_with_offline_and_review_status PASSED
+tests/test_reports.py::test_pdf_generation PASSED
+tests/test_reports.py::test_reports_handle_no_findings PASSED
+tests/test_upload_validation.py::test_valid_csv_upload PASSED
+tests/test_upload_validation.py::test_valid_xlsx_upload PASSED
+tests/test_upload_validation.py::test_flexible_column_mapping PASSED
+tests/test_upload_validation.py::test_parse_amount[1,23,456.50-123456.5] PASSED
+tests/test_upload_validation.py::test_parse_amount[(500)--500.0] PASSED
+tests/test_upload_validation.py::test_parse_amount[-0.0] PASSED
+tests/test_upload_validation.py::test_parse_amount[\u20b9 2,000-2000.0] PASSED
+tests/test_upload_validation.py::test_parse_amount[abc-None] PASSED
+tests/test_upload_validation.py::test_parse_amount[-75--75.0] PASSED
+tests/test_upload_validation.py::test_unsupported_and_empty_files PASSED
+tests/test_upload_validation.py::test_missing_required_columns PASSED
+tests/test_upload_validation.py::test_duplicate_source_mapping_rejected PASSED
+tests/test_upload_validation.py::test_bad_rows_excluded_with_warnings PASSED
+tests/test_upload_validation.py::test_mostly_invalid_file_fails PASSED
+tests/test_upload_validation.py::test_optional_columns_unmapped_skip_checks PASSED
+
+============================== 64 passed in 5.33s ==============================

@@ -1,0 +1,505 @@
+Date,Voucher No,Ledger Name,Party Name,Narration,Debit,Credit
+28-03-2025,PV/25-26/0001,Office Expenses,Corner Mart,Office consumables purchased,1036.17,0.0
+31-03-2025,PV/25-26/0002,Office Expenses,City Stationers,Office consumables purchased,2191.99,0.0
+01-04-2025,PV/25-26/0003,Bank Charges,Bank,Bank charges debited,282.39,0.0
+01-04-2025,PV/25-26/0004,Printing & Stationery,City Stationers,Printing of invoices and letterheads,1384.04,0.0
+02-04-2025,SV/25-26/0001,Sales - Domestic,Northstar Boutique,Sale of handloom sarees vide invoice 7570,0.0,104310.54
+02-04-2025,PV/25-26/0005,Purchases - Fabric,Meridian Weaves,Purchase of cotton fabric vide bill 5639,150000.0,0.0
+04-04-2025,PV/25-26/0006,Bank Charges,Bank,Bank charges debited,407.12,0.0
+04-04-2025,PV/25-26/0007,Advertisement,Brightside Media,Advertisement in trade magazine,9511.71,0.0
+04-04-2025,PV/25-26/0008,Travelling Expenses,Horizon Travels,Travel to supplier location for sourcing,7879.61,0.0
+07-04-2025,SV/25-26/0002,Sales - Domestic,Lotus Garments,Sale of handloom sarees vide invoice 4493,0.0,177900.01
+07-04-2025,PV/25-26/0009,Office Expenses,Corner Mart,Office consumables purchased,1452.85,0.0
+07-04-2025,PV/25-26/0010,Electricity Charges,State Power Distribution Co,Electricity bill for godown,6217.68,0.0
+09-04-2025,PV/25-26/0011,Purchases - Fabric,Alpha Yarn Suppliers,Purchase of cotton fabric vide bill 6358,154469.08,0.0
+09-04-2025,PV/25-26/0012,Electricity Charges,State Power Distribution Co,Electricity bill for godown,8241.97,0.0
+09-04-2025,PV/25-26/0013,Bank Charges,Bank,Bank charges debited,306.36,0.0
+11-04-2025,PV/25-26/0014,Office Expenses,Corner Mart,Office consumables purchased,1188.09,0.0
+14-04-2025,PV/25-26/0015,Bank Charges,Bank,Bank charges debited,209.27,0.0
+15-04-2025,PV/25-26/0016,Salaries,Staff Payroll,Salary paid to staff for the month,32191.38,0.0
+17-04-2025,PV/25-26/0017,Advertisement,Brightside Media,Advertisement in trade magazine,9077.64,0.0
+17-04-2025,SV/25-26/0003,Sales - Domestic,Riverside Retail Stores,Sale of handloom sarees vide invoice 1357,0.0,178585.4
+17-04-2025,PV/25-26/0018,Salaries,Staff Payroll,Salary paid to staff for the month,18061.23,0.0
+17-04-2025,PV/25-26/0019,Purchases - Fabric,Meridian Weaves,Purchase of silk yarn vide bill 9785,106337.18,0.0
+18-04-2025,PV/25-26/0020,Salaries,Staff Payroll,Salary paid to staff for the month,20512.7,0.0
+21-04-2025,PV/25-26/0021,Purchases - Fabric,Deccan Cotton Mills,Purchase of silk yarn vide bill 1525,55478.23,0.0
+21-04-2025,PV/25-26/0022,Professional Fees,Lexicon Consultants,Professional fees for compliance work,21513.94,0.0
+21-04-2025,PV/25-26/0023,Office Expenses,City Stationers,Office consumables purchased,2115.01,0.0
+21-04-2025,PV/25-26/0024,Salaries,Staff Payroll,Salary paid to staff for the month,17507.56,0.0
+21-04-2025,PV/25-26/0025,Purchases - Fabric,Deccan Cotton Mills,Purchase of silk yarn vide bill 4462,82985.25,0.0
+22-04-2025,PV/25-26/0026,Salaries,Staff Payroll,Salary paid to staff for the month,18322.46,0.0
+23-04-2025,PV/25-26/0027,Staff Welfare,Annapurna Caterers,Refreshments for staff meeting,1419.09,0.0
+23-04-2025,PV/25-26/0028,Bank Charges,Bank,Bank charges debited,297.56,0.0
+23-04-2025,PV/25-26/0029,Purchases - Fabric,Deccan Cotton Mills,Purchase of silk yarn vide bill 7277,127129.3,0.0
+23-04-2025,PV/25-26/0030,Salaries,Staff Payroll,Salary paid to staff for the month,15583.22,0.0
+23-04-2025,PV/25-26/0031,Salaries,Staff Payroll,Salary paid to staff for the month,24924.59,0.0
+24-04-2025,PV/25-26/0032,Purchases - Fabric,Meridian Weaves,Purchase of cotton fabric vide bill 8096,69622.89,0.0
+28-04-2025,SV/25-26/0004,Sales - Domestic,Lotus Garments,Sale of handloom sarees vide invoice 1539,0.0,161083.13
+28-04-2025,PV/25-26/0033,Repairs & Maintenance,Prime Engineering Works,Repair of looms and machinery,6226.87,0.0
+28-04-2025,PV/25-26/0034,Purchases - Fabric,Deccan Cotton Mills,Purchase of cotton fabric vide bill 7256,87984.49,0.0
+28-04-2025,SV/25-26/0005,Sales - Domestic,Lotus Garments,Sale of cotton fabric vide invoice 9180,0.0,175539.37
+28-04-2025,PV/25-26/0035,Purchases - Fabric,Deccan Cotton Mills,Purchase of cotton fabric vide bill 7256,87984.49,0.0
+29-04-2025,PV/25-26/0036,Printing & Stationery,City Stationers,Printing of invoices and letterheads,1846.36,0.0
+30-04-2025,PV/25-26/0037,Electricity Charges,State Power Distribution Co,Electricity bill for godown,7684.71,0.0
+30-04-2025,PV/25-26/0038,Purchases - Fabric,Deccan Cotton Mills,Purchase of silk yarn vide bill 2604,53629.85,0.0
+01-05-2025,PV/25-26/0039,Travelling Expenses,Horizon Travels,Travel to supplier location for sourcing,8571.33,0.0
+05-05-2025,PV/25-26/0040,Telephone & Internet,Skyline Telecom,Broadband and telephone bill,2607.53,0.0
+05-05-2025,PV/25-26/0041,Office Expenses,Corner Mart,Office consumables purchased,1718.45,0.0
+06-05-2025,PV/25-26/0042,Advertisement,Brightside Media,Advertisement in trade magazine,13550.91,0.0
+07-05-2025,PV/25-26/0043,Printing & Stationery,City Stationers,Printing of invoices and letterheads,1289.48,0.0
+08-05-2025,PV/25-26/0044,Purchases - Fabric,Meridian Weaves,Purchase of cotton fabric vide bill 4647,74064.34,0.0
+08-05-2025,SV/25-26/0006,Sales - Domestic,Lotus Garments,Sale of cotton fabric vide invoice 3332,0.0,50000.0
+09-05-2025,PV/25-26/0045,Purchases - Fabric,Deccan Cotton Mills,Purchase of cotton fabric vide bill 9648,76260.91,0.0
+09-05-2025,PV/25-26/0046,Freight Inward,Swift Roadlines,NA,2817.62,0.0
+12-05-2025,PV/25-26/0047,Staff Welfare,Annapurna Caterers,Refreshments for staff meeting,2471.74,0.0
+12-05-2025,PV/25-26/0048,Office Expenses,Corner Mart,Office consumables purchased,2371.29,0.0
+14-05-2025,PV/25-26/0049,Repairs & Maintenance,Prime Engineering Works,Repair of looms and machinery,5516.71,0.0
+14-05-2025,PV/25-26/0050,Staff Welfare,Annapurna Caterers,Refreshments for staff meeting,1738.95,0.0
+16-05-2025,SV/25-26/0007,Sales - Domestic,Orchid Fashion House,Sale of cotton fabric vide invoice 4899,0.0,87617.77
+18-05-2025,PV/25-26/0051,Professional Fees,Lexicon Consultants,Professional fees for compliance work,17151.85,0.0
+19-05-2025,PV/25-26/0052,Professional Fees,Lexicon Consultants,Professional fees for compliance work,19779.79,0.0
+21-05-2025,PV/25-26/0053,Purchases - Fabric,Meridian Weaves,Purchase of cotton fabric vide bill 2727,114832.6,0.0
+22-05-2025,PV/25-26/0054,Electricity Charges,State Power Distribution Co,Electricity bill for godown,6965.26,0.0
+22-05-2025,SV/25-26/0008,Sales - Domestic,Riverside Retail Stores,Sale of handloom sarees vide invoice 3300,0.0,174641.05
+23-05-2025,PV/25-26/0055,Office Expenses,City Stationers,Office consumables purchased,1865.1,0.0
+23-05-2025,PV/25-26/0056,Repairs & Maintenance,Prime Engineering Works,Repair of looms and machinery,6877.91,0.0
+23-05-2025,SV/25-26/0009,Sales - Domestic,Northstar Boutique,Sale of cotton fabric vide invoice 5225,0.0,57410.51
+23-05-2025,SV/25-26/0010,Sales - Domestic,Riverside Retail Stores,Sale of handloom sarees vide invoice 9891,0.0,78931.61
+23-05-2025,PV/25-26/0057,Repairs & Maintenance,Prime Engineering Works,Repair of looms and machinery,58725.1,0.0
+23-05-2025,SV/25-26/0011,Sales - Domestic,Riverside Retail Stores,Sale of handloom sarees vide invoice 8504,0.0,200000.0
+25-05-2025,PV/25-26/0058,Freight Inward,Coastal Carriers,Freight on inward consignment LR 2511,3591.97,0.0
+26-05-2025,PV/25-26/0059,Office Expenses,Corner Mart,Office consumables purchased,1770.87,0.0
+27-05-2025,SV/25-26/0012,Sales - Domestic,Lotus Garments,Sale of handloom sarees vide invoice 7383,0.0,124061.09
+27-05-2025,PV/25-26/0060,Bank Charges,Bank,Bank charges debited,318.18,0.0
+27-05-2025,PV/25-26/0061,Purchases - Fabric,Deccan Cotton Mills,Purchase of cotton fabric vide bill 6538,99050.75,0.0
+29-05-2025,PV/25-26/0062,Rent,Sunbeam Properties,Rent for godown premises for the month,45275.79,0.0
+29-05-2025,PV/25-26/0063,Bank Charges,Bank,Bank charges debited,171.21,0.0
+29-05-2025,PV/25-26/0064,Office Expenses,City Stationers,Office consumables purchased,1440.08,0.0
+29-05-2025,PV/25-26/0065,Freight Inward,Swift Roadlines,Freight on inward consignment LR 5143,3639.33,0.0
+29-05-2025,PV/25-26/0066,Telephone & Internet,Skyline Telecom,Broadband and telephone bill,2102.9,0.0
+29-05-2025,SV/25-26/0013,Sales - Domestic,Orchid Fashion House,Sale of cotton fabric vide invoice 8633,0.0,78493.92
+29-05-2025,PV/25-26/0067,Office Expenses,Corner Mart,Office consumables purchased,18450.75,0.0
+30-05-2025,SV/25-26/0014,Sales - Domestic,Riverside Retail Stores,Sale of handloom sarees vide invoice 4211,0.0,51751.44
+30-05-2025,PV/25-26/0068,Purchases - Fabric,Meridian Weaves,Purchase of cotton fabric vide bill 8149,93470.68,0.0
+30-05-2025,PV/25-26/0069,Professional Fees,Lexicon Consultants,Professional fees for compliance work,12611.61,0.0
+30-05-2025,PV/25-26/0070,Staff Welfare,Annapurna Caterers,Refreshments for staff meeting,2606.35,0.0
+02-06-2025,SV/25-26/0015,Sales - Domestic,Lotus Garments,Sale of cotton fabric vide invoice 5779,0.0,116964.86
+02-06-2025,SV/25-26/0016,Sales - Domestic,Northstar Boutique,Sale of handloom sarees vide invoice 1842,0.0,146159.16
+02-06-2025,PV/25-26/0071,Purchases - Fabric,Alpha Yarn Suppliers,Purchase of cotton fabric vide bill 4165,116507.1,0.0
+02-06-2025,PV/25-26/0072,Advertisement,Brightside Media,Advertisement in trade magazine,11570.58,0.0
+03-06-2025,SV/25-26/0017,Sales - Domestic,Orchid Fashion House,Sale of cotton fabric vide invoice 8127,0.0,115729.71
+04-06-2025,PV/25-26/0073,Repairs & Maintenance,Prime Engineering Works,Repair of looms and machinery,5465.59,0.0
+04-06-2025,PV/25-26/0074,Bank Charges,Bank,Bank charges debited,577.85,0.0
+04-06-2025,SV/25-26/0018,Sales - Domestic,Orchid Fashion House,Sale of handloom sarees vide invoice 7956,0.0,112023.8
+04-06-2025,PV/25-26/0075,Office Expenses,City Stationers,Office consumables purchased,1111.66,0.0
+05-06-2025,PV/25-26/0076,Advertisement,Brightside Media,Advertisement in trade magazine,11269.78,0.0
+06-06-2025,PV/25-26/0077,Advertisement,Brightside Media,Advertisement in trade magazine,10187.43,0.0
+06-06-2025,PV/25-26/0078,Freight Inward,Coastal Carriers,Freight on inward consignment LR 9974,2417.54,0.0
+06-06-2025,PV/25-26/0079,Travelling Expenses,Horizon Travels,Travel to supplier location for sourcing,3931.33,0.0
+06-06-2025,PV/25-26/0080,Staff Welfare,Annapurna Caterers,Refreshments for staff meeting,2180.7,0.0
+09-06-2025,SV/25-26/0019,Sales - Domestic,Lotus Garments,Sale of handloom sarees vide invoice 8546,0.0,54210.21
+09-06-2025,PV/25-26/0081,Office Expenses,Corner Mart,Office consumables purchased,1240.92,0.0
+09-06-2025,PV/25-26/0082,Repairs & Maintenance,Prime Engineering Works,Repair of looms and machinery,5454.0,0.0
+10-06-2025,PV/25-26/0083,Rent,Sunbeam Properties,Rent for godown premises for the month,43631.5,0.0
+11-06-2025,PV/25-26/0084,Staff Welfare,Annapurna Caterers,Refreshments for staff meeting,2381.38,0.0
+11-06-2025,PV/25-26/0085,Repairs & Maintenance,Prime Engineering Works,Repair of looms and machinery,6722.66,0.0
+11-06-2025,PV/25-26/0086,Repairs & Maintenance,Prime Engineering Works,Repair of looms and machinery,6105.81,0.0
+13-06-2025,PV/25-26/0087,Purchases - Fabric,Alpha Yarn Suppliers,Purchase of cotton fabric vide bill 7877,125605.11,0.0
+13-06-2025,PV/25-26/0088,Electricity Charges,State Power Distribution Co,Electricity bill for godown,10934.81,0.0
+13-06-2025,PV/25-26/0089,Salaries,Staff Payroll,Salary paid to staff for the month,34318.32,0.0
+16-06-2025,SV/25-26/0020,Sales - Domestic,Lotus Garments,Sale of cotton fabric vide invoice 7993,0.0,58665.08
+16-06-2025,PV/25-26/0090,Repairs & Maintenance,Prime Engineering Works,Repair of looms and machinery,5590.57,0.0
+16-06-2025,PV/25-26/0091,Travelling Expenses,Horizon Travels,Travel to supplier location for sourcing,4905.47,0.0
+16-06-2025,PV/25-26/0092,Purchases - Fabric,Alpha Yarn Suppliers,Purchase of cotton fabric vide bill 2012,120660.11,0.0
+16-06-2025,PV/25-26/0093,Staff Welfare,Annapurna Caterers,Refreshments for staff meeting,2847.27,0.0
+16-06-2025,PV/25-26/0094,Sales - Domestic,Northstar Boutique,Sale of cotton fabric vide invoice 6144,112231.21,41525.55
+17-06-2025,PV/25-26/0095,Travelling Expenses,Horizon Travels,Travel to supplier location for sourcing,6438.11,0.0
+18-06-2025,PV/25-26/0096,Repairs & Maintenance,Prime Engineering Works,Repair of looms and machinery,7383.68,0.0
+18-06-2025,PV/25-26/0097,Purchases - Fabric,Meridian Weaves,Purchase of cotton fabric vide bill 4406,83331.64,0.0
+18-06-2025,PV/25-26/0098,Staff Welfare,Annapurna Caterers,Refreshments for staff meeting,1675.9,0.0
+19-06-2025,PV/25-26/0099,Travelling Expenses,Horizon Travels,Travel to supplier location for sourcing,3497.51,0.0
+20-06-2025,SV/25-26/0021,Sales - Domestic,Northstar Boutique,Sale of cotton fabric vide invoice 8133,0.0,90794.41
+20-06-2025,PV/25-26/0100,Travelling Expenses,Horizon Travels,Travel to supplier location for sourcing,5311.33,0.0
+23-06-2025,PV/25-26/0101,Purchases - Fabric,Alpha Yarn Suppliers,Purchase of cotton fabric vide bill 5268,97295.87,0.0
+23-06-2025,PV/25-26/0102,Bank Charges,Bank,Bank charges debited,169.12,0.0
+23-06-2025,PV/25-26/0103,Salaries,Staff Payroll,Salary paid to staff for the month,17814.28,0.0
+24-06-2025,PV/25-26/0104,Purchases - Fabric,Deccan Cotton Mills,Purchase of silk yarn vide bill 7867,130166.96,0.0
+25-06-2025,SV/25-26/0022,Sales - Domestic,Orchid Fashion House,Sale of handloom sarees vide invoice 8155,0.0,148314.07
+25-06-2025,PV/25-26/0105,Purchases - Fabric,Deccan Cotton Mills,Purchase of silk yarn vide bill 1281,109068.33,0.0
+25-06-2025,SV/25-26/0023,Sales - Domestic,Lotus Garments,Sale of handloom sarees vide invoice 3078,0.0,56857.0
+25-06-2025,PV/25-26/0106,Salaries,Staff Payroll,Salary paid to staff for the month,31515.67,0.0
+26-06-2025,PV/25-26/0107,Electricity Charges,State Power Distribution Co,Electricity bill for godown,9258.47,0.0
+26-06-2025,PV/25-26/0108,Purchases - Fabric,Deccan Cotton Mills,Purchase of silk yarn vide bill 4931,128169.6,0.0
+28-06-2025,PV/25-26/0109,Advertisement,Brightside Media,Advertisement in trade magazine,7519.93,0.0
+30-06-2025,PV/25-26/0110,Professional Fees,Lexicon Consultants,Professional fees for compliance work,16650.06,0.0
+30-06-2025,PV/25-26/0111,Purchases - Fabric,Alpha Yarn Suppliers,Purchase of silk yarn vide bill 9479,65774.17,24336.44
+01-07-2025,PV/25-26/0112,Bank Charges,Bank,Bank charges debited,596.21,0.0
+02-07-2025,SV/25-26/0024,Sales - Domestic,Northstar Boutique,Sale of cotton fabric vide invoice 2981,0.0,147355.55
+02-07-2025,PV/25-26/0113,Purchases - Fabric,Meridian Weaves,Purchase of silk yarn vide bill 2574,72735.67,0.0
+03-07-2025,PV/25-26/0114,Purchases - Fabric,Meridian Weaves,Purchase of silk yarn vide bill 8043,93221.43,0.0
+04-07-2025,PV/25-26/0115,Advertisement,Brightside Media,Advertisement in trade magazine,9697.57,0.0
+04-07-2025,PV/25-26/0116,Printing & Stationery,City Stationers,Printing of invoices and letterheads,1474.63,0.0
+04-07-2025,,Repairs & Maintenance,Prime Engineering Works,Repair of looms and machinery,2661.03,0.0
+07-07-2025,PV/25-26/0118,Printing & Stationery,City Stationers,Printing of invoices and letterheads,1931.4,0.0
+08-07-2025,SV/25-26/0025,Sales - Domestic,Riverside Retail Stores,Sale of cotton fabric vide invoice 8094,0.0,84028.94
+08-07-2025,PV/25-26/0119,Purchases - Fabric,Meridian Weaves,Purchase of silk yarn vide bill 2492,70954.79,0.0
+08-07-2025,PV/25-26/0120,Freight Inward,Coastal Carriers,Freight on inward consignment LR 7877,4131.99,0.0
+08-07-2025,PV/25-26/0121,Purchases - Fabric,Alpha Yarn Suppliers,Purchase of silk yarn vide bill 2816,68539.99,0.0
+09-07-2025,SV/25-26/0026,Sales - Domestic,Orchid Fashion House,Sale of cotton fabric vide invoice 9829,0.0,163605.07
+09-07-2025,PV/25-26/0122,Travelling Expenses,Horizon Travels,Travel to supplier location for sourcing,64380.4,0.0
+10-07-2025,PV/25-26/0123,Purchases - Fabric,Alpha Yarn Suppliers,Purchase of cotton fabric vide bill 4909,109865.68,0.0
+10-07-2025,PV/25-26/0124,Telephone & Internet,Skyline Telecom,Broadband and telephone bill,3122.72,0.0
+10-07-2025,PV/25-26/0125,Staff Welfare,Annapurna Caterers,School fees for director's daughter,18500.0,0.0
+11-07-2025,PV/25-26/0126,Telephone & Internet,Skyline Telecom,Broadband and telephone bill,2626.97,0.0
+11-07-2025,SV/25-26/0027,Sales - Domestic,Lotus Garments,Sale of cotton fabric vide invoice 8522,0.0,61118.2
+11-07-2025,PV/25-26/0127,Advertisement,Brightside Media,Advertisement in trade magazine,14677.4,0.0
+11-07-2025,PV/25-26/0128,Purchases - Fabric,Meridian Weaves,Purchase of cotton fabric vide bill 8283,128456.19,0.0
+11-07-2025,PV/25-26/0129,Purchases - Fabric,Alpha Yarn Suppliers,Purchase of cotton fabric vide bill 5927,100000.0,0.0
+14-07-2025,PV/25-26/0130,Professional Fees,Lexicon Consultants,Professional fees for compliance work,24353.79,0.0
+14-07-2025,SV/25-26/0028,Sales - Domestic,Riverside Retail Stores,Sale of handloom sarees vide invoice 3159,0.0,92844.04
+14-07-2025,SV/25-26/0029,Sales - Domestic,Northstar Boutique,Sale of cotton fabric vide invoice 4805,0.0,119685.16
+14-07-2025,SV/25-26/0030,Sales - Domestic,Northstar Boutique,Sale of cotton fabric vide invoice 8633,0.0,141065.05
+15-07-2025,PV/25-26/0131,Printing & Stationery,City Stationers,Printing of invoices and letterheads,893.57,0.0
+15-07-2025,PV/25-26/0132,Bank Charges,Bank,Bank charges debited,472.24,0.0
+17-07-2025,PV/25-26/0133,Purchases - Fabric,Meridian Weaves,Purchase of silk yarn vide bill 3982,60226.14,0.0
+17-07-2025,PV/25-26/0134,Purchases - Fabric,Alpha Yarn Suppliers,Purchase of cotton fabric vide bill 8353,132244.28,0.0
+17-07-2025,PV/25-26/0135,Rent,Sunbeam Properties,Rent for godown premises for the month,45572.27,0.0
+17-07-2025,,Advertisement,Brightside Media,Advertisement in trade magazine,6783.77,0.0
+18-07-2025,PV/25-26/0137,Purchases - Fabric,Meridian Weaves,Purchase of cotton fabric vide bill 1026,54313.37,0.0
+21-07-2025,PV/25-26/0138,Purchases - Fabric,Alpha Yarn Suppliers,Purchase of silk yarn vide bill 4834,127318.07,0.0
+21-07-2025,PV/25-26/0139,Bank Charges,Bank,Bank charges debited,551.73,0.0
+22-07-2025,PV/25-26/0140,Freight Inward,Swift Roadlines,Freight on inward consignment LR 4184,3655.77,0.0
+23-07-2025,PV/25-26/0141,Purchases - Fabric,Alpha Yarn Suppliers,Purchase of cotton fabric vide bill 4063,117329.62,0.0
+24-07-2025,PV/25-26/0142,Advertisement,Brightside Media,Advertisement in trade magazine,13944.56,0.0
+25-07-2025,SV/25-26/0031,Sales - Domestic,Orchid Fashion House,Sale of cotton fabric vide invoice 4126,0.0,129026.24
+28-07-2025,SV/25-26/0032,Sales - Domestic,Orchid Fashion House,Sale of cotton fabric vide invoice 3995,0.0,64766.12
+28-07-2025,PV/25-26/0143,Freight Inward,Swift Roadlines,Freight on inward consignment LR 4345,2020.42,0.0
+29-07-2025,PV/25-26/0144,Freight Inward,Coastal Carriers,Freight on inward consignment LR 9955,2609.67,0.0
+29-07-2025,PV/25-26/0145,Freight Inward,Swift Roadlines,Freight on inward consignment LR 5506,4952.35,0.0
+30-07-2025,PV/25-26/0146,Bank Charges,Bank,Bank charges debited,176.55,0.0
+30-07-2025,PV/25-26/0147,Telephone & Internet,Skyline Telecom,Broadband and telephone bill,2723.8,0.0
+31-07-2025,SV/25-26/0033,Sales - Domestic,Orchid Fashion House,Sale of cotton fabric vide invoice 5328,0.0,177927.79
+31-07-2025,PV/25-26/0148,Office Expenses,Corner Mart,Office consumables purchased,1343.27,0.0
+31-07-2025,PV/25-26/0149,Freight Inward,Coastal Carriers,Freight on inward consignment LR 1674,3978.64,0.0
+01-08-2025,SV/25-26/0034,Sales - Domestic,Northstar Boutique,Sale of cotton fabric vide invoice 3197,0.0,155844.07
+05-08-2025,PV/25-26/0150,Advertisement,Brightside Media,Advertisement in trade magazine,13256.33,0.0
+05-08-2025,PV/25-26/0151,Purchases - Fabric,Alpha Yarn Suppliers,Purchase of silk yarn vide bill 1431,132280.63,0.0
+05-08-2025,PV/25-26/0152,Staff Welfare,Annapurna Caterers,Refreshments for staff meeting,21990.35,0.0
+05-08-2025,PV/25-26/0153,Purchases - Fabric,Alpha Yarn Suppliers,Purchase of silk yarn vide bill 8010,120000.0,0.0
+07-08-2025,PV/25-26/0154,Travelling Expenses,Horizon Travels,Travel to supplier location for sourcing,6064.12,0.0
+07-08-2025,PV/25-26/0155,Freight Inward,Coastal Carriers,Freight on inward consignment LR 4490,3401.32,0.0
+08-08-2025,PV/25-26/0156,Freight Inward,Swift Roadlines,Freight on inward consignment LR 7006,4174.54,0.0
+08-08-2025,PV/25-26/0157,Repairs & Maintenance,Prime Engineering Works,Repair of looms and machinery,4452.17,0.0
+08-08-2025,PV/25-26/0158,Freight Inward,Coastal Carriers,Freight on inward consignment LR 5771,-2889.26,0.0
+11-08-2025,PV/25-26/0159,Staff Welfare,Annapurna Caterers,,1832.45,0.0
+12-08-2025,PV/25-26/0160,Printing & Stationery,City Stationers,Printing of invoices and letterheads,1017.65,0.0
+12-08-2025,PV/25-26/0161,Travelling Expenses,Horizon Travels,Travel to supplier location for sourcing,3819.58,0.0
+12-08-2025,PV/25-26/0162,Staff Welfare,Annapurna Caterers,Refreshments for staff meeting,1425.58,0.0
+12-08-2025,PV/25-26/0163,Office Expenses,City Stationers,Office consumables purchased,2463.14,0.0
+12-08-2025,PV/25-26/0164,Freight Inward,Swift Roadlines,Freight on inward consignment LR 5642,4469.3,0.0
+12-08-2025,PV/25-26/0165,Travelling Expenses,Horizon Travels,Family vacation to Goa - air tickets,42750.5,0.0
+13-08-2025,SV/25-26/0035,Sales - Domestic,Northstar Boutique,Sale of cotton fabric vide invoice 9292,0.0,87748.81
+13-08-2025,,Repairs & Maintenance,Prime Engineering Works,Repair of looms and machinery,6033.83,0.0
+14-08-2025,PV/25-26/0167,Bank Charges,Bank,Bank charges debited,440.09,0.0
+14-08-2025,PV/25-26/0168,Salaries,Staff Payroll,Salary paid to staff for the month,22381.49,0.0
+14-08-2025,SV/25-26/0036,Sales - Domestic,Northstar Boutique,Sale of handloom sarees vide invoice 8078,0.0,61182.98
+15-08-2025,PV/25-26/0169,Office Expenses,Corner Mart,Office consumables purchased,1282.65,0.0
+15-08-2025,SV/25-26/0037,Sales - Domestic,Northstar Boutique,Sale of cotton fabric vide invoice 3146,0.0,85499.82
+15-08-2025,,Repairs & Maintenance,Prime Engineering Works,Repair of looms and machinery,150000.0,0.0
+19-08-2025,PV/25-26/0171,Advertisement,Brightside Media,Advertisement in trade magazine,5420.54,0.0
+20-08-2025,PV/25-26/0172,Purchases - Fabric,Deccan Cotton Mills,Purchase of silk yarn vide bill 3431,57614.02,0.0
+20-08-2025,PV/25-26/0173,Freight Inward,Coastal Carriers,Freight on inward consignment LR 5200,4390.85,0.0
+20-08-2025,SV/25-26/0038,Sales - Domestic,Lotus Garments,Sale of cotton fabric vide invoice 5472,0.0,154880.02
+20-08-2025,PV/25-26/0174,Printing & Stationery,City Stationers,Printing of invoices and letterheads,1494.42,0.0
+21-08-2025,SV/25-26/0039,Sales - Domestic,Orchid Fashion House,Sale of handloom sarees vide invoice 2759,0.0,50675.36
+21-08-2025,PV/25-26/0175,Salaries,Staff Payroll,Salary paid to staff for the month,28150.86,0.0
+22-08-2025,PV/25-26/0176,Salaries,Staff Payroll,Salary paid to staff for the month,26993.26,0.0
+22-08-2025,PV/25-26/0177,Professional Fees,Lexicon Consultants,Professional fees for compliance work,13695.12,0.0
+22-08-2025,PV/25-26/0178,Advertisement,Brightside Media,Advertisement in trade magazine,300000.0,0.0
+25-08-2025,PV/25-26/0179,Advertisement,Brightside Media,Advertisement in trade magazine,14250.93,0.0
+26-08-2025,PV/25-26/0180,Staff Welfare,Annapurna Caterers,Refreshments for staff meeting,2753.27,0.0
+26-08-2025,PV/25-26/0181,Freight Inward,Swift Roadlines,Freight on inward consignment LR 2202,2592.63,0.0
+26-08-2025,PV/25-26/0182,Salaries,Staff Payroll,Salary paid to staff for the month,16622.65,0.0
+27-08-2025,PV/25-26/0183,Bank Charges,Bank,Bank charges debited,-195.91,0.0
+28-08-2025,PV/25-26/0184,Staff Welfare,Annapurna Caterers,Refreshments for staff meeting,1261.12,0.0
+28-08-2025,PV/25-26/0185,Purchases - Fabric,Alpha Yarn Suppliers,Purchase of cotton fabric vide bill 3320,133319.99,0.0
+01-09-2025,PV/25-26/0186,Freight Inward,Swift Roadlines,Freight on inward consignment LR 4346,2205.03,0.0
+01-09-2025,PV/25-26/0187,Purchases - Fabric,Meridian Weaves,Purchase of cotton fabric vide bill 1526,117091.43,0.0
+01-09-2025,PV/25-26/0188,Freight Inward,Swift Roadlines,Freight on inward consignment LR 9058,2593.75,0.0
+01-09-2025,PV/25-26/0189,Freight Inward,Swift Roadlines,Freight on inward consignment LR 9156,3810.98,0.0
+02-09-2025,SV/25-26/0040,Sales - Domestic,Lotus Garments,Sale of cotton fabric vide invoice 8324,0.0,84913.79
+02-09-2025,PV/25-26/0190,Telephone & Internet,Skyline Telecom,Broadband and telephone bill,2688.16,0.0
+02-09-2025,PV/25-26/0191,Repairs & Maintenance,Prime Engineering Works,Repair of looms and machinery,4210.48,0.0
+03-09-2025,PV/25-26/0192,Bank Charges,Bank,Bank charges debited,511.71,0.0
+03-09-2025,PV/25-26/0193,Bank Charges,Bank,Bank charges debited,271.65,0.0
+04-09-2025,SV/25-26/0041,Sales - Domestic,Orchid Fashion House,Sale of cotton fabric vide invoice 6479,0.0,72897.94
+04-09-2025,PV/25-26/0194,Salaries,Staff Payroll,Salary paid to staff for the month,27601.98,0.0
+04-09-2025,PV/25-26/0195,Telephone & Internet,Skyline Telecom,Netflix subscription annual plan,1499.0,0.0
+05-09-2025,PV/25-26/0196,Purchases - Fabric,Meridian Weaves,Purchase of cotton fabric vide bill 9093,115640.06,0.0
+08-09-2025,SV/25-26/0042,Sales - Domestic,Northstar Boutique,Sale of cotton fabric vide invoice 5034,0.0,97482.45
+08-09-2025,PV/25-26/0197,Purchases - Fabric,Alpha Yarn Suppliers,Purchase of cotton fabric vide bill 1954,132957.78,0.0
+09-09-2025,SV/25-26/0043,Sales - Domestic,Riverside Retail Stores,Sale of cotton fabric vide invoice 3415,0.0,166506.22
+10-09-2025,SV/25-26/0044,Sales - Domestic,Northstar Boutique,Sale of handloom sarees vide invoice 6896,0.0,179360.42
+11-09-2025,PV/25-26/0198,Repairs & Maintenance,Prime Engineering Works,Repair of looms and machinery,5211.06,0.0
+12-09-2025,SV/25-26/0045,Sales - Domestic,Lotus Garments,Sale of cotton fabric vide invoice 6433,0.0,168688.86
+14-09-2025,PV/25-26/0199,Purchases - Fabric,Meridian Weaves,,250000.0,0.0
+15-09-2025,PV/25-26/0200,Rent,Sunbeam Properties,Rent for godown premises for the month,42177.62,0.0
+16-09-2025,PV/25-26/0201,Salaries,Staff Payroll,Salary paid to staff for the month,17055.27,0.0
+17-09-2025,PV/25-26/0202,Travelling Expenses,Horizon Travels,Travel to supplier location for sourcing,6524.29,0.0
+17-09-2025,PV/25-26/0203,Travelling Expenses,Horizon Travels,Travel to supplier location for sourcing,5503.8,0.0
+18-09-2025,PV/25-26/0204,Travelling Expenses,Horizon Travels,Travel to supplier location for sourcing,6464.11,0.0
+18-09-2025,PV/25-26/0205,Purchases - Fabric,Meridian Weaves,Purchase of silk yarn vide bill 7849,140145.68,0.0
+22-09-2025,PV/25-26/0206,Salaries,Staff Payroll,Salary paid to staff for the month,22906.57,0.0
+22-09-2025,PV/25-26/0207,Purchases - Fabric,Alpha Yarn Suppliers,Purchase of cotton fabric vide bill 3362,104526.19,0.0
+23-09-2025,PV/25-26/0208,Freight Inward,Coastal Carriers,Freight on inward consignment LR 8074,4700.47,0.0
+23-09-2025,PV/25-26/0209,Bank Charges,Bank,Bank charges debited,574.03,0.0
+23-09-2025,,Advertisement,Brightside Media,Advertisement in trade magazine,8021.92,0.0
+24-09-2025,PV/25-26/0211,Salaries,Staff Payroll,Salary paid to staff for the month,26654.06,0.0
+24-09-2025,PV/25-26/0212,Purchases - Fabric,Deccan Cotton Mills,Purchase of cotton fabric vide bill 9970,133617.77,0.0
+25-09-2025,PV/25-26/0213,Salaries,Staff Payroll,Salary paid to staff for the month,16347.94,0.0
+26-09-2025,PV/25-26/0214,Advertisement,Brightside Media,Advertisement in trade magazine,5716.11,0.0
+30-09-2025,PV/25-26/0215,Purchases - Fabric,Meridian Weaves,Purchase of silk yarn vide bill 6340,130612.55,0.0
+30-09-2025,PV/25-26/0216,Printing & Stationery,City Stationers,Printing of invoices and letterheads,1152.56,0.0
+30-09-2025,PV/25-26/0217,Bank Charges,Bank,Bank charges debited,403.69,0.0
+01-10-2025,PV/25-26/0218,Rent,Sunbeam Properties,Rent for godown premises for the month,42330.12,0.0
+01-10-2025,PV/25-26/0219,Electricity Charges,State Power Distribution Co,Electricity bill for godown,8522.95,0.0
+01-10-2025,PV/25-26/0220,Purchases - Fabric,Meridian Weaves,Purchase of silk yarn vide bill 6295,79544.6,0.0
+02-10-2025,PV/25-26/0221,Staff Welfare,Annapurna Caterers,Refreshments for staff meeting,2118.53,0.0
+02-10-2025,PV/25-26/0222,Rent,Sunbeam Properties,Rent for godown premises for the month,44469.14,0.0
+03-10-2025,PV/25-26/0223,Salaries,Staff Payroll,Salary paid to staff for the month,30845.04,0.0
+06-10-2025,SV/25-26/0046,Sales - Domestic,Riverside Retail Stores,Sale of handloom sarees vide invoice 1200,0.0,77432.31
+06-10-2025,PV/25-26/0224,Purchases - Fabric,Deccan Cotton Mills,Purchase of cotton fabric vide bill 2055,125048.44,0.0
+06-10-2025,PV/25-26/0225,Office Expenses,City Stationers,NA,894.46,0.0
+07-10-2025,PV/25-26/0226,Repairs & Maintenance,Prime Engineering Works,Repair of looms and machinery,6697.98,0.0
+07-10-2025,SV/25-26/0047,Sales - Domestic,Riverside Retail Stores,Sale of handloom sarees vide invoice 9976,0.0,142461.62
+08-10-2025,PV/25-26/0227,Travelling Expenses,Horizon Travels,Travel to supplier location for sourcing,3224.01,0.0
+10-10-2025,PV/25-26/0228,Purchases - Fabric,Alpha Yarn Suppliers,Purchase of silk yarn vide bill 1806,65386.38,0.0
+10-10-2025,PV/25-26/0229,Office Expenses,Corner Mart,Office consumables purchased,1466.13,0.0
+10-10-2025,PV/25-26/0230,Freight Inward,Swift Roadlines,Freight on inward consignment LR 1108,5108.16,0.0
+10-10-2025,SV/25-26/0048,Sales - Domestic,Northstar Boutique,Sale of handloom sarees vide invoice 4796,0.0,58886.22
+13-10-2025,PV/25-26/0231,Printing & Stationery,City Stationers,Printing of invoices and letterheads,1440.62,0.0
+13-10-2025,SV/25-26/0049,Sales - Domestic,Orchid Fashion House,Sale of handloom sarees vide invoice 9046,0.0,86202.78
+13-10-2025,SV/25-26/0050,Sales - Domestic,Orchid Fashion House,Sale of cotton fabric vide invoice 4331,0.0,142892.65
+14-10-2025,SV/25-26/0051,Sales - Domestic,Lotus Garments,Sale of cotton fabric vide invoice 7169,0.0,167242.98
+15-10-2025,PV/25-26/0232,Travelling Expenses,Horizon Travels,Travel to supplier location for sourcing,8245.99,0.0
+15-10-2025,PV/25-26/0233,Electricity Charges,State Power Distribution Co,Electricity bill for godown,10739.25,0.0
+15-10-2025,PV/25-26/0234,Purchases - Fabric,Deccan Cotton Mills,Purchase of silk yarn vide bill 5446,75837.11,0.0
+15-10-2025,PV/25-26/0235,Purchases - Fabric,Meridian Weaves,Purchase of silk yarn vide bill 6482,94663.26,0.0
+15-10-2025,PV/25-26/0236,Staff Welfare,Annapurna Caterers,Gym membership of proprietor,2400.75,0.0
+16-10-2025,PV/25-26/0237,Salaries,Staff Payroll,Salary paid to staff for the month,16196.26,0.0
+17-10-2025,PV/25-26/0238,Purchases - Fabric,Meridian Weaves,Purchase of cotton fabric vide bill 6400,52903.14,0.0
+20-10-2025,SV/25-26/0052,Sales - Domestic,Riverside Retail Stores,Sale of cotton fabric vide invoice 3362,0.0,95370.47
+20-10-2025,SV/25-26/0053,Sales - Domestic,Lotus Garments,Sale of cotton fabric vide invoice 6256,0.0,92535.46
+20-10-2025,PV/25-26/0239,Office Expenses,City Stationers,Office consumables purchased,1696.69,0.0
+20-10-2025,SV/25-26/0054,Sales - Domestic,Lotus Garments,Sale of cotton fabric vide invoice 6256,0.0,92535.46
+21-10-2025,PV/25-26/0240,Office Expenses,Corner Mart,Office consumables purchased,2468.08,0.0
+21-10-2025,PV/25-26/0241,Bank Charges,Bank,Bank charges debited,397.64,0.0
+21-10-2025,SV/25-26/0055,Sales - Domestic,Riverside Retail Stores,Sale of handloom sarees vide invoice 1012,0.0,110838.56
+22-10-2025,PV/25-26/0242,Bank Charges,Bank,Bank charges debited,512.74,0.0
+22-10-2025,PV/25-26/0243,Professional Fees,Lexicon Consultants,Professional fees for compliance work,11564.84,0.0
+24-10-2025,SV/25-26/0056,Sales - Domestic,Northstar Boutique,Sale of handloom sarees vide invoice 8829,0.0,112973.54
+24-10-2025,PV/25-26/0244,Electricity Charges,State Power Distribution Co,Electricity bill for godown,6256.57,0.0
+24-10-2025,PV/25-26/0245,Office Expenses,City Stationers,Office consumables purchased,1891.24,0.0
+24-10-2025,PV/25-26/0246,Office Expenses,Corner Mart,Office consumables purchased,1392.36,0.0
+24-10-2025,PV/25-26/0247,Staff Welfare,Annapurna Caterers,-,1259.24,0.0
+24-10-2025,,Electricity Charges,State Power Distribution Co,Electricity bill for godown,8536.81,0.0
+25-10-2025,PV/25-26/0249,Salaries,Staff Payroll,Salary paid to staff for the month,33996.1,0.0
+27-10-2025,PV/25-26/0250,Office Expenses,Corner Mart,Office consumables purchased,1708.15,0.0
+28-10-2025,PV/25-26/0251,Freight Inward,Swift Roadlines,Freight on inward consignment LR 1022,2399.68,0.0
+28-10-2025,PV/25-26/0252,Purchases - Fabric,Meridian Weaves,Purchase of silk yarn vide bill 1143,48925.64,0.0
+28-10-2025,PV/25-26/0253,Office Expenses,City Stationers,Office consumables purchased,2447.35,0.0
+28-10-2025,PV/25-26/0254,Electricity Charges,State Power Distribution Co,Electricity bill for godown,7243.14,0.0
+28-10-2025,SV/25-26/0057,Sales - Domestic,Riverside Retail Stores,Sale of handloom sarees vide invoice 1258,0.0,108118.56
+28-10-2025,PV/25-26/0255,Staff Welfare,Annapurna Caterers,,2823.76,0.0
+30-10-2025,PV/25-26/0256,Purchases - Fabric,Alpha Yarn Suppliers,Purchase of silk yarn vide bill 5669,148994.66,0.0
+30-10-2025,SV/25-26/0058,Sales - Domestic,Northstar Boutique,Sale of handloom sarees vide invoice 5724,0.0,72704.82
+03-11-2025,PV/25-26/0257,Travelling Expenses,Horizon Travels,-,8144.43,0.0
+04-11-2025,PV/25-26/0258,Freight Inward,Coastal Carriers,Freight on inward consignment LR 5775,2357.62,0.0
+04-11-2025,SV/25-26/0059,Sales - Domestic,Orchid Fashion House,Sale of cotton fabric vide invoice 7286,0.0,125620.44
+04-11-2025,PV/25-26/0259,Office Expenses,Corner Mart,Office consumables purchased,1484.11,0.0
+04-11-2025,PV/25-26/0260,Purchases - Fabric,Alpha Yarn Suppliers,Purchase of cotton fabric vide bill 8675,136630.3,0.0
+04-11-2025,PV/25-26/0261,Purchases - Fabric,Deccan Cotton Mills,Purchase of silk yarn vide bill 3432,102832.65,0.0
+05-11-2025,PV/25-26/0262,Purchases - Fabric,Meridian Weaves,Purchase of silk yarn vide bill 9296,59504.24,0.0
+06-11-2025,SV/25-26/0060,Sales - Domestic,Northstar Boutique,Sale of cotton fabric vide invoice 2435,0.0,165473.78
+07-11-2025,PV/25-26/0263,Repairs & Maintenance,Prime Engineering Works,Repair of looms and machinery,4773.15,0.0
+11-11-2025,PV/25-26/0264,Salaries,Staff Payroll,Salary paid to staff for the month,17487.96,0.0
+11-11-2025,PV/25-26/0265,Salaries,Staff Payroll,Salary paid to staff for the month,34942.3,0.0
+12-11-2025,SV/25-26/0061,Sales - Domestic,Northstar Boutique,Sale of handloom sarees vide invoice 2827,0.0,103101.63
+13-11-2025,SV/25-26/0062,Sales - Domestic,Lotus Garments,Sale of handloom sarees vide invoice 5139,0.0,70982.15
+13-11-2025,PV/25-26/0266,Freight Inward,Swift Roadlines,Freight on inward consignment LR 3288,3777.48,0.0
+14-11-2025,PV/25-26/0267,Bank Charges,Bank,Bank charges debited,151.56,0.0
+14-11-2025,PV/25-26/0268,Travelling Expenses,Horizon Travels,Travel to supplier location for sourcing,5779.42,0.0
+14-11-2025,SV/25-26/0063,Sales - Domestic,Northstar Boutique,Sale of cotton fabric vide invoice 6686,0.0,166624.26
+17-11-2025,PV/25-26/0269,Purchases - Fabric,Alpha Yarn Suppliers,Purchase of silk yarn vide bill 6433,153699.37,0.0
+17-11-2025,PV/25-26/0270,Rent,Sunbeam Properties,Rent for godown premises for the month,44896.32,0.0
+18-11-2025,PV/25-26/0271,Travelling Expenses,Horizon Travels,Travel to supplier location for sourcing,8517.42,0.0
+20-11-2025,PV/25-26/0272,Rent,Sunbeam Properties,Rent for godown premises for the month,45196.41,0.0
+20-11-2025,PV/25-26/0273,Staff Welfare,Annapurna Caterers,Refreshments for staff meeting,1385.39,0.0
+20-11-2025,PV/25-26/0274,Salaries,Staff Payroll,Salary paid to staff for the month,23608.22,0.0
+21-11-2025,PV/25-26/0275,Purchases - Fabric,Alpha Yarn Suppliers,Purchase of cotton fabric vide bill 1160,147022.27,0.0
+21-11-2025,PV/25-26/0276,Purchases - Fabric,Alpha Yarn Suppliers,Purchase of cotton fabric vide bill 8639,86391.05,0.0
+21-11-2025,PV/25-26/0277,Office Expenses,Corner Mart,Office consumables purchased,1748.75,0.0
+24-11-2025,SV/25-26/0064,Sales - Domestic,Northstar Boutique,Sale of handloom sarees vide invoice 5055,0.0,51806.96
+25-11-2025,PV/25-26/0278,Repairs & Maintenance,Prime Engineering Works,Repair of looms and machinery,4155.5,0.0
+25-11-2025,PV/25-26/0279,Staff Welfare,Annapurna Caterers,Refreshments for staff meeting,2286.25,0.0
+26-11-2025,PV/25-26/0280,Rent,Sunbeam Properties,Rent for godown premises for the month,45163.79,0.0
+26-11-2025,SV/25-26/0065,Sales - Domestic,Lotus Garments,Sale of cotton fabric vide invoice 7275,0.0,119460.8
+26-11-2025,PV/25-26/0281,Bank Charges,Bank,Bank charges debited,443.81,0.0
+27-11-2025,PV/25-26/0282,Office Expenses,City Stationers,Office consumables purchased,1803.4,0.0
+01-12-2025,PV/25-26/0283,Electricity Charges,State Power Distribution Co,Electricity bill for godown,9875.07,0.0
+01-12-2025,PV/25-26/0284,Purchases - Fabric,Meridian Weaves,Purchase of silk yarn vide bill 7274,148663.64,0.0
+02-12-2025,PV/25-26/0285,Purchases - Fabric,Alpha Yarn Suppliers,Purchase of cotton fabric vide bill 6001,91286.61,0.0
+02-12-2025,PV/25-26/0286,Repairs & Maintenance,Prime Engineering Works,Repair of looms and machinery,2666.89,0.0
+03-12-2025,PV/25-26/0287,Printing & Stationery,City Stationers,Printing of invoices and letterheads,979.18,0.0
+03-12-2025,PV/25-26/0288,Rent,Sunbeam Properties,Rent for godown premises for the month,42738.65,0.0
+03-12-2025,PV/25-26/0289,Office Expenses,City Stationers,Office consumables purchased,-1915.91,0.0
+05-12-2025,PV/25-26/0290,Salaries,Staff Payroll,Salary paid to staff for the month,27973.8,0.0
+05-12-2025,PV/25-26/0291,Advertisement,Brightside Media,Advertisement in trade magazine,7489.7,0.0
+05-12-2025,SV/25-26/0066,Sales - Domestic,Northstar Boutique,Sale of cotton fabric vide invoice 9561,0.0,99651.94
+08-12-2025,SV/25-26/0067,Sales - Domestic,Riverside Retail Stores,Sale of handloom sarees vide invoice 9485,0.0,51318.81
+09-12-2025,PV/25-26/0292,Purchases - Fabric,Meridian Weaves,Purchase of silk yarn vide bill 9499,102358.26,0.0
+09-12-2025,PV/25-26/0293,Advertisement,Brightside Media,Advertisement in trade magazine,9185.68,0.0
+09-12-2025,PV/25-26/0294,Purchases - Fabric,Deccan Cotton Mills,Purchase of silk yarn vide bill 3072,157419.47,0.0
+10-12-2025,PV/25-26/0295,Purchases - Fabric,Deccan Cotton Mills,Purchase of cotton fabric vide bill 8918,117819.2,0.0
+10-12-2025,PV/25-26/0296,Salaries,Staff Payroll,Salary paid to staff for the month,27829.91,0.0
+11-12-2025,SV/25-26/0068,Sales - Domestic,Lotus Garments,Sale of cotton fabric vide invoice 2242,0.0,90067.34
+11-12-2025,PV/25-26/0297,Professional Fees,Lexicon Consultants,Professional fees for compliance work,15691.63,0.0
+12-12-2025,PV/25-26/0298,Telephone & Internet,Skyline Telecom,Broadband and telephone bill,2864.84,0.0
+12-12-2025,PV/25-26/0299,Salaries,Staff Payroll,Salary paid to staff for the month,19468.25,0.0
+12-12-2025,SV/25-26/0069,Sales - Domestic,Northstar Boutique,Sale of cotton fabric vide invoice 2290,0.0,56121.91
+15-12-2025,PV/25-26/0300,Freight Inward,Coastal Carriers,Freight on inward consignment LR 4814,2630.97,0.0
+16-12-2025,PV/25-26/0301,Purchases - Fabric,Deccan Cotton Mills,Purchase of cotton fabric vide bill 3888,114164.75,0.0
+17-12-2025,PV/25-26/0302,Advertisement,Brightside Media,Advertisement in trade magazine,5053.64,0.0
+17-12-2025,PV/25-26/0303,Office Expenses,City Stationers,Office consumables purchased,2040.01,0.0
+17-12-2025,PV/25-26/0304,Bank Charges,Bank,Bank charges debited,489.95,0.0
+17-12-2025,SV/25-26/0070,Sales - Domestic,Riverside Retail Stores,Sale of handloom sarees vide invoice 8276,0.0,89919.92
+18-12-2025,PV/25-26/0305,Salaries,Staff Payroll,Salary paid to staff for the month,15794.42,0.0
+19-12-2025,PV/25-26/0306,Freight Inward,Swift Roadlines,Freight on inward consignment LR 1948,4223.14,0.0
+19-12-2025,PV/25-26/0307,Purchases - Fabric,Deccan Cotton Mills,Purchase of silk yarn vide bill 7490,126864.87,0.0
+22-12-2025,PV/25-26/0308,Travelling Expenses,Horizon Travels,Travel to supplier location for sourcing,6193.05,0.0
+22-12-2025,PV/25-26/0309,Freight Inward,Coastal Carriers,Freight on inward consignment LR 8259,4893.97,0.0
+22-12-2025,SV/25-26/0071,Sales - Domestic,Northstar Boutique,Sale of handloom sarees vide invoice 5699,0.0,153721.64
+22-12-2025,PV/25-26/0310,Travelling Expenses,Horizon Travels,Travel to supplier location for sourcing,6193.05,0.0
+23-12-2025,PV/25-26/0311,Office Expenses,City Stationers,Office consumables purchased,1479.86,0.0
+24-12-2025,PV/25-26/0312,Telephone & Internet,Skyline Telecom,Broadband and telephone bill,2024.27,0.0
+24-12-2025,SV/25-26/0072,Sales - Domestic,Northstar Boutique,Sale of cotton fabric vide invoice 4452,0.0,172761.84
+24-12-2025,PV/25-26/0313,Office Expenses,City Stationers,Gold coin purchased for Diwali,9850.25,0.0
+25-12-2025,SV/25-26/0073,Sales - Domestic,Orchid Fashion House,Sale of cotton fabric vide invoice 6730,0.0,95636.13
+27-12-2025,PV/25-26/0314,Travelling Expenses,Horizon Travels,Personal holiday trip hotel booking,8650.8,0.0
+29-12-2025,SV/25-26/0074,Sales - Domestic,Orchid Fashion House,Sale of cotton fabric vide invoice 8687,0.0,131097.69
+30-12-2025,SV/25-26/0075,Sales - Domestic,Lotus Garments,Sale of handloom sarees vide invoice 2327,0.0,132403.91
+30-12-2025,PV/25-26/0315,Rent,Sunbeam Properties,Rent for godown premises for the month,42091.59,0.0
+31-12-2025,PV/25-26/0316,Freight Inward,Swift Roadlines,Freight on inward consignment LR 4055,3688.52,0.0
+31-12-2025,PV/25-26/0317,Electricity Charges,State Power Distribution Co,Electricity bill for godown,10256.89,0.0
+01-01-2026,PV/25-26/0318,Travelling Expenses,Horizon Travels,Travel to supplier location for sourcing,8257.59,0.0
+01-01-2026,PV/25-26/0319,Bank Charges,Bank,Bank charges debited,595.17,0.0
+02-01-2026,PV/25-26/0320,Printing & Stationery,City Stationers,Printing of invoices and letterheads,1551.37,0.0
+02-01-2026,PV/25-26/0321,Telephone & Internet,Skyline Telecom,Broadband and telephone bill,2956.11,0.0
+05-01-2026,PV/25-26/0322,Advertisement,Brightside Media,Advertisement in trade magazine,10956.71,0.0
+05-01-2026,PV/25-26/0323,Purchases - Fabric,Alpha Yarn Suppliers,Purchase of cotton fabric vide bill 6259,139036.39,0.0
+05-01-2026,PV/25-26/0324,Advertisement,Brightside Media,Advertisement in trade magazine,7071.57,0.0
+05-01-2026,PV/25-26/0325,Advertisement,Brightside Media,Advertisement in trade magazine,10956.71,0.0
+06-01-2026,PV/25-26/0326,Purchases - Fabric,Deccan Cotton Mills,Purchase of cotton fabric vide bill 9229,148766.89,0.0
+07-01-2026,PV/25-26/0327,Purchases - Fabric,Meridian Weaves,Purchase of silk yarn vide bill 7748,51744.79,0.0
+08-01-2026,SV/25-26/0076,Sales - Domestic,Northstar Boutique,Sale of handloom sarees vide invoice 5824,0.0,58307.88
+08-01-2026,PV/25-26/0328,Electricity Charges,State Power Distribution Co,Electricity bill for godown,7063.65,0.0
+09-01-2026,PV/25-26/0329,Purchases - Fabric,Alpha Yarn Suppliers,Purchase of silk yarn vide bill 4569,138071.28,0.0
+12-01-2026,PV/25-26/0330,Printing & Stationery,City Stationers,Printing of invoices and letterheads,1964.67,0.0
+12-01-2026,SV/25-26/0077,Sales - Domestic,Lotus Garments,Sale of cotton fabric vide invoice 2352,0.0,142602.12
+12-01-2026,PV/25-26/0331,Purchases - Fabric,Meridian Weaves,Purchase of cotton fabric vide bill 2363,115268.93,0.0
+13-01-2026,SV/25-26/0078,Sales - Domestic,Orchid Fashion House,Sale of handloom sarees vide invoice 8284,0.0,107212.19
+13-01-2026,PV/25-26/0332,Purchases - Fabric,Deccan Cotton Mills,Purchase of cotton fabric vide bill 8945,51838.65,0.0
+14-01-2026,PV/25-26/0333,Travelling Expenses,Horizon Travels,Travel to supplier location for sourcing,6921.26,0.0
+15-01-2026,SV/25-26/0079,Sales - Domestic,Orchid Fashion House,Sale of cotton fabric vide invoice 9297,0.0,134959.2
+15-01-2026,SV/25-26/0080,Sales - Domestic,Orchid Fashion House,Sale of handloom sarees vide invoice 9279,0.0,89360.01
+16-01-2026,PV/25-26/0334,Freight Inward,Swift Roadlines,Freight on inward consignment LR 4619,3206.18,0.0
+19-01-2026,SV/25-26/0081,Sales - Domestic,Orchid Fashion House,Sale of cotton fabric vide invoice 9356,0.0,132167.03
+19-01-2026,SV/25-26/0082,Sales - Domestic,Northstar Boutique,Sale of cotton fabric vide invoice 7702,0.0,174754.07
+20-01-2026,SV/25-26/0083,Sales - Domestic,Orchid Fashion House,Sale of cotton fabric vide invoice 6022,0.0,131483.65
+21-01-2026,PV/25-26/0335,Repairs & Maintenance,Prime Engineering Works,Repair of looms and machinery,4713.97,0.0
+22-01-2026,PV/25-26/0336,Purchases - Fabric,Deccan Cotton Mills,Purchase of cotton fabric vide bill 4800,50545.84,0.0
+22-01-2026,PV/25-26/0337,Office Expenses,Corner Mart,Office consumables purchased,2270.39,0.0
+22-01-2026,PV/25-26/0338,Professional Fees,Lexicon Consultants,Professional fees for compliance work,16207.35,0.0
+26-01-2026,PV/25-26/0339,Purchases - Fabric,Deccan Cotton Mills,Purchase of silk yarn vide bill 8049,51582.5,0.0
+27-01-2026,PV/25-26/0340,Printing & Stationery,City Stationers,Printing of invoices and letterheads,865.62,0.0
+27-01-2026,SV/25-26/0084,Sales - Domestic,Northstar Boutique,Sale of cotton fabric vide invoice 3841,0.0,83089.32
+28-01-2026,PV/25-26/0341,Salaries,Staff Payroll,Salary paid to staff for the month,25237.41,0.0
+29-01-2026,PV/25-26/0342,Repairs & Maintenance,Prime Engineering Works,Repair of looms and machinery,4153.64,0.0
+29-01-2026,PV/25-26/0343,Purchases - Fabric,Alpha Yarn Suppliers,Purchase of silk yarn vide bill 6039,86955.69,0.0
+02-02-2026,PV/25-26/0344,Rent,Sunbeam Properties,Rent for godown premises for the month,45470.6,0.0
+02-02-2026,PV/25-26/0345,Advertisement,Brightside Media,Advertisement in trade magazine,12352.06,0.0
+03-02-2026,PV/25-26/0346,Telephone & Internet,Skyline Telecom,Broadband and telephone bill,1929.48,0.0
+03-02-2026,SV/25-26/0085,Sales - Domestic,Orchid Fashion House,Sale of handloom sarees vide invoice 3322,0.0,115174.17
+03-02-2026,PV/25-26/0347,Purchases - Fabric,Deccan Cotton Mills,Purchase of silk yarn vide bill 4404,96297.24,0.0
+03-02-2026,PV/25-26/0348,Freight Inward,Swift Roadlines,Freight on inward consignment LR 1187,3729.62,0.0
+04-02-2026,PV/25-26/0349,Freight Inward,Coastal Carriers,Freight on inward consignment LR 2269,5522.67,0.0
+04-02-2026,SV/25-26/0086,Sales - Domestic,Riverside Retail Stores,Sale of handloom sarees vide invoice 8207,0.0,178327.93
+04-02-2026,PV/25-26/0350,Rent,Sunbeam Properties,Rent for godown premises for the month,42309.73,0.0
+05-02-2026,PV/25-26/0351,Repairs & Maintenance,Prime Engineering Works,Repair of looms and machinery,7326.51,0.0
+05-02-2026,SV/25-26/0087,Sales - Domestic,Northstar Boutique,Sale of cotton fabric vide invoice 9152,0.0,74388.91
+05-02-2026,PV/25-26/0352,Professional Fees,Lexicon Consultants,Professional fees for compliance work,24390.54,0.0
+07-02-2026,PV/25-26/0353,Purchases - Fabric,Alpha Yarn Suppliers,Purchase of silk yarn vide bill 9476,43109.35,0.0
+09-02-2026,PV/25-26/0354,Purchases - Fabric,Alpha Yarn Suppliers,Purchase of cotton fabric vide bill 5579,54589.69,0.0
+09-02-2026,SV/25-26/0088,Sales - Domestic,Lotus Garments,Sale of cotton fabric vide invoice 9157,0.0,127053.77
+09-02-2026,PV/25-26/0355,Purchases - Fabric,Meridian Weaves,Purchase of silk yarn vide bill 8211,145521.92,0.0
+10-02-2026,PV/25-26/0356,Professional Fees,Lexicon Consultants,Professional fees for compliance work,19168.35,0.0
+11-02-2026,PV/25-26/0357,Rent,Sunbeam Properties,Rent for godown premises for the month,43552.43,0.0
+12-02-2026,PV/25-26/0358,Travelling Expenses,Horizon Travels,Travel to supplier location for sourcing,7593.0,0.0
+12-02-2026,PV/25-26/0359,Bank Charges,Bank,Bank charges debited,539.89,0.0
+13-02-2026,PV/25-26/0360,Purchases - Fabric,Alpha Yarn Suppliers,Purchase of cotton fabric vide bill 9880,41885.37,0.0
+17-02-2026,PV/25-26/0361,Freight Inward,Coastal Carriers,Freight on inward consignment LR 6298,3940.72,0.0
+19-02-2026,PV/25-26/0362,Freight Inward,Swift Roadlines,Freight on inward consignment LR 6265,5846.18,0.0
+20-02-2026,PV/25-26/0363,Purchases - Fabric,Alpha Yarn Suppliers,Purchase of cotton fabric vide bill 6526,61203.83,0.0
+20-02-2026,PV/25-26/0364,Repairs & Maintenance,Prime Engineering Works,Repair of looms and machinery,3874.14,0.0
+23-02-2026,PV/25-26/0365,Office Expenses,City Stationers,Office consumables purchased,1326.65,0.0
+23-02-2026,PV/25-26/0366,Professional Fees,Lexicon Consultants,Professional fees for compliance work,11085.42,0.0
+23-02-2026,PV/25-26/0367,Purchases - Fabric,Alpha Yarn Suppliers,Purchase of silk yarn vide bill 9018,119285.52,0.0
+24-02-2026,PV/25-26/0368,Staff Welfare,Annapurna Caterers,Refreshments for staff meeting,2932.7,0.0
+26-02-2026,PV/25-26/0369,Repairs & Maintenance,Prime Engineering Works,Repair of looms and machinery,7050.04,0.0
+27-02-2026,PV/25-26/0370,Purchases - Fabric,Meridian Weaves,Purchase of silk yarn vide bill 7252,96614.4,0.0
+27-02-2026,SV/25-26/0089,Sales - Domestic,Riverside Retail Stores,Sale of cotton fabric vide invoice 6573,0.0,75580.61
+27-02-2026,PV/25-26/0371,Freight Inward,Coastal Carriers,Freight on inward consignment LR 1301,5038.22,1864.14
+02-03-2026,PV/25-26/0372,Printing & Stationery,City Stationers,Printing of invoices and letterheads,1515.11,0.0
+03-03-2026,PV/25-26/0373,Rent,Sunbeam Properties,Rent for godown premises for the month,45608.85,0.0
+03-03-2026,PV/25-26/0374,Purchases - Fabric,Deccan Cotton Mills,Purchase of cotton fabric vide bill 2798,46174.18,0.0
+03-03-2026,PV/25-26/0375,Freight Inward,Coastal Carriers,Freight on inward consignment LR 1711,3003.39,0.0
+05-03-2026,PV/25-26/0376,Repairs & Maintenance,Prime Engineering Works,Repair of looms and machinery,3652.39,0.0
+06-03-2026,PV/25-26/0377,Office Expenses,Corner Mart,Office consumables purchased,1023.43,0.0
+06-03-2026,PV/25-26/0378,Travelling Expenses,Horizon Travels,Travel to supplier location for sourcing,5989.3,0.0
+06-03-2026,SV/25-26/0090,Sales - Domestic,Northstar Boutique,Sale of cotton fabric vide invoice 7943,0.0,73178.89
+09-03-2026,PV/25-26/0379,Staff Welfare,Annapurna Caterers,Refreshments for staff meeting,1306.46,0.0
+09-03-2026,SV/25-26/0091,Sales - Domestic,Riverside Retail Stores,Sale of cotton fabric vide invoice 5969,0.0,83226.92
+10-03-2026,PV/25-26/0380,Freight Inward,Swift Roadlines,Freight on inward consignment LR 2500,3026.56,0.0
+10-03-2026,PV/25-26/0381,Purchases - Fabric,Meridian Weaves,Purchase of silk yarn vide bill 2916,112382.41,0.0
+11-03-2026,SV/25-26/0092,Sales - Domestic,Lotus Garments,Sale of cotton fabric vide invoice 6119,0.0,88980.54
+11-03-2026,PV/25-26/0382,Telephone & Internet,Skyline Telecom,Broadband and telephone bill,2582.22,0.0
+11-03-2026,PV/25-26/0383,Travelling Expenses,Horizon Travels,Travel to supplier location for sourcing,3721.38,0.0
+12-03-2026,SV/25-26/0093,Sales - Domestic,Northstar Boutique,Sale of handloom sarees vide invoice 6187,0.0,83733.46
+12-03-2026,SV/25-26/0094,Sales - Domestic,Riverside Retail Stores,Sale of cotton fabric vide invoice 4220,0.0,159685.34
+12-03-2026,PV/25-26/0384,Salaries,Staff Payroll,Salary paid to staff for the month,15954.8,0.0
+13-03-2026,PV/25-26/0385,Staff Welfare,Annapurna Caterers,Refreshments for staff meeting,1535.86,0.0
+13-03-2026,PV/25-26/0386,Purchases - Fabric,Meridian Weaves,Purchase of cotton fabric vide bill 8515,62227.39,0.0
+13-03-2026,PV/25-26/0387,Rent,Sunbeam Properties,Rent for godown premises for the month,44073.44,0.0
+13-03-2026,SV/25-26/0095,Sales - Domestic,Lotus Garments,Sale of handloom sarees vide invoice 1160,0.0,147104.67
+16-03-2026,PV/25-26/0388,Telephone & Internet,Skyline Telecom,Broadband and telephone bill,3327.82,0.0
+17-03-2026,PV/25-26/0389,Freight Inward,Coastal Carriers,Freight on inward consignment LR 4909,5648.95,0.0
+18-03-2026,PV/25-26/0390,Travelling Expenses,Horizon Travels,Travel to supplier location for sourcing,4565.1,0.0
+18-03-2026,SV/25-26/0096,Sales - Domestic,Riverside Retail Stores,Sale of handloom sarees vide invoice 2194,0.0,144417.02
+19-03-2026,PV/25-26/0391,Advertisement,Brightside Media,Advertisement in trade magazine,9872.24,0.0
+19-03-2026,SV/25-26/0097,Sales - Domestic,Orchid Fashion House,Sale of handloom sarees vide invoice 6386,0.0,153641.6
+20-03-2026,PV/25-26/0392,Travelling Expenses,Horizon Travels,Travel to supplier location for sourcing,8307.95,0.0
+20-03-2026,PV/25-26/0393,Rent,Sunbeam Properties,Rent for godown premises for the month,44934.64,0.0
+22-03-2026,PV/25-26/0394,Rent,Sunbeam Properties,Rent for godown premises for the month,44541.12,0.0
+24-03-2026,PV/25-26/0395,Staff Welfare,Annapurna Caterers,Refreshments for staff meeting,2319.4,0.0
+25-03-2026,PV/25-26/0396,Rent,Sunbeam Properties,Rent for godown premises for the month,43205.4,0.0
+25-03-2026,PV/25-26/0397,Repairs & Maintenance,Prime Engineering Works,Repair of looms and machinery,7026.57,0.0
+26-03-2026,PV/25-26/0398,Travelling Expenses,Horizon Travels,Travel to supplier location for sourcing,7061.04,0.0
+26-03-2026,PV/25-26/0399,Travelling Expenses,Horizon Travels,Travel to supplier location for sourcing,6359.14,0.0
+27-03-2026,PV/25-26/0400,Salaries,Staff Payroll,Salary paid to staff for the month,17027.7,0.0
+27-03-2026,PV/25-26/0401,Electricity Charges,State Power Distribution Co,Electricity bill for godown,10043.68,0.0
+27-03-2026,PV/25-26/0402,Freight Inward,Swift Roadlines,Freight on inward consignment LR 5179,5847.35,0.0
+27-03-2026,PV/25-26/0403,Travelling Expenses,Horizon Travels,Travel to supplier location for sourcing,7884.96,0.0
+30-03-2026,PV/25-26/0404,Repairs & Maintenance,Prime Engineering Works,Repair of looms and machinery,6207.47,0.0
+31-03-2026,SV/25-26/0098,Sales - Domestic,Northstar Boutique,Sale of cotton fabric vide invoice 8839,0.0,68694.54
+02-04-2026,PV/25-26/0405,Office Expenses,City Stationers,Office consumables purchased,1721.58,0.0
+07-04-2026,PV/25-26/0406,Salaries,Staff Payroll,Salary paid to staff for the month,34185.98,0.0
