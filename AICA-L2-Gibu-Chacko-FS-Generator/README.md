@@ -8,6 +8,7 @@ A Windows tool that converts a general ledger / journal or a trial balance (Exce
 (position, performance, equity, cash flows, policies and notes, with supporting schedules and checks), and produces a matching Word report. It runs locally and offline.
 
 The ready-to-run Windows program is file 1 (`FinancialStatementGenerator.exe`); the user manual is file 2; a recorded walkthrough is linked below.
+The Python source of the program is in the `source/` subfolder (`financial_statement_generator.py`).
 
 **Quick start (no Python needed):** download file 1 and double-click it. Windows SmartScreen or an antivirus may warn about an unsigned program - see section 1 below.
 Detailed usage instructions follow after the contents table.
@@ -29,9 +30,10 @@ Numbers 1 to 6 match the prefixes on the file names in this folder. `README.md` 
 | 5 | Output in Excel (Excel) | Generated financial statements workbook (output) |
 | 6 | Output in word document (Word) | Generated Word report (output) |
 | - | Capstone presentation (YouTube video, link above) | Recorded capstone presentation and walkthrough of the project |
+| - | source/financial_statement_generator.py | Python source of the program (optional - see section 1a) |
 | - | README.md | This file |
 
-The program is supplied as a compiled Windows application; the Python source code is not included in this submission.
+The program is supplied as a compiled Windows application (file 1) and as Python source in the `source/` subfolder. The script used to build the `.exe` is not included.
 
 ## Data declaration
 
@@ -53,6 +55,36 @@ Mapping, Inputs, Registers, Coverage, Exceptions, Checks, Preparer guide). Runs 
 3. Windows SmartScreen or an antivirus may warn about an unsigned program - choose *More info > Run anyway* or have IT whitelist it. The program needs nothing else on the PC.
 
 The program contains its own calculation engine that evaluates every formula in the workbook, so **neither Excel nor LibreOffice is needed** to run the checks or create the Word report.
+
+## 1a. Run from the Python source (optional)
+
+Use this only if you prefer not to run the `.exe`.
+
+1. Install Python 3.9 or later from <https://www.python.org/downloads/>. In the installer tick **Add python.exe to PATH**
+   and keep **tcl/tk and IDLE** selected (this provides the file-selection window).
+2. Open **Command Prompt** in the `source` folder (which contains `financial_statement_generator.py`) and run:
+
+```bat
+py -m pip install openpyxl python-docx
+py financial_statement_generator.py
+```
+
+`openpyxl` writes the workbook and `python-docx` writes the Word report; everything else is in the Python standard library.
+
+Command-line alternative (no window):
+
+```bat
+py financial_statement_generator.py --input ledger.xlsx --sheet "Raw data" --entity "My Trading LLC" ^
+   --legal-form "Limited liability company (LLC)" --period-type Interim --start 2026-01-01 --end 2026-03-31 ^
+   --commenced --commencement-date 2026-01-01 --out-dir C:\FSGen\out
+py financial_statement_generator.py --help
+```
+
+To refresh the Word report from a saved workbook:
+
+```bat
+py financial_statement_generator.py --word-from-workbook "C:\FSGen\out\My_FS.xlsx"
+```
 
 ## 2. Run
 
