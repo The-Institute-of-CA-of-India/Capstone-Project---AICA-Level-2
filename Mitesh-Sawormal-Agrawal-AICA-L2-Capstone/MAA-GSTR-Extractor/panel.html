@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAA GSTR Extractor</title>
+<link rel="icon" type="image/png" href="icons/icon32.png">
+<link rel="stylesheet" href="panel.css">
+</head>
+<body>
+<header>
+  <img src="icons/icon48.png" alt="MAA" width="34" height="34">
+  <div><h1>MAA GSTR Extractor</h1><small>Bulk download, save &amp; email · <span id="ver"></span></small></div>
+</header>
+
+<main>
+  <section class="card">
+    <h2>Status</h2>
+    <div class="line"><span class="k">Clients</span><span id="excelInfo" class="muted">Reading…</span> <a href="#" id="reload" class="lnk">reload</a></div>
+    <div class="line"><span class="k">Gmail</span><span id="gmailState" class="muted">Checking…</span></div>
+    <div class="line"><span class="k">Saves to</span><span class="muted">Downloads / MAA GSTR Extractor / &lt;Month Year&gt; / &lt;Client&gt;</span></div>
+  </section>
+
+  <section class="card">
+    <h2>Download</h2>
+    <div class="grid">
+      <label>Financial year <select id="fy"></select></label>
+      <label>From <select id="fromMonth"></select></label>
+      <label>To <select id="toMonth"></select></label>
+    </div>
+    <div class="kinds">
+      <div class="k2">Download</div>
+      <label><input type="checkbox" id="k_1"> GSTR-1</label>
+      <label><input type="checkbox" id="k_2A"> GSTR-2A</label>
+      <label><input type="checkbox" id="k_2B"> GSTR-2B</label>
+      <label><input type="checkbox" id="k_3B"> GSTR-3B</label>
+      <label><input type="checkbox" id="k_CL"> Credit ledger</label>
+      <label><input type="checkbox" id="k_CASH"> Cash ledger</label>
+    </div>
+    <label class="strong block"><input type="checkbox" id="skipDone" checked>
+      Skip clients already downloaded</label>
+    <label class="block"><input type="checkbox" id="sendEmail" checked> Email files to client</label>
+    <label class="block"><input type="checkbox" id="summaryEmail" checked> Email me a run summary</label>
+  </section>
+
+  <section class="card">
+    <div class="field">
+      <button id="start" class="primary">▶ Start</button>
+      <button id="stop" disabled>■ Stop</button>
+    </div>
+    <div id="current" class="current"></div>
+    <div id="runState" class="muted"></div>
+    <pre id="log"></pre>
+    <a href="#" id="clearHist" class="lnk">Clear downloaded history</a> &nbsp;·&nbsp; <a href="#" id="copyLog" class="lnk">Copy log</a>
+  </section>
+</main>
+<script src="lib/xlsx.mini.min.js"></script>
+<script type="module" src="panel.js"></script>
+</body>
+</html>
