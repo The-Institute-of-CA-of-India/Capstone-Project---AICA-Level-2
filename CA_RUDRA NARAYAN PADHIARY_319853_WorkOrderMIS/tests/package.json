@@ -1,0 +1,8 @@
+{
+  "name": "wo-mis-tests",
+  "version": "1.0.0",
+  "private": true,
+  "description": "End-to-end tests for the Work Order MIS Dashboard",
+  "scripts": { "e2e": "node e2e.js" },
+  "dependencies": { "playwright-core": "1.48.2" }
+}
