@@ -1,9 +1,10 @@
-# Vendor Name Matching: third party libraries
-# Everything else comes with Python 3.8 or newer.
-# The tool installs these by itself on first run, so this file is only needed
-# for a manual install:   pip install -r requirements.txt
-#
-# Tested with Python 3.13, PyQt5 5.15.11, openpyxl 3.1.5 and reportlab 5.0.1
-PyQt5>=5.15
+streamlit>=1.50,<2
+pandas>=2.1
+numpy>=1.26
 openpyxl>=3.1
-reportlab>=3.6
+xlrd>=2.0
+cryptography>=42
+playwright>=1.45
+rapidfuzz>=3.6
+plotly>=5.20
+pytest>=8
