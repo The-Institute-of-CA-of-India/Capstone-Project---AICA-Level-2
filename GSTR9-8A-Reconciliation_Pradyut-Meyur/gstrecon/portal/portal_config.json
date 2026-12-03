@@ -1,0 +1,146 @@
+{
+  "config_version": 3,
+  "_comment": "Editable GST Portal navigation. Each step tries its locators in order; the first visible match is used. If none matches, automation pauses and asks you to do that step in the browser, then continues. Locator syntax: 'text=...' (visible text, /regex/i allowed), 'role=link|button|radio:Name', 'css=...', 'label=...', 'placeholder=...'. Actions: click (default), hover (open a menu), check (radio button), select_fy (financial-year drop-down). 'optional': skip if not found. 'expect_download': wait for a file after clicking.",
+  "portal_home_url": "https://www.gst.gov.in/",
+  "login": {
+    "open_login_locators": [
+      "role=link:/^\\s*login\\s*$/i",
+      "text=/^\\s*login\\s*$/i",
+      "role=button:/^\\s*login\\s*$/i"
+    ],
+    "username_locators": [
+      "label=/username/i",
+      "placeholder=/username/i",
+      "css=input#username",
+      "css=input[name='user_name']"
+    ],
+    "password_locators": [
+      "label=/password/i",
+      "placeholder=/password/i",
+      "css=input[type='password']"
+    ],
+    "captcha_locators": [
+      "placeholder=/captcha|characters/i",
+      "label=/captcha|characters/i",
+      "css=input#captcha",
+      "css=input[name*='captcha' i]"
+    ],
+    "logged_in_url_contains": [
+      "/services/auth/",
+      "/returns/auth/",
+      "/returns2/auth/",
+      "/auth/"
+    ],
+    "logged_in_text_any": [
+      "Logout"
+    ],
+    "login_page_url_contains": [
+      "/services/login"
+    ]
+  },
+  "annual_return_steps": [
+    {
+      "description": "Open the Services menu",
+      "action": "hover",
+      "optional": true,
+      "locators": [
+        "role=link:/^\\s*services\\s*$/i",
+        "text=/^\\s*services\\s*$/i"
+      ]
+    },
+    {
+      "description": "Open Returns",
+      "action": "hover",
+      "optional": true,
+      "locators": [
+        "role=link:/^\\s*returns\\s*$/i",
+        "text=/^\\s*returns\\s*$/i"
+      ]
+    },
+    {
+      "description": "Open Annual Return",
+      "locators": [
+        "role=link:/^\\s*annual[\\s\\-_]*return\\s*$/i",
+        "text=/^\\s*annual[\\s\\-_]*return\\s*$/i",
+        "role=link:/annual[\\s\\-_]*return/i"
+      ]
+    },
+    {
+      "description": "Select the financial year",
+      "action": "select_fy",
+      "locators": [
+        "label=/financial year/i",
+        "css=select[name='fin']",
+        "css=select"
+      ]
+    },
+    {
+      "description": "Click SEARCH",
+      "locators": [
+        "role=button:/^\\s*search\\s*$/i",
+        "text=/^\\s*search\\s*$/i"
+      ]
+    }
+  ],
+  "table_8a_steps": [
+    {
+      "description": "GSTR-9 tile: click PREPARE-ONLINE",
+      "locators": [
+        "role=button:/prepare[\\s\\-_]*online/i",
+        "role=link:/prepare[\\s\\-_]*online/i",
+        "text=/^\\s*prepare[\\s\\-_]*online\\s*$/i"
+      ]
+    },
+    {
+      "description": "Nil return question: select NO",
+      "action": "check",
+      "optional": true,
+      "locators": [
+        "css=input[type='radio'][value='N']",
+        "role=radio:/^\\s*no\\s*$/i",
+        "label=/^\\s*no\\s*$/i"
+      ]
+    },
+    {
+      "description": "Click NEXT",
+      "optional": true,
+      "locators": [
+        "role=button:/^\\s*next\\s*$/i",
+        "text=/^\\s*next\\s*$/i"
+      ]
+    },
+    {
+      "description": "Click DOWNLOAD TABLE 8A DOCUMENT DETAILS",
+      "expect_download": true,
+      "locators": [
+        "role=button:/download[\\s\\-_]*table[\\s\\-_]*8[\\s\\-_]*a/i",
+        "role=link:/download[\\s\\-_]*table[\\s\\-_]*8[\\s\\-_]*a/i",
+        "text=/download[\\s\\-_]*table[\\s\\-_]*8[\\s\\-_]*a/i"
+      ]
+    },
+    {
+      "description": "Click the generated download link (if the portal shows one)",
+      "optional": true,
+      "expect_download": true,
+      "locators": [
+        "text=/click here to download/i",
+        "role=link:/file\\s*1/i"
+      ]
+    }
+  ],
+  "forbidden_click_text": [
+    "compute liabilities",
+    "file gstr",
+    "file gstr-9",
+    "file with dsc",
+    "file with evc",
+    "initiate filing",
+    "initiate-filing",
+    "prepare offline",
+    "proceed",
+    "proceed to file",
+    "reset gstr",
+    "submit",
+    "yes"
+  ]
+}
