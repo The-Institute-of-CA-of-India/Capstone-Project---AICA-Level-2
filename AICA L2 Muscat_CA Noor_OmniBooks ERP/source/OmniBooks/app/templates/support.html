@@ -1,0 +1,23 @@
+{% extends "base.html" %}{% block title %}Support access - {{ brand.PRODUCT }}{% endblock %}{% block body %}
+<div class="page-head"><div><h1>Vendor support access</h1><p class="sub">Let {{ brand.DEVELOPER }} log in to help you - only when you ask, only for a limited time, and with every action recorded.</p></div></div>
+<div class="two">
+<div class="card">
+<h3 style="margin-top:0">How it works</h3>
+<ol class="steps-list">
+<li>Click <b>Generate request code</b>. A one-time code appears here.</li>
+<li>Send the code and your Installation ID <b>{{ install_id }}</b> to <a href="mailto:{{ brand.EMAIL }}">{{ brand.EMAIL }}</a> (or read it out on the phone).</li>
+<li>The vendor signs a support token for this computer, valid for up to 24 hours, and enters it on the login screen under <i>Vendor support access</i>.</li>
+<li>The support session shows as <b>Vendor support</b> in the top bar and in the audit log. It ends automatically; you can end it earlier with <b>Revoke</b>.</li>
+</ol>
+<p class="small muted">There is no hidden master password in {{ brand.PRODUCT }}. Without a code generated here, nobody - including the vendor - can log in to your books.</p>
+</div>
+<div class="card">
+{% if ch.code %}
+<div class="flash warn">A support request is open. Code: <b style="font-size:18px;letter-spacing:1px">{{ ch.code }}</b> (generated {{ ch.at }})</div>
+<form method="post"><input type="hidden" name="action" value="revoke"><button class="btn">Revoke / cancel request</button></form>
+{% else %}
+<p>No support request is open.</p>
+<form method="post"><input type="hidden" name="action" value="enable"><button class="btn">Generate request code</button></form>
+{% endif %}
+</div></div>
+{% endblock %}

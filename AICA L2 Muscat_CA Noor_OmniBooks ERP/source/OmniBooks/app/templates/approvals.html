@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block body %}
+<h1>Approvals</h1><p class="sub">Supplier invoices entered by data-entry users at or above the approval threshold. You cannot approve your own entry.</p>
+<div class="tablewrap"><table class="t"><thead><tr><th>Date</th><th>Supplier</th><th>Invoice</th><th class="n">Total</th><th>Entered by</th><th>Decision</th></tr></thead>
+{% for r in rows %}<tr><td>{{ r.inv_date }}</td><td>{{ r.name }}</td><td><a href="{{ url_for('main.doc', dtype='purchase_invoice', did=r.doc_id) }}">{{ r.supplier_inv_no }}</a></td><td class="n">{{ fmt(r.total) }}</td><td>{{ r.requested_by }}</td>
+<td><form method="post" style="display:flex;gap:6px"><input type="hidden" name="approval_id" value="{{ r.id }}"><input name="comment" placeholder="Comment"><button class="btn sm" name="decision" value="approve">Approve</button><button class="btn sec sm" name="decision" value="reject">Reject</button></form></td></tr>
+{% else %}<tr><td colspan="6" class="muted">Nothing waiting.</td></tr>{% endfor %}</table></div>
+<h3>Recent decisions</h3><table class="t small">{% for d in done %}<tr><td>{{ d.decided_at }}</td><td>{{ d.doc_type }} #{{ d.doc_id }}</td><td>{{ d.decision }}</td><td>{{ d.approver }}</td><td>{{ d.comment or '' }}</td></tr>{% endfor %}</table>
+{% endblock %}

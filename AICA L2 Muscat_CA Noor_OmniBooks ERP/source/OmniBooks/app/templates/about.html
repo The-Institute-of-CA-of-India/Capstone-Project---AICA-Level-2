@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block title %}About - {{ brand.PRODUCT }}{% endblock %}{% block body %}
+<div class="page-head"><div><h1>About {{ brand.PRODUCT }}</h1><p class="sub">Version {{ version }} &middot; {{ brand.TAGLINE }}</p></div></div>
+<div class="two"><div class="card"><img src="{{ company_logo }}" alt="" class="about-logo">
+<p>Licensed for use by <b>{{ company.legal_name }}</b>{% if company.trading_name and company.trading_name != company.legal_name %} t/a {{ company.trading_name }}{% endif %}{% if company.vatin %} (VATIN {{ company.vatin }}){% endif %}.
+{% if lic %}<br><span class="small muted">{{ lic.message }}</span>{% endif %}</p>
+<div class="dev">{% if ca_logo %}<img src="{{ url_for('static', filename=ca_logo) }}" alt="CA" class="calogo big">{% endif %}<div><div style="font-size:18px;font-weight:700">{{ brand.DEVELOPER_FULL }}</div>Chartered Accountant - designer &amp; developer<br><a href="mailto:{{ brand.EMAIL }}?subject={{ brand.PRODUCT }}%20support">{{ brand.EMAIL }}</a>{% if brand.WEBSITE %} · <a href="{{ brand.WEBSITE }}">{{ brand.WEBSITE }}</a>{% endif %}</div></div>
+<p class="small muted" style="margin-top:12px">Support, training, customisation and subscription renewals: {{ brand.EMAIL }}. Your data stays on this computer; nothing is sent to the vendor.</p></div>
+<div class="card"><b>What's inside</b><ul>
+<li>Double-entry ledger: every document posts a balanced journal; no deletions, only reversals</li>
+<li>Oman VAT return working (7 sections) reconciled to the ledger, file &amp; lock, VAT audit file</li>
+<li>POS import, manual daily sales, tax invoices and credit notes, online-platform statements</li>
+<li>Supplier invoices with attachments, petty cash, payroll, fixed assets, bank reconciliation</li>
+<li>Roles &amp; permissions, maker-checker approvals, hash-chained audit log, 12 exception checks and a compliance score</li>
+<li>Profit &amp; Loss, balance sheet, cash flow, trial balance, ageing, analysis - Excel &amp; PDF, one-click accountant pack</li>
+<li>Automatic backups, optional office-network mode, 30-day free trial then per-user subscription</li></ul>
+<p class="small muted">The developer credit on Excel/PDF exports can be switched off in Admin &gt; Settings (show_developer_credit = 0). Tax invoices issued to your customers never carry it.</p></div></div>
+{% endblock %}

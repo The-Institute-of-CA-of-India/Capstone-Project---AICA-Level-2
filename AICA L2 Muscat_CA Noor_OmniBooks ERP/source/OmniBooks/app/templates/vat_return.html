@@ -1,0 +1,23 @@
+{% extends "base.html" %}{% from "_macros.html" import money with context %}{% block body %}
+<h1>VAT return working - {{ p.name }}</h1>
+<p class="sub">{{ p.start_date }} to {{ p.end_date }} · due {{ p.due_date }} · <span class="pill {{ p.status }}">{{ p.status }}</span>{% if p.ota_reference %} · OTA ref {{ p.ota_reference }}{% endif %}</p>
+{% if p.note %}<div class="flash warn">{{ p.note }}</div>{% endif %}
+<div class="flash {{ 'ok' if r.recon.ok else 'error' }}">{% if r.recon.ok %}Ties to the ledger: output VAT {{ fmt(r.recon.output_ledger) }} and input VAT {{ fmt(r.recon.input_ledger) }} agree with accounts 2200 / 1300.{% else %}<b>Does not reconcile.</b> Return output {{ fmt(r.recon.output_return) }} vs ledger {{ fmt(r.recon.output_ledger) }}; return input {{ fmt(r.recon.input_return) }} vs ledger {{ fmt(r.recon.input_ledger) }}. Check manual journals posted to 2200/1300.{% endif %}</div>
+<div class="actions noprint"><a class="btn sec" href="?format=xlsx">Excel</a><a class="btn sec" href="?format=pdf">PDF</a>
+<a class="btn sec" href="{{ url_for('main.report', name='vat_audit', **{'from': p.start_date, 'to': p.end_date}) }}">VAT audit file</a></div>
+<div class="card"><table class="t vatbox"><thead><tr><th>Section</th><th>Box</th><th>Description</th><th class="n">Amount (OMR)</th></tr></thead>
+{% set sec_names = {1:'Supplies in Oman', 2:'Reverse charge purchases', 3:'Supplies outside Oman', 4:'Imports of goods', 5:'Total VAT due', 6:'Input VAT credit', 7:'Net tax liability'} %}
+{% for l in lines %}
+{% if loop.first or l.section != loop.previtem.section %}<tr class="b"><td>{{ l.section }}</td><td></td><td>{{ sec_names[l.section] }}</td><td></td></tr>{% endif %}
+<tr class="link {{ 'b' if l.key in ('S5_DUE','S6_TOTAL','S7_NET') }}" data-href="{{ url_for('main.vat_drill', pid=p.id, key=l.key) }}"><td></td><td>{{ l.box or '?' }}</td><td>{{ l.label }}</td><td class="n">{{ money(r.totals[l.key]) }}</td></tr>
+{% endfor %}
+<tr><td colspan="4" class="muted small">Memo (not on the return):</td></tr>
+<tr class="link" data-href="{{ url_for('main.vat_drill', pid=p.id, key='MEMO_IN_BLOCKED_VAT') }}"><td></td><td></td><td>Input VAT paid but not recoverable (blocked / no valid tax invoice)</td><td class="n">{{ money(r.totals.MEMO_IN_BLOCKED_VAT) }}</td></tr>
+<tr class="link" data-href="{{ url_for('main.vat_drill', pid=p.id, key='MEMO_IN_ZR_EX_VAL') }}"><td></td><td></td><td>Zero-rated / exempt purchases</td><td class="n">{{ money(r.totals.MEMO_IN_ZR_EX_VAL) }}</td></tr>
+<tr class="link" data-href="{{ url_for('main.vat_drill', pid=p.id, key='MEMO_OUT_OS_VAL') }}"><td></td><td></td><td>Out-of-scope sales (e.g. before VAT registration)</td><td class="n">{{ money(r.totals.MEMO_OUT_OS_VAL) }}</td></tr>
+</table><p class="small muted">Click any line to see the transactions behind it. Box numbers are blank until you enter them from the live OTA form (Admin &gt; VAT return box labels).</p></div>
+{% if r.adjustments %}<div class="card"><b>Adjustments in this period relating to earlier filed periods</b><table class="t small">{% for a in r.adjustments %}<tr><td>{{ a.date }}</td><td><a href="{{ url_for('main.journal', jid=a.id) }}">{{ a.je_no }}</a></td><td>{{ a.narrative }}</td><td>relates to {{ a.adj_period }}</td></tr>{% endfor %}</table></div>{% endif %}
+{% if p.status == 'OPEN' and has('vat_file') %}
+<div class="card noprint"><b>Mark as filed and lock</b><p class="small muted">Do this after submitting the return on the OTA portal. It posts the VAT settlement entry (2200/1300 to 2210) and blocks any further posting dated in this period.</p>
+<form method="post" action="{{ url_for('main.vat_file', pid=p.id) }}" onsubmit="return confirm('Lock {{ p.name }}? This cannot be undone.')"><input name="ota_reference" placeholder="OTA acknowledgement / reference" required> <button class="btn">File &amp; lock</button></form></div>{% endif %}
+{% endblock %}

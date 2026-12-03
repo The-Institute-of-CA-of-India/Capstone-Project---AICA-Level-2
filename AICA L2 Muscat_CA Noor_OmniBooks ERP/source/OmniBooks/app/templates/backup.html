@@ -1,0 +1,19 @@
+{% extends "base.html" %}{% block title %}Backup - {{ brand.PRODUCT }}{% endblock %}{% block body %}
+<div class="page-head"><div><h1>Backup &amp; restore</h1><p class="sub">A backup is one zip file: the database plus every attached invoice copy and your logo. Keep copies off this computer.</p></div></div>
+<div class="two">
+<div class="card"><h3>Back up now</h3>
+<form method="post"><input type="hidden" name="action" value="backup"><button class="btn">Create backup</button></form>
+<p class="small muted" style="margin-top:10px">Folder: <code>{{ bdir }}</code><br>
+Automatic backup when the program closes: <b>{{ 'on' if auto else 'off' }}</b>{% if copy_dir %} · also copied to <code>{{ copy_dir }}</code>{% else %} · no second copy configured{% endif %}.<br>
+Change <code>auto_backup</code> and <code>backup_copy_dir</code> under Admin &gt; Settings (set the copy folder to a OneDrive / Google Drive folder or a USB drive).</p></div>
+<div class="card"><h3>Restore</h3>
+<p class="small muted">Restoring replaces the current books with the backup. A safety copy of the current database is written first (before_restore_*.db).</p>
+<form method="post" enctype="multipart/form-data" onsubmit="return confirm('Replace the current books with this backup?')"><input type="hidden" name="action" value="restore">
+<div class="row"><label>From the list</label><select name="file"><option value=""></option>{% for f in files %}<option value="{{ f.name }}">{{ f.name }}</option>{% endfor %}</select></div>
+<div class="row"><label>or upload a backup zip</label><input type="file" name="upload" accept=".zip"></div>
+<button class="btn sec">Restore</button></form></div></div>
+<div class="card"><h3>Existing backups</h3>
+<table class="t"><thead><tr><th>File</th><th>Taken</th><th class="n">Size</th><th></th></tr></thead>
+{% for f in files %}<tr><td>{{ f.name }}</td><td>{{ f.when }}</td><td class="n">{{ '%.1f'|format(f.size / 1048576) }} MB</td><td><form method="post" style="display:inline"><input type="hidden" name="action" value="download"><input type="hidden" name="file" value="{{ f.name }}"><button class="btn sec sm">Download</button></form></td></tr>
+{% else %}<tr><td colspan="4" class="muted">No backups yet.</td></tr>{% endfor %}</table></div>
+{% endblock %}

@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block title %}{{ title }} - {{ brand.PRODUCT }}{% endblock %}{% block body %}
+<div class="auth-wrap"><div class="card auth-card" style="text-align:center">
+<div style="font-size:54px;font-weight:800;color:var(--p);line-height:1">{{ code }}</div>
+<h1>{{ title }}</h1><p class="sub">{{ text }}</p>
+<a class="btn" href="{{ url_for('main.dashboard') if user else url_for('main.login') }}">{{ 'Dashboard' if user else 'Log in' }}</a>
+</div></div>
+{% endblock %}

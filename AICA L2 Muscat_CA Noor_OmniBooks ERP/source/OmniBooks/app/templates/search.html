@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% from "_macros.html" import money with context %}{% block title %}Search - {{ brand.PRODUCT }}{% endblock %}{% block body %}
+<div class="page-head"><div><h1>Search</h1><p class="sub">Invoices, receipts, suppliers, customers, accounts and journals.</p></div></div>
+<form method="get" class="filters"><input name="q" value="{{ q }}" placeholder="Type at least 2 characters" autofocus style="min-width:320px"><button class="btn sm">Search</button></form>
+{% if q|length >= 2 %}
+<div class="tablewrap"><table class="t"><thead><tr><th>Type</th><th>What</th><th>Date / detail</th><th class="n">Amount</th></tr></thead>
+{% for typ, what, extra, amt, url in results %}<tr class="link" data-href="{{ url }}"><td><span class="pill">{{ typ }}</span></td><td>{{ what }}</td><td>{{ extra }}</td><td class="n">{{ money(amt) }}</td></tr>
+{% else %}<tr><td colspan="4" class="muted">Nothing found for "{{ q }}".</td></tr>{% endfor %}</table></div>
+{% endif %}
+{% endblock %}

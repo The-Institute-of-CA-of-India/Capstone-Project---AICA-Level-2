@@ -1,0 +1,20 @@
+{% extends "base.html" %}{% block body %}
+<h1>Import POS sales</h1><p class="sub">Upload the CSV exported from the POS (one row per item). Nothing is saved until you confirm. The same file or receipt can never be imported twice.</p>
+<div class="two">
+<div class="card"><form method="post" enctype="multipart/form-data"><input type="file" name="file" accept=".csv,text/csv" required> <button class="btn">Check file</button></form>
+{% if preview %}<hr>
+<h3>{{ name }}</h3>
+<p>{{ preview.receipts|length }} receipts · {{ preview.rows }} rows · {{ preview.date_from }} to {{ preview.date_to }} · gross {{ fmt(preview.gross) }}</p>
+{% for e in preview.errors %}<div class="flash error">{{ e }}</div>{% endfor %}
+{% for w in preview.warnings %}<div class="flash warn">{{ w }}</div>{% endfor %}
+{% if preview.ok %}<form method="post"><input type="hidden" name="token" value="{{ token }}"><input type="hidden" name="file_name" value="{{ name }}"><button class="btn big">Confirm &amp; post {{ preview.receipts|length }} receipts</button></form>
+{% else %}<p><b>Fix the errors above, then upload again.</b></p>{% endif %}
+<details><summary>First receipts</summary><table class="t small">{% for r in preview.receipts[:15] %}<tr><td>{{ r.rec_no }}</td><td>{{ r.receipt_datetime }}</td><td>{{ r.order_type }}</td><td>{{ r.lines|length }} item(s)</td><td class="n">{{ fmt(r.gross) }}</td><td>{{ r.payments|map(attribute='method')|join(', ') }}</td></tr>{% endfor %}</table></details>
+{% endif %}</div>
+<div class="card"><b>Column mapping</b><p class="small muted">Type the exact column heading used in the POS file for each field. Required: receipt no, date, item, amount.</p>
+<form method="post" action="{{ url_for('main.pos_mapping') }}"><table class="t small">{% for k, v in mapping.items() %}<tr><td>{{ k.replace('_',' ') }}</td><td><input name="map_{{ k }}" value="{{ v }}"></td></tr>{% endfor %}</table>
+{% if has('masters') %}<button class="btn sm" style="margin-top:8px">Save mapping</button>{% endif %}</form></div>
+</div>
+<h3>Recent imports</h3><table class="t"><thead><tr><th>#</th><th>File</th><th>Dates</th><th class="n">Receipts</th><th>By</th><th>At</th></tr></thead>
+{% for b in batches %}<tr><td>{{ b.id }}</td><td>{{ b.file_name }}</td><td>{{ b.date_from }} - {{ b.date_to }}</td><td class="n">{{ b.receipt_count }}</td><td>{{ b.imported_by }}</td><td>{{ b.imported_at }}</td></tr>{% endfor %}</table>
+{% endblock %}

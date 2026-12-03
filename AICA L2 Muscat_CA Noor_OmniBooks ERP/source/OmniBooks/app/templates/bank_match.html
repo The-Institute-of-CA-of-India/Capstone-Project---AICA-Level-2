@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% from "_macros.html" import money with context %}{% block body %}
+<h1>Match bank line</h1><p class="sub">{{ bl.date }} · {{ bl.description }} · <b>{{ money(bl.amount) }}</b>{% if bl.matched_je_line %} · already matched{% endif %}</p>
+<div class="two"><div class="card"><b>Matching ledger entries (same amount, ±5 days)</b>
+{% if cands %}<form method="post"><table class="t">{% for c in cands %}<tr><td><input type="radio" name="je_line" value="{{ c.id }}" {{ 'checked' if loop.first }}></td><td>{{ c.date }}</td><td>{{ c.je_no }}</td><td>{{ c.narrative }}</td><td class="n">{{ fmt(c.debit or c.credit) }}</td></tr>{% endfor %}</table><button class="btn" style="margin-top:8px">Match</button></form>
+{% else %}<p class="muted">No ledger entry with this amount nearby.</p>{% endif %}</div>
+<div class="card"><b>Or post it now</b><p class="small muted">For bank charges, aggregator payouts, transfers, owner funding etc.</p>
+<form method="post" class="form"><div class="row"><label>Other side of the entry</label><select name="account" required><option value=""></option>{% for v, l in accounts %}<option value="{{ v }}">{{ l }}</option>{% endfor %}</select></div>
+<div class="row"><label>VAT code (money out only; amount treated as VAT-inclusive)</label><select name="vat_code">{% for v, l in vat %}<option value="{{ v }}" {{ 'selected' if v == 'OS' }}>{{ l }}</option>{% endfor %}</select></div>
+<div class="row"><label>Supplier VATIN (if VAT tax invoice)</label><input name="supplier_vatin"></div>
+<div class="row"><label>Description</label><input name="description" value="{{ bl.description }}"></div><button class="btn">Post &amp; match</button></form></div></div>
+{% endblock %}

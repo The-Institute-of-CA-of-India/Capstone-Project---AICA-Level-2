@@ -1,0 +1,37 @@
+{% extends "base.html" %}{% block title %}Licence - {{ brand.PRODUCT }}{% endblock %}{% block body %}
+<div class="page-head"><div><h1>Licence &amp; subscription</h1><p class="sub">{{ brand.PRODUCT }} is priced per authorised user. An authorised user is an active login account.</p></div></div>
+<div class="two">
+<div class="card lic-card {{ 'ok' if st.ok and not st.warn else ('warn' if st.ok else 'bad') }}">
+  <div class="lic-mode">{% if st.mode == 'TRIAL' %}Free trial{% elif st.mode == 'LICENSED' %}Licensed{% elif st.mode == 'GRACE' %}Renewal due{% elif st.mode == 'CLOCK' %}Clock problem{% else %}Not licensed{% endif %}</div>
+  <p>{{ st.message }}</p>
+  <table class="kv">
+    <tr><td>Plan</td><td>{{ st.plan }}{% if st.customer %} - {{ st.customer }}{% endif %}</td></tr>
+    <tr><td>Authorised users</td><td><b>{{ st.active_users }}</b> active of <b>{{ st.max_users }}</b> allowed</td></tr>
+    {% if st.expires %}<tr><td>{{ 'Trial ends' if st.mode == 'TRIAL' else 'Valid until' }}</td><td>{{ st.expires }}{% if st.days_left is not none %} ({{ st.days_left }} days){% endif %}</td></tr>{% endif %}
+    {% if st.licence_id %}<tr><td>Licence ID</td><td>{{ st.licence_id }}</td></tr>{% endif %}
+    <tr><td>Installation ID</td><td><code class="copy" title="click to copy" onclick="navigator.clipboard&&navigator.clipboard.writeText(this.textContent)">{{ st.install_id }}</code></td></tr>
+    <tr><td>Version</td><td>{{ brand.PRODUCT }} {{ brand.VERSION }}</td></tr>
+  </table>
+  {% if lan_url %}<p class="small muted">Network mode is on: other computers in the office can open <b>{{ lan_url }}</b> in their browser.</p>{% endif %}
+</div>
+<div class="card">
+  <h3 style="margin-top:0">How to buy or renew</h3>
+  <ol class="steps-list">
+    <li>Send your <b>Installation ID</b> (above) and the <b>number of users</b> you need to <a href="mailto:{{ brand.EMAIL }}?subject={{ brand.PRODUCT }}%20licence%20-%20{{ st.install_id }}">{{ brand.EMAIL }}</a>.</li>
+    <li>Pay the subscription{% if st.price_text %}: <b>{{ st.price_text }}</b>{% endif %}{% if not st.price_text %} (per authorised user; quotation on request){% endif %}.</li>
+    <li>Paste the licence key you receive below and click <b>Activate</b>. No internet connection is needed.</li>
+  </ol>
+  {% if has('licence') %}
+  <form method="post" action="{{ url_for('sys.licence_apply') }}" enctype="multipart/form-data" class="form">
+    <div class="row"><label>Licence key</label><textarea name="key" rows="4" placeholder="OMNI-...." style="font-family:ui-monospace,Consolas,monospace;font-size:12px"></textarea></div>
+    <div class="row"><label>or upload the .lic file</label><input type="file" name="file" accept=".lic,.txt"></div>
+    <button class="btn">Activate</button>
+    {% if st.key_present %}<button class="btn sec" formaction="{{ url_for('sys.licence_remove') }}" onclick="return confirm('Remove the licence key from this computer?')">Remove key</button>{% endif %}
+  </form>
+  {% else %}<p class="muted small">Only an administrator can enter a licence key.</p>{% endif %}
+</div></div>
+<div class="card"><h3 style="margin-top:0">Users counted against the licence</h3>
+<table class="t"><thead><tr><th>Username</th><th>Name</th><th>Role</th><th>Status</th></tr></thead>
+{% for u in users %}<tr><td>{{ u.username }}</td><td>{{ u.full_name }}</td><td>{{ roles[u.role].name if u.role in roles else u.role }}</td><td>{% if u.active %}<span class="pill OK">Active</span>{% else %}<span class="pill">Inactive</span>{% endif %}</td></tr>{% endfor %}
+</table>{% if has('users') %}<p class="small muted">Deactivate users you no longer need under <a href="{{ url_for('main.admin_list', t='users') }}">Admin &gt; Users</a>; inactive users do not count.</p>{% endif %}</div>
+{% endblock %}

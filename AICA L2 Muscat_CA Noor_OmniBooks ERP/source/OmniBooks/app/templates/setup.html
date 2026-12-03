@@ -1,0 +1,40 @@
+{% extends "base.html" %}{% block title %}Company setup - {{ brand.PRODUCT }}{% endblock %}{% block body %}
+<div class="page-head"><div><h1>{{ 'Welcome - set up your company' if first else 'Company setup' }}</h1>
+<p class="sub">{% if first %}Three minutes: who you are, what kind of business, and your VAT details. Everything can be changed later under Admin.{% else %}Change the company details, logo, business type or VAT calendar. Accounts and periods are added, never removed.{% endif %}</p></div></div>
+<form method="post" enctype="multipart/form-data" class="setup">
+<div class="steps">
+  <section class="card step"><div class="step-no">1</div><h3>Your business</h3>
+    <div class="row2">
+      <div class="row"><label class="req">Legal name (as on the CR)</label><input name="legal_name" value="{{ co.legal_name if co.legal_name != 'Your Company LLC' else '' }}" required placeholder="e.g. Al Noor Trading LLC"></div>
+      <div class="row"><label>Trading name / brand</label><input name="trading_name" value="{{ co.trading_name if co.trading_name != 'Your Business' else '' }}" placeholder="shown on screens and invoices"></div>
+      <div class="row"><label>Commercial registration (CR) no.</label><input name="cr_no" value="{{ co.cr_no or '' }}"></div>
+      <div class="row"><label>Tax identification number (TIN)</label><input name="tin" value="{{ co.tin or '' }}"></div>
+      <div class="row wide"><label>Address</label><input name="address" value="{{ co.address or '' }}"></div>
+      <div class="row"><label>Phone</label><input name="phone" value="{{ co.phone or '' }}"></div>
+      <div class="row"><label>Financial year end</label><select name="fy_end">{% for v, l in [('12-31','31 December'),('03-31','31 March'),('06-30','30 June'),('09-30','30 September')] %}<option value="{{ v }}" {{ 'selected' if (co.fy_end or '12-31') == v }}>{{ l }}</option>{% endfor %}</select></div>
+      <div class="row"><label>Trade / municipality licence no.</label><input name="licence_no" value="{{ co.licence_no or '' }}"></div>
+      <div class="row"><label>Licence expiry</label><input type="date" name="licence_expiry" value="{{ co.licence_expiry or '' }}"></div>
+      <div class="row"><label>Lease contract no.</label><input name="lease_no" value="{{ co.lease_no or '' }}"></div>
+      <div class="row"><label>Lease expiry</label><input type="date" name="lease_expiry" value="{{ co.lease_expiry or '' }}"></div>
+    </div></section>
+
+  <section class="card step"><div class="step-no">2</div><h3>Business type</h3>
+    <p class="muted small">Picks a ready-made chart of accounts and sales channels. You can add or rename accounts later.</p>
+    <div class="choices">{% for k, l in presets %}<label class="choice"><input type="radio" name="business_type" value="{{ k }}" {{ 'checked' if k == business_type }}><span>{{ l }}</span></label>{% endfor %}</div>
+    <div class="row" style="margin-top:12px"><label>Company logo (PNG/JPG, shown on screens, invoices and reports)</label><input type="file" name="logo" accept="image/*">
+    {% if has_company_logo %}<label class="inline"><input type="checkbox" name="remove_logo" value="1"> remove the current logo</label>{% endif %}</div></section>
+
+  <section class="card step"><div class="step-no">3</div><h3>VAT</h3>
+    <label class="inline big"><input type="checkbox" name="vat_registered" value="1" {{ 'checked' if co.vatin or first }} onchange="document.getElementById('vatbox').style.display=this.checked?'':'none'"> The business is registered for Oman VAT</label>
+    <div id="vatbox" class="row2" style="margin-top:10px">
+      <div class="row"><label>VATIN</label><input name="vatin" value="{{ co.vatin or '' }}" placeholder="OM11........"></div>
+      <div class="row"><label>VAT effective date</label><input type="date" name="vat_effective_date" value="{{ co.vat_effective_date or '' }}"><span class="help">No VAT is charged or claimed on documents dated before this day.</span></div>
+      <div class="row"><label>VAT certificate no.</label><input name="vat_cert_no" value="{{ co.vat_cert_no or '' }}"></div>
+      <div class="row"><label>VAT certificate valid to</label><input type="date" name="vat_cert_expiry" value="{{ co.vat_cert_expiry or '' }}"></div>
+      <div class="row"><label>Return cycle</label><select name="vat_cycle"><option value="QUARTERLY">Quarterly</option><option value="MONTHLY">Monthly</option></select></div>
+      <div class="row"><label>First period starts</label><input type="date" name="period_start" value="{{ co.vat_effective_date or '' }}"><span class="help">Usually the VAT effective date. The first period runs to the end of that calendar quarter; later periods follow the calendar.</span></div>
+    </div></section>
+</div>
+<div class="actions"><button class="btn big">{{ 'Finish setup' if first else 'Save changes' }}</button>{% if not first %}<a class="btn sec" href="{{ url_for('main.admin_index') }}">Back</a>{% endif %}</div>
+</form>
+{% endblock %}

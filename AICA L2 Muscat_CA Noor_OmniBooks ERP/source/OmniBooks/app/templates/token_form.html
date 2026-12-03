@@ -1,0 +1,22 @@
+{% extends "base.html" %}{% block title %}{{ title }} - {{ brand.PRODUCT }}{% endblock %}{% block body %}
+<div class="auth-wrap"><div class="card auth-card">
+<img src="{{ url_for('static', filename='product_logo.png') }}" alt="" class="auth-logo">
+<h1>{{ title }}</h1>
+{% if done %}
+<div class="flash ok">Password reset for user <b>{{ username }}</b>.</div>
+<p>Temporary password (shown once):</p>
+<p><code class="bigcode">{{ temp }}</code></p>
+<p class="small muted">Log in with it now and choose a new password. The request code has been used up.</p>
+<a class="btn" href="{{ url_for('main.login') }}">Go to login</a>
+{% else %}
+<p class="sub">{{ intro }}</p>
+<table class="kv"><tr><td>Installation ID</td><td><code>{{ install_id }}</code></td></tr>
+<tr><td>Request code</td><td>{% if pending %}<b>{{ pending }}</b>{% else %}<span class="muted">none pending</span>{% endif %}</td></tr></table>
+{% if allow_new %}<form method="post" action="{{ action }}" style="margin:10px 0"><input type="hidden" name="action" value="new"><button class="btn sec sm">{{ 'Generate a new request code' if pending else 'Generate request code' }}</button></form>{% endif %}
+<form method="post" action="{{ action }}" class="form">
+<div class="row"><label>Signed token from the vendor</label><textarea name="token" rows="4" placeholder="OMNI-...." style="font-family:ui-monospace,Consolas,monospace;font-size:12px" required></textarea></div>
+<button class="btn">Submit token</button> <a class="btn sec" href="{{ url_for('main.login') }}">Back to login</a>
+</form>
+{% endif %}
+</div></div>
+{% endblock %}

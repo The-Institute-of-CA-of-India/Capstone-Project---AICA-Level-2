@@ -1,0 +1,32 @@
+{% extends "base.html" %}{% block title %}Invoice compliance - {{ brand.PRODUCT }}{% endblock %}{% block body %}
+<div class="page-head"><div><h1>Invoice compliance checklist</h1>
+<p class="sub">What an Oman VAT tax invoice must show, checked against your company record. Use it to configure your POS receipt or invoice template. Verify against the OTA's current Executive Regulations before relying on it.</p></div></div>
+{% set reg = company.vatin and company.vat_effective_date %}
+{% if not reg %}<div class="flash warn">No VATIN / VAT effective date is recorded (Company setup). A business that is not VAT-registered must <b>not</b> show VAT or the words "Tax Invoice" on its receipts.</div>{% endif %}
+<div class="flash warn"><b>Simplified tax invoices</b> (for retail / walk-in sales) need prior OTA approval. Until then each receipt should carry the full tax-invoice particulars below.</div>
+<div class="two">
+<div class="card"><table class="t"><thead><tr><th>Particular (full tax invoice)</th><th>Your details / status</th></tr></thead>
+<tr><td>The words "Tax Invoice" (Arabic and English)</td><td>فاتورة ضريبية / TAX INVOICE</td></tr>
+<tr><td>Supplier legal name (trading name alone is not enough)</td><td>{% if company.legal_name and company.legal_name != 'Your Company LLC' %}<span class="pill OK">OK</span> {{ company.legal_name }}{% else %}<span class="pill VOID">Missing</span> enter it in Company setup{% endif %}</td></tr>
+<tr><td>Supplier address</td><td>{% if company.address %}<span class="pill OK">OK</span> {{ company.address }}{% else %}<span class="pill VOID">Missing</span>{% endif %}</td></tr>
+<tr><td>Supplier VATIN</td><td>{% if company.vatin %}<span class="pill OK">OK</span> {{ company.vatin }}{% else %}<span class="pill VOID">Missing</span>{% endif %}</td></tr>
+<tr><td>Sequential serial number (no gaps)</td><td>Tax invoices: {{ 'INV-' }}00001 onwards, gap-free (E04 checks POS receipts too)</td></tr>
+<tr><td>Date of issue (and date of supply if different)</td><td>Both fields exist on the tax invoice</td></tr>
+<tr><td>Customer name, address and VATIN, where the customer is a taxable person</td><td>Taken from the customer master</td></tr>
+<tr><td>Description and quantity of goods / services</td><td>Line items</td></tr>
+<tr><td>Consideration / taxable value excluding VAT</td><td>Shown per line and in total</td></tr>
+<tr><td>VAT rate applied (5%, zero-rated, exempt)</td><td>Per line</td></tr>
+<tr><td>Discounts</td><td>Per line</td></tr>
+<tr><td>VAT amount payable, in OMR</td><td>Per line and in total</td></tr>
+<tr><td>Total including VAT</td><td>Shown; POS prices are treated as VAT-inclusive from {{ company.vat_effective_date or 'the VAT effective date' }}</td></tr>
+</table></div>
+<div><div class="card"><b>Suggested receipt / invoice footer</b><pre style="white-space:pre-wrap;font-size:12.5px">TAX INVOICE / فاتورة ضريبية
+{{ company.legal_name }}{% if company.trading_name and company.trading_name != company.legal_name %} ({{ company.trading_name }}){% endif %}
+{{ company.address or '[address]' }}
+VATIN: {{ company.vatin or '[VATIN]' }}
+Taxable value: 1.714   VAT 5%: 0.086   Total incl. VAT: 1.800 OMR</pre></div>
+<div class="card"><b>Other points</b><ul>
+<li>E-invoicing (Fawtara): the OTA plans mandatory e-invoicing in phases from 2027. Confirm the dates that apply to your turnover band.</li>
+<li>Keep VAT records for 10 years (15 for capital assets) per the Oman VAT Law. Keep backups accordingly.</li>
+<li>Receipts dated before the VAT effective date must not carry VAT (exception E10 flags them).</li></ul></div></div></div>
+{% endblock %}

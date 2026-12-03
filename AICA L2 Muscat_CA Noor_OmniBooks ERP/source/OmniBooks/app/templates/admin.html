@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block body %}
+<div class="page-head"><div><h1>Admin &amp; masters</h1><p class="sub">Every change here is recorded in the audit log.</p></div><div class="actions">{% if has('users') %}<a class="btn sec sm" href="{{ url_for('sys.roles') }}">Roles &amp; permissions</a>{% endif %}{% if has('settings') %}<a class="btn sec sm" href="{{ url_for('sys.setup') }}">Company setup wizard</a>{% endif %}</div></div>
+<div class="grid">{% for k, v in tables.items() %}<a class="kpi" style="text-decoration:none;color:inherit" href="{{ url_for('main.admin_list', t=k) }}"><div class="v" style="font-size:16px">{{ v.title }}</div></a>{% endfor %}</div>
+{% endblock %}

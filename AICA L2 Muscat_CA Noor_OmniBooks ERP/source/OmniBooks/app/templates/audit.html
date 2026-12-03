@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block body %}
+<h1>Audit log</h1><p class="sub">Every create, change and void, with before/after values. The log cannot be edited. Each entry is chained to the previous one by a SHA-256 hash.</p>
+{% if verify %}<div class="flash {{ 'ok' if verify[0] else 'error' }}">{% if verify[0] %}Chain verified: {{ verify[1] }} entries, no tampering detected.{% else %}TAMPERING DETECTED at entry {{ verify[2] }}.{% endif %}</div>{% endif %}
+<form class="filters"><label>Table<select name="table_name"><option value=""></option>{% for t in tables %}<option {{ 'selected' if args.table_name == t }}>{{ t }}</option>{% endfor %}</select></label>
+<label>User<input name="username" value="{{ args.username or '' }}"></label>
+<label>Action<select name="action"><option value=""></option>{% for a in ['INSERT','UPDATE','DELETE'] %}<option {{ 'selected' if args.action == a }}>{{ a }}</option>{% endfor %}</select></label>
+<label>From<input type="date" name="from" value="{{ args.get('from','') }}"></label><button class="btn sm">Filter</button>
+<a class="btn sec sm" href="?verify=1">Verify whole chain</a></form>
+<div class="tablewrap"><table class="t small"><thead><tr><th>#</th><th>Time</th><th>User</th><th>Table</th><th>Row</th><th>Action</th><th>Before</th><th>After</th></tr></thead>
+{% for r in rows %}<tr><td>{{ r.id }}</td><td>{{ r.ts[:19] }}</td><td>{{ r.username }}</td><td>{{ r.table_name }}</td><td>{{ r.row_id }}</td><td>{{ r.action }}</td>
+<td style="max-width:320px;word-break:break-all">{{ (r.before_json or '')[:300] }}</td><td style="max-width:320px;word-break:break-all">{{ (r.after_json or '')[:300] }}</td></tr>{% endfor %}</table></div>
+<p class="small muted">Showing the latest 300 matching entries.</p>
+{% endblock %}
