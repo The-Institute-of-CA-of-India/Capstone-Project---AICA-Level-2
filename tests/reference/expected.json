@@ -1,0 +1,695 @@
+[
+ {
+  "case": "Exact match",
+  "gstin": "27AABCA1234B1ZH",
+  "tally": "AST/101",
+  "gstr": "AST/101",
+  "status": "EXACT MATCH"
+ },
+ {
+  "case": "Within \u20b91 tolerance",
+  "gstin": "27AABCA1234B1ZH",
+  "tally": "AST/102",
+  "gstr": "AST/102",
+  "status": "EXACT MATCH"
+ },
+ {
+  "case": "FY format (Level 3)",
+  "gstin": "27AABCA1234B1ZH",
+  "tally": "ABC/001/2025-26",
+  "gstr": "ABC001202526",
+  "status": "MATCHED WITH INVOICE FORMAT DIFFERENCE"
+ },
+ {
+  "case": "Leading zeros",
+  "gstin": "29AAFCB5678C1ZI",
+  "tally": "INV-000123",
+  "gstr": "INV123",
+  "status": "MATCHED WITH INVOICE FORMAT DIFFERENCE"
+ },
+ {
+  "case": "Numeric leading zeros",
+  "gstin": "29AAFCB5678C1ZI",
+  "tally": "000456",
+  "gstr": "456",
+  "status": "MATCHED WITH INVOICE FORMAT DIFFERENCE"
+ },
+ {
+  "case": "Separator",
+  "gstin": "27AAGFC4321D1ZY",
+  "tally": "ABC/123",
+  "gstr": "ABC-123",
+  "status": "MATCHED WITH INVOICE FORMAT DIFFERENCE"
+ },
+ {
+  "case": "Separator + zeros",
+  "gstin": "27AAGFC4321D1ZY",
+  "tally": "2025/001",
+  "gstr": "2025-001",
+  "status": "MATCHED WITH INVOICE FORMAT DIFFERENCE"
+ },
+ {
+  "case": "Prefix + zeros",
+  "gstin": "24AADCD9876E1ZG",
+  "tally": "SI-00045",
+  "gstr": "SI45",
+  "status": "MATCHED WITH INVOICE FORMAT DIFFERENCE"
+ },
+ {
+  "case": "Taxable & tax differ",
+  "gstin": "27AABCA1234B1ZH",
+  "tally": "AST/105",
+  "gstr": "AST/105",
+  "status": "MATCHED WITH TAX DIFFERENCE"
+ },
+ {
+  "case": "IGST booked as CGST/SGST",
+  "gstin": "29AAFCB5678C1ZI",
+  "tally": "BE-7781",
+  "gstr": "BE-7781",
+  "status": "MATCHED WITH TAX DIFFERENCE"
+ },
+ {
+  "case": "Invalid amount in Tally (N/A)",
+  "gstin": "07AAACF2222G1Z7",
+  "tally": "FL/24",
+  "gstr": "FL/24",
+  "status": "MATCHED WITH TAX DIFFERENCE"
+ },
+ {
+  "case": "Typo O vs 0 (fuzzy L4)",
+  "gstin": "24AADCD9876E1ZG",
+  "tally": "BILL-2O45",
+  "gstr": "BILL-2045",
+  "status": "PARTIALLY MATCHED"
+ },
+ {
+  "case": "Date differs by 5 days",
+  "gstin": "24AADCD9876E1ZG",
+  "tally": "DC/889",
+  "gstr": "DC/889",
+  "status": "PARTIALLY MATCHED"
+ },
+ {
+  "case": "Same number, different prefix",
+  "gstin": "29AAFCB5678C1ZI",
+  "tally": "INV/001",
+  "gstr": null,
+  "status": "ONLY IN TALLY"
+ },
+ {
+  "case": "Same number, different prefix",
+  "gstin": "29AAFCB5678C1ZI",
+  "tally": null,
+  "gstr": "ABC/001",
+  "status": "ONLY IN GSTR-8A"
+ },
+ {
+  "case": "Same invoice, different GSTIN",
+  "gstin": "07AAACF2222G1Z7",
+  "tally": "INV-900",
+  "gstr": null,
+  "status": "ONLY IN TALLY"
+ },
+ {
+  "case": "Same invoice, different GSTIN",
+  "gstin": "27ABCPE1111F1ZJ",
+  "tally": null,
+  "gstr": "INV-900",
+  "status": "ONLY IN GSTR-8A"
+ },
+ {
+  "case": "Mistyped GSTIN in Tally",
+  "gstin": null,
+  "tally": "FL/23",
+  "gstr": null,
+  "status": "ONLY IN TALLY"
+ },
+ {
+  "case": "Mistyped GSTIN in Tally",
+  "gstin": "07AAACF2222G1Z7",
+  "tally": null,
+  "gstr": "FL/23",
+  "status": "ONLY IN GSTR-8A"
+ },
+ {
+  "case": "Missing in GSTR-8A",
+  "gstin": "27AAGFC4321D1ZY",
+  "tally": "CP-0310",
+  "gstr": null,
+  "status": "ONLY IN TALLY"
+ },
+ {
+  "case": "Missing in Tally",
+  "gstin": "27ABCPE1111F1ZJ",
+  "tally": null,
+  "gstr": "EOS-610",
+  "status": "ONLY IN GSTR-8A"
+ },
+ {
+  "case": "Supplier not booked",
+  "gstin": "33AAHCH4444J1ZK",
+  "tally": null,
+  "gstr": "HT/5521",
+  "status": "ONLY IN GSTR-8A"
+ },
+ {
+  "case": "Supplier not booked",
+  "gstin": "33AAHCH4444J1ZK",
+  "tally": null,
+  "gstr": "HT/5590",
+  "status": "ONLY IN GSTR-8A"
+ },
+ {
+  "case": "Blank invoice number",
+  "gstin": "27ABCPE1111F1ZJ",
+  "tally": "",
+  "gstr": null,
+  "status": "ONLY IN TALLY"
+ },
+ {
+  "case": "Duplicate in Tally (different values)",
+  "gstin": "27AAGFC4321D1ZY",
+  "tally": "CP-0350",
+  "gstr": null,
+  "status": "DUPLICATE INVOICE"
+ },
+ {
+  "case": "Duplicate in Tally (different values)",
+  "gstin": "27AAGFC4321D1ZY",
+  "tally": "CP-350",
+  "gstr": null,
+  "status": "DUPLICATE INVOICE"
+ },
+ {
+  "case": "GSTR invoice with duplicate Tally candidates",
+  "gstin": "27AAGFC4321D1ZY",
+  "tally": null,
+  "gstr": "CP-350",
+  "status": "AMBIGUOUS MATCH"
+ },
+ {
+  "case": "Tally invoice with duplicate GSTR candidates",
+  "gstin": "27ABCPE1111F1ZJ",
+  "tally": "EOS-500",
+  "gstr": null,
+  "status": "AMBIGUOUS MATCH"
+ },
+ {
+  "case": "Duplicate in GSTR-8A (identical)",
+  "gstin": "27ABCPE1111F1ZJ",
+  "tally": null,
+  "gstr": "EOS-500",
+  "status": "DUPLICATE INVOICE"
+ },
+ {
+  "case": "Duplicate in GSTR-8A (identical)",
+  "gstin": "27ABCPE1111F1ZJ",
+  "tally": null,
+  "gstr": "EOS-500",
+  "status": "DUPLICATE INVOICE"
+ },
+ {
+  "case": "Ambiguous numeric",
+  "gstin": "27ABCPE1111F1ZJ",
+  "tally": "77",
+  "gstr": null,
+  "status": "AMBIGUOUS MATCH"
+ },
+ {
+  "case": "Ambiguous numeric",
+  "gstin": "27ABCPE1111F1ZJ",
+  "tally": null,
+  "gstr": "PO/77",
+  "status": "AMBIGUOUS MATCH"
+ },
+ {
+  "case": "Ambiguous numeric",
+  "gstin": "27ABCPE1111F1ZJ",
+  "tally": null,
+  "gstr": "77/2025-26",
+  "status": "AMBIGUOUS MATCH"
+ },
+ {
+  "case": "Recurring rent",
+  "gstin": "27AAJCG3333H1ZN",
+  "tally": "GR/RENT/04",
+  "gstr": "GR/RENT/04",
+  "status": "EXACT MATCH"
+ },
+ {
+  "case": "Recurring rent",
+  "gstin": "27AAJCG3333H1ZN",
+  "tally": "GR/RENT/05",
+  "gstr": "GR/RENT/05",
+  "status": "EXACT MATCH"
+ },
+ {
+  "case": "Recurring rent",
+  "gstin": "27AAJCG3333H1ZN",
+  "tally": "GR/RENT/06",
+  "gstr": "GR/RENT/06",
+  "status": "EXACT MATCH"
+ },
+ {
+  "case": "RCM booked correctly",
+  "gstin": "27AAKFS5555L1ZJ",
+  "tally": "GTA/101",
+  "gstr": "GTA/101",
+  "status": "EXACT MATCH"
+ },
+ {
+  "case": "RCM invoice not in Tally",
+  "gstin": "27AAKFS5555L1ZJ",
+  "tally": null,
+  "gstr": "GTA/102",
+  "status": "ONLY IN GSTR-8A"
+ },
+ {
+  "case": "RCM with input GST wrongly booked",
+  "gstin": "27AAKFS5555L1ZJ",
+  "tally": "GTA/103",
+  "gstr": "GTA/103",
+  "status": "EXACT MATCH"
+ },
+ {
+  "case": "Bulk",
+  "gstin": "29AAFCB5678C1ZI",
+  "tally": "BEL-201",
+  "gstr": "BEL-201",
+  "status": "EXACT MATCH"
+ },
+ {
+  "case": "Bulk",
+  "gstin": "27AAGFC4321D1ZY",
+  "tally": "CPK-202",
+  "gstr": "CPK-202",
+  "status": "EXACT MATCH"
+ },
+ {
+  "case": "Bulk",
+  "gstin": "24AADCD9876E1ZG",
+  "tally": "DCL-203",
+  "gstr": "DCL-203",
+  "status": "EXACT MATCH"
+ },
+ {
+  "case": "Bulk",
+  "gstin": "27ABCPE1111F1ZJ",
+  "tally": "EOS-204",
+  "gstr": "EOS-204",
+  "status": "EXACT MATCH"
+ },
+ {
+  "case": "Bulk",
+  "gstin": "07AAACF2222G1Z7",
+  "tally": "FLG-205",
+  "gstr": "FLG-205",
+  "status": "EXACT MATCH"
+ },
+ {
+  "case": "Bulk",
+  "gstin": "27AAJCG3333H1ZN",
+  "tally": "GRL/00206/25-26",
+  "gstr": "GRL/206/25-26",
+  "status": "MATCHED WITH INVOICE FORMAT DIFFERENCE"
+ },
+ {
+  "case": "Bulk",
+  "gstin": "27AABCA1234B1ZH",
+  "tally": "APX-207",
+  "gstr": "APX-207",
+  "status": "EXACT MATCH"
+ },
+ {
+  "case": "Bulk",
+  "gstin": "29AAFCB5678C1ZI",
+  "tally": "BEL-208",
+  "gstr": "BEL-208",
+  "status": "EXACT MATCH"
+ },
+ {
+  "case": "Bulk",
+  "gstin": "27AAGFC4321D1ZY",
+  "tally": "CPK-209",
+  "gstr": "CPK-209",
+  "status": "EXACT MATCH"
+ },
+ {
+  "case": "Bulk",
+  "gstin": "24AADCD9876E1ZG",
+  "tally": "DCL-210",
+  "gstr": "DCL-210",
+  "status": "EXACT MATCH"
+ },
+ {
+  "case": "Bulk",
+  "gstin": "27ABCPE1111F1ZJ",
+  "tally": "EOS-211",
+  "gstr": "EOS-211",
+  "status": "EXACT MATCH"
+ },
+ {
+  "case": "Bulk",
+  "gstin": "07AAACF2222G1Z7",
+  "tally": "FLG/00212/25-26",
+  "gstr": "FLG/212/25-26",
+  "status": "MATCHED WITH INVOICE FORMAT DIFFERENCE"
+ },
+ {
+  "case": "Bulk",
+  "gstin": "27AAJCG3333H1ZN",
+  "tally": "GRL-213",
+  "gstr": "GRL-213",
+  "status": "EXACT MATCH"
+ },
+ {
+  "case": "Bulk",
+  "gstin": "27AABCA1234B1ZH",
+  "tally": "APX-214",
+  "gstr": "APX-214",
+  "status": "EXACT MATCH"
+ },
+ {
+  "case": "Bulk",
+  "gstin": "29AAFCB5678C1ZI",
+  "tally": "BEL-215",
+  "gstr": "BEL-215",
+  "status": "EXACT MATCH"
+ },
+ {
+  "case": "Bulk",
+  "gstin": "27AAGFC4321D1ZY",
+  "tally": "CPK-216",
+  "gstr": "CPK-216",
+  "status": "EXACT MATCH"
+ },
+ {
+  "case": "Bulk",
+  "gstin": "24AADCD9876E1ZG",
+  "tally": "DCL-217",
+  "gstr": "DCL-217",
+  "status": "EXACT MATCH"
+ },
+ {
+  "case": "Bulk",
+  "gstin": "27ABCPE1111F1ZJ",
+  "tally": "EOS/00218/25-26",
+  "gstr": "EOS/218/25-26",
+  "status": "MATCHED WITH INVOICE FORMAT DIFFERENCE"
+ },
+ {
+  "case": "Bulk",
+  "gstin": "07AAACF2222G1Z7",
+  "tally": "FLG-219",
+  "gstr": "FLG-219",
+  "status": "EXACT MATCH"
+ },
+ {
+  "case": "Bulk",
+  "gstin": "27AAJCG3333H1ZN",
+  "tally": "GRL-220",
+  "gstr": "GRL-220",
+  "status": "EXACT MATCH"
+ },
+ {
+  "case": "Bulk",
+  "gstin": "27AABCA1234B1ZH",
+  "tally": "APX-221",
+  "gstr": "APX-221",
+  "status": "EXACT MATCH"
+ },
+ {
+  "case": "Bulk",
+  "gstin": "29AAFCB5678C1ZI",
+  "tally": "BEL-222",
+  "gstr": "BEL-222",
+  "status": "EXACT MATCH"
+ },
+ {
+  "case": "Bulk",
+  "gstin": "27AAGFC4321D1ZY",
+  "tally": "CPK-223",
+  "gstr": "CPK-223",
+  "status": "EXACT MATCH"
+ },
+ {
+  "case": "Bulk",
+  "gstin": "24AADCD9876E1ZG",
+  "tally": "DCL/00224/25-26",
+  "gstr": "DCL/224/25-26",
+  "status": "MATCHED WITH INVOICE FORMAT DIFFERENCE"
+ },
+ {
+  "case": "Bulk",
+  "gstin": "27ABCPE1111F1ZJ",
+  "tally": "EOS-225",
+  "gstr": "EOS-225",
+  "status": "EXACT MATCH"
+ },
+ {
+  "case": "Bulk",
+  "gstin": "07AAACF2222G1Z7",
+  "tally": "FLG-226",
+  "gstr": "FLG-226",
+  "status": "EXACT MATCH"
+ },
+ {
+  "case": "Bulk",
+  "gstin": "27AAJCG3333H1ZN",
+  "tally": "GRL-227",
+  "gstr": "GRL-227",
+  "status": "EXACT MATCH"
+ },
+ {
+  "case": "Bulk",
+  "gstin": "27AABCA1234B1ZH",
+  "tally": "APX-228",
+  "gstr": "APX-228",
+  "status": "EXACT MATCH"
+ },
+ {
+  "case": "Bulk",
+  "gstin": "29AAFCB5678C1ZI",
+  "tally": "BEL-229",
+  "gstr": "BEL-229",
+  "status": "EXACT MATCH"
+ },
+ {
+  "case": "Bulk",
+  "gstin": "27AAGFC4321D1ZY",
+  "tally": "CPK/00230/25-26",
+  "gstr": "CPK/230/25-26",
+  "status": "MATCHED WITH INVOICE FORMAT DIFFERENCE"
+ },
+ {
+  "case": "Bulk",
+  "gstin": "24AADCD9876E1ZG",
+  "tally": "DCL-231",
+  "gstr": "DCL-231",
+  "status": "EXACT MATCH"
+ },
+ {
+  "case": "Bulk",
+  "gstin": "27ABCPE1111F1ZJ",
+  "tally": "EOS-232",
+  "gstr": "EOS-232",
+  "status": "EXACT MATCH"
+ },
+ {
+  "case": "Bulk",
+  "gstin": "07AAACF2222G1Z7",
+  "tally": "FLG-233",
+  "gstr": "FLG-233",
+  "status": "EXACT MATCH"
+ },
+ {
+  "case": "Bulk",
+  "gstin": "27AAJCG3333H1ZN",
+  "tally": "GRL-234",
+  "gstr": "GRL-234",
+  "status": "EXACT MATCH"
+ },
+ {
+  "case": "Bulk",
+  "gstin": "27AABCA1234B1ZH",
+  "tally": "APX-235",
+  "gstr": "APX-235",
+  "status": "EXACT MATCH"
+ },
+ {
+  "case": "Bulk",
+  "gstin": "29AAFCB5678C1ZI",
+  "tally": "BEL/00236/25-26",
+  "gstr": "BEL/236/25-26",
+  "status": "MATCHED WITH INVOICE FORMAT DIFFERENCE"
+ },
+ {
+  "case": "Bulk",
+  "gstin": "27AAGFC4321D1ZY",
+  "tally": "CPK-237",
+  "gstr": "CPK-237",
+  "status": "EXACT MATCH"
+ },
+ {
+  "case": "Bulk",
+  "gstin": "24AADCD9876E1ZG",
+  "tally": "DCL-238",
+  "gstr": "DCL-238",
+  "status": "EXACT MATCH"
+ },
+ {
+  "case": "Bulk",
+  "gstin": "27ABCPE1111F1ZJ",
+  "tally": "EOS-239",
+  "gstr": "EOS-239",
+  "status": "EXACT MATCH"
+ },
+ {
+  "case": "Bulk",
+  "gstin": "07AAACF2222G1Z7",
+  "tally": "FLG-240",
+  "gstr": "FLG-240",
+  "status": "EXACT MATCH"
+ },
+ {
+  "case": "Bulk",
+  "gstin": "27AAJCG3333H1ZN",
+  "tally": "GRL-241",
+  "gstr": "GRL-241",
+  "status": "EXACT MATCH"
+ },
+ {
+  "case": "Bulk",
+  "gstin": "27AABCA1234B1ZH",
+  "tally": "APX/00242/25-26",
+  "gstr": "APX/242/25-26",
+  "status": "MATCHED WITH INVOICE FORMAT DIFFERENCE"
+ },
+ {
+  "case": "Bulk",
+  "gstin": "29AAFCB5678C1ZI",
+  "tally": "BEL-243",
+  "gstr": "BEL-243",
+  "status": "EXACT MATCH"
+ },
+ {
+  "case": "Bulk",
+  "gstin": "27AAGFC4321D1ZY",
+  "tally": "CPK-244",
+  "gstr": "CPK-244",
+  "status": "EXACT MATCH"
+ },
+ {
+  "case": "Bulk",
+  "gstin": "24AADCD9876E1ZG",
+  "tally": "DCL-245",
+  "gstr": "DCL-245",
+  "status": "EXACT MATCH"
+ },
+ {
+  "case": "Bulk",
+  "gstin": "27ABCPE1111F1ZJ",
+  "tally": "EOS-246",
+  "gstr": "EOS-246",
+  "status": "EXACT MATCH"
+ },
+ {
+  "case": "Bulk",
+  "gstin": "07AAACF2222G1Z7",
+  "tally": "FLG-247",
+  "gstr": "FLG-247",
+  "status": "EXACT MATCH"
+ },
+ {
+  "case": "Bulk",
+  "gstin": "27AAJCG3333H1ZN",
+  "tally": "GRL/00248/25-26",
+  "gstr": "GRL/248/25-26",
+  "status": "MATCHED WITH INVOICE FORMAT DIFFERENCE"
+ },
+ {
+  "case": "Bulk",
+  "gstin": "27AABCA1234B1ZH",
+  "tally": "APX-249",
+  "gstr": "APX-249",
+  "status": "EXACT MATCH"
+ },
+ {
+  "case": "Bulk",
+  "gstin": "29AAFCB5678C1ZI",
+  "tally": "BEL-250",
+  "gstr": "BEL-250",
+  "status": "EXACT MATCH"
+ },
+ {
+  "case": "Bulk",
+  "gstin": "27AAGFC4321D1ZY",
+  "tally": "CPK-251",
+  "gstr": "CPK-251",
+  "status": "EXACT MATCH"
+ },
+ {
+  "case": "Bulk",
+  "gstin": "24AADCD9876E1ZG",
+  "tally": "DCL-252",
+  "gstr": "DCL-252",
+  "status": "EXACT MATCH"
+ },
+ {
+  "case": "Bulk",
+  "gstin": "27ABCPE1111F1ZJ",
+  "tally": "EOS-253",
+  "gstr": "EOS-253",
+  "status": "EXACT MATCH"
+ },
+ {
+  "case": "Bulk",
+  "gstin": "07AAACF2222G1Z7",
+  "tally": "FLG/00254/25-26",
+  "gstr": "FLG/254/25-26",
+  "status": "MATCHED WITH INVOICE FORMAT DIFFERENCE"
+ },
+ {
+  "case": "Bulk",
+  "gstin": "27AAJCG3333H1ZN",
+  "tally": "GRL-255",
+  "gstr": "GRL-255",
+  "status": "EXACT MATCH"
+ },
+ {
+  "case": "Bulk",
+  "gstin": "27AABCA1234B1ZH",
+  "tally": "APX-256",
+  "gstr": "APX-256",
+  "status": "EXACT MATCH"
+ },
+ {
+  "case": "Bulk",
+  "gstin": "29AAFCB5678C1ZI",
+  "tally": "BEL-257",
+  "gstr": "BEL-257",
+  "status": "EXACT MATCH"
+ },
+ {
+  "case": "Bulk",
+  "gstin": "27AAGFC4321D1ZY",
+  "tally": "CPK-258",
+  "gstr": "CPK-258",
+  "status": "EXACT MATCH"
+ },
+ {
+  "case": "Bulk",
+  "gstin": "24AADCD9876E1ZG",
+  "tally": "DCL-259",
+  "gstr": "DCL-259",
+  "status": "EXACT MATCH"
+ },
+ {
+  "case": "Bulk",
+  "gstin": "27ABCPE1111F1ZJ",
+  "tally": "EOS/00260/25-26",
+  "gstr": "EOS/260/25-26",
+  "status": "MATCHED WITH INVOICE FORMAT DIFFERENCE"
+ }
+]
