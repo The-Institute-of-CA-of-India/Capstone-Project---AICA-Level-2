@@ -1,130 +1,62 @@
-# Vendor Name Matching
+# 26AS Reconciliation Studio — ICAI AI Level 2 Capstone
 
-A desktop tool that checks the bank details in a payment file against an approved vendor master before the payment is released. It answers one question for every payment line: **does this account number and IFSC code really belong to the vendor named on the payment?**
+Windows desktop prototype for comparing structured Form 26AS/AIS transaction data with books/TDS ledger data. It combines deterministic reconciliation, PDF extraction with mandatory human verification, optional OCR, and AI-assisted exception explanations through OpenAI API or a local Ollama model.
 
-Built by **Ritesh Dedhia**, Chartered Accountant, as a capstone project for the AICA Level 2 programme.
+## Stage 2: PDF extraction and review
+- Imports text-based PDFs using PyMuPDF and extracts page-level text.
+- Attempts OCR on image-only pages when Tesseract OCR is installed and configured.
+- Produces conservative heuristic row suggestions only where multiple identifiers, a section, date and amounts appear on one extracted line.
+- Opens a review window with source page and original extracted line; double-click values to edit.
+- Supports manual row entry, approval of selected rows, and import of approved rows only.
+- Retains extracted page text and warnings for traceability.
+- **Important:** This is not a certified Form 26AS parser. Layouts differ, text extraction may split table columns, and the current heuristic may misidentify amount roles. Verify every field against the original PDF. No candidate is reconciled until approved.
 
-![Main window showing results](docs/images/main_window_results.png)
+### OCR setup
+Install Tesseract OCR separately on Windows and ensure `tesseract.exe` is on PATH. Python packages Pillow and pytesseract are installed through requirements. OCR is optional; scanned pages are flagged when OCR is unavailable.
 
-## The problem
+## Stage 3: AI assistance
+- Provider modes: `hybrid`, `openai`, and `local`.
+- Hybrid tries local Ollama first, then OpenAI (if configured), then a deterministic rule-based review note.
+- OpenAI uses the Responses API. Set `OPENAI_API_KEY` in Windows environment variables; do not hard-code keys in source or package them into the executable.
+- Local mode uses an Ollama server at `http://localhost:11434` by default. Install Ollama separately and pull a model, e.g. `ollama pull qwen2.5:7b`. Change the model/endpoint in AI Settings.
+- PAN, TAN and party name are redacted before AI requests by default. AI is advisory and must not calculate tax, alter matching, or replace CA review. API usage may incur charges.
 
-Payment files prepared for RTGS or NEFT are checked by eye against vendor records. This is slow, and it misses the most dangerous error: a payment where the bank account is valid but belongs to a different party. Typical causes are a typing mistake, a changed bank account that was never verified, or a fraudulent instruction.
+## Local database
+SQLite database: `%USERPROFILE%\Documents\26AS_Capstone\capstone.db`. It stores audit events, PDF import/review counts, reconciliation run summaries/results and AI settings. The database is local and unencrypted; apply Windows device encryption/BitLocker and controlled user access. Do not store confidential client records on an unsecured device. Back up the database securely.
 
-## What the tool does
+## Run on Windows 11
+1. Install Python 3.11 or later.
+2. Double-click `INSTALL_AND_RUN.bat`, or run:
+   ```powershell
+   py -m venv .venv
+   .venv\Scripts\activate
+   py -m pip install -r requirements.txt
+   py app\main.py
+   ```
+3. Import Form 26AS PDF, review/edit suggested rows, approve verified rows, and import approved rows.
+4. Import books Excel/CSV and run reconciliation.
 
-1. Loads a payment file (.xlsx) chosen by the user.
-2. Looks up each row in the **Unique Vendor Master** using **Beneficiary Account Number + IFSC Code**.
-3. Confirms that the **Beneficiary Account Name** agrees with the vendor registered against that account.
-4. Writes **Status** (`Matched` or `Not Matched`) and **Remarks** (the reason) into a copy of the payment file, shaded green or red.
-5. Never changes the original file. Every run saves a new time stamped file.
-6. **Print Verified PDF:** creates a PDF of the payment file with all its original columns on landscape pages, but only if every line is Matched. If any line is Not Matched, printing is refused.
+## Structured input columns
+Recommended columns: `pan`, `tan`, `party`, `section`, `date`, `gross_amount`, `tds_amount`, optional `source_id`. Common aliases are recognised by the reconciliation engine.
 
-## Features
+## Build Windows executable
+Run `BUILD_EXE.bat` on Windows after installation. PyInstaller output will be in `dist`. Tesseract is a separate Windows installation and is not bundled by this script. Keep the OpenAI API key outside the executable. Test the packaged executable on the target Windows 11 system before distribution.
 
-| Area | Feature |
-|---|---|
-| Matching | Bank details are searched first, then the name is verified, so a valid account under the wrong name is caught |
-| Matching | Tolerates spacing, hyphens, upper or lower case, "&" and "and", "Private Limited" and "Pvt Ltd" |
-| Matching | Account numbers are read as text, so leading zeros are never lost |
-| Results | Summary cards, colour coded table and a reason for every failure |
-| Printing | **Print Verified PDF** is allowed only when every line is Matched, re-checks the master at click time and includes all original columns |
-| Vendor master | Edit inside the tool: add, change, delete, search, paste from Excel |
-| Vendor master | **Bulk upload** from Excel (add to existing, or replace) and **download** to Excel |
-| Vendor master | **Duplicate entries are not allowed**: the same account and IFSC cannot be saved twice |
-| Security | Editing the master needs an **admin passkey** (stored only as a salted hash) with lockout after three wrong attempts |
-| Safety | Automatic backup of the master before every save |
-| Setup | Installs its own libraries on first run, no manual setup needed |
-
-Printing is allowed only for a fully matched file. This is the PDF made from `Payment_Demo_AllMatched.xlsx`:
-
-![Verified PDF page](docs/images/verified_pdf_page.png)
-
-![Vendor master editor with a duplicate flagged](docs/images/master_editor_duplicate.png)
-
-## Quick start
-
-**Requirements:** Python 3.8 or newer (IDLE is enough) and an internet connection for the first run only.
-
-### Option 1: run the guided demo (recommended for review)
-
+## Tests
+```powershell
+.venv\Scripts\activate
+py -m unittest discover -s tests -v
 ```
-python prepare_demo.py --launch
-```
-
-This creates a separate `demo_workspace` folder, copies in the fictional demo data and opens the tool on it. Your real working folder is not touched. When the editor asks for a passkey for the first time, you can use `Demo@1234`.
-
-### Option 2: run the tool directly
-
-Open `Vendor_Name_Matching.py` in IDLE and press **F5**, or run:
-
-```
-python Vendor_Name_Matching.py
-```
-
-By default the tool uses the folder `C:\Day 5` on Windows (and `~/Day 5` on other systems) for the vendor master and the output files. To use another folder, set the environment variable `VENDOR_MATCH_FOLDER` before starting.
-
-### If a library is missing
-
-The tool installs PyQt5, openpyxl and reportlab by itself. If that fails, run this single line:
-
-```
-pip install PyQt5 openpyxl reportlab
-```
-
-## Demo and test data
-
-All data is **fictional**. See [`sample_data/EXPECTED_RESULTS.md`](sample_data/EXPECTED_RESULTS.md) for the correct answer to every row.
-
-| File | Expected result |
-|---|---|
-| `Payment_Demo_Mixed.xlsx` | 12 rows: 5 Matched, 7 Not Matched (covers every scenario) |
-| `Payment_Demo_AllMatched.xlsx` | 5 rows: 5 Matched |
-| `Payment_Demo_NewVendors.xlsx` | 3 Not Matched before the bulk upload, 3 Matched after it |
-| `Sample_Verified_Output.pdf` | What the Print Verified PDF button produces for `Payment_Demo_AllMatched.xlsx` |
-| `Bulk_Upload_Demo.xlsx` | 3 added, 2 duplicates, 1 name conflict and 1 incomplete row skipped |
-
-## Automated tests
-
-43 tests cover the cleaning rules, header handling, matching, backups, passkey, duplicate prevention, bulk upload, download, the editor window and the Print Verified PDF rules. They run without a screen and work only inside a temporary folder. A built-in safety check stops them if the tool ever points anywhere else, so real vendor masters, passkeys and backups (for example in `C:\Day 5`) are never touched.
-
-```
-python tests/test_vendor_name_matching.py
-```
-
-In IDLE, open the test file and press **F5**. The test file finds the tool automatically, whether it is saved in the `tests` folder or next to `Vendor_Name_Matching.py`, and it builds the demo data itself if the `sample_data` folder is missing.
 
 ## Project structure
+- `app/main.py`: Tkinter desktop UI and PDF verification workflow
+- `app/importers.py`: PDF extraction, optional OCR, structured file intake
+- `app/reconciliation.py`: deterministic matching and exception classification
+- `app/ai_assistant.py`: OpenAI, local Ollama and rule-based review notes
+- `app/storage.py`: SQLite audit, settings and reconciliation history
+- `sample_data/`: synthetic demonstration data
+- `tests/`: automated tests
+- `docs/`: capstone report, abstract, presentation and viva notes
 
-```
-Ritesh-Dedhia-Vendor-Name-Matching/
-  README.md                       this file
-  Vendor_Name_Matching.py         the application (single file)
-  requirements.txt                libraries (PyQt5, openpyxl)
-  prepare_demo.py                 builds a clean demo folder, optional launch
-  sample_data/                    fictional master, payment files, bulk upload file, expected results
-  tests/                          automated test suite
-  docs/
-    TOOL_OVERVIEW.md              how the tool works (for the reviewer)
-    USER_GUIDE.md                 step by step usage
-    DEMO_SCRIPT.md                timed script for presenting and recording the demo
-    Capstone_Presentation.pptx    5 slide presentation
-    images/                       screenshots
-```
-
-## Documentation
-
-- [Tool overview](docs/TOOL_OVERVIEW.md)
-- [User guide](docs/USER_GUIDE.md)
-- [Demo script](docs/DEMO_SCRIPT.md)
-- [Presentation](docs/Capstone_Presentation.pptx)
-
-## Limitations
-
-- Excel `.xlsx` files only, with headers in row 1 and data from row 2. Only the first sheet is read.
-- Name matching is strict after normalisation. A near match such as "Sharma Traders" and "Sharma Trading Co" is deliberately reported as Not Matched, because payments should not pass on a guess.
-- The admin passkey protects the editor inside the tool. It does not encrypt the Excel file, so folder permissions should also restrict who can change the master file.
-- The tool supports one vendor master at a time.
-
-## Author
-
-Ritesh Dedhia, Chartered Accountant. Capstone project for AICA Level 2.
+## Limitations and professional safeguards
+This is a capstone prototype, not a certified tax-compliance product. Extraction is a review aid and requires human approval. The deterministic engine's matching tolerances and field mapping should be validated against firm-specific data. AI explanations are suggestions only. A CA must verify source statements, Form 16A, ledger entries, amendments, accounting periods and applicable law before action.

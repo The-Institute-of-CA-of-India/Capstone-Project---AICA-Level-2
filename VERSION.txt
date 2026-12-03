@@ -1,0 +1,4 @@
+26AS Reconciliation Studio
+Version: 2.0 – Stage 2 PDF Review + Stage 3 AI
+Build date: 2026-11-28
+Platform target: Windows 11
