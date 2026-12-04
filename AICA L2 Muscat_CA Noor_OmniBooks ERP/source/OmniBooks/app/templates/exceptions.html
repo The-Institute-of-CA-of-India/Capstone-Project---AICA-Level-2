@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block body %}
+<h1>Exceptions</h1><p class="sub">Checks run live on all data. Fix the underlying entry, or mark as reviewed with an explanation.</p>
+<div class="actions"><a class="btn {{ 'sec' if show != 'open' }}" href="?show=open">Open</a><a class="btn {{ 'sec' if show != 'all' }}" href="?show=all">All incl. reviewed</a></div>
+<details class="card"><summary>Rules</summary><table class="t small">{% for c, d in rules.items() %}<tr><td>{{ c }}</td><td>{{ d }}</td></tr>{% endfor %}</table></details>
+<div class="tablewrap"><table class="t"><thead><tr><th>Rule</th><th>Date</th><th>Detail</th><th>Review</th></tr></thead>
+{% for e in ex %}<tr><td><b>{{ e.code }}</b><br><span class="small muted">{{ e.rule }}</span></td><td>{{ e.date or '' }}</td>
+<td>{% if e.link %}<a href="{{ e.link }}">{{ e.message }}</a>{% else %}{{ e.message }}{% endif %}</td>
+<td>{% if e.reviewed %}<span class="small">Reviewed by {{ e.reviewed.reviewed_by }}: {{ e.reviewed.comment }}</span>{% else %}
+<form method="post" style="display:flex;gap:4px"><input type="hidden" name="code" value="{{ e.code }}"><input type="hidden" name="ref" value="{{ e.ref }}"><input name="comment" placeholder="Explanation" required><button class="btn sm">Reviewed</button></form>{% endif %}</td></tr>
+{% else %}<tr><td colspan="4" class="muted">No exceptions. </td></tr>{% endfor %}</table></div>
+{% endblock %}

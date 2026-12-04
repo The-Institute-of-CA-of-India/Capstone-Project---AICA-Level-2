@@ -1,0 +1,101 @@
+{% extends "base.html" %}{% block body %}
+<h1>{{ title }}</h1>
+<form method="post" enctype="multipart/form-data" id="lf">
+<div class="card"><div class="grid" style="margin:0">
+{% if mode == 'purchase' %}
+  <label>Supplier<br><select name="supplier_id" id="sup" required><option value=""></option>
+    {% for v, l in suppliers %}<option value="{{ v }}" {{ 'selected' if form.supplier_id == v|string }}>{{ l }}</option>{% endfor %}</select>
+    <div class="small muted" id="supinfo"></div></label>
+  <label>Supplier invoice no.<br><input name="supplier_inv_no" value="{{ form.supplier_inv_no or '' }}" required></label>
+  <label>Invoice date<br><input type="date" name="inv_date" value="{{ form.inv_date or today }}" required></label>
+  <label>Due date (optional)<br><input type="date" name="due_date" value="{{ form.due_date or '' }}"></label>
+  <label>Copy of invoice (photo/PDF)<br><input type="file" name="attachment" accept="image/*,application/pdf"></label>
+{% elif mode == 'sales' %}
+  <label>Customer<br><select name="customer_id" required><option value=""></option>
+    {% for v, l in customers %}<option value="{{ v }}">{{ l }}</option>{% endfor %}</select>
+    <div class="small"><a href="{{ url_for('main.admin_edit', t='customers', key='new') }}">Add customer</a></div></label>
+  <label>Invoice date<br><input type="date" name="date" value="{{ today }}" required></label>
+  <label>Date of supply<br><input type="date" name="supply_date" value="{{ today }}"></label>
+  <label>Notes<br><input name="notes"></label>
+{% elif mode == 'daily' %}
+  <label>Date<br><input type="date" name="date" value="{{ form.date or today }}" required></label>
+  <label>Note<br><input name="note" value="{{ form.note or '' }}"></label>
+  <p class="small muted">Use only when no POS file is available for the day. Amounts are VAT-inclusive, as on the Z-report.</p>
+{% else %}
+  <label>Date<br><input type="date" name="date" value="{{ form.date or today }}" required></label>
+  <label>Narrative (mandatory)<br><input name="narrative" value="{{ form.narrative or '' }}" required></label>
+{% endif %}
+</div></div>
+
+<div class="card"><table class="t lines" id="lines"><thead><tr>
+{% if mode == 'purchase' %}<th>Account</th><th>Description</th><th class="n">Net (OMR)</th><th>VAT code</th><th class="n">VAT (blank = 5%)</th><th class="n">Total</th>
+{% elif mode == 'sales' %}<th>Description</th><th class="n">Qty</th><th class="n">Unit price excl. VAT</th><th class="n">Discount</th><th>Account</th><th>VAT</th><th class="n">Net</th>
+{% elif mode == 'daily' %}<th>Channel</th><th>Payment</th><th>Account</th><th class="n">Gross incl. VAT</th><th class="n">Discounts</th><th class="n">Refunds</th><th>VAT</th>
+{% else %}<th>Account</th><th class="n">Debit</th><th class="n">Credit</th><th>Description</th>{% endif %}
+</tr></thead><tbody></tbody>
+<tfoot><tr class="b"><td colspan="9" id="tot"></td></tr></tfoot></table>
+<p><button type="button" class="btn sec sm" onclick="addRow()">+ Add line</button></p></div>
+<button class="btn big">Save &amp; post</button>
+</form>
+<template id="row">
+<tr>
+{% if mode == 'purchase' %}
+<td><select name="account[]" class="acct">{% for v, l in accounts %}<option value="{{ v }}">{{ l }}</option>{% endfor %}</select></td>
+<td><input name="description[]"></td><td><input name="net[]" class="net n" inputmode="decimal"></td>
+<td><select name="vat_code[]" class="code">{% for v, l in vat %}<option value="{{ v }}">{{ v }}</option>{% endfor %}</select></td>
+<td><input name="vat[]" class="vat n" inputmode="decimal"></td><td class="n rowtot"></td>
+{% elif mode == 'sales' %}
+<td><input name="description[]"></td><td><input name="qty[]" value="1" class="qty"></td><td><input name="unit_price[]" class="up" inputmode="decimal"></td>
+<td><input name="discount[]" class="disc" inputmode="decimal"></td>
+<td><select name="account[]">{% for v, l in accounts %}<option value="{{ v }}">{{ l }}</option>{% endfor %}</select></td>
+<td><select name="vat_code[]" class="code">{% for v, l in vat %}<option value="{{ v }}">{{ v }}</option>{% endfor %}</select></td><td class="n rowtot"></td>
+{% elif mode == 'daily' %}
+<td><select name="channel[]">{% for v, l in channels %}<option value="{{ v }}">{{ l }}</option>{% endfor %}</select></td>
+<td><select name="payment_method[]">{% for v, l in methods %}<option value="{{ v }}">{{ l }}</option>{% endfor %}</select></td>
+<td><select name="account[]">{% for v, l in accounts %}<option value="{{ v }}">{{ l }}</option>{% endfor %}</select></td>
+<td><input name="gross[]" class="g" inputmode="decimal"></td><td><input name="discount[]" class="disc" inputmode="decimal"></td>
+<td><input name="refunds[]" class="ref" inputmode="decimal"></td>
+<td><select name="vat_code[]" class="code">{% for v, l in vat %}<option value="{{ v }}">{{ v }}</option>{% endfor %}</select></td>
+{% else %}
+<td><select name="account[]"><option value=""></option>{% for v, l in accounts %}<option value="{{ v }}">{{ l }}</option>{% endfor %}</select></td>
+<td><input name="debit[]" class="dr" inputmode="decimal"></td><td><input name="credit[]" class="cr" inputmode="decimal"></td><td><input name="description[]"></td>
+{% endif %}
+</tr></template>
+{% endblock %}
+{% block scripts %}
+<script>
+const MODE = "{{ mode }}";
+const SUP = {{ (sup_defaults or '{}')|safe }};
+const RATED = ['SR','RC','IM','BL'];
+function n(v){v=(v||'').toString().replace(/,/g,'');var x=parseFloat(v);return isNaN(x)?0:Math.round(x*1000);}
+function f(b){var s=b<0?'-':'';b=Math.abs(b);return s+Math.floor(b/1000).toLocaleString()+'.'+String(b%1000).padStart(3,'0');}
+function r5(b){return Math.round(b*5/100);}
+function addRow(){var t=document.getElementById('row').content.cloneNode(true);document.querySelector('#lines tbody').appendChild(t);
+  var rows=document.querySelectorAll('#lines tbody tr');var last=rows[rows.length-1];
+  if(MODE==='purchase'){var s=SUP[document.getElementById('sup').value];if(s){last.querySelector('.acct').value=s.account||last.querySelector('.acct').value;last.querySelector('.code').value=s.vat||'SR';}}
+  if(MODE==='sales'||MODE==='daily'){var c=last.querySelector('.code');if(c)c.value='SR';}
+  calc();}
+function calc(){var tot=0,vt=0,dr=0,cr=0;
+  document.querySelectorAll('#lines tbody tr').forEach(function(tr){
+    if(MODE==='purchase'){var net=n(tr.querySelector('.net').value),code=tr.querySelector('.code').value,vi=tr.querySelector('.vat');
+      var v=vi.value?n(vi.value):(RATED.includes(code)?r5(net):0);vi.placeholder=RATED.includes(code)?f(r5(net)):'0.000';
+      tr.querySelector('.rowtot').textContent=f(net+v);tot+=net;vt+=v;}
+    else if(MODE==='sales'){var q=parseFloat(tr.querySelector('.qty').value||'1');var net=Math.round(q*n(tr.querySelector('.up').value))-n(tr.querySelector('.disc').value);
+      var code=tr.querySelector('.code').value;tr.querySelector('.rowtot').textContent=f(net);tot+=net;vt+=RATED.includes(code)?r5(net):0;}
+    else if(MODE==='daily'){var g=n(tr.querySelector('.g').value)-n(tr.querySelector('.disc').value)-n(tr.querySelector('.ref').value);
+      var code=tr.querySelector('.code').value;tot+=g;vt+=code==='SR'?Math.round(g*5/105):0;}
+    else{dr+=n(tr.querySelector('.dr').value);cr+=n(tr.querySelector('.cr').value);}
+  });
+  var el=document.getElementById('tot');
+  if(MODE==='purchase')el.textContent='Net '+f(tot)+'   VAT '+f(vt)+'   Total '+f(tot+vt);
+  else if(MODE==='sales')el.textContent='Net '+f(tot)+'   VAT (approx.) '+f(vt)+'   Total '+f(tot+vt);
+  else if(MODE==='daily')el.textContent='Taxable sales incl. VAT '+f(tot)+'   of which VAT (approx.) '+f(vt);
+  else el.textContent='Debit '+f(dr)+'   Credit '+f(cr)+(dr===cr?'   Balanced':'   NOT BALANCED by '+f(dr-cr));
+}
+document.addEventListener('input',calc);document.addEventListener('change',calc);
+if(MODE==='purchase'){document.getElementById('sup').addEventListener('change',function(){var s=SUP[this.value];
+  document.getElementById('supinfo').textContent=s?(s.vatin?('VATIN '+s.vatin+': input VAT recoverable'):'No VATIN on file: VAT will NOT be recoverable'):'';
+  document.querySelectorAll('#lines tbody tr').forEach(function(tr){if(s&&!tr.querySelector('.net').value){tr.querySelector('.acct').value=s.account||tr.querySelector('.acct').value;tr.querySelector('.code').value=s.vat||'SR';}});calc();});}
+for(var i=0;i<(MODE==='journal'?2:3);i++)addRow();
+</script>
+{% endblock %}

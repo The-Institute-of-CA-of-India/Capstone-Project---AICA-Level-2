@@ -1,0 +1,39 @@
+OMNIBOOKS v2.0 - HOW TO INSTALL AND START (Windows 10/11)
+=========================================================
+Designed & developed by CA Noor (Chartered Accountant) - noor36399@gmail.com
+
+What you need: a Windows laptop or PC and about 150 MB of disk space. No Python, no internet, no administrator rights.
+
+STEP 1 - Install
+  1. Double-click  OmniBooks_Setup_2.0.exe
+     If Windows shows "Windows protected your PC": click "More info" > "Run anyway".
+  2. Click Next, then Install. It takes a few seconds.
+     The program goes to %LOCALAPPDATA%\Programs\OmniBooks and appears in Settings > Apps.
+
+STEP 2 - Start the program
+  - Desktop icon "OmniBooks"                          : your real books
+  - Start menu > OmniBooks > OmniBooks DEMO company   : a fictional company with sample data, to practise or present
+  The program opens in its own window (no browser tabs, no black window).
+  Close the window when finished; the program takes an automatic backup and stops by itself about a minute later.
+
+STEP 3 - First login and setup
+  Users: admin / accountant / manager / cashier      First password: welcome123
+  Each user sets a new password at first login. The administrator then completes the Setup wizard:
+  company name, business type (restaurant, retail, trading, services, ...), VAT details, logo.
+
+STEP 4 - Free trial and subscription
+  OmniBooks works free for 30 days (up to 5 users). The remaining days show at the top of every screen.
+  To continue, open Licence, send your Installation ID and number of users to noor36399@gmail.com,
+  and paste the licence key you receive. Nothing is sent over the internet.
+
+Upgrade : run the new Setup file - books, backups and settings are kept.
+Uninstall: Settings > Apps > OmniBooks > Uninstall - books and backups are KEPT in the data/backups folders.
+
+Troubleshooting
+  - "Port 5000 is used by another program": close the other program or restart the computer.
+  - The window does not open: Start menu > OmniBooks > Data and backups folder > data > launcher.log shows why.
+  - Forgotten administrator password: login screen > "Forgotten administrator password?" and follow the steps.
+  - Something broke after an update: run the Setup file again (it repairs the program; data is kept).
+
+Full user guide: README.md (in the installation folder; open with Notepad or any Markdown viewer).
+Support: CA Noor - noor36399@gmail.com

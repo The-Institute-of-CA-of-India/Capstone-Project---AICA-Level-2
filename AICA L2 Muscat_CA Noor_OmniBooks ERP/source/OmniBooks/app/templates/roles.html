@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block title %}Roles - {{ brand.PRODUCT }}{% endblock %}{% block body %}
+<div class="page-head"><div><h1>Roles &amp; permissions</h1><p class="sub">A role is a set of permissions. Assign a role to each user under Admin &gt; Users. Built-in roles can be tuned; the Administrator role always has everything.</p></div>
+<div class="actions"><a class="btn" href="{{ url_for('sys.role_edit', code='new') }}">New role</a><a class="btn sec" href="{{ url_for('main.admin_list', t='users') }}">Users</a></div></div>
+<div class="tablewrap"><table class="t"><thead><tr><th>Role</th><th>Code</th><th>Description</th><th class="n">Users</th><th>Permissions</th><th>Status</th></tr></thead>
+{% for r in rows %}<tr class="link" data-href="{{ url_for('sys.role_edit', code=r.code) }}"><td><b>{{ r.name }}</b>{% if r.is_system %} <span class="pill">built-in</span>{% endif %}</td><td>{{ r.code }}</td><td class="small">{{ r.description }}</td><td class="n">{{ r.n }}</td>
+<td class="small muted">{% set ps = r.perms|fromjson %}{{ ps|length }} of {{ PERMS|length }}{% if ps|length == PERMS|length %} (all){% endif %}</td>
+<td>{% if r.active %}<span class="pill OK">Active</span>{% else %}<span class="pill VOID">Inactive</span>{% endif %}</td></tr>{% endfor %}
+</table></div>
+{% endblock %}

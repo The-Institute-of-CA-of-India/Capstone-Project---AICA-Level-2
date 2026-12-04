@@ -1,0 +1,28 @@
+{% extends "base.html" %}{% block title %}Log in - {{ brand.PRODUCT }}{% endblock %}{% block body %}
+<div class="login-shell">
+<div class="login-hero">
+  <img src="{{ url_for('static', filename='product_logo.png') }}" alt="">
+  <h2>{{ brand.PRODUCT }}</h2>
+  <p>{{ brand.TAGLINE }}. {{ brand.DESCRIPTION }}</p>
+  <ul>
+    <li>Oman VAT return working, reconciled to the ledger, filed and locked</li>
+    <li>POS import with duplicate and gap detection, daily cash control</li>
+    <li>Supplier invoices, petty cash, payroll, fixed assets, bank reconciliation</li>
+    <li>Tamper-evident audit log, maker-checker approvals, 12 exception checks</li>
+    <li>Profit &amp; Loss, balance sheet, cash flow, ageing - Excel and PDF</li>
+  </ul>
+</div>
+<div class="login-panel"><div class="login">
+  <img src="{{ company_logo }}" alt="" class="cologo">
+  <h1>{{ company.trading_name if company and company.trading_name != 'Your Business' else brand.PRODUCT }}</h1>
+  <p class="sub">{% if company and company.legal_name != 'Your Company LLC' %}{{ company.legal_name }}{% else %}Sign in to continue{% endif %}</p>
+  <form method="post" class="form">
+    <div class="row"><label>Username</label><input name="username" autofocus required autocomplete="username"></div>
+    <div class="row"><label>Password</label><input type="password" name="password" required autocomplete="current-password"></div>
+    <button class="btn big" style="width:100%">Log in</button>
+  </form>
+  <div class="links"><a href="{{ url_for('sys.forgot') }}">Forgotten administrator password?</a><a href="{{ url_for('sys.support_login') }}" class="muted">Vendor support access</a></div>
+  {% if lic and lic.blocked %}<div class="flash error" style="margin-top:14px">{{ lic.message }}</div>{% endif %}
+  <p class="small muted" style="margin-top:22px">{{ brand.PRODUCT }} v{{ version }} · Designed &amp; developed by {{ brand.DEVELOPER }} · <a href="mailto:{{ brand.EMAIL }}">{{ brand.EMAIL }}</a></p>
+</div></div></div>
+{% endblock %}

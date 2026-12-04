@@ -1,0 +1,24 @@
+{% extends "base.html" %}{% from "_macros.html" import field, filt, money with context %}{% block body %}
+<h1>{{ r.title }}</h1><p class="sub">{{ r.subtitle }}</p>
+{% if actions %}<div class="actions">{% for l, u in actions %}<a class="btn" href="{{ u }}">{{ l }}</a>{% endfor %}</div>{% endif %}
+<form class="filters" method="get">
+{% for f in filters %}{{ filt(f) }}{% endfor %}
+{% if filters %}<button class="btn sm">Show</button>{% endif %}
+<a class="btn sec sm" href="?{{ request.query_string.decode() }}{{ '&' if request.query_string }}format=xlsx">Excel</a>
+<a class="btn sec sm" href="?{{ request.query_string.decode() }}{{ '&' if request.query_string }}format=pdf">PDF</a>
+</form>
+{% set pfs = post_forms or ([post_form] if post_form else []) %}
+{% if pfs %}<div class="two">{% for pf in pfs %}<div class="card form"><h3 style="margin-top:0">{{ pf.label }}</h3>
+<form method="post" {% if pf.enctype %}enctype="{{ pf.enctype }}"{% endif %}>{% for f in pf.fields %}{{ field(f) }}{% endfor %}
+<button class="btn">{{ pf.label }}</button></form></div>{% endfor %}</div>{% endif %}
+<div class="tablewrap"><table class="t"><thead><tr>{% for c, k in r.columns %}<th class="{{ 'n' if k in ('money','int') }}">{{ c }}</th>{% endfor %}</tr></thead>
+<tbody>
+{% for row in r.rows %}{% set i = loop.index0 %}
+<tr class="{{ 'b' if i in r.bold }} {{ 'link' if i in r.links }}" {% if i in r.links %}data-href="{{ r.links[i] }}"{% endif %}>
+{% for v in row %}{% set k = r.columns[loop.index0][1] %}
+<td class="{{ 'n' if k in ('money','int') }}">{% if k == 'money' %}{{ money(v) }}{% elif k == 'text' and v in ('POSTED','PENDING','VOID','REJECTED','OPEN','FILED','OK','CHECK') %}<span class="pill {{ v }}">{{ v }}</span>{% else %}{{ v if v is not none else '' }}{% endif %}</td>
+{% endfor %}</tr>
+{% else %}<tr><td colspan="{{ r.columns|length }}" class="muted">Nothing to show for this selection.</td></tr>{% endfor %}
+</tbody></table></div>
+{% for n in r.notes %}<p class="notes">{{ n }}</p>{% endfor %}
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends "base.html" %}{% from "_macros.html" import money with context %}{% block body %}
+<h1>{{ label }} {{ ref.ref }}</h1>
+<p class="sub">{{ ref.party }}{% if ref.vatin %} · VATIN {{ ref.vatin }}{% endif %}
+{% if row.status is defined and row.status %} · <span class="pill {{ row.status }}">{{ row.status }}</span>{% endif %}
+{% if row.void_reason %} · reason: {{ row.void_reason }}{% endif %}</p>
+<div class="actions noprint">
+{% if dtype == 'sales_invoice' %}<a class="btn" href="{{ url_for('main.invoice_print', iid=row.id) }}">Print tax invoice</a>{% endif %}
+{% if att %}<a class="btn sec" href="{{ url_for('main.attachment', aid=att.id) }}">View attached copy ({{ att.original_name }})</a>{% endif %}
+<button class="btn sec" onclick="window.print()">Print</button></div>
+<div class="two">
+<div class="card"><table class="t">{% for k, v in row.items() if k not in ('id',) and v is not none and v != '' %}
+<tr><td class="muted">{{ k.replace('_',' ') }}</td><td>{% if k in ('net','vat','total','gross','amount','discount','paid','change_due','gross_wages','allowances','accommodation','visa_fees','cost','gross_sales','commission','commission_vat','other_fees','other_fees_vat','payout','pos_cash_sales','till_payouts','deposited','cash_counted','variance','vat_on_day_total') %}{{ money(v) }}{% else %}{{ v }}{% endif %}</td></tr>{% endfor %}</table></div>
+<div>
+{% if voidable and has('void') %}
+<div class="card noprint"><b>Void this document</b><p class="small muted">Nothing is deleted. A reversing entry is posted (in the current period if the original period is filed) and the reason is logged.</p>
+<form method="post" action="{{ url_for('main.doc_void', dtype=dtype, did=row.id) }}"><input name="reason" placeholder="Reason (mandatory)" required style="width:70%"> <button class="btn sm">Void</button></form></div>{% endif %}
+{% if hist %}<div class="card"><b>History (audit log)</b><table class="t small">{% for h in hist %}<tr><td>{{ h.ts[:19] }}</td><td>{{ h.username }}</td><td>{{ h.action }}</td></tr>{% endfor %}</table></div>{% endif %}
+</div></div>
+{% if lines %}<div class="card"><b>Lines</b><div class="tablewrap"><table class="t"><thead><tr>{% for k in lines[0].keys() if k not in ('id','invoice_id','daily_sales_id','receipt_id') %}<th>{{ k.replace('_',' ') }}</th>{% endfor %}</tr></thead>
+{% for l in lines %}<tr>{% for k, v in l.items() if k not in ('id','invoice_id','daily_sales_id','receipt_id') %}<td class="{{ 'n' if v is number }}">{% if k in ('net','vat','gross','amount','discount','refunds','unit_price') %}{{ money(v) }}{% else %}{{ v if v is not none else '' }}{% endif %}</td>{% endfor %}</tr>{% endfor %}</table></div></div>{% endif %}
+{% for je in jes %}<div class="card"><b>Ledger entry {{ je.je_no }}</b> · {{ je.date }} · <span class="pill {{ 'VOID' if je.status != 'POSTED' else 'POSTED' }}">{{ je.status }}</span> · {{ je.narrative }} <span class="small muted">by {{ je.created_by }} at {{ je.created_at }}</span>
+<table class="t" style="margin-top:6px"><thead><tr><th>Account</th><th>Description</th><th class="n">Debit</th><th class="n">Credit</th><th>VAT code</th><th class="n">VAT base</th><th class="n">VAT</th><th>Recoverable</th></tr></thead>
+{% for l in jlines[je.id] %}<tr><td>{{ l.account }} {{ l.name }}</td><td>{{ l.description or '' }}</td><td class="n">{{ money(l.debit) if l.debit else '' }}</td><td class="n">{{ money(l.credit) if l.credit else '' }}</td><td>{{ l.vat_code or '' }} {{ l.vat_dir or '' }}</td><td class="n">{{ money(l.vat_base) if l.vat_code else '' }}</td><td class="n">{{ money(l.vat_amount) if l.vat_code else '' }}</td><td>{{ ('Yes' if l.vat_recoverable else 'No') if l.vat_dir == 'IN' else '' }}</td></tr>{% endfor %}</table></div>{% endfor %}
+{% endblock %}

@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block body %}
+<h1>Month-end checklist</h1>
+<form class="filters"><label>Month<input type="month" name="month" value="{{ month }}"></label><button class="btn sm">Show</button></form>
+<div class="card"><table class="t"><thead><tr><th>Step</th><th>System check</th><th>Done</th></tr></thead>
+{% for code, label in items %}<tr><td>{{ label }}</td><td class="small">{{ hints.get(code, '') }}</td>
+<td>{% if done.get(code) %}<span class="pill OK">Done</span> <span class="small">{{ done[code].done_by }} {{ done[code].done_at }} {{ done[code].note or '' }}</span>
+{% else %}<form method="post" style="display:flex;gap:4px"><input type="hidden" name="month" value="{{ month }}"><input type="hidden" name="item" value="{{ code }}"><input name="note" placeholder="Note"><button class="btn sm">Tick</button></form>{% endif %}</td></tr>{% endfor %}</table></div>
+{% endblock %}

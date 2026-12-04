@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% block title %}Reports - {{ brand.PRODUCT }}{% endblock %}{% block body %}
+<div class="page-head"><div><h1>Reports</h1><p class="sub">Every report opens on screen with filters and exports to Excel or PDF with your logo.</p></div>
+<div class="actions"><a class="btn" href="{{ url_for('sys.report_pack') }}">Accountant pack (all statements, Excel zip)</a></div></div>
+<h3>Financial statements</h3>
+<div class="grid">
+{% for n, l, d in [('pnl','Profit & Loss','Month / quarter / YTD with comparison and cost-of-sales %'),('bs','Balance sheet','Assets, liabilities and equity at any date'),('cashflow','Cash flow statement','Where cash came from and went (direct method)'),('tb','Trial balance','All accounts, must balance'),('gl','General ledger','Any account with running balance')] %}
+<a class="kpi" style="text-decoration:none;color:inherit" href="{{ url_for('main.report', name=n) }}"><div class="v" style="font-size:16px">{{ l }}</div><div class="s">{{ d }}</div></a>{% endfor %}</div>
+<h3>Parties</h3>
+<div class="grid">
+{% for n, l, d in [('supplier_ageing','Supplier ageing','What you owe, by age'),('customer_ageing','Customer ageing','What credit customers owe you'),('supplier_ledger','Supplier ledger / statement','One supplier, all movements'),('customer_ledger','Customer statement','One customer, all movements')] %}
+<a class="kpi amber" style="text-decoration:none;color:inherit" href="{{ url_for('main.report', name=n) }}"><div class="v" style="font-size:16px">{{ l }}</div><div class="s">{{ d }}</div></a>{% endfor %}</div>
+<h3>Analysis &amp; VAT</h3>
+<div class="grid">
+{% for n, l, d in [('sales','Sales analysis','By day, channel, payment method, weekday, item, staff'),('expenses','Expense analysis','By account or supplier'),('vat_audit','VAT audit file','One row per VAT-relevant line, for OTA queries')] %}
+<a class="kpi green" style="text-decoration:none;color:inherit" href="{{ url_for('main.report', name=n) }}"><div class="v" style="font-size:16px">{{ l }}</div><div class="s">{{ d }}</div></a>{% endfor %}</div>
+{% endblock %}

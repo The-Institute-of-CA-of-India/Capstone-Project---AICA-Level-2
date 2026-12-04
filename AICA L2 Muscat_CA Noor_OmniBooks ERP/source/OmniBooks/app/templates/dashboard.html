@@ -1,0 +1,37 @@
+{% extends "base.html" %}{% from "_macros.html" import money, icon with context %}{% block body %}
+<div class="page-head"><div><h1>Dashboard</h1><p class="sub">{{ company.trading_name or company.legal_name }} · {{ now.strftime('%A, %d %B %Y') }}</p></div>
+<div class="actions">{% if has('reports') %}<a class="btn sec sm" href="{{ url_for('sys.report_pack') }}">Accountant pack (Excel zip)</a>{% endif %}</div></div>
+{% for w in warnings %}<div class="flash warn">{{ w }} - renew in time.</div>{% endfor %}
+{% for p in open_periods %}<div class="flash error">VAT period <b>{{ p.name }}</b> ended {{ p.end_date }} and is not yet marked filed. Return due {{ p.due_date }}. {% if has('vat') %}<a href="{{ url_for('main.vat_return', pid=p.id) }}">Open the return working</a>{% endif %}{% if p.note %}<br><span class="small">{{ p.note }}</span>{% endif %}</div>{% endfor %}
+<div class="grid">
+  <div class="kpi"><div class="l">Sales today (incl. VAT)</div><div class="v">{{ fmt(sales_today) }}</div><div class="s">{{ receipts_today }} POS receipts</div></div>
+  <div class="kpi"><div class="l">Revenue this month (excl. VAT)</div><div class="v">{{ fmt(pnl.total_rev) }}</div><div class="s">year to date {{ fmt(ytd.total_rev) }}</div></div>
+  <div class="kpi {{ 'green' if pnl.net >= 0 else 'red' }}"><div class="l">Net profit this month</div><div class="v">{{ money(pnl.net) }}</div><div class="s">gross profit {{ fmt(pnl.gross) }}{% if pnl.cos_pct is not none %} · cost of sales {{ '%.1f'|format(pnl.cos_pct) }}%{% endif %}</div></div>
+  <div class="kpi green"><div class="l">Cash &amp; bank</div><div class="v">{{ money(pos.cash + pos.bank + pos.card) }}</div><div class="s">bank {{ fmt(pos.bank) }} · cash {{ fmt(pos.cash) }}{% if pos.card %} · card clearing {{ fmt(pos.card) }}{% endif %}</div></div>
+  <div class="kpi amber"><div class="l">Receivables / payables</div><div class="v">{{ fmt(pos.receivables) }} <span class="muted" style="font-size:14px">/ {{ fmt(pos.payables) }}</span></div><div class="s">owed to you / owed to suppliers</div></div>
+  {% if vat %}<div class="kpi"><div class="l">VAT payable so far - {{ period.name }}</div><div class="v">{{ money(vat.totals.S7_NET) }}</div><div class="s">output {{ fmt(vat.totals.S5_DUE) }} · input {{ fmt(vat.totals.S6_TOTAL) }} · due {{ period.due_date }}</div></div>{% endif %}
+</div>
+<div class="three">
+  <div class="card"><h3>Compliance health</h3>
+    <div class="score"><div class="ring {{ 'amber' if 60 <= score < 85 else ('red' if score < 60) }}" style="--v:{{ score }}"><b>{{ score }}</b></div>
+    <div class="small"><div>{{ exc_count }} open exception(s){% if exc_by_code %}: {% for c, n in exc_by_code %}<span class="badge">{{ c }} {{ n }}</span> {% endfor %}{% endif %}</div>
+    <div style="margin-top:6px">{{ pending }} document(s) waiting for approval</div>
+    <div style="margin-top:6px">{% if has('controls') %}<a href="{{ url_for('main.exceptions') }}">Review exceptions</a>{% endif %}{% if has('approvals') and pending %} · <a href="{{ url_for('main.approvals') }}">Approvals</a>{% endif %}</div></div></div>
+  </div>
+  <div class="card"><h3>Sales - last 14 days (incl. VAT)</h3>
+    {% set mx = (last7|map(attribute='g')|max) if last7 else 1 %}
+    <div class="bar" style="margin-bottom:26px">{% for d in last7 %}<div title="{{ d.date }}: {{ fmt(d.g) }}" style="height:{{ (d.g * 100 / (mx or 1))|round }}%"><span>{{ d.date[8:] }}</span></div>{% else %}<p class="muted">No sales yet. Import a POS file or enter daily sales.</p>{% endfor %}</div></div>
+  <div class="card"><h3>Quick actions</h3><div class="quick">
+    {% if has('sales') %}<a href="{{ url_for('main.pos_import') }}">{{ icon('upload') }} Import POS</a><a href="{{ url_for('main.sales_invoice_new') }}">{{ icon('invoice') }} Tax invoice</a>{% endif %}
+    {% if has('purchases') %}<a href="{{ url_for('main.purchase_new') }}">{{ icon('cart') }} Supplier invoice</a><a href="{{ url_for('main.petty_new') }}">{{ icon('receipt') }} Petty cash</a>{% endif %}
+    {% if has('cash') %}<a href="{{ url_for('main.cash_count') }}">{{ icon('wallet') }} Cash count</a>{% endif %}
+    {% if has('reports') %}<a href="{{ url_for('main.report', name='pnl') }}">{{ icon('chart') }} P&amp;L</a>{% endif %}
+    {% if has('bank') %}<a href="{{ url_for('main.bank') }}">{{ icon('bank') }} Bank rec</a>{% endif %}
+    {% if has('vat') %}<a href="{{ url_for('main.vat_periods') }}">{{ icon('percent') }} VAT return</a>{% endif %}
+  </div></div>
+</div>
+<div class="two">
+  <div class="card"><h3>Recent activity</h3><ul class="list">{% for r in recent %}<li><span><a href="{{ url_for('main.journal', jid=r.id) }}">{{ r.je_no }}</a> <span class="muted">{{ labels.get(r.source_type, r.source_type) }}</span> {{ (r.narrative or '')[:60] }}</span><span class="muted">{{ r.date }}</span></li>{% else %}<li class="muted">No entries yet.</li>{% endfor %}</ul></div>
+  <div class="card"><h3>Top items - last 30 days (POS)</h3>{% if top %}{% set tmx = top[0].g %}<ul class="list">{% for t in top %}<li><span>{{ t.item }} <span class="muted small">({{ t.n }} lines)</span></span><span style="display:flex;align-items:center;gap:8px"><span style="display:inline-block;width:{{ (t.g * 90 / (tmx or 1))|round }}px;max-width:90px;height:8px;border-radius:4px;background:var(--p)"></span>{{ fmt(t.g) }}</span></li>{% endfor %}</ul>{% else %}<p class="muted">Item-level sales appear here after a POS import.</p>{% endif %}</div>
+</div>
+{% endblock %}

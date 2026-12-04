@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% block title %}Role - {{ brand.PRODUCT }}{% endblock %}{% block body %}
+<div class="page-head"><div><h1>{{ 'New role' if code == 'new' else row.name }}</h1><p class="sub">Tick what this role may do. Users with this role see only the menus they are allowed to use.</p></div></div>
+<form method="post" class="form" style="max-width:900px">
+<div class="card"><div class="row2">
+{% if code == 'new' %}<div class="row"><label class="req">Code</label><input name="code" placeholder="e.g. SALES_CLERK" required></div>{% endif %}
+<div class="row"><label class="req">Name</label><input name="name" value="{{ row.name if row else '' }}" required {{ 'readonly' if code == 'ADMIN' }}></div>
+<div class="row wide"><label>Description</label><input name="description" value="{{ row.description if row else '' }}"></div>
+<div class="row"><label>Rank (0 viewer - 4 administrator)</label><input type="number" name="rank" min="0" max="4" value="{{ row.rank if row else 1 }}"><span class="help">Used for ordering only; access is decided by the ticks below.</span></div>
+{% if row and not row.is_system %}<div class="row"><label>Active</label><select name="active"><option value="1" {{ 'selected' if row.active }}>Yes</option><option value="0" {{ 'selected' if not row.active }}>No</option></select></div>{% endif %}
+</div></div>
+<div class="perm-grid">
+{% for grp, items in groups.items() %}<div class="card"><h3>{{ grp }}</h3>
+{% for k, label in items %}<label class="inline block"><input type="checkbox" name="p_{{ k }}" {{ 'checked' if k in cur or code == 'ADMIN' }} {{ 'disabled' if code == 'ADMIN' }}> <b>{{ k }}</b> <span class="muted">{{ label }}</span></label>{% endfor %}
+</div>{% endfor %}
+</div>
+<div class="actions">{% if code != 'ADMIN' %}<button class="btn">Save role</button>{% endif %}<a class="btn sec" href="{{ url_for('sys.roles') }}">Back</a></div>
+</form>
+{% endblock %}

@@ -1,0 +1,95 @@
+{% from "_macros.html" import icon %}<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}{{ brand.PRODUCT }}{% endblock %}</title>
+<meta name="author" content="{{ brand.DEVELOPER }} - {{ brand.EMAIL }}">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v={{ version }}">
+<link rel="icon" type="image/png" href="{{ url_for('static', filename='icons/favicon.png') }}">
+<link rel="icon" href="{{ url_for('static', filename='icons/omnibooks.ico') }}" sizes="any">
+<link rel="apple-touch-icon" href="{{ url_for('static', filename='icons/apple-touch-icon.png') }}"></head>
+<body>
+{% if user %}
+<div class="shell">
+<aside class="side">
+  <a class="brandbox" href="{{ url_for('main.dashboard') }}"><img src="{{ url_for('static', filename='product_logo.png') }}" alt=""><span><b>{{ brand.PRODUCT }}</b><small>v{{ version }}{% if is_support %} · support session{% endif %}</small></span></a>
+  <nav>
+  {% set ep = request.endpoint or '' %}
+  <a href="{{ url_for('main.dashboard') }}" class="{{ 'active' if ep == 'main.dashboard' }}">{{ icon('home') }} Dashboard</a>
+  {% if has('sales') or has('purchases') or has('cash') %}<h4>Daily work</h4>{% endif %}
+  {% if has('sales') %}<a href="{{ url_for('main.pos_import') }}" class="{{ 'active' if ep == 'main.pos_import' }}">{{ icon('upload') }} Import POS sales</a>
+  <a href="{{ url_for('main.daily_sales') }}" class="{{ 'active' if ep == 'main.daily_sales' }}">{{ icon('cash') }} Manual daily sales</a>{% endif %}
+  {% if has('cash') %}<a href="{{ url_for('main.cash_count') }}" class="{{ 'active' if ep == 'main.cash_count' }}">{{ icon('wallet') }} Cash count</a>{% endif %}
+  {% if has('purchases') %}<a href="{{ url_for('main.petty_new') }}" class="{{ 'active' if ep == 'main.petty_new' }}">{{ icon('receipt') }} Petty cash voucher</a>
+  <h4>Purchases</h4>
+  <a href="{{ url_for('main.purchase_new') }}" class="{{ 'active' if ep == 'main.purchase_new' }}">{{ icon('cart') }} New supplier invoice</a>
+  <a href="{{ url_for('main.purchases') }}" class="{{ 'active' if ep == 'main.purchases' }}">{{ icon('list') }} Supplier invoices</a>
+  <a href="{{ url_for('main.petty') }}" class="{{ 'active' if ep == 'main.petty' }}">{{ icon('book') }} Petty cash book</a>{% endif %}
+  {% if has('payments') %}<a href="{{ url_for('main.payment_new') }}" class="{{ 'active' if ep == 'main.payment_new' }}">{{ icon('truck') }} Pay a supplier</a>{% endif %}
+  {% if has('approvals') %}<a href="{{ url_for('main.approvals') }}" class="{{ 'active' if ep == 'main.approvals' }}">{{ icon('check') }} Approvals</a>{% endif %}
+  {% if has('sales') %}<h4>Sales</h4>
+  <a href="{{ url_for('main.receipts') }}" class="{{ 'active' if ep == 'main.receipts' }}">{{ icon('receipt') }} POS receipts</a>
+  <a href="{{ url_for('main.sales_invoices') }}" class="{{ 'active' if ep == 'main.sales_invoices' }}">{{ icon('invoice') }} Tax invoices</a>
+  <a href="{{ url_for('main.aggregator') }}" class="{{ 'active' if ep == 'main.aggregator' }}">{{ icon('box') }} Platform statements</a>{% endif %}
+  {% if has('cash') %}<a href="{{ url_for('main.cash_counts') }}" class="{{ 'active' if ep == 'main.cash_counts' }}">{{ icon('wallet') }} Cash reconciliation</a>{% endif %}
+  {% if has('reports') or has('vat') %}<h4>VAT &amp; reports</h4>{% endif %}
+  {% if has('vat') %}<a href="{{ url_for('main.vat_periods') }}" class="{{ 'active' if ep.startswith('main.vat') }}">{{ icon('percent') }} VAT returns</a>{% endif %}
+  {% if has('reports') %}<a href="{{ url_for('main.reports_index') }}" class="{{ 'active' if ep == 'main.reports_index' }}">{{ icon('chart') }} All reports</a>
+  <a href="{{ url_for('main.report', name='pnl') }}">{{ icon('chart') }} Profit &amp; Loss</a>
+  <a href="{{ url_for('main.report', name='bs') }}">{{ icon('bank') }} Balance sheet</a>{% endif %}
+  {% if has('controls') %}<h4>Controls</h4>
+  <a href="{{ url_for('main.exceptions') }}" class="{{ 'active' if ep == 'main.exceptions' }}">{{ icon('alert') }} Exceptions</a>
+  <a href="{{ url_for('main.checklist') }}" class="{{ 'active' if ep == 'main.checklist' }}">{{ icon('check') }} Month-end checklist</a>{% endif %}
+  <a href="{{ url_for('main.compliance') }}" class="{{ 'active' if ep == 'main.compliance' }}">{{ icon('shield') }} Invoice compliance</a>
+  {% if has('bank') or has('journals') or has('payroll') or has('assets') or has('audit') %}<h4>Accounting</h4>{% endif %}
+  {% if has('bank') %}<a href="{{ url_for('main.bank') }}" class="{{ 'active' if ep.startswith('main.bank') }}">{{ icon('bank') }} Bank reconciliation</a>{% endif %}
+  {% if has('journals') %}<a href="{{ url_for('main.recurring') }}" class="{{ 'active' if ep == 'main.recurring' }}">{{ icon('calendar') }} Recurring entries</a>
+  <a href="{{ url_for('main.manual_journal') }}" class="{{ 'active' if ep == 'main.manual_journal' }}">{{ icon('journal') }} Manual journal</a>{% endif %}
+  {% if has('payroll') %}<a href="{{ url_for('main.payroll') }}" class="{{ 'active' if ep == 'main.payroll' }}">{{ icon('users') }} Payroll journal</a>{% endif %}
+  {% if has('assets') %}<a href="{{ url_for('main.assets') }}" class="{{ 'active' if ep == 'main.assets' }}">{{ icon('box') }} Fixed assets</a>{% endif %}
+  {% if has('audit') %}<a href="{{ url_for('main.audit') }}" class="{{ 'active' if ep == 'main.audit' }}">{{ icon('shield') }} Audit log</a>{% endif %}
+  {% if has('masters') or has('users') or has('settings') or has('backup') or has('licence') %}<h4>Administration</h4>{% endif %}
+  {% if has('masters') %}<a href="{{ url_for('main.admin_index') }}" class="{{ 'active' if ep.startswith('main.admin') }}">{{ icon('settings') }} Admin &amp; masters</a>{% endif %}
+  {% if has('users') %}<a href="{{ url_for('main.admin_list', t='users') }}">{{ icon('users') }} Users</a>
+  <a href="{{ url_for('sys.roles') }}" class="{{ 'active' if ep.startswith('sys.role') }}">{{ icon('key') }} Roles &amp; permissions</a>{% endif %}
+  {% if has('settings') %}<a href="{{ url_for('sys.setup') }}" class="{{ 'active' if ep == 'sys.setup' }}">{{ icon('settings') }} Company setup</a>{% endif %}
+  {% if has('backup') %}<a href="{{ url_for('main.backup') }}" class="{{ 'active' if ep == 'main.backup' }}">{{ icon('save') }} Backup / restore</a>{% endif %}
+  <a href="{{ url_for('sys.licence') }}" class="{{ 'active' if ep == 'sys.licence' }}">{{ icon('key') }} Licence</a>
+  {% if has('support') %}<a href="{{ url_for('sys.support') }}" class="{{ 'active' if ep == 'sys.support' }}">{{ icon('life') }} Support access</a>{% endif %}
+  <a href="{{ url_for('main.about') }}" class="{{ 'active' if ep == 'main.about' }}">{{ icon('info') }} About</a>
+  </nav>
+  <div class="usercard"><b>{{ user.full_name }}</b>{{ roles[user.role].name if user.role in roles else user.role }} · <a href="{{ url_for('main.password') }}">Password</a> · <a href="{{ url_for('main.logout') }}">Log out</a></div>
+  <div class="credit">{{ brand.PRODUCT }} v{{ version }} · Designed &amp; developed by {% if ca_logo %}<img src="{{ url_for('static', filename=ca_logo) }}" alt="CA" class="calogo">{% endif %}<b>{{ brand.DEVELOPER_NAME }}</b><br><a href="mailto:{{ brand.EMAIL }}">{{ brand.EMAIL }}</a></div>
+</aside>
+<div class="mainarea">
+<header class="top">
+  <button class="iconbtn menubtn" onclick="document.body.classList.toggle('menu-open')" title="Menu">{{ icon('menu') }}</button>
+  {% if company %}<img src="{{ company_logo }}" alt="" style="width:30px;height:30px;border-radius:7px;object-fit:contain;background:#fff;border:1px solid var(--line)"><div class="co">{{ company.trading_name or company.legal_name }}<small>{{ company.legal_name if company.trading_name and company.trading_name != company.legal_name }}{% if company.vatin %} · VATIN {{ company.vatin }}{% endif %}</small></div>{% endif %}
+  <span class="sp"></span>
+  <form class="search" method="get" action="{{ url_for('sys.search') }}"><input name="q" placeholder="Search invoices, suppliers, accounts..." value="{{ request.args.get('q','') if request.endpoint == 'sys.search' else '' }}"></form>
+  {% if lic %}<a class="licpill {{ 'bad' if lic.blocked else ('warn' if lic.warn else '') }}" href="{{ url_for('sys.licence') }}" title="{{ lic.message }}">{% if lic.mode == 'TRIAL' %}Trial · {{ lic.days_left }} days left{% elif lic.mode == 'LICENSED' %}Licensed · {{ lic.active_users }}/{{ lic.max_users }} users{% elif lic.mode == 'GRACE' %}Renewal due{% else %}Licence problem{% endif %}</a>{% endif %}
+  <button class="iconbtn" onclick="toggleTheme()" title="Light / dark">{{ icon('moon') }}</button>
+</header>
+{% if lic and (lic.warn or lic.blocked) %}<div class="banner {{ 'bad' if lic.blocked else 'warn' }}">{{ lic.message }} <a href="{{ url_for('sys.licence') }}">Licence &amp; subscription</a></div>{% endif %}
+{% if is_support %}<div class="banner info">Vendor support session - every action is recorded in the audit log under "support".</div>{% endif %}
+<main>
+{% with msgs = get_flashed_messages(with_categories=true) %}{% for c, m in msgs %}<div class="flash {{ c }}">{{ m }}</div>{% endfor %}{% endwith %}
+{% block body %}{% endblock %}
+</main>
+<footer class="foot">{{ brand.PRODUCT }} v{{ version }} &middot; {{ brand.TAGLINE }} &middot; Designed &amp; developed by {% if ca_logo %}<img src="{{ url_for('static', filename=ca_logo) }}" alt="CA">{% endif %}<b>{{ brand.DEVELOPER_NAME }}</b> &middot; <a href="mailto:{{ brand.EMAIL }}">{{ brand.EMAIL }}</a></footer>
+</div></div>
+{% else %}
+<main style="padding:0">
+{% with msgs = get_flashed_messages(with_categories=true) %}{% if msgs %}<div style="max-width:560px;margin:14px auto 0;padding:0 16px">{% for c, m in msgs %}<div class="flash {{ c }}">{{ m }}</div>{% endfor %}</div>{% endif %}{% endwith %}
+{% block anon %}{{ self.body() }}{% endblock %}
+</main>
+{% endif %}
+<script>
+document.querySelectorAll('tr[data-href]').forEach(function(tr){tr.addEventListener('click',function(e){if(e.target.tagName!=='A'&&e.target.tagName!=='BUTTON')location=tr.dataset.href;});});
+function toggleTheme(){var h=document.documentElement;var t=h.getAttribute('data-theme')==='dark'?'light':'dark';h.setAttribute('data-theme',t);try{localStorage.setItem('theme',t);}catch(e){}}
+</script>
+{% block scripts %}{% endblock %}
+<script>
+// heartbeat: tells the desktop launcher a window is still open (it shuts the program down after the last one closes)
+(function(){function p(){try{fetch("{{ url_for('main.ping') }}",{cache:"no-store"})}catch(e){}}p();setInterval(p,15000);})();
+</script>
+</body></html>
