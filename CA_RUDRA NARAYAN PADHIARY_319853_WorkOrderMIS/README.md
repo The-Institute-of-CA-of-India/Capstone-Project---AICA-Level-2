@@ -1,7 +1,7 @@
 # Work Order / Service Order MIS Dashboard
 
 **AICA Level 2 — Capstone Project**
-Participant: [Your Name] · Membership No.: [Membership No.] · Batch: [Batch]
+Participant: RUDRA NARAYAN PADHIARY · Membership No.: 319853 · Batch: 114
 
 An AI-assisted management information system for contractors who execute work orders /
 service orders for clients (mining, material handling, equipment hiring, plant services).
@@ -67,4 +67,4 @@ I declare that this project is my original work, prepared for the AICA Level 2 C
 Course. I agree that on submission it becomes the property of ICAI, and I consent to ICAI and
 AI in ICAI publishing it in whole or in part for knowledge sharing.
 
-[Your Name], [Membership No.]
+RUDRA NARAYAN PADHIARY, 319853
