@@ -1,0 +1,368 @@
+{
+  "_meta": {
+    "title": "GST IntelliScrutiny AI - Curated GST Legal Knowledge Base",
+    "version": "3.0",
+    "prepared_on": "2026-12-02",
+    "nature": "Preliminary research summaries prepared for an educational AICA Level 2 Capstone prototype. These are NOT authenticated verbatim statutory extracts. Every entry must be verified against the official text (India Code / CBIC) before reliance.",
+    "fy_convention": "applicable_from_fy / applicable_to_fy hold the starting calendar year of a financial year (e.g. 2023 = FY 2023-24). null = open-ended.",
+    "official_sources": [
+      "https://www.indiacode.nic.in/",
+      "https://cbic-gst.gov.in/",
+      "https://taxinformation.cbic.gov.in/"
+    ]
+  },
+  "entries": [
+    {
+      "id": "CGST-S16-GEN",
+      "reference": "Section 16(1), 16(2), 16(3) of the CGST Act, 2017",
+      "title": "Eligibility and conditions for taking Input Tax Credit",
+      "summary": "A registered person may take ITC on supplies used or intended to be used in the course or furtherance of business. Conditions include possession of a tax invoice or debit note, receipt of the goods or services, actual payment of the tax charged to the Government by the supplier, and furnishing of the return under section 39. Where the recipient fails to pay the supplier (value plus tax) within 180 days of the invoice date, the ITC availed is to be paid back/reversed with interest and may be re-availed on payment. ITC is not allowed on the tax component where depreciation has been claimed on it (section 16(3)).",
+      "keywords": ["input tax credit", "ITC", "eligibility", "conditions", "tax invoice", "receipt of goods", "tax paid by supplier", "180 days", "payment to supplier", "depreciation", "excess ITC", "ineligible ITC"],
+      "applicable_from_fy": 2017, "applicable_to_fy": null,
+      "effective_info": "In force from 1 July 2017; sub-clauses amended from time to time - check amendment history.",
+      "source_url": "https://www.indiacode.nic.in/",
+      "verification_status": "Research summary - verify against official text"
+    },
+    {
+      "id": "CGST-S16-2AA",
+      "reference": "Section 16(2)(aa) of the CGST Act, 2017",
+      "title": "ITC restricted to invoices furnished by supplier and communicated (GSTR-2B)",
+      "summary": "Clause (aa) makes it a condition for ITC that the details of the invoice or debit note have been furnished by the supplier in the statement of outward supplies (GSTR-1) and communicated to the recipient (in practice through GSTR-2B). Inserted by the Finance Act, 2021 and brought into force from 1 January 2022. Relevant for GSTR-3B vs GSTR-2B ITC differences for periods from 1 January 2022.",
+      "keywords": ["16(2)(aa)", "GSTR-2B", "GSTR 2B", "communicated", "supplier GSTR-1", "ITC mismatch", "3B vs 2B", "excess ITC", "auto-drafted"],
+      "applicable_from_fy": 2021, "applicable_to_fy": null,
+      "effective_info": "Effective 1 January 2022 (FY 2021-22 partly; FY 2022-23 onwards fully) - verify notification.",
+      "source_url": "https://www.indiacode.nic.in/",
+      "verification_status": "Research summary - verify against official text"
+    },
+    {
+      "id": "CGST-S16-4",
+      "reference": "Section 16(4) of the CGST Act, 2017",
+      "title": "Time limit for availing ITC",
+      "summary": "ITC on an invoice or debit note cannot be taken after the specified time limit for the financial year to which the invoice relates. Following amendment by the Finance Act, 2022, the limit is the 30th day of November following the end of the financial year, or the date of furnishing the annual return, whichever is earlier. Earlier, the limit was linked to the due date of the return for September following the end of the financial year. Section 16(5) and 16(6) (inserted by the Finance (No. 2) Act, 2024 with retrospective effect) provide relief for FY 2017-18 to 2020-21 and for revoked registrations respectively.",
+      "keywords": ["16(4)", "time limit", "time barred ITC", "30th November", "annual return", "late ITC", "16(5)", "16(6)"],
+      "applicable_from_fy": 2017, "applicable_to_fy": null,
+      "effective_info": "Finance Act, 2022 amendment effective 1 October 2022; s.16(5)/(6) retrospective from 1 July 2017 - verify.",
+      "source_url": "https://www.indiacode.nic.in/",
+      "verification_status": "Research summary - verify against official text"
+    },
+    {
+      "id": "CGST-S17",
+      "reference": "Section 17 of the CGST Act, 2017",
+      "title": "Apportionment of credit and blocked credits",
+      "summary": "Where goods or services are used partly for business and partly for other purposes, or partly for taxable and partly for exempt supplies, ITC is restricted to the attributable portion (section 17(1) and 17(2); manner in rules 42 and 43). Section 17(5) lists blocked credits, such as certain motor vehicles, food and beverages, outdoor catering, membership of clubs, works contract services and construction of immovable property (other than plant and machinery) on own account, goods lost, stolen, destroyed, written off or disposed of by way of gift or free samples, and tax paid under sections 74, 129 and 130 (as applicable).",
+      "keywords": ["blocked credit", "17(5)", "apportionment", "exempt supply", "common credit", "ineligible ITC", "motor vehicle", "personal use"],
+      "applicable_from_fy": 2017, "applicable_to_fy": null,
+      "effective_info": "Section 17(5) amended by Finance Acts 2019, 2022, 2023 and 2024 - verify the version applicable to the period.",
+      "source_url": "https://www.indiacode.nic.in/",
+      "verification_status": "Research summary - verify against official text"
+    },
+    {
+      "id": "CGST-S22",
+      "reference": "Section 22 of the CGST Act, 2017",
+      "title": "Persons liable for registration",
+      "summary": "Every supplier making taxable supply from a State or Union territory is liable to register if aggregate turnover in a financial year exceeds twenty lakh rupees (ten lakh for specified special category States). By Notification No. 10/2019-Central Tax, the threshold is forty lakh rupees for persons engaged exclusively in supply of goods, subject to exclusions and State options.",
+      "keywords": ["registration", "threshold", "aggregate turnover", "20 lakh", "40 lakh", "liable to register"],
+      "applicable_from_fy": 2017, "applicable_to_fy": null,
+      "effective_info": "40 lakh threshold for goods from 1 April 2019 (Notification 10/2019-CT) - verify State applicability.",
+      "source_url": "https://www.indiacode.nic.in/",
+      "verification_status": "Research summary - verify against official text"
+    },
+    {
+      "id": "CGST-S24",
+      "reference": "Section 24 of the CGST Act, 2017",
+      "title": "Compulsory registration in certain cases",
+      "summary": "Certain categories must register irrespective of turnover, including persons making inter-State taxable supplies (subject to notified exemptions), casual taxable persons, persons liable to pay tax under reverse charge, specified e-commerce operators and suppliers through them, non-resident taxable persons, persons required to deduct TDS or collect TCS, input service distributors and agents supplying on behalf of others.",
+      "keywords": ["compulsory registration", "inter-state supply", "reverse charge", "e-commerce", "casual taxable person", "non-resident"],
+      "applicable_from_fy": 2017, "applicable_to_fy": null,
+      "effective_info": "Exemptions notified from time to time - verify.",
+      "source_url": "https://www.indiacode.nic.in/",
+      "verification_status": "Research summary - verify against official text"
+    },
+    {
+      "id": "CGST-S29",
+      "reference": "Section 29 of the CGST Act, 2017",
+      "title": "Cancellation or suspension of registration",
+      "summary": "Registration may be cancelled on application by the taxpayer (e.g. business discontinued or transferred) or by the proper officer in specified cases, including contravention of the Act or rules, non-filing of returns for the prescribed continuous period, not commencing business within six months of voluntary registration, or registration obtained by fraud. Registration may be suspended during pendency of cancellation proceedings. Cancellation does not affect liability for earlier periods. An opportunity of being heard must be given before cancellation by the proper officer.",
+      "keywords": ["cancellation", "suspension", "registration cancelled", "non filing of returns", "REG-17", "REG-19"],
+      "applicable_from_fy": 2017, "applicable_to_fy": null,
+      "effective_info": "Clause (c) of section 29(2) amended by the Finance Act, 2022 - verify.",
+      "source_url": "https://www.indiacode.nic.in/",
+      "verification_status": "Research summary - verify against official text"
+    },
+    {
+      "id": "CGST-S30",
+      "reference": "Section 30 of the CGST Act, 2017 read with Rule 23",
+      "title": "Revocation of cancellation of registration",
+      "summary": "A person whose registration has been cancelled by the proper officer on his own motion may apply for revocation within the period prescribed. After amendment by the Finance Act, 2022, rule 23 provides a period of ninety days from the date of service of the cancellation order, extendable by the specified authority for a further period not exceeding one hundred and eighty days. Pending returns and dues generally need to be cleared.",
+      "keywords": ["revocation", "cancellation", "REG-21", "90 days", "restore registration"],
+      "applicable_from_fy": 2017, "applicable_to_fy": null,
+      "effective_info": "Time limits amended with effect from 1 October 2022 - verify.",
+      "source_url": "https://www.indiacode.nic.in/",
+      "verification_status": "Research summary - verify against official text"
+    },
+    {
+      "id": "CGST-S37",
+      "reference": "Section 37 of the CGST Act, 2017",
+      "title": "Furnishing details of outward supplies (GSTR-1)",
+      "summary": "Every registered person (other than specified categories) must furnish details of outward supplies in GSTR-1. Errors or omissions may be rectified in a subsequent statement, but not after the 30th day of November following the end of the financial year or the date of furnishing the annual return, whichever is earlier (post Finance Act, 2022). Following the Finance Act, 2023, GSTR-1 cannot be furnished after three years from its due date. GSTR-1 figures are compared with GSTR-3B liability in scrutiny.",
+      "keywords": ["GSTR-1", "GSTR1", "outward supplies", "amendment", "rectification", "credit note", "Table 9", "GSTR-1 vs GSTR-3B", "liability mismatch"],
+      "applicable_from_fy": 2017, "applicable_to_fy": null,
+      "effective_info": "Section 37(3) amended effective 1 October 2022; section 37(4) inserted by Finance Act 2023 - verify effective dates.",
+      "source_url": "https://www.indiacode.nic.in/",
+      "verification_status": "Research summary - verify against official text"
+    },
+    {
+      "id": "CGST-S39",
+      "reference": "Section 39 of the CGST Act, 2017",
+      "title": "Furnishing of returns (GSTR-3B)",
+      "summary": "Every registered person must furnish a return (GSTR-3B) of inward and outward supplies, ITC availed, tax payable and tax paid, and pay the tax due by the due date. Omissions or incorrect particulars may be rectified in a subsequent return subject to the time limit in section 39(9). Following the Finance Act, 2023, a return cannot be furnished after three years from its due date. Short reporting of liability in GSTR-3B compared with GSTR-1 is a common scrutiny issue.",
+      "keywords": ["GSTR-3B", "GSTR3B", "return", "tax payable", "self assessment", "short payment", "liability"],
+      "applicable_from_fy": 2017, "applicable_to_fy": null,
+      "effective_info": "Section 39(9) and 39(11) amended/inserted by Finance Acts 2022 and 2023 - verify.",
+      "source_url": "https://www.indiacode.nic.in/",
+      "verification_status": "Research summary - verify against official text"
+    },
+    {
+      "id": "CGST-S44",
+      "reference": "Section 44 of the CGST Act, 2017 read with Rule 80",
+      "title": "Annual return (GSTR-9 / GSTR-9C)",
+      "summary": "Every registered person (other than specified categories and those exempted by notification) must furnish an annual return in GSTR-9 by the 31st day of December following the end of the financial year. Taxpayers above the prescribed turnover must also furnish a self-certified reconciliation statement (GSTR-9C). The due date of the annual return is relevant for computing time limits under sections 73, 74 and 74A.",
+      "keywords": ["annual return", "GSTR-9", "GSTR-9C", "reconciliation statement", "31 December", "due date"],
+      "applicable_from_fy": 2017, "applicable_to_fy": null,
+      "effective_info": "Thresholds and exemptions vary by year (notifications) - verify.",
+      "source_url": "https://www.indiacode.nic.in/",
+      "verification_status": "Research summary - verify against official text"
+    },
+    {
+      "id": "CGST-S49",
+      "reference": "Section 49 of the CGST Act, 2017 (with sections 49A, 49B)",
+      "title": "Payment of tax, interest, penalty and other amounts",
+      "summary": "Deposits are credited to the electronic cash ledger; self-assessed ITC is credited to the electronic credit ledger. The credit ledger may be used only for payment of output tax, in the order specified in sections 49, 49A and 49B. Interest, penalty, fees and other amounts are paid through the electronic cash ledger. Voluntary payments (e.g. against scrutiny observations) are made through Form GST DRC-03.",
+      "keywords": ["payment", "electronic cash ledger", "electronic credit ledger", "DRC-03", "utilisation of ITC", "order of utilisation"],
+      "applicable_from_fy": 2017, "applicable_to_fy": null,
+      "effective_info": "Sections 49A and 49B inserted in 2019 - verify.",
+      "source_url": "https://www.indiacode.nic.in/",
+      "verification_status": "Research summary - verify against official text"
+    },
+    {
+      "id": "CGST-S50",
+      "reference": "Section 50 of the CGST Act, 2017",
+      "title": "Interest on delayed payment of tax",
+      "summary": "Interest is payable on tax not paid within the prescribed period at the notified rate (18% per annum under section 50(1)). Under the proviso, for supplies declared in a return filed late (other than where the return is filed after initiation of section 73/74 proceedings), interest is levied only on the portion paid by debiting the electronic cash ledger. As substituted by the Finance Act, 2022 (retrospectively from 1 July 2017), section 50(3) levies interest where ITC is wrongly availed AND utilised, at the notified rate (18% per Notification No. 9/2022-Central Tax). Manner of computation is in rule 88B.",
+      "keywords": ["interest", "section 50", "18%", "delayed payment", "net tax liability", "cash ledger", "wrongly availed and utilised", "ITC interest"],
+      "applicable_from_fy": 2017, "applicable_to_fy": null,
+      "effective_info": "Section 50(3) substitution retrospective from 1 July 2017 (Finance Act 2022) - verify rate notifications.",
+      "source_url": "https://www.indiacode.nic.in/",
+      "verification_status": "Research summary - verify against official text"
+    },
+    {
+      "id": "CGST-R88B",
+      "reference": "Rule 88B of the CGST Rules, 2017",
+      "title": "Manner of calculating interest on delayed payment of tax",
+      "summary": "Interest on tax paid late is computed for the period of delay. For supplies in a late return (other than after section 73/74 proceedings), interest is on the cash-paid portion. For ITC wrongly availed and utilised, interest runs from the date of utilisation until reversal or payment; ITC is treated as utilised when the balance in the electronic credit ledger falls below the amount wrongly availed, to the extent of the shortfall.",
+      "keywords": ["rule 88B", "interest calculation", "utilisation", "credit ledger balance", "wrongly availed ITC"],
+      "applicable_from_fy": 2017, "applicable_to_fy": null,
+      "effective_info": "Inserted by Notification No. 14/2022-Central Tax with effect from 1 September 2017 (sub-rule (1)) - verify.",
+      "source_url": "https://www.indiacode.nic.in/",
+      "verification_status": "Research summary - verify against official text"
+    },
+    {
+      "id": "CGST-S61-R99",
+      "reference": "Section 61 of the CGST Act, 2017 read with Rule 99",
+      "title": "Scrutiny of returns (ASMT-10 / ASMT-11 / ASMT-12)",
+      "summary": "The proper officer may scrutinise a return to verify its correctness and inform the registered person of discrepancies noticed in Form GST ASMT-10, seeking an explanation. The registered person may accept the discrepancy and pay tax, interest and other amounts (informing in ASMT-11), or furnish an explanation in Form GST ASMT-11 within thirty days of service of the notice or such further period as permitted. If the explanation is acceptable, the officer informs the taxpayer in Form GST ASMT-12 and no further action is taken. If no satisfactory explanation is furnished within the time allowed, or corrective measures are not taken after accepting discrepancies, the officer may initiate action including audit (s.65), special audit (s.66), inspection/search (s.67) or determination of tax under section 73/74 (section 74A for FY 2024-25 onwards).",
+      "keywords": ["scrutiny", "ASMT-10", "ASMT-11", "ASMT-12", "rule 99", "section 61", "discrepancy", "explanation", "30 days", "reply to scrutiny notice"],
+      "applicable_from_fy": 2017, "applicable_to_fy": null,
+      "effective_info": "Section 61 operative from 1 July 2017; consequential reference to section 74A from FY 2024-25 - verify.",
+      "source_url": "https://www.indiacode.nic.in/",
+      "verification_status": "Research summary - verify against official text"
+    },
+    {
+      "id": "CBIC-SCRUTINY-SOP",
+      "reference": "CBIC Instruction No. 02/2022-GST and Instruction No. 02/2023-GST (Standard Operating Procedure for scrutiny of returns)",
+      "title": "SOP for scrutiny of returns by Central Tax officers",
+      "summary": "CBIC issued standard operating procedures for scrutiny of returns by Central Tax officers: Instruction 02/2022-GST for FY 2017-18 and 2018-19, and Instruction 02/2023-GST for FY 2019-20 onwards. They describe selection of returns, issue of ASMT-10, examination of replies within timelines, and follow-up action. The applicable State tax procedures may differ.",
+      "keywords": ["SOP", "instruction", "scrutiny procedure", "ASMT-10", "CBIC instruction", "central tax officer"],
+      "applicable_from_fy": 2017, "applicable_to_fy": null,
+      "effective_info": "Instruction numbers and dates to be confirmed on the CBIC Tax Information Portal before citing.",
+      "source_url": "https://taxinformation.cbic.gov.in/",
+      "verification_status": "Unverified reference - confirm instruction number, date and contents before citing"
+    },
+    {
+      "id": "CGST-R36-4",
+      "reference": "Rule 36(4) of the CGST Rules, 2017",
+      "title": "Restriction of ITC by reference to GSTR-2A / GSTR-2B",
+      "summary": "Rule 36(4) was inserted with effect from 9 October 2019, restricting ITC on invoices not uploaded by suppliers to 20% of eligible credit available in GSTR-2A, reduced to 10% from 1 January 2020 and 5% from 1 January 2021. From 1 January 2022, the rule was substituted to permit ITC only on invoices and debit notes furnished by suppliers and communicated in GSTR-2B. There was no such restriction for periods before 9 October 2019. Applying the GSTR-2B restriction to earlier periods would be inappropriate.",
+      "keywords": ["rule 36(4)", "GSTR-2A", "GSTR-2B", "provisional credit", "20%", "10%", "5%", "ITC mismatch", "3B vs 2A", "3B vs 2B", "excess ITC"],
+      "applicable_from_fy": 2019, "applicable_to_fy": null,
+      "effective_info": "Effective 9 Oct 2019; amended 1 Jan 2020, 1 Jan 2021 and substituted 1 Jan 2022 - verify notification numbers.",
+      "source_url": "https://www.indiacode.nic.in/",
+      "verification_status": "Research summary - verify against official text"
+    },
+    {
+      "id": "CGST-R36-DOCS",
+      "reference": "Rule 36(1) to 36(3) of the CGST Rules, 2017",
+      "title": "Documentary requirements for claiming ITC",
+      "summary": "ITC is to be availed on the basis of a valid tax invoice, debit note, invoice issued under reverse charge, bill of entry or ISD invoice, containing the prescribed particulars. Credit is not available on tax paid in pursuance of an order where demand was confirmed on account of fraud, wilful misstatement or suppression of facts (sub-rule (3), as applicable).",
+      "keywords": ["documents for ITC", "tax invoice", "bill of entry", "reverse charge invoice", "self invoice", "ISD invoice", "rule 36"],
+      "applicable_from_fy": 2017, "applicable_to_fy": null,
+      "effective_info": "Amended from time to time - verify.",
+      "source_url": "https://www.indiacode.nic.in/",
+      "verification_status": "Research summary - verify against official text"
+    },
+    {
+      "id": "CGST-R37",
+      "reference": "Rule 37 (and Rule 37A) of the CGST Rules, 2017",
+      "title": "Reversal of ITC for non-payment to supplier; reversal where supplier has not paid tax",
+      "summary": "Where the recipient fails to pay the supplier within 180 days from the invoice date, the proportionate ITC is to be reversed and shown in the GSTR-3B for the tax period immediately following the expiry of 180 days (as amended with effect from 1 October 2022), with interest under section 50; the credit may be re-availed upon payment. Rule 37A (inserted in 2022) requires reversal of ITC where the supplier has not furnished GSTR-3B for the relevant period by the specified date, with re-availment when the supplier files. Such reversals and reclaims are frequent reconciling items between GSTR-3B and GSTR-2B.",
+      "keywords": ["rule 37", "rule 37A", "180 days", "reversal", "reclaim", "re-avail", "non payment to supplier", "supplier not filed 3B"],
+      "applicable_from_fy": 2017, "applicable_to_fy": null,
+      "effective_info": "Rule 37 substituted effective 1 Oct 2022; rule 37A effective date to be verified.",
+      "source_url": "https://www.indiacode.nic.in/",
+      "verification_status": "Research summary - verify against official text"
+    },
+    {
+      "id": "CGST-R42-43",
+      "reference": "Rules 42 and 43 of the CGST Rules, 2017",
+      "title": "Apportionment and reversal of ITC (inputs, input services, capital goods)",
+      "summary": "Rule 42 prescribes the manner of determining ITC on inputs and input services used partly for exempt supplies or non-business purposes, with monthly provisional computation and final annual determination. Rule 43 prescribes the corresponding treatment for capital goods over their useful life (60 months). Reversals under these rules are reported in GSTR-3B and are common reconciling items in ITC scrutiny.",
+      "keywords": ["rule 42", "rule 43", "common credit", "exempt supply", "reversal", "capital goods", "D1 D2", "apportionment"],
+      "applicable_from_fy": 2017, "applicable_to_fy": null,
+      "effective_info": "Amended from time to time - verify.",
+      "source_url": "https://www.indiacode.nic.in/",
+      "verification_status": "Research summary - verify against official text"
+    },
+    {
+      "id": "CBIC-CIRC-170",
+      "reference": "Circular No. 170/02/2022-GST",
+      "title": "Reporting of ITC availed, reversed and ineligible ITC in GSTR-3B Table 4",
+      "summary": "CBIC clarified the mandatory reporting of ITC availed, ITC reversed and ineligible ITC in the respective rows of Table 4 of GSTR-3B (e.g. Table 4(A), 4(B)(1), 4(B)(2), 4(D)). Correct reporting assists in explaining GSTR-3B vs GSTR-2B differences arising from reversals and reclaims.",
+      "keywords": ["circular 170", "Table 4", "GSTR-3B reporting", "ITC reversal", "reclaim", "ineligible ITC", "4B1", "4B2"],
+      "applicable_from_fy": 2022, "applicable_to_fy": null,
+      "effective_info": "Circular date to be confirmed (2022) on CBIC portal.",
+      "source_url": "https://taxinformation.cbic.gov.in/",
+      "verification_status": "Unverified reference - confirm circular number, date and contents before citing"
+    },
+    {
+      "id": "CBIC-CIRC-183",
+      "reference": "Circular No. 183/15/2022-GST",
+      "title": "Clarification on GSTR-2A vs GSTR-3B ITC differences for FY 2017-18 and 2018-19",
+      "summary": "CBIC prescribed the procedure for dealing with differences in ITC availed in GSTR-3B compared with GSTR-2A for FY 2017-18 and 2018-19. The proper officer may seek documentary evidence; where the difference for a supplier exceeds five lakh rupees, a certificate from the supplier's Chartered Accountant or Cost Accountant confirming supply and tax payment may be sought, and for differences up to five lakh rupees, a certificate from the supplier. Other ITC conditions under section 16 must still be satisfied.",
+      "keywords": ["circular 183", "GSTR-2A", "2017-18", "2018-19", "CA certificate", "supplier certificate", "ITC mismatch", "3B vs 2A"],
+      "applicable_from_fy": 2017, "applicable_to_fy": 2018,
+      "effective_info": "Issued December 2022 - confirm date and later extensions (e.g. for subsequent periods) on CBIC portal.",
+      "source_url": "https://taxinformation.cbic.gov.in/",
+      "verification_status": "Research summary - verify against official text"
+    },
+    {
+      "id": "CGST-S73",
+      "reference": "Section 73 of the CGST Act, 2017",
+      "title": "Determination of tax not paid / short paid / ITC wrongly availed - non-fraud cases",
+      "summary": "Applies where tax has not been paid, short paid or erroneously refunded, or ITC wrongly availed or utilised, for reasons other than fraud, wilful misstatement or suppression of facts. The show cause notice must be issued at least three months before the time limit for the order, which is three years from the due date of the annual return for the financial year. The person may pay tax with interest before the notice (intimating in DRC-03), in which case no notice is issued for that amount; if paid with interest within thirty days of the notice, no penalty is payable. Otherwise penalty is ten per cent of tax or ten thousand rupees, whichever is higher. Applicable to demands for FY up to 2023-24.",
+      "keywords": ["section 73", "show cause notice", "non fraud", "DRC-01", "DRC-07", "demand", "3 years", "penalty 10%", "DRC-03", "limitation"],
+      "applicable_from_fy": 2017, "applicable_to_fy": 2023,
+      "effective_info": "Section 73 applies to demands relating to FY 2017-18 up to FY 2023-24; section 74A applies from FY 2024-25 (Finance (No. 2) Act, 2024) - verify.",
+      "source_url": "https://www.indiacode.nic.in/",
+      "verification_status": "Research summary - verify against official text"
+    },
+    {
+      "id": "CGST-S74",
+      "reference": "Section 74 of the CGST Act, 2017",
+      "title": "Determination of tax - fraud, wilful misstatement or suppression of facts",
+      "summary": "Applies where tax is unpaid/short paid or ITC wrongly availed by reason of fraud, wilful misstatement or suppression of facts to evade tax. The notice must be issued at least six months before the time limit for the order, which is five years from the due date of the annual return. Penalty is equal to the tax, with reduced penalty options (15%, 25%, 50%) depending on the stage of payment. The burden of establishing the fraud ingredients lies on the department. Applicable to demands for FY up to 2023-24.",
+      "keywords": ["section 74", "fraud", "suppression", "wilful misstatement", "5 years", "penalty 100%", "extended period"],
+      "applicable_from_fy": 2017, "applicable_to_fy": 2023,
+      "effective_info": "Applies up to FY 2023-24; section 74A thereafter - verify.",
+      "source_url": "https://www.indiacode.nic.in/",
+      "verification_status": "Research summary - verify against official text"
+    },
+    {
+      "id": "CGST-S74A",
+      "reference": "Section 74A of the CGST Act, 2017",
+      "title": "Determination of tax for FY 2024-25 onwards (fraud and non-fraud)",
+      "summary": "Inserted by the Finance (No. 2) Act, 2024, section 74A governs determination of tax for FY 2024-25 onwards, covering both non-fraud and fraud cases with a common time limit. The show cause notice is to be issued within forty-two months from the due date of the annual return (or date of erroneous refund), and the order within twelve months from the date of notice (extendable by up to six months). No notice is issued where tax involved is less than one thousand rupees. In non-fraud cases penalty is ten per cent of tax or ten thousand rupees, whichever is higher; in fraud cases penalty equals the tax, with reduced penalty options on early payment.",
+      "keywords": ["section 74A", "74A", "FY 2024-25", "42 months", "12 months", "new demand provision", "common time limit", "show cause notice"],
+      "applicable_from_fy": 2024, "applicable_to_fy": null,
+      "effective_info": "Effective from 1 November 2024 for FY 2024-25 onwards - verify notification and transitional provisions.",
+      "source_url": "https://www.indiacode.nic.in/",
+      "verification_status": "Research summary - verify against official text"
+    },
+    {
+      "id": "CGST-R142",
+      "reference": "Rule 142 of the CGST Rules, 2017 (Forms DRC-01A, DRC-01, DRC-03, DRC-06, DRC-07)",
+      "title": "Notice and order for demand of amounts payable",
+      "summary": "Rule 142 prescribes the forms for demand proceedings: DRC-01A (pre-show-cause intimation of tax ascertained; made discretionary by amendment in 2020 - 'may' instead of 'shall'), DRC-01 (summary of show cause notice), DRC-03 (voluntary payment / payment against intimation or notice), DRC-06 (reply to show cause notice) and DRC-07 (summary of the order). The order summary in DRC-07 is treated as the notice of demand for recovery.",
+      "keywords": ["DRC-01A", "DRC-01", "DRC-03", "DRC-06", "DRC-07", "rule 142", "intimation", "summary of show cause notice", "summary of order", "reply to SCN"],
+      "applicable_from_fy": 2017, "applicable_to_fy": null,
+      "effective_info": "Rule 142(1A) amended with effect from 15 October 2020 - verify; further amendments for section 74A.",
+      "source_url": "https://www.indiacode.nic.in/",
+      "verification_status": "Research summary - verify against official text"
+    },
+    {
+      "id": "CGST-S75",
+      "reference": "Section 75 of the CGST Act, 2017",
+      "title": "General provisions relating to determination of tax",
+      "summary": "Key safeguards: period of stay by court is excluded from limitation (75(1)); where fraud is not established, tax is to be re-determined as a non-fraud case (75(2)); opportunity of personal hearing must be granted where requested in writing or where an adverse decision is contemplated (75(4)); not more than three adjournments (75(5)); the order must set out relevant facts and the basis of decision (75(6)); the amount demanded cannot exceed the amount specified in the notice and no demand on grounds other than those in the notice (75(7)). The Explanation to section 75(12) (Finance Act, 2021, effective 1 January 2022) treats outward supplies furnished in GSTR-1 but not in GSTR-3B as 'self-assessed tax' recoverable under section 79.",
+      "keywords": ["section 75", "personal hearing", "adjournment", "reasoned order", "natural justice", "75(12)", "self-assessed tax", "GSTR-1 vs GSTR-3B", "recovery", "section 79"],
+      "applicable_from_fy": 2017, "applicable_to_fy": null,
+      "effective_info": "Explanation to s.75(12) effective 1 January 2022 - verify.",
+      "source_url": "https://www.indiacode.nic.in/",
+      "verification_status": "Research summary - verify against official text"
+    },
+    {
+      "id": "CGST-S76",
+      "reference": "Section 76 of the CGST Act, 2017",
+      "title": "Tax collected but not paid to the Government",
+      "summary": "Any person who has collected an amount as tax from another person and has not paid it to the Government shall pay it forthwith, irrespective of whether the supplies are taxable. A notice may be issued, and the amount is payable with interest; a penalty equal to the amount may be imposed.",
+      "keywords": ["section 76", "tax collected not paid", "collected as tax", "not deposited"],
+      "applicable_from_fy": 2017, "applicable_to_fy": null,
+      "effective_info": "Verify current text.",
+      "source_url": "https://www.indiacode.nic.in/",
+      "verification_status": "Research summary - verify against official text"
+    },
+    {
+      "id": "CGST-S107-R108",
+      "reference": "Section 107 of the CGST Act, 2017 read with Rule 108",
+      "title": "Appeals to Appellate Authority",
+      "summary": "An appeal against an order may be filed within three months from the date of communication of the order, with a further one month allowed for sufficient cause. The appeal is filed electronically in Form GST APL-01 (rule 108). Pre-deposit of the full admitted amount and ten per cent of the disputed tax (subject to a monetary cap, which was reduced by the Finance (No. 2) Act, 2024) is required. On payment of the pre-deposit, recovery of the balance is deemed stayed.",
+      "keywords": ["appeal", "section 107", "APL-01", "rule 108", "pre-deposit", "10%", "three months", "first appeal", "appellate authority"],
+      "applicable_from_fy": 2017, "applicable_to_fy": null,
+      "effective_info": "Pre-deposit cap amended by the Finance (No. 2) Act, 2024 - verify current cap and any later amendment.",
+      "source_url": "https://www.indiacode.nic.in/",
+      "verification_status": "Research summary - verify against official text"
+    },
+    {
+      "id": "CGST-S161",
+      "reference": "Section 161 of the CGST Act, 2017",
+      "title": "Rectification of errors apparent on the face of record",
+      "summary": "Any authority that passed a decision, order, notice, certificate or other document may rectify an error apparent on the face of record, on its own or when brought to its notice by an officer or the affected person within three months from the date of issue. No rectification is to be done after six months from the date of issue (subject to exceptions for clerical or arithmetical errors). A rectification adversely affecting a person requires principles of natural justice to be followed.",
+      "keywords": ["rectification", "section 161", "error apparent", "three months", "six months", "mistake in order"],
+      "applicable_from_fy": 2017, "applicable_to_fy": null,
+      "effective_info": "Verify current text.",
+      "source_url": "https://www.indiacode.nic.in/",
+      "verification_status": "Research summary - verify against official text"
+    },
+    {
+      "id": "CGST-S169",
+      "reference": "Section 169 of the CGST Act, 2017",
+      "title": "Service of notice in certain circumstances",
+      "summary": "Notices, orders and other communications may be served by any prescribed mode, including tendering directly, registered post or speed post with acknowledgement, e-mail to the address provided at registration, making it available on the common portal, publication in a newspaper, or affixing at the last known place of business or residence. Service by making it available on the common portal is a recognised mode; the date of service is relevant for computing reply and appeal time limits.",
+      "keywords": ["service of notice", "section 169", "common portal", "email", "date of service", "limitation", "served"],
+      "applicable_from_fy": 2017, "applicable_to_fy": null,
+      "effective_info": "Verify current text.",
+      "source_url": "https://www.indiacode.nic.in/",
+      "verification_status": "Research summary - verify against official text"
+    },
+    {
+      "id": "GST-RCM-ITC",
+      "reference": "Section 9(3)/9(4) of the CGST Act read with Section 16 and GSTR-3B Table 4(A)(3)",
+      "title": "ITC on tax paid under reverse charge",
+      "summary": "Tax paid by the recipient under reverse charge is eligible for ITC (subject to section 16 and 17) once paid. Such credit is reported in Table 4(A)(3) of GSTR-3B and generally does not appear in GSTR-2B for domestic reverse charge supplies from unregistered persons or self-invoiced supplies, so it is a common reconciling item between GSTR-3B and GSTR-2B. Evidence includes the self-invoice/payment challan and cash ledger debit.",
+      "keywords": ["reverse charge", "RCM", "9(3)", "self invoice", "Table 4A3", "ITC not in GSTR-2B", "reconciling item"],
+      "applicable_from_fy": 2017, "applicable_to_fy": null,
+      "effective_info": "Reporting position depends on period and GSTR-2B design - verify.",
+      "source_url": "https://www.indiacode.nic.in/",
+      "verification_status": "Research summary - verify against official text"
+    }
+  ]
+}
