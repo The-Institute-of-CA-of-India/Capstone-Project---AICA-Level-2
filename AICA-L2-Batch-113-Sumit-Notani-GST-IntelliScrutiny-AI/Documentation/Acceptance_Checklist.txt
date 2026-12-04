@@ -1,0 +1,37 @@
+GST IntelliScrutiny AI v3.0 - USER ACCEPTANCE TESTING CHECKLIST
+Tester: CA Sumit Notani        PC / Windows version: HP – Windows 11 Pro, version 25H2 (OS Build 26200.9974)   Python version: 3.15
+Date: 03-12-2026             Gemini model used: gemini-3.5-flash-lite
+
+Mark each item: PASS / FAIL / NOT TESTED, and add remarks. Report every FAIL so it can be fixed.
+
+No.  Test                                   Steps / expected result                                                    Result   Remarks
+---  -------------------------------------  -------------------------------------------------------------------------  -------  ----------------
+1    Installation                           install.bat completes with "Installation complete"                         PASS     Installed via install.bat (.venv)
+2    Launch                                 run_app.bat opens http://127.0.0.1:8501 with branding visible             PASS     Opened at 127.0.0.1:8501; restarted after port 8501 busy
+3    Dashboard                              Cards show Rs 2,35,000 / 2,10,000 / 25,000 / 89.36%; both charts render    PASS      All cards and both charts correct
+4    Notice upload & extraction             Bundled notice -> "Extracted ... using PyMuPDF"; Offline extraction fills  PASS     PyMuPDF used; all fields correct
+                                            ASMT-10, GSTIN, FY 2023-24, reference, date, Rs 2,35,000
+5    Live Gemini connectivity               API Settings -> Test connection -> green "OK"                              PASS     Connected with gemini-3.5-flash-lite
+6    AI notice analysis                     Analyse with Gemini AI -> fields + issues listed; GSTIN restored correctly  PASS     All Fields Correct
+7    Reconciliation accuracy                Use bundled data -> 1,50,000/85,000 gross; 1,40,000/70,000; 10,000/15,000;  PASS     AI explanation matched figures
+                                            O-A4 shown as not counted (evidence pending); Explain with Gemini works
+8    Legal research retrieval               Quick query "Which section applies ... 73, 74 or 74A" with FY 2023-24 ->    PASS     73/74 for FY 2023-24; 74A for FY 2025-26
+                                            S.73/74 retrieved, S.74A listed as excluded; change FY to 2025-26 -> 74A
+9    Legal research AI answer               Answer cites [S1].. and has "Points requiring verification"                PASS     citations + verification points
+10   AI reply generation                    Generate AI draft reply -> labelled AI-GENERATED; taxpayer name/GSTIN       PASS     AI draft OK; negated-phrase false alarm (fixed)
+                                            filled; unresolved Rs 25,000 mentioned; checks panel shown
+11   Edit & review draft                    Edit text, switch pages and return -> edits retained; AI verification runs  PASS     Edits retained; AI verification ran
+12   Word export                            Locked until review box ticked; .docx opens in Word                         PASS     Locked until review ticked; .docx opened in Word
+13   Excel export                           .xlsx opens; Summary check row equals Unresolved; 4 sheets                  PASS     4 sheets; check row = Unresolved (10,000/15,000/25,000)
+14   PDF export                             PDF opens; figures and disclaimer present                                   PASS     Figures, 89.36% and disclaimer present
+15   Error handling                         (a) wrong API key -> friendly message, no crash; (b) upload a .txt renamed  PASS     (a) key msg (b) not a valid PDF (c) INVALID_NUMBER
+                                            .pdf -> "not a valid PDF"; (c) CSV with "abc" amount -> INVALID_NUMBER flag
+16   Offline mode                           Remove key -> reconciliation, retrieval, template reply and exports work    PASS     No key: recon, offline retrieval, template reply, 3 exports
+17   End-to-end demonstration               Full flow of Video_Script.md completed in under 8 minutes                   ______   ______________
+18   Automated tests on PC                  run_tests.bat -> 47 passed                                                  PASS     47 Passed, 1 Library warning
+
+Issues found (describe; send to developer for rectification):
+1. ______________________________________________________________________________
+2. ______________________________________________________________________________
+
+Sign-off: I have tested the application as above.     Signature: ______________   Date: __________

@@ -1,0 +1,60 @@
+GST IntelliScrutiny AI - Automated test run
+Date: 03-12-2026 15:27 UTC  |  Environment: Linux build workspace, Python 3.13.18
+Participant's Windows PC run (03-12-2026, Python 3.15): 47 passed, 1 warning (PyMuPDF library DeprecationWarning) - before the negated-phrase test was added.
+
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0 -- /usr/local/bin/python3
+rootdir: /home/claude/GST_IntelliScrutiny_AI
+plugins: anyio-4.15.1, platformdirs-4.13.5
+collecting ... collected 48 items
+
+Tests/test_gst_intelliscrutiny.py::test_category_figures_match_case_study PASSED [  2%]
+Tests/test_gst_intelliscrutiny.py::test_headwise_unresolved PASSED       [  4%]
+Tests/test_gst_intelliscrutiny.py::test_decimal_precision PASSED         [  6%]
+Tests/test_gst_intelliscrutiny.py::test_zero_discrepancy_handled PASSED  [  8%]
+Tests/test_gst_intelliscrutiny.py::test_favourable_difference_not_adverse PASSED [ 10%]
+Tests/test_gst_intelliscrutiny.py::test_aggregate_totals_and_percentages PASSED [ 12%]
+Tests/test_gst_intelliscrutiny.py::test_duplicate_record_id_rejected PASSED [ 14%]
+Tests/test_gst_intelliscrutiny.py::test_duplicate_adjustment_not_counted_twice PASSED [ 16%]
+Tests/test_gst_intelliscrutiny.py::test_missing_evidence_flagged_and_not_counted PASSED [ 18%]
+Tests/test_gst_intelliscrutiny.py::test_pending_status_not_counted PASSED [ 20%]
+Tests/test_gst_intelliscrutiny.py::test_excess_adjustment_flagged PASSED [ 22%]
+Tests/test_gst_intelliscrutiny.py::test_invalid_number_rejected[abc] PASSED [ 25%]
+Tests/test_gst_intelliscrutiny.py::test_invalid_number_rejected[12..5] PASSED [ 27%]
+Tests/test_gst_intelliscrutiny.py::test_invalid_number_rejected[1e5x] PASSED [ 29%]
+Tests/test_gst_intelliscrutiny.py::test_invalid_number_rejected[NaN?] PASSED [ 31%]
+Tests/test_gst_intelliscrutiny.py::test_invalid_row_excluded_and_flagged PASSED [ 33%]
+Tests/test_gst_intelliscrutiny.py::test_indian_format_and_negative_adjustment PASSED [ 35%]
+Tests/test_gst_intelliscrutiny.py::test_missing_columns_and_fields PASSED [ 37%]
+Tests/test_gst_intelliscrutiny.py::test_excel_input_supported PASSED     [ 39%]
+Tests/test_gst_intelliscrutiny.py::test_fy_parsing PASSED                [ 41%]
+Tests/test_gst_intelliscrutiny.py::test_74A_excluded_for_fy_2023_24_and_73_excluded_for_2024_25 PASSED [ 43%]
+Tests/test_gst_intelliscrutiny.py::test_gstr2b_regime_warning_for_old_year PASSED [ 45%]
+Tests/test_gst_intelliscrutiny.py::test_retrieval_relevance PASSED       [ 47%]
+Tests/test_gst_intelliscrutiny.py::test_invalid_pdf_rejected PASSED      [ 50%]
+Tests/test_gst_intelliscrutiny.py::test_scanned_pdf_detected PASSED      [ 52%]
+Tests/test_gst_intelliscrutiny.py::test_sample_notice_extraction PASSED  [ 54%]
+Tests/test_gst_intelliscrutiny.py::test_offline_extract_does_not_invent PASSED [ 56%]
+Tests/test_gst_intelliscrutiny.py::test_masking_roundtrip PASSED         [ 58%]
+Tests/test_gst_intelliscrutiny.py::test_safe_cell PASSED                 [ 60%]
+Tests/test_gst_intelliscrutiny.py::test_xlsx_export_neutralises_formula PASSED [ 62%]
+Tests/test_gst_intelliscrutiny.py::test_offline_reply_has_disclaimer_and_unresolved PASSED [ 64%]
+Tests/test_gst_intelliscrutiny.py::test_untraceable_amount_detected PASSED [ 66%]
+Tests/test_gst_intelliscrutiny.py::test_risky_phrases_flagged PASSED     [ 68%]
+Tests/test_gst_intelliscrutiny.py::test_negated_phrase_not_flagged PASSED [ 70%]
+Tests/test_gst_intelliscrutiny.py::test_docx_and_pdf_exports PASSED      [ 72%]
+Tests/test_gst_intelliscrutiny.py::test_gemini_success_and_request_shape PASSED [ 75%]
+Tests/test_gst_intelliscrutiny.py::test_gemini_error_mapping[400-body0-INVALID_KEY] PASSED [ 77%]
+Tests/test_gst_intelliscrutiny.py::test_gemini_error_mapping[429-body1-QUOTA] PASSED [ 79%]
+Tests/test_gst_intelliscrutiny.py::test_gemini_error_mapping[404-body2-MODEL_UNAVAILABLE] PASSED [ 81%]
+Tests/test_gst_intelliscrutiny.py::test_gemini_error_mapping[500-body3-SERVER] PASSED [ 83%]
+Tests/test_gst_intelliscrutiny.py::test_gemini_error_mapping[200-body4-EMPTY] PASSED [ 85%]
+Tests/test_gst_intelliscrutiny.py::test_gemini_error_mapping[200-<html>oops</html>-BAD_RESPONSE] PASSED [ 87%]
+Tests/test_gst_intelliscrutiny.py::test_gemini_timeout_network_and_no_key PASSED [ 89%]
+Tests/test_gst_intelliscrutiny.py::test_gemini_invalid_json PASSED       [ 91%]
+Tests/test_gst_intelliscrutiny.py::test_ai_notice_analysis_masks_and_restores PASSED [ 93%]
+Tests/test_gst_intelliscrutiny.py::test_ai_reply_labelled_and_unmasked PASSED [ 95%]
+Tests/test_gst_intelliscrutiny.py::test_legal_research_falls_back_offline_on_api_error PASSED [ 97%]
+Tests/test_gst_intelliscrutiny.py::test_every_page_renders_without_error PASSED [100%]
+
+============================== 48 passed in 2.27s ==============================

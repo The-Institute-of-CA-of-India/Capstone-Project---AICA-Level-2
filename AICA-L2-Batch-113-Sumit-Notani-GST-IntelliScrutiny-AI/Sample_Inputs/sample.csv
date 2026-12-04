@@ -1,0 +1,12 @@
+record_id,category,line_type,tax_period,description,igst,cgst,sgst,cess,evidence_ref,evidence_status,remarks
+O-R1,OUTWARD,GSTR1,Apr-23 to Mar-24,Outward tax liability as per GSTR-1 (aggregate FY 2023-24),650000,600000,600000,0,,,SYNTHETIC DATA - educational demonstration only
+O-R2,OUTWARD,GSTR3B,Apr-23 to Mar-24,Outward tax liability as per GSTR-3B Table 3.1(a) (aggregate FY 2023-24),590000,555000,555000,0,,,SYNTHETIC DATA
+O-A1,OUTWARD,AMENDMENT,Aug-23,Invoice ABC/23-24/0412 reported twice in GSTR-1 of Aug-23; duplicate amended in GSTR-1 (Table 9A) of Oct-23,36000,0,0,0,EV-01 GSTR-1 Aug-23 and Oct-23 Table 9A extract,VERIFIED,SYNTHETIC DATA
+O-A2,OUTWARD,CREDIT_NOTE,Mar-24,Credit notes CN/23-24/031 to 036 adjusted in GSTR-3B of Mar-24 but reported in GSTR-1 of Apr-24 (Table 9B),0,25000,25000,0,EV-02 Credit note register and GSTR-1 Apr-24 Table 9B,VERIFIED,SYNTHETIC DATA
+O-A3,OUTWARD,TIMING,Apr-23,Advance received in Mar-23 - tax paid in GSTR-3B of Mar-23 (FY 2022-23); invoice reported in GSTR-1 of Apr-23 with advance adjustment,24000,15000,15000,0,EV-03 Advance receipt voucher and GSTR-3B Mar-23 challan,VERIFIED,SYNTHETIC DATA
+O-A4,OUTWARD,OTHER,Dec-23,Possible rate difference on invoice ABC/23-24/0877 (18% vs 12%) - customer confirmation awaited,0,5000,5000,0,,PENDING,SYNTHETIC DATA - explanation proposed; evidence not yet obtained
+I-R1,ITC,GSTR3B_ITC,Apr-23 to Mar-24,ITC availed in GSTR-3B Table 4(A) net of 4(B) (aggregate FY 2023-24),420000,310000,310000,0,,,SYNTHETIC DATA
+I-R2,ITC,GSTR2B,Apr-23 to Mar-24,ITC available as per GSTR-2B (aggregate FY 2023-24),385000,285000,285000,0,,,SYNTHETIC DATA
+I-A1,ITC,TIMING,Apr-23,Invoices of Mar-23 reflected in GSTR-2B of Mar-23 (FY 2022-23) but ITC availed in GSTR-3B of Apr-23,30000,0,0,0,EV-04 Purchase register Mar-23 and GSTR-2B Mar-23 extract,VERIFIED,SYNTHETIC DATA
+I-A2,ITC,RECLAIM,Jun-23,ITC reversed under rule 37 in FY 2022-23 for non-payment within 180 days; re-availed in Jun-23 after payment to supplier,0,10000,10000,0,EV-05 Bank statement extract and GSTR-3B Table 4(D)(1) working,VERIFIED,SYNTHETIC DATA
+I-A3,ITC,OTHER,Apr-23 to Mar-24,ITC on tax paid under reverse charge (section 9(3)) - reported in Table 4(A)(3); not reflected in GSTR-2B,0,10000,10000,0,EV-06 RCM self-invoices and cash ledger debit entries,VERIFIED,SYNTHETIC DATA
