@@ -1,0 +1,55 @@
+OpenTally Proprietary Licence — All Rights Reserved
+
+Copyright (c) 2026 CA Chetan Gupta. All rights reserved.
+
+Author and sole owner : CA Chetan Gupta
+Email                 : myca@cgaca.in
+LinkedIn              : https://www.linkedin.com/in/chetang007/
+Website               : https://cgaca.in/
+MRN                   : ______________
+
+1. OWNERSHIP
+   OpenTally, including its source code, object code, database schema, user
+   interface, documentation and every part of them (the "Software"), belongs
+   entirely and only to CA Chetan Gupta (the "Owner").
+
+2. NO LICENCE IS GRANTED
+   Without the Owner's prior written permission, no person or entity may, for
+   any purpose, commercial or non-commercial:
+   (a) use, run, install or host the Software;
+   (b) copy, reproduce or mirror it, in whole or in part;
+   (c) modify, adapt, translate or create derivative works from it;
+   (d) publish, distribute, share, sublicense, rent, lease or sell it;
+   (e) reverse engineer, decompile or disassemble it, except to the extent
+       that applicable law expressly permits despite this restriction;
+   (f) use it to train, fine-tune or evaluate any machine learning or AI model.
+   Having access to the Software or a copy of it grants none of these rights,
+   whether expressly, by implication or otherwise.
+
+3. NOTICES MUST STAY
+   No one may remove, hide or alter this licence, the copyright notices, the
+   Owner's details or any watermark in the Software.
+
+4. PERMISSION
+   Requests for permission must be sent to myca@cgaca.in. Permission is valid
+   only when given in writing by the Owner.
+
+5. THIRD-PARTY MATERIAL
+   Third-party packages, tools and agent skill files included with or used by
+   the project remain the property of their respective owners under their own
+   licences. This licence claims no rights over them.
+
+6. NO WARRANTY AND LIMITATION OF LIABILITY
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+   NON-INFRINGEMENT. TO THE EXTENT PERMITTED BY LAW, THE OWNER IS NOT LIABLE
+   FOR ANY CLAIM, DAMAGE OR OTHER LIABILITY ARISING FROM THE SOFTWARE.
+
+7. GOVERNING LAW
+   This licence is governed by the laws of India.
+
+NON-AFFILIATION
+OpenTally is an independent project. It is not affiliated with, endorsed by, or
+sponsored by Tally Solutions Pvt. Ltd. "Tally" and "TallyPrime" are trademarks
+of their respective owner and are used here only to describe interoperability.
+No Tally source code, artwork, font or string resource is included.

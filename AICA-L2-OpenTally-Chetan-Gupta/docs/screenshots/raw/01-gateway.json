@@ -1,0 +1,34 @@
+{
+  "width": 1086,
+  "height": 723,
+  "marks": [
+    {
+      "x": 532.9500122070312,
+      "y": 261.1000061035156,
+      "w": 296.3999938964844,
+      "h": 19,
+      "label": "Gateway menu: move with arrows, press Enter"
+    },
+    {
+      "x": 77.26250457763672,
+      "y": 28,
+      "w": 79.4124984741211,
+      "h": 24,
+      "label": "K or Alt+F3: create or open a company"
+    },
+    {
+      "x": 940.3875122070312,
+      "y": 28,
+      "w": 77.0250015258789,
+      "h": 24,
+      "label": "AI Setup: connect your own AI model"
+    },
+    {
+      "x": 848.875,
+      "y": 702.2000122070312,
+      "w": 101.5250015258789,
+      "h": 20,
+      "label": "I: AI Chat (grey until a model is connected)"
+    }
+  ]
+}

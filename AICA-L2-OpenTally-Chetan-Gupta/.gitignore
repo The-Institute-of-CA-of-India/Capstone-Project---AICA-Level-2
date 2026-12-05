@@ -1,0 +1,36 @@
+# Dependencies and build output
+node_modules/
+dist/
+out/
+coverage/
+/apps/desktop/harness/
+*.tsbuildinfo
+
+# Local databases and company data (never commit books of account)
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+/data/
+/Target/
+
+# Editor and OS noise
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Local env
+.env.local
+.env.*.local
+
+# project-preset:begin - managed by the installer; edit outside this block only
+# Agent tooling that is generated or per-machine, kept out of the public repository.
+.agent/
+.claude/skills/
+# Live per-machine agent action log (THR-50); delete this line to share it through git.
+ACTION_LOG.md
+# Local secrets: the gate expects these to be ignored (PRE-01).
+.env
+.env.*
+!.env.example
+# project-preset:end

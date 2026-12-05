@@ -1,0 +1,42 @@
+{
+  "name": "opentally",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Independent accounting and inventory application with TallyPrime-compatible workflows",
+  "author": "CA Chetan Gupta <myca@cgaca.in> (https://cgaca.in/)",
+  "license": "SEE LICENSE IN LICENSE",
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*",
+    "tools/*"
+  ],
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "tally:preview": "vite-node tools/cli/src/main.ts",
+    "desktop:build": "node apps/desktop/scripts/build.mjs",
+    "desktop:start": "npm run desktop:build && electron apps/desktop/dist/main.cjs",
+    "desktop:smoke": "npm run desktop:build && electron apps/desktop/dist/main.cjs --smoke",
+    "desktop:screenshot": "npm run desktop:build && electron apps/desktop/dist/main.cjs --screenshot Target/screenshots/shell.png",
+    "desktop:journey": "npm run desktop:build && electron apps/desktop/harness/journey-main.cjs",
+    "desktop:tour": "npm run desktop:build && electron apps/desktop/harness/tour-main.cjs && python apps/desktop/scripts/annotate.py"
+  },
+  "engines": {
+    "node": ">=22.19"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "electron": "^39.8.10",
+    "esbuild": "^0.28.2",
+    "typescript": "^5.7.3",
+    "vitest": "^3.0.5"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  }
+}

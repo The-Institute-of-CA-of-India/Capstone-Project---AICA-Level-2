@@ -1,0 +1,16 @@
+{
+  "name": "@opentally/tally-xml",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Read-only Tally XML parsing with limits and dry-run import summaries",
+  "author": "CA Chetan Gupta <myca@cgaca.in> (https://cgaca.in/)",
+  "license": "SEE LICENSE IN LICENSE",
+  "main": "src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@opentally/core": "0.1.0"
+  }
+}

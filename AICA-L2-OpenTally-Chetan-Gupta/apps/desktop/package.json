@@ -1,0 +1,18 @@
+{
+  "name": "@opentally/desktop",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Electron shell, sandboxed IPC and typed action registry for OpenTally",
+  "author": "CA Chetan Gupta <myca@cgaca.in> (https://cgaca.in/)",
+  "license": "SEE LICENSE IN LICENSE",
+  "main": "dist/main.cjs",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@opentally/core": "0.1.0",
+    "@opentally/store": "0.1.0",
+    "@opentally/tally-xml": "0.1.0"
+  }
+}

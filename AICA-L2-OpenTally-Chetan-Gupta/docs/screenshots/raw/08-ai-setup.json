@@ -1,0 +1,41 @@
+{
+  "width": 1086,
+  "height": 723,
+  "marks": [
+    {
+      "x": 186,
+      "y": 147.60000610351562,
+      "w": 400,
+      "h": 22,
+      "label": "1. Choose the API format"
+    },
+    {
+      "x": 186,
+      "y": 177.60000610351562,
+      "w": 400,
+      "h": 22,
+      "label": "2. Base URL (prefilled from .env)"
+    },
+    {
+      "x": 186,
+      "y": 207.60000610351562,
+      "w": 400,
+      "h": 22,
+      "label": "3. API key (blank uses the saved or .env key)"
+    },
+    {
+      "x": 186,
+      "y": 288.3999938964844,
+      "w": 400,
+      "h": 22,
+      "label": "4. Pick a model, then Connect & ping"
+    },
+    {
+      "x": 18,
+      "y": 380.3999938964844,
+      "w": 568,
+      "h": 18,
+      "label": "Live status after a successful ping"
+    }
+  ]
+}

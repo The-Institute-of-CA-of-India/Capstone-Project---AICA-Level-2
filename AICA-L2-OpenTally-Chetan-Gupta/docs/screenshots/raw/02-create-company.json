@@ -1,0 +1,34 @@
+{
+  "width": 1086,
+  "height": 723,
+  "marks": [
+    {
+      "x": 186,
+      "y": 112,
+      "w": 284.07501220703125,
+      "h": 22,
+      "label": "Type the company name"
+    },
+    {
+      "x": 186,
+      "y": 142,
+      "w": 284.07501220703125,
+      "h": 22,
+      "label": "Financial year start"
+    },
+    {
+      "x": 186,
+      "y": 172,
+      "w": 284.07501220703125,
+      "h": 22,
+      "label": "First date vouchers may carry"
+    },
+    {
+      "x": 18,
+      "y": 208,
+      "w": 64.1624984741211,
+      "h": 22,
+      "label": "Accept to create it"
+    }
+  ]
+}
