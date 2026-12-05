@@ -7,4 +7,9 @@ dist/
 *.toc
 *.log
 backups/
-*.bak
+*.bakdatabase/
+backups/
+build/
+__pycache__/
+*.pyc
+database/
