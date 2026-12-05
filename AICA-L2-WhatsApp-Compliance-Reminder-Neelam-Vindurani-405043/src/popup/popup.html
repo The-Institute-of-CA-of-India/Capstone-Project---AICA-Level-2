@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WhatsApp Compliance Reminder</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="assets/icon.svg" alt="" />
+      <div>
+        <h1>Compliance reminders</h1>
+        <p>Nothing is sent without your approval</p>
+      </div>
+    </div>
+    <div class="bar-actions">
+      <button id="ai-chip" class="chip-ai" type="button"><span class="pulse"></span><span id="ai-chip-text">AI off</span></button>
+      <button id="full-btn" data-icon="expand" data-icon-only class="btn onbar" type="button" title="Open full screen (F)">Expand</button>
+      <button id="lock-btn" data-icon="lock" data-icon-only class="btn onbar hidden" type="button">Lock</button>
+    </div>
+  </header>
+
+  <p id="notice" class="notice hidden" role="status" aria-live="polite"></p>
+  <div id="wa-banner" class="banner hidden"><span id="wa-banner-text"></span><button id="wa-banner-btn" class="btn quiet" type="button"></button></div>
+
+  <main id="vault-view" class="scroll hidden">
+    <form id="vault-form" class="panel">
+      <h2 id="vault-title">Unlock your reminders</h2>
+      <p id="vault-subtitle" class="muted"></p>
+      <label class="field">Passphrase
+        <input id="vault-pass" type="password" autocomplete="off" required />
+      </label>
+      <label id="vault-repeat-field" class="field hidden">Type it again
+        <input id="vault-repeat" type="password" autocomplete="off" />
+      </label>
+      <button id="vault-submit" type="submit" class="btn go wide">Unlock</button>
+    </form>
+  </main>
+
+  <div id="main-view" class="main hidden">
+    <nav class="tabs" role="tablist">
+      <button class="tab" data-tab="queue" data-icon="bell" role="tab" aria-selected="true" type="button" title="Reminders (1)">Reminders <span id="queue-count" class="count hidden"></span></button>
+      <button class="tab" data-tab="find" data-icon="portal" role="tab" aria-selected="false" type="button" title="Deadlines (6)">Deadlines</button>
+      <button class="tab" data-tab="sets" data-icon="people" role="tab" aria-selected="false" type="button" title="Recipients (2)">Recipients</button>
+      <button class="tab" data-tab="rules" data-icon="rules" role="tab" aria-selected="false" type="button" title="Rules (3)">Rules</button>
+      <button class="tab" data-tab="ai" data-icon="spark" role="tab" aria-selected="false" type="button" title="AI (5)">AI</button>
+      <button class="tab" data-tab="history" data-icon="clock" role="tab" aria-selected="false" type="button" title="History (4)">History</button>
+    </nav>
+
+    <div class="scroll">
+      <section id="tab-queue" class="tab-panel">
+        <details id="quick-box" class="panel">
+          <summary class="summary-title" title="New message (N)">New message</summary>
+          <label class="field">To, exact chat names (comma between)
+            <input id="quick-to" type="text" maxlength="500" placeholder="Asha Jain, Ravi Shah" title="New message (N)" />
+          </label>
+          <textarea id="quick-text" rows="2" maxlength="2000" aria-label="Message" placeholder="Type a message"></textarea>
+          <label class="check"><input id="quick-group" type="checkbox" /><span>This is one group chat</span></label>
+          <button id="quick-btn" data-icon="send" class="btn go wide" type="button">Prepare message</button>
+        </details>
+        <div class="panel">
+          <button id="sync-portals-btn" data-icon="portal" class="btn go wide" type="button">Find deadlines on portals</button>
+          <label class="field">Or paste a notice
+            <textarea id="manual-deadline" rows="2" maxlength="4000" placeholder="GSTR-3B for Nov 2026 is due on 20/12/2026"></textarea>
+          </label>
+          <button id="analyze-btn" data-icon="search" class="btn quiet" type="button">Find deadline</button>
+        </div>
+        <div class="filters" role="group" aria-label="Show">
+          <button class="filter" data-filter="all" aria-pressed="true" type="button">All</button>
+          <button class="filter" data-filter="waiting" aria-pressed="false" type="button">Waiting</button>
+          <button class="filter" data-filter="attention" aria-pressed="false" type="button">Needs you</button>
+          <button class="filter" data-filter="sent" aria-pressed="false" type="button">Sent</button>
+        </div>
+        <div id="queue-list" class="list"></div>
+      </section>
+
+      <section id="tab-find" class="tab-panel hidden">
+        <div class="panel">
+          <h2>What to look for</h2>
+          <label class="field">Due in the next<select id="scan-ahead"><option value="7">7 days</option><option value="15">15 days</option><option value="30" selected>30 days</option><option value="60">60 days</option><option value="120">4 months</option><option value="180">6 months</option></select></label>
+          <label class="field">Also dates already passed<select id="scan-past"><option value="0" selected>No</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="90">Last 3 months</option><option value="180">Last 6 months</option><option value="365">Last year</option></select></label>
+          <label class="field">Notice published within<select id="scan-published"><option value="0" selected>Any time</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="90">Last 3 months</option><option value="180">Last 6 months</option></select></label>
+          <h2>Sources</h2>
+          <div id="scan-sources"></div>
+          <button id="scan-btn" data-icon="search" class="btn go wide" type="button">Search these sources</button>
+          <p class="muted">Reads public pages only. No cookies and none of your data are sent. MCA and ESIC do not allow automated reading, so they are not listed.</p>
+        </div>
+        <div id="found-panel" class="panel hidden">
+          <h2>Found dates</h2>
+          <input id="found-search" type="text" placeholder="Search in results, for example GSTR or audit" aria-label="Search results" />
+          <div class="filters" role="group" aria-label="Kind">
+            <button class="filter kind" data-kind="all" aria-pressed="true" type="button">All</button>
+            <button class="filter kind" data-kind="extended" aria-pressed="false" type="button">Extended</button>
+            <button class="filter kind" data-kind="due" aria-pressed="false" type="button">Due</button>
+            <button class="filter kind" data-kind="effective" aria-pressed="false" type="button">Starts from</button>
+          </div>
+          <label class="field">Remind
+            <select id="found-target"></select>
+          </label>
+          <div class="actions start">
+            <button id="found-all" class="btn quiet" type="button">Select all shown</button>
+            <button id="found-add" class="btn go" type="button" disabled>Add selected</button>
+          </div>
+          <div id="found-list"></div>
+        </div>
+      </section>
+
+      <section id="tab-sets" class="tab-panel hidden">
+        <div class="panel">
+          <h2>New recipient set</h2>
+          <fieldset class="modes">
+            <legend>Send as</legend>
+            <label class="check">
+              <input id="mode-individual" type="radio" name="send-mode" checked />
+              <span><strong>Each person separately</strong><span class="muted">Private. Nobody sees the others.</span></span>
+            </label>
+            <label class="check">
+              <input id="mode-group" type="radio" name="send-mode" />
+              <span><strong>One group chat</strong><span class="muted">Set name must be the group's exact name. Members see each other.</span></span>
+            </label>
+          </fieldset>
+          <label class="field">Set name
+            <input id="set-name" type="text" maxlength="120" placeholder="GST monthly clients" />
+          </label>
+          <label class="field"><span id="members-label">People, exactly as WhatsApp shows them</span>
+            <textarea id="manual-members" rows="2" placeholder="Asha Jain, Ravi Shah"></textarea>
+          </label>
+          <div class="actions start">
+            <button id="add-self-btn" data-icon="plus" class="btn quiet" type="button">Add myself</button>
+            <button id="capture-group-btn" data-icon="group" class="btn quiet" type="button">Read open group</button>
+          </div>
+          <div id="captured-members" class="members"></div>
+          <button id="save-set-btn" data-icon="save" class="btn go wide" type="button">Save set</button>
+        </div>
+        <div id="sets-list" class="list"></div>
+      </section>
+
+      <section id="tab-history" class="tab-panel hidden">
+        <div id="trash-list" class="list"></div>
+        <div id="audit-list" class="panel"></div>
+      </section>
+
+      <section id="tab-ai" class="tab-panel hidden">
+        <div class="panel">
+          <h2>AI connection</h2>
+          <p class="note warn">The AI sees only the text you choose to send, shown to you first. Recipient lists and chats are never sent. The key is stored encrypted in the vault.</p>
+          <div id="ai-status" class="ai-status" role="status">Not connected yet.</div>
+          <label class="field">Provider
+            <select id="ai-provider">
+              <option value="kado">Kado (OpenAI-compatible)</option>
+              <option value="openai">OpenAI (OpenAI-compatible)</option>
+              <option value="anthropic">Anthropic (Claude)</option>
+            </select>
+          </label>
+          <label class="field">Base URL (optional, same host only)
+            <input id="ai-base" type="text" placeholder="Leave empty for the default" maxlength="200" />
+          </label>
+          <label class="field">API key
+            <input id="ai-key" type="password" autocomplete="off" placeholder="Paste the key once" />
+          </label>
+          <div class="actions start">
+            <button id="ai-save-btn" data-icon="save" class="btn quiet" type="button">Save connection</button>
+            <button id="ai-list-btn" data-icon="list" class="btn quiet" type="button">Load models</button>
+          </div>
+        </div>
+        <div class="panel">
+          <h2>Model</h2>
+          <label class="field">Available models
+            <select id="ai-model"><option value="">Load models first</option></select>
+          </label>
+          <button id="ai-ping-btn" data-icon="choose" class="btn go wide" type="button">Test this model and use it</button>
+          <p class="muted">A tiny "ping" is sent to the model. The connection counts as verified only after it answers.</p>
+        </div>
+        <div class="panel">
+          <h2>Draft a rule</h2>
+          <label class="field">What rule do you want?
+            <textarea id="ai-request" rows="3" maxlength="500" placeholder="TDS deposit reminder, polite and short"></textarea>
+          </label>
+          <button id="ai-draft-btn" data-icon="spark" class="btn go wide" type="button">Draft with AI</button>
+          <p class="muted">The answer fills the Rules form. Nothing is saved until you press Save rule.</p>
+        </div>
+      </section>
+
+      <section id="tab-rules" class="tab-panel hidden">
+        <div class="panel">
+          <h2>New rule</h2>
+          <button id="guide-btn" class="btn link start" type="button">How to write a rule (copy this guide for any AI)</button>
+          <details>
+            <summary>Paste a rule written by an AI</summary>
+            <textarea id="rule-paste" rows="4" aria-label="Rule text" placeholder="Filing: GSTR-3B&#10;Keywords: none&#10;Message:&#10;Dear client, ..."></textarea>
+            <button id="rule-paste-btn" class="btn quiet" type="button">Fill the form</button>
+          </details>
+          <label class="field">When this is due
+            <select id="rule-category">
+              <option value="GSTR-3B">GSTR-3B</option>
+              <option value="GSTR-1">GSTR-1</option>
+              <option value="CMP-08">CMP-08</option>
+              <option value="GSTR-4">GSTR-4</option>
+              <option value="GSTR-9">GSTR-9</option>
+              <option value="ITR">ITR</option>
+              <option value="TAX_AUDIT">Tax audit</option>
+              <option value="TDS">TDS</option>
+              <option value="ADVANCE_TAX">Advance tax</option>
+              <option value="ROC">ROC / MCA</option>
+              <option value="CUSTOM">Any deadline</option>
+            </select>
+          </label>
+          <label class="field">Remind this set
+            <select id="rule-set"></select>
+          </label>
+          <p id="rule-needs-set" class="note warn hidden">Create a recipient set first.</p>
+          <label class="field">Only if the notice mentions (optional)
+            <input id="rule-keywords" type="text" placeholder="quarterly, composition" />
+          </label>
+          <label class="field">Message
+            <textarea id="rule-template" rows="3" maxlength="2000">Reminder: {{category}} is due on {{dueDate}}. Please share your data.</textarea>
+          </label>
+          <p class="muted">{{category}}, {{dueDate}} and {{daysRemaining}} are filled in for you.</p>
+          <button id="save-rule-btn" data-icon="save" class="btn go wide" type="button">Save rule</button>
+        </div>
+        <div id="rules-list" class="list"></div>
+        <div class="panel">
+          <h2>Sites it may read</h2>
+          <div id="portal-list"></div>
+          <label class="field">Another site
+            <span class="inline">
+              <input id="portal-origin" type="text" placeholder="https://" />
+              <button id="auth-origin-btn" data-icon="choose" class="btn quiet" type="button">Allow</button>
+            </span>
+          </label>
+          <p id="other-origins" class="muted"></p>
+        </div>
+      </section>
+    </div>
+  </div>
+  <footer class="credit">
+    <img src="assets/ca-india.png" alt="CA India" />
+    <span>Developed by CA Neelam Vindurani, MRN 405043</span>
+  </footer>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
