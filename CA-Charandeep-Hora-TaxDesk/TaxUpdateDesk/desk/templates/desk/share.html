@@ -1,0 +1,42 @@
+{% extends "desk/base.html" %}{% block content %}
+<h2 style="margin:0">Preview and edit: {{ kind }} {% if updates|length > 1 %}digest{% else %}message{% endif %}</h2>
+<form method="post" class="two">{% csrf_token %}<input type="hidden" name="kind" value="{{ kind }}">{% for u in updates %}<input type="hidden" name="id" value="{{ u.pk }}">{% endfor %}
+<div class="box" style="flex:0 1 420px">
+<p style="margin-top:0"><label>Channel <select name="channel" id="channel"><option value="email">Email</option><option value="whatsapp" {% if channel == "whatsapp" %}selected{% endif %}>WhatsApp</option></select></label></p>
+{% if kind == "client" %}<b>1. Industry this applies to</b>
+<p><label class="row"><input type="checkbox" id="all" name="all_clients" value="1" {% if all_clients %}checked{% endif %}> <b>All clients</b></label></p>
+<div class="row">{% for t in tags %}<label class="b" style="display:flex;gap:6px;align-items:center;padding:6px 10px"><input type="checkbox" class="ind" name="industry" value="{{ t.pk }}" {% if t.pk in chosen %}checked{% endif %}>{{ t.name }}</label>{% endfor %}</div>
+<p><b>2. Clients</b> <span class="small" id="count" aria-live="polite"></span><br><span class="small">Untick a client to leave them out. To add someone from another industry, show other clients and tick the name.</span></p>
+<label class="row"><input type="checkbox" id="others"> Show other clients</label>
+{% for c in clients %}<label class="item client" data-ind="{{ c.industry_ids }}" data-email="{{ c.email_ok|yesno:'1,' }}" data-whatsapp="{{ c.wa_ok|yesno:'1,' }}"><input type="checkbox" name="client" value="{{ c.pk }}" {% if c.ticked %}checked{% endif %}><span>{{ c.name }} <span class="small">{{ c.profiles.all|join:", " }}</span><br><span class="small">{% if c.opted_out %}Opted out{% elif not c.email_ok and not c.wa_ok %}No recorded consent{% else %}Consent: {% if c.email_ok %}Email {% endif %}{% if c.wa_ok %}WhatsApp{% endif %}{% endif %}</span></span></label>{% empty %}<p>No clients added yet.</p>{% endfor %}
+<p class="small" id="none">Choose an industry or All clients to list names.</p>
+{% else %}<b>Team members</b>{% for s in team %}<label class="item"><input type="checkbox" name="staff" value="{{ s.pk }}"><span>{{ s.username }}</span></label>{% endfor %}{% endif %}</div>
+<div class="box"><label><b>Subject</b><input name="subject" value="{{ subject }}" style="width:100%"></label>
+{% if kind == "client" %}<p><label><b>Your comments (optional)</b><textarea name="comments" id="comments" rows="4" placeholder="Anything you want to add for the client">{{ comments }}</textarea></label><span class="small" id="cnote">Your comments appear in the message where {% verbatim %}{comments}{% endverbatim %} stands.</span></p>{% endif %}
+<p><label><b>Message</b><textarea name="body" id="body" rows="22">{{ body }}</textarea></label></p>
+<p><label class="row"><input type="checkbox" name="attach" value="1" checked> Attach official PDFs (email only)</label></p>
+<div class="row"><button class="pri" name="do" value="send" id="send">Send</button><button name="do" value="test">Send test to myself</button><button type="button" id="copy">Copy</button><button name="do" value="pdf">Download PDF</button></div>
+<p class="small">Check the message above before sending. Email goes from the firm's Gmail, one message per recipient. WhatsApp messages are only prepared: you send each one yourself (attach any PDF there). {% verbatim %}{client_name}{% endverbatim %} is replaced for each recipient.</p></div></form>
+<script>
+var $=function(i){return document.getElementById(i)},body=$("body"),box=$("comments"),mark="{"+"comments}",shown=mark;
+function showComments(){var t=box.value.trim(),next=t?"Our comments:\n"+t:mark;
+ if(body.value.indexOf(shown)<0){$("cnote").textContent="The comments part of the message was edited by hand, so type further changes in the message itself.";box.removeAttribute("name");return}
+ body.value=body.value.replace(shown,function(){return next});shown=next}
+if(box){box.addEventListener("input",showComments);if(box.value.trim())showComments()}
+var rows=[].slice.call(document.querySelectorAll(".client")),all=$("all");
+function refresh(){if(!all)return;var ch=$("channel").value,picked=[].map.call(document.querySelectorAll(".ind:checked"),function(e){return e.value}),n=0,seen=0;
+ rows.forEach(function(r){var c=r.querySelector("input"),ok=r.getAttribute("data-"+ch)==="1";
+  var match=all.checked||r.dataset.ind.split(" ").some(function(i){return picked.indexOf(i)>=0});
+  c.disabled=!ok;if(!ok)c.checked=false;
+  var vis=match||c.checked||$("others").checked;r.style.display=vis?"":"none";if(vis)seen++;if(c.checked)n++});
+ $("count").textContent=n+" selected";$("none").style.display=seen?"none":""}
+function pick(test){var ch=$("channel").value;rows.forEach(function(r){var v=test(r.dataset.ind.split(" "));if(v!==null)r.querySelector("input").checked=v&&r.getAttribute("data-"+ch)==="1"});refresh()}
+function inChosen(ids){var p=[].map.call(document.querySelectorAll(".ind:checked"),function(e){return e.value});return ids.some(function(i){return p.indexOf(i)>=0})}
+if(all){all.addEventListener("change",function(){pick(function(ids){return all.checked||inChosen(ids)})});
+ [].forEach.call(document.querySelectorAll(".ind"),function(e){e.addEventListener("change",function(){pick(function(ids){return ids.indexOf(e.value)<0?null:(all.checked||inChosen(ids))})})});
+ $("others").addEventListener("change",refresh);$("channel").addEventListener("change",refresh);
+ rows.forEach(function(r){r.querySelector("input").addEventListener("change",refresh)});refresh()}
+$("send").onclick=function(){var n=document.querySelectorAll("input[name=client]:checked,input[name=staff]:checked").length,w=$("channel").value==="whatsapp";return confirm((w?"Prepare WhatsApp messages for ":"Send this email now to ")+n+" recipient(s)?")};
+$("copy").onclick=function(){var keep=body.value;body.value=keep.split(mark).join("").replace(/\n{3,}/g,"\n\n");body.select();var ok=document.execCommand("copy");body.value=keep;this.textContent=ok?"Copied":"Press Ctrl+C"};
+</script>
+{% endblock %}

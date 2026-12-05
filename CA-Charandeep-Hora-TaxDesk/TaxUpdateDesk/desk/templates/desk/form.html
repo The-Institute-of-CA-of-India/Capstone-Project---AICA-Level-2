@@ -1,0 +1,8 @@
+{% extends "desk/base.html" %}{% block content %}
+<div class="box" style="max-width:820px;width:100%;margin:0 auto"><h2>{{ title }}</h2>{% if subtitle %}<p>{{ subtitle }}</p>{% endif %}
+{% if template_help %}<div class="row"><a class="btn" href="{% url 'template' 'client' %}">Client template</a><a class="btn" href="{% url 'template' 'staff' %}">Staff template</a></div>
+{% verbatim %}<p class="small">Fields you may use: {client_name} {subject} {number} {authority} {type} {date} {act} {old} {new} {effective} {due} {affected} {action} {sections} {rules} {forms} {supersedes} {impact} {reason} {learning} {plain} {link} {status} {comments} (client template only)</p>{% endverbatim %}{% endif %}
+{% if u.pdf %}<details><summary>Show official PDF</summary><iframe src="{% url 'pdf' u.pk %}" title="PDF"></iframe></details>{% endif %}
+<form method="post" class="stack" {% if multipart %}enctype="multipart/form-data"{% endif %}>{% csrf_token %}{{ form.as_p }}<button class="pri">Save</button></form>
+{% if deletable %}<form method="post" onsubmit="return confirm('Delete this client permanently?')" style="margin-top:12px">{% csrf_token %}<button name="do" value="delete">Delete client</button></form>{% endif %}</div>
+{% endblock %}

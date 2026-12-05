@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tax Update Desk | {{ FIRM_NAME }}</title>
+<script>try{if(localStorage.getItem("dark")==="1")document.documentElement.className="dark"}catch(e){}</script>
+<style>
+:root{--bg:#f2f8fe;--card:#fff;--ink:#1f2f40;--mute:#4a5a70;--line:#cfe0ef;--sky:#cfe8fd;--pri:#b5dbfb;--edge:#1d6fb8;--firm:#0b3d66;--it:#0f6e66;--itbg:#e2f2f0;--gst:#8a4500;--gstbg:#fdeedd;--red:#8f1d1d;--redbg:#fbe9e9;--amb:#5c4000;--ambbg:#fdf2d5;--ok:#1d4d37;--okbg:#e4f3ea}
+html.dark{--bg:#101820;--card:#18242f;--ink:#eaf2fa;--mute:#b3c4d6;--line:#31475c;--sky:#1d3b55;--pri:#27567c;--edge:#7cc0f5;--firm:#d6ecff;--it:#8fe0d6;--itbg:#143b38;--gst:#ffc98a;--gstbg:#432c14;--red:#ffc2c2;--redbg:#4a2020;--amb:#ffe29a;--ambbg:#43360f;--ok:#bdefd2;--okbg:#163b29}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,Segoe UI,sans-serif;background:var(--bg);color:var(--ink)}
+a{color:var(--edge)}header{background:var(--sky);border-bottom:3px solid var(--edge);text-align:center;padding:14px 16px 10px}
+.firm{font-size:clamp(26px,5vw,38px);font-weight:800;color:var(--firm);line-height:1.15}.sub{font-weight:600}
+nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin-top:8px}
+main{max-width:1400px;margin:0 auto;padding:16px;display:flex;flex-direction:column;gap:14px}
+.btn,button{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid var(--edge);border-radius:6px;background:var(--card);color:var(--ink);font:600 14px system-ui;text-decoration:none;cursor:pointer}
+.pri{background:var(--pri)}input,select,textarea{font:14px system-ui;padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);max-width:100%}
+input[type=checkbox]{width:18px;height:18px}textarea{width:100%}
+.box{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px;min-width:0}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.card{text-decoration:none;color:var(--ink)}.card b{font-size:28px;display:block}
+.two{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start}.two>*{flex:1 1 420px;min-width:0}
+.item{display:flex;gap:10px;padding:10px 0;border-top:1px solid var(--line)}.item a{color:var(--ink);text-decoration:none;display:block}.item.on{background:var(--sky);margin:0 -14px;padding:10px 14px}
+.small{font-size:12px;color:var(--mute)}.b{font-size:12px;font-weight:700;padding:2px 8px;border-radius:4px;background:var(--sky);display:inline-block}
+.IT{color:var(--it);background:var(--itbg)}.GST{color:var(--gst);background:var(--gstbg)}.High,.bad{color:var(--red);background:var(--redbg)}.Medium,.wait{color:var(--amb);background:var(--ambbg)}.Low,.good{color:var(--ok);background:var(--okbg)}
+.warn{padding:8px 12px;border-radius:6px;font-weight:600}.tabs a{padding:8px 12px;text-decoration:none;color:var(--ink);font-weight:600;border-bottom:3px solid transparent}.tabs a.on{border-color:var(--edge)}
+dt{font-size:12px;font-weight:700;color:var(--mute);margin-top:8px}dd{margin:0;white-space:pre-line}
+iframe{width:100%;height:420px;border:1px solid var(--line);border-radius:6px}
+.bar{display:flex;gap:8px;align-items:center;font-size:12px;margin-top:5px}.bar span:first-child{width:130px}.bar div{flex:1}.bar i{display:block;height:12px;background:#6cb4ee;border-radius:2px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}td,th{border-top:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+form.stack p{display:flex;flex-direction:column;gap:4px}form.stack label{font-weight:600}form.stack ul{list-style:none;padding:0}.helptext{font-size:12px;color:var(--mute)}
+details summary{cursor:pointer;font-weight:600}
+</style></head><body>
+<header><div class="firm">{{ FIRM_NAME }}</div><div class="sub">{{ FIRM_LINE }} · Tax Update Desk</div>
+{% if user.is_authenticated %}<nav>
+{% if unread_count is not None %}<a class="btn" href="{% url 'home' %}">Dashboard</a>
+{% if user.is_staff %}<a class="btn" href="{% url 'upload' %}">Upload</a><a class="btn" href="{% url 'clients' %}">Clients</a><a class="btn" href="{% url 'templates' %}">Templates</a><a class="btn" href="{% url 'log' %}">Send log</a><a class="btn" href="{% url 'alerts' %}">Email &amp; alerts</a><a class="btn" href="{% url 'team' %}">Team</a>{% endif %}
+<details class="box" style="padding:7px 12px;text-align:left"><summary>🔔 {{ unread_count }} unread</summary>{% for a in alerts %}<div><span class="b High">High</span> <a href="{% url 'detail' a.pk %}">{{ a.subject }}</a></div>{% empty %}<div>No unread high-impact items.</div>{% endfor %}</details>{% endif %}
+<button type="button" onclick="var d=document.documentElement.classList.toggle('dark');try{localStorage.setItem('dark',d?'1':'0')}catch(e){}">Light / Dark</button>
+<form method="post" action="{% url 'logout' %}">{% csrf_token %}<button>Sign out ({{ user.username }})</button></form>
+</nav>{% endif %}</header>
+{% if sample_mode %}<div class="warn wait" style="border-radius:0;text-align:center">SAMPLE DATA PRESENT · Run GO-LIVE.bat to remove it.</div>{% endif %}
+{% if backup_warning %}<div class="warn wait" style="border-radius:0;text-align:center">{{ backup_warning }}</div>{% endif %}
+{% if mail_error %}<div class="warn bad" style="border-radius:0;text-align:center">ALERT: team email was not sent. {{ mail_error }}</div>{% endif %}
+{% for s in failed_sources %}{% if s.method|slice:":8" == "Imported" %}<div class="warn wait" style="border-radius:0;text-align:center">ATTENTION: {{ s.name }} import is incomplete. {{ s.message }} Check <a href="{{ s.url }}" target="_blank" rel="noopener noreferrer">the official site</a> for missing items.</div>{% else %}<div class="warn bad" style="border-radius:0;text-align:center">ALERT: {{ s.name }} has not been checked successfully. {{ s.message }} Check <a href="{{ s.url }}" target="_blank" rel="noopener noreferrer">the official site</a> and upload manually.</div>{% endif %}{% endfor %}
+<main>{% for m in messages %}<div class="warn {% if m.tags == 'error' %}bad{% else %}good{% endif %}">{{ m }}</div>{% endfor %}
+{% block content %}{% endblock %}</main></body></html>

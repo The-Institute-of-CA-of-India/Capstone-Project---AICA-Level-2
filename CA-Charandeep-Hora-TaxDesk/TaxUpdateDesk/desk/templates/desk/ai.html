@@ -1,0 +1,5 @@
+{% extends "desk/base.html" %}{% block content %}<div class="box"><h2>Draft with any free AI chat</h2><p>{{ u.subject }}</p>
+{% if not u.pdf_text %}<p class="warn bad">No text could be read from this document. Attach the PDF in the AI chat along with the prompt, and check every figure yourself.</p>{% endif %}
+<p><b>1. Copy this prompt.</b> It holds only the official document text.</p><textarea id="p" rows="10" readonly>{{ prompt }}</textarea>
+<p><button type="button" onclick="document.getElementById('p').select();this.textContent=document.execCommand('copy')?'Copied':'Press Ctrl+C'">Copy prompt</button></p>
+<form method="post">{% csrf_token %}<p><b>2. Paste the reply.</b></p><textarea name="reply" rows="10" required>{{ reply }}</textarea><p><button class="pri">Save as draft</button> <a class="btn" href="{% url 'detail' u.pk %}">Cancel</a></p></form></div>{% endblock %}

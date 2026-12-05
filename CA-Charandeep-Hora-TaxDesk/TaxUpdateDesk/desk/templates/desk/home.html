@@ -1,0 +1,36 @@
+{% extends "desk/base.html" %}{% block content %}
+<form method="get" action="{% url 'home' %}" class="box row">
+<input type="hidden" name="tab" value="{{ tab }}">
+<input name="q" value="{{ g.q }}" placeholder="Search titles, summaries and PDF text" aria-label="Search" style="flex:1 1 240px">
+<label class="small">From <input name="from" value="{{ g.from }}" placeholder="DD-MM-YYYY" style="width:125px"></label><label class="small">To <input name="to" value="{{ g.to }}" placeholder="DD-MM-YYYY" style="width:125px"></label>
+<select name="authority" aria-label="Source"><option value="">Source</option>{% for v,l in authorities %}<option {% if g.authority == v %}selected{% endif %}>{{ v }}</option>{% endfor %}</select>
+<select name="type" aria-label="Type"><option value="">Type</option>{% for v,l in types %}<option {% if g.type == v %}selected{% endif %}>{{ v }}</option>{% endfor %}</select>
+<input name="section" value="{{ g.section }}" placeholder="Section" aria-label="Section" style="width:130px">
+<select name="industry" aria-label="Industry"><option value="">Industry</option>{% for t in industries %}<option {% if g.industry == t.name %}selected{% endif %}>{{ t.name }}</option>{% endfor %}</select>
+<select name="impact" aria-label="Impact"><option value="">Impact</option>{% for v,l in impacts %}<option {% if g.impact == v %}selected{% endif %}>{{ v }}</option>{% endfor %}</select>
+<select name="status" aria-label="Status"><option value="">Status</option>{% for s in statuses %}<option {% if g.status == s %}selected{% endif %}>{{ s }}</option>{% endfor %}</select>
+<button class="pri">Apply</button><a class="btn" href="{% url 'home' %}">Clear</a>
+<span class="small">Last successful check: {{ last_refresh|date:"d-m-Y H:i" }}</span></form>
+<div class="row">{% for s in sources %}<a class="b {% if s.alert or s.failed %}bad{% elif not s.automated %}wait{% endif %}" href="{{ s.url }}" target="_blank" rel="noopener noreferrer" title="{{ s.message }}">{{ s.name }}: {% if not s.automated %}manual only{% elif s.method|slice:":8" == "Imported" and s.failed %}incomplete, download list dated {{ s.last_checked|date:"d-m-Y H:i"|default:"never" }}{% elif s.alert %}ALERT, last success {{ s.last_checked|date:"d-m-Y H:i"|default:"never" }}{% else %}last checked {{ s.last_checked|date:"d-m-Y H:i" }}{% endif %}</a>{% endfor %}
+<a class="b wait" href="{% url 'home' %}?type=Press+release">Press releases: manual upload</a>
+{% if user.is_staff %}<button form="checknow">Import downloads now</button>{% endif %}</div>
+<form id="checknow" method="post" action="{% url 'check_now' %}">{% csrf_token %}</form>
+<div class="grid">{% for label,n,q in cards %}<a class="box card" href="{% url 'home' %}?{{ q }}">{{ label }}<b>{{ n }}</b></a>{% endfor %}</div>
+<div class="row tabs">{% for key,label in tabs %}<a class="{% if tab == key %}on{% endif %}" href="{% url 'home' %}?tab={{ key }}&{{ query }}">{{ label }}</a>{% endfor %}</div>
+<div class="two">
+<form class="box" method="get" action="{% url 'share' %}">
+{% if user.is_staff %}<div class="row" style="padding-bottom:8px"><button name="kind" value="client">Client digest of selected</button><button name="kind" value="staff">Staff digest of selected</button></div>{% endif %}
+{% for x in items %}<div class="item {% if u.pk == x.pk %}on{% endif %}">
+{% if user.is_staff %}<input type="checkbox" name="id" value="{{ x.pk }}" aria-label="Select {{ x.subject }}">{% endif %}
+<a href="{% url 'detail' x.pk %}?{{ full_query }}#detail"><span class="small">{{ x.issue_date|date:"d-m-Y" }} · {{ x.authority }} · {{ x.type }} · {{ x.number }}</span>
+{% if x.mine.nickname %}<span style="display:block;color:var(--edge);font-weight:800">{% if x.mine.important %}★ {% endif %}{{ x.mine.nickname }}</span>{% endif %}
+<span style="display:block;font-weight:{% if x.mine.read %}400{% else %}700{% endif %}">{{ x.subject }}</span>
+{% if x.mine.important %}<span class="b wait">★ Important</span>{% endif %}
+<span class="b {{ x.head }}">{{ x.get_head_display }}</span> <span class="b {{ x.summary.impact }}">{{ x.summary.impact }}</span>
+{% if x.summary.approved %}<span class="b good">Approved</span>{% else %}<span class="b wait">{% if x.collected and not x.summary.drafted %}Pending review{% else %}AI draft - pending review{% endif %}</span>{% endif %}
+{% if x.needs_manual_review %}<span class="b bad">Manual review</span>{% endif %}
+<span class="small">{% if x.mine.read %}Read{% else %}Unread{% endif %}{% if tab == "due" %} · Due {{ x.summary.due_date|date:"d-m-Y" }}{% endif %}</span></a></div>
+{% empty %}<p>No updates match.</p>{% endfor %}</form>
+<div id="detail">{% if u %}{% include "desk/detail.html" %}{% endif %}</div></div>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">{% for title,rows in charts %}<div class="box"><b>{{ title }}</b>{% for label,n,w in rows %}<div class="bar"><span>{{ label }}</span><div><i style="width:{{ w }}%"></i></div><span>{{ n }}</span></div>{% endfor %}</div>{% endfor %}</div>
+{% endblock %}

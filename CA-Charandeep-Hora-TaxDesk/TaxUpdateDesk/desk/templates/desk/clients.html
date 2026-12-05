@@ -1,0 +1,3 @@
+{% extends "desk/base.html" %}{% block content %}<div class="row"><h2 style="margin:0">Clients ({{ clients|length }})</h2><a class="btn pri" href="{% url 'client_new' %}">Add client</a></div>
+<div class="box scroll"><table><tr><th>Name</th><th>Industry</th><th>Email consent</th><th>WhatsApp consent</th><th>Status</th></tr>
+{% for c in clients %}<tr><td><a href="{% url 'client' c.pk %}">{{ c.name }}</a></td><td>{{ c.profiles.all|join:", " }}</td><td>{{ c.consent_email|date:"d-m-Y"|default:"None" }}</td><td>{{ c.consent_whatsapp|date:"d-m-Y"|default:"None" }}</td><td>{% if c.opted_out %}<span class="b bad">Opted out {{ c.opted_out|date:"d-m-Y" }}</span>{% else %}Active{% endif %}</td></tr>{% endfor %}</table></div>{% endblock %}
