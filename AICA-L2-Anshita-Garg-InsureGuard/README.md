@@ -40,6 +40,19 @@ Principles applied throughout:
 
 ## Run it locally
 
+### Quick start on Windows: `start-insureguard.bat`
+Double-click **`start-insureguard.bat`** in the project folder. It:
+1. checks that Node.js (20+) and Python (3.10+) are installed;
+2. creates `.env` and `apps/web/.env.local` from the examples if they are missing, and opens `.env` in Notepad if the Supabase or Claude keys are empty;
+3. installs every library: the web app's npm packages and a Python environment each for the AI API and the MCP server. It only does this the first time, or when a requirements file changes;
+4. starts the web app (port 3000), the AI API (port 8000) and, if installed, n8n (port 5678), each in its own window;
+5. waits until the app answers, then opens http://localhost:3000/dashboard.
+
+Options: `start-insureguard.bat setup` (install only), `reinstall` (fresh install of every library), `no-n8n`, `no-browser`.
+To stop everything, double-click **`stop-insureguard.bat`**.
+
+### Step by step
+
 Needs Node.js 20+, Python 3.10+ and a Supabase project.
 
 1. Copy `.env.example` to `.env` and fill in `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` and `ANTHROPIC_API_KEY`. Copy `apps/web/.env.example` to `apps/web/.env.local`.
