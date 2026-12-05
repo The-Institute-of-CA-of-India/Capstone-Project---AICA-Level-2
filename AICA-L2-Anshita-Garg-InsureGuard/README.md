@@ -20,6 +20,15 @@ InsureGuard is a control tower for a company's **risk cell**. It brings the corp
 | **n8n automations** | (1) Renewal alerts by email at 120/90/60/30 days before expiry. (2) Incident intake: an incident report email is read by AI and matched to its policy, the notification deadline is calculated, a **draft claim** is saved, and the risk cell gets a draft intimation letter **for approval**. Nothing is ever sent to an insurer automatically. |
 | **MCP server** | The same read-only tools for Claude Desktop or Claude Code: expiring policies, claim status, premium trend, claims summary, policy gap analysis, claims lists, and rate comparison across classes. |
 
+## Install as an app (PWA)
+
+InsureGuard is a **Progressive Web App**:
+- **Computer:** open it in Chrome or Edge and click **Install app** in the top bar (or the install icon in the address bar).
+- **Android:** use **Add to Home screen**.
+- **iPhone (Safari):** choose **Share → Add to Home Screen**.
+
+It then opens in its own window with the InsureGuard icon, with shortcuts to Renewals, Claims and the Assistant. Figures are always loaded live: the service worker (`apps/web/public/sw.js`) caches only the icons and an offline page, never any data.
+
 ## How it is built
 
 ```

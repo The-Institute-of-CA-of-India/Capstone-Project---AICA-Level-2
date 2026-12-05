@@ -1,8 +1,9 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 
 import { AppHeader } from "@/components/app-header";
 import { AppSidebar } from "@/components/app-sidebar";
+import { ServiceWorkerRegistration } from "@/components/pwa";
 import { ThemeProvider } from "@/components/theme-provider";
 import "./globals.css";
 
@@ -20,6 +21,20 @@ const geistMono = localFont({
 export const metadata: Metadata = {
   title: { default: "InsureGuard", template: "%s · InsureGuard" },
   description: "Insurance programme control tower for a corporate risk cell. Synthetic data only.",
+  applicationName: "InsureGuard",
+  // The manifest itself comes from app/manifest.ts (/manifest.webmanifest).
+  appleWebApp: { capable: true, title: "InsureGuard", statusBarStyle: "default" },
+  icons: {
+    icon: [{ url: "/favicon.ico" }, { url: "/icons/icon-192.png", type: "image/png", sizes: "192x192" }],
+    apple: [{ url: "/icons/apple-touch-icon.png", sizes: "180x180" }],
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#0f9f8b" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b1120" },
+  ],
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
@@ -35,6 +50,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             </div>
           </div>
         </ThemeProvider>
+        <ServiceWorkerRegistration />
       </body>
     </html>
   );

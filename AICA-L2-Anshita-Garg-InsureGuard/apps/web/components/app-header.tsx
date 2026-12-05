@@ -4,6 +4,7 @@ import { Menu } from "lucide-react";
 import { useState } from "react";
 
 import { Brand, SidebarNav } from "@/components/app-sidebar";
+import { InstallAppButton } from "@/components/pwa";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
@@ -31,7 +32,8 @@ export function AppHeader() {
         Corporate risk cell · insurance programme
       </span>
 
-      <div className="ml-auto">
+      <div className="ml-auto flex items-center gap-2">
+        <InstallAppButton />
         <ThemeToggle />
       </div>
     </header>

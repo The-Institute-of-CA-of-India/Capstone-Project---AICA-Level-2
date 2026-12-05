@@ -41,6 +41,8 @@ export function middleware(request: NextRequest) {
 }
 
 export const config = {
-  // Everything except Next.js build assets and the icon.
-  matcher: ["/((?!_next/static|_next/image|favicon.ico).*)"],
+  // Everything except build assets and the public PWA files (manifest, service
+  // worker, icons, offline page): browsers fetch the manifest without the
+  // password, and those files hold no data.
+  matcher: ["/((?!_next/static|_next/image|favicon.ico|manifest.webmanifest|sw.js|offline.html|icons/).*)"],
 };
