@@ -1,0 +1,55 @@
+<ENVELOPE>
+ <HEADER>
+  <TALLYREQUEST>Import Data</TALLYREQUEST>
+ </HEADER>
+ <BODY>
+  <IMPORTDATA>
+   <REQUESTDESC>
+    <REPORTNAME>All Masters</REPORTNAME>
+    <STATICVARIABLES>
+     
+    </STATICVARIABLES>
+   </REQUESTDESC>
+   <REQUESTDATA>
+    <TALLYMESSAGE xmlns:UDF="TallyUDF">
+        <UNIT NAME="Kgs" ACTION="Create">
+         <NAME>Kgs</NAME>
+         <ISSIMPLEUNIT>Yes</ISSIMPLEUNIT>
+         <SYMBOL>Kgs</SYMBOL>
+         <FORMALNAME>Kgs</FORMALNAME>
+         <DECIMALPLACES>2</DECIMALPLACES>
+        </UNIT></TALLYMESSAGE><TALLYMESSAGE xmlns:UDF="TallyUDF">
+        <LEDGER NAME="Metal Suppliers Co" ACTION="Create">
+         <NAME>Metal Suppliers Co</NAME>
+         <PARENT>Sundry Creditors</PARENT>
+         <ISBILLWISEON>Yes</ISBILLWISEON>
+         <PARTYGSTIN>27METAL1234F1Z9</PARTYGSTIN><GSTREGISTRATIONTYPE>Regular</GSTREGISTRATIONTYPE>
+        </LEDGER></TALLYMESSAGE><TALLYMESSAGE xmlns:UDF="TallyUDF">
+        <LEDGER NAME="Purchase Account" ACTION="Create">
+         <NAME>Purchase Account</NAME>
+         <PARENT>Purchase Accounts</PARENT>
+         <ISBILLWISEON>No</ISBILLWISEON>
+         
+        </LEDGER></TALLYMESSAGE><TALLYMESSAGE xmlns:UDF="TallyUDF">
+        <LEDGER NAME="CGST" ACTION="Create">
+         <NAME>CGST</NAME>
+         <PARENT>Duties &amp; Taxes</PARENT>
+         <ISBILLWISEON>No</ISBILLWISEON>
+         
+        </LEDGER></TALLYMESSAGE><TALLYMESSAGE xmlns:UDF="TallyUDF">
+        <LEDGER NAME="SGST" ACTION="Create">
+         <NAME>SGST</NAME>
+         <PARENT>Duties &amp; Taxes</PARENT>
+         <ISBILLWISEON>No</ISBILLWISEON>
+         
+        </LEDGER></TALLYMESSAGE><TALLYMESSAGE xmlns:UDF="TallyUDF">
+        <STOCKITEM NAME="Steel Sheet" ACTION="Create">
+         <NAME>Steel Sheet</NAME>
+         <BASEUNITS>Kgs</BASEUNITS>
+         <GSTHSNCODE>7210</GSTHSNCODE><GSTHSNNAME>7210</GSTHSNNAME><HSNCODE>7210</HSNCODE>
+         
+        </STOCKITEM></TALLYMESSAGE>
+   </REQUESTDATA>
+  </IMPORTDATA>
+ </BODY>
+</ENVELOPE>

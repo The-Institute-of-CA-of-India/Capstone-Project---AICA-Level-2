@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Excel/PDF → Tally XML Converter</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root{
+    --primary:#1b5e3c; --primary-dark:#0f3d27; --accent:#f4a93b;
+    --bg:#f5f7f6; --card:#ffffff; --border:#dfe6e2; --text:#1e2a24;
+  }
+  *{box-sizing:border-box;}
+  body{font-family:'Segoe UI',Arial,sans-serif;background:var(--bg);margin:0;color:var(--text);}
+  header{background:linear-gradient(90deg,var(--primary-dark),var(--primary));color:#fff;padding:22px 30px;}
+  header h1{margin:0;font-size:1.5rem;}
+  header p{margin:4px 0 0;opacity:.85;font-size:.9rem;}
+  .container{max-width:1100px;margin:0 auto;padding:24px;}
+  .tabs{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap;}
+  .tab-btn{padding:10px 18px;border:1px solid var(--border);background:#fff;border-radius:8px;
+    cursor:pointer;font-weight:600;color:#3a4a42;}
+  .tab-btn.active{background:var(--primary);color:#fff;border-color:var(--primary);}
+  .panel{display:none;}
+  .panel.active{display:block;}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;margin-bottom:18px;
+    box-shadow:0 1px 3px rgba(0,0,0,.04);}
+  .card h2{margin-top:0;font-size:1.15rem;color:var(--primary-dark);}
+  label{font-weight:600;font-size:.85rem;display:block;margin-bottom:4px;color:#2d3b34;}
+  input[type=text], select, input[type=file]{
+    width:100%;padding:9px 10px;border:1px solid var(--border);border-radius:6px;font-size:.9rem;margin-bottom:12px;
+  }
+  .row{display:flex;gap:16px;flex-wrap:wrap;}
+  .row > div{flex:1;min-width:220px;}
+  button.primary{background:var(--primary);color:#fff;border:none;padding:10px 20px;border-radius:7px;
+    font-weight:600;cursor:pointer;font-size:.9rem;}
+  button.primary:hover{background:var(--primary-dark);}
+  button.secondary{background:#fff;border:1px solid var(--primary);color:var(--primary);padding:9px 18px;
+    border-radius:7px;font-weight:600;cursor:pointer;}
+  table{width:100%;border-collapse:collapse;margin-top:10px;font-size:.82rem;}
+  th,td{border:1px solid var(--border);padding:6px 8px;text-align:left;}
+  th{background:#eef5f1;}
+  .mapping-table select{margin-bottom:0;}
+  .status{margin-top:10px;font-size:.88rem;padding:8px 12px;border-radius:6px;}
+  .status.ok{background:#e4f7ec;color:#1b5e3c;}
+  .status.err{background:#fdeaea;color:#a12a2a;}
+  .muted{color:#6b7a73;font-size:.82rem;}
+  pre.xmlbox{background:#0f1a15;color:#c7f0d8;padding:12px;border-radius:8px;max-height:260px;
+    overflow:auto;font-size:.75rem;}
+  .step-badge{display:inline-block;background:var(--accent);color:#3a2900;border-radius:20px;
+    padding:2px 10px;font-size:.75rem;font-weight:700;margin-right:8px;}
+  .scroll-x{overflow-x:auto;}
+  footer{text-align:center;padding:20px;color:#8a978f;font-size:.8rem;}
+</style>
+</head>
+<body>
+<header>
+  <h1>Excel / PDF → Tally XML Converter</h1>
+  <p>Convert Excel sheets into Sales Register, Purchase Register & Stock Item masters, or extract invoice PDFs into Tally-ready XML — all importable via Gateway of Tally → Import Data.</p>
+</header>
+
+<div class="container">
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="sales">Sales Register (Excel)</button>
+    <button class="tab-btn" data-tab="purchase">Purchase Register (Excel)</button>
+    <button class="tab-btn" data-tab="stock">Stock Items (Excel)</button>
+    <button class="tab-btn" data-tab="pdf">PDF → Tally XML</button>
+  </div>
+
+  <!-- SALES / PURCHASE / STOCK shared template rendered 3x via JS data-purpose -->
+  <div class="panel active" id="panel-sales" data-purpose="sales"></div>
+  <div class="panel" id="panel-purchase" data-purpose="purchase"></div>
+  <div class="panel" id="panel-stock" data-purpose="stock"></div>
+
+  <div class="panel" id="panel-pdf">
+    <div class="card">
+      <h2><span class="step-badge">1</span>Upload Invoice PDF</h2>
+      <div class="row">
+        <div>
+          <label>Company Name (optional, for SVCURRENTCOMPANY tag)</label>
+          <input type="text" id="pdf-company" placeholder="e.g. ABC Traders Pvt Ltd">
+        </div>
+        <div>
+          <label>Voucher Type</label>
+          <select id="pdf-vtype">
+            <option value="Sales">Sales</option>
+            <option value="Purchase">Purchase</option>
+          </select>
+        </div>
+      </div>
+      <input type="file" id="pdf-file" accept=".pdf">
+      <button class="primary" onclick="uploadPdf()">Extract Data</button>
+      <div id="pdf-upload-status"></div>
+    </div>
+
+    <div class="card" id="pdf-review-card" style="display:none;">
+      <h2><span class="step-badge">2</span>Review Extracted Data</h2>
+      <p class="muted">Edit any field below before generating XML. The generated masters file must be imported before the voucher file. PDF extraction is heuristic — always verify amounts, dates and GSTIN.</p>
+      <div class="scroll-x">
+        <table id="pdf-rows-table"></table>
+      </div>
+      <button class="primary" onclick="generatePdfXml()" style="margin-top:12px;">Generate Tally XML</button>
+      <div id="pdf-gen-status"></div>
+      <pre class="xmlbox" id="pdf-xml-preview" style="display:none;"></pre>
+    </div>
+  </div>
+</div>
+<footer>Generates Tally ENVELOPE/XML. Import via: Gateway of Tally → Import Data → Vouchers/Masters, or just double-click the .xml with Tally running.</footer>
+
+<script>
+const PURPOSES = {
+  sales: {title: "Sales Register", desc: "Upload your sales Excel sheet. Each row becomes one line item; rows sharing the same Voucher Number are grouped into a single invoice voucher."},
+  purchase: {title: "Purchase Register", desc: "Upload your purchase Excel sheet. Rows sharing the same Voucher Number are grouped into a single purchase voucher."},
+  stock: {title: "Stock Items", desc: "Upload a sheet of items (Item Name, Unit, HSN Code, Opening Qty, Opening Rate) to create Stock Item masters in Tally."}
+};
+
+const FIELD_LABELS = {
+  date: "Date", voucher_number: "Voucher No.", party_name: "Party Name",
+  item_name: "Item Name", hsn_code: "HSN Code", quantity: "Quantity", unit: "Unit",
+  rate: "Rate", amount: "Amount", sales_purchase_ledger: "Sales/Purchase Ledger",
+  cgst_amount: "CGST Amount", sgst_amount: "SGST Amount", igst_amount: "IGST Amount",
+  cgst_ledger: "CGST Ledger", sgst_ledger: "SGST Ledger", igst_ledger: "IGST Ledger",
+  narration: "Narration", gst_registration_type: "GST Reg. Type", gstin: "GSTIN",
+  opening_qty: "Opening Qty", opening_rate: "Opening Rate", opening_value: "Opening Value",
+};
+
+function buildPanel(purpose) {
+  const info = PURPOSES[purpose];
+  const panel = document.getElementById('panel-' + purpose);
+  panel.innerHTML = `
+    <div class="card">
+      <h2><span class="step-badge">1</span>${info.title} — Upload Excel</h2>
+      <p class="muted">${info.desc}</p>
+      <div class="row">
+        <div>
+          <label>Company Name (optional)</label>
+          <input type="text" id="${purpose}-company" placeholder="e.g. ABC Traders Pvt Ltd">
+        </div>
+      </div>
+      <input type="file" id="${purpose}-file" accept=".xlsx,.xls,.csv">
+      <button class="primary" onclick="uploadExcel('${purpose}')">Upload & Detect Columns</button>
+      <div id="${purpose}-upload-status"></div>
+    </div>
+
+    <div class="card" id="${purpose}-map-card" style="display:none;">
+      <h2><span class="step-badge">2</span>Map Columns</h2>
+      <p class="muted">We auto-detected likely matches. Adjust any dropdown if a field was mapped incorrectly, or leave as "— none —" to skip it.</p>
+      <div class="scroll-x">
+        <table class="mapping-table" id="${purpose}-mapping-table"></table>
+      </div>
+      <h3 style="font-size:.95rem;margin-top:16px;">Preview (first rows)</h3>
+      <div class="scroll-x"><table id="${purpose}-preview-table"></table></div>
+      <button class="primary" onclick="generateXml('${purpose}')" style="margin-top:14px;">Generate Tally XML</button>
+      <div id="${purpose}-gen-status"></div>
+      <pre class="xmlbox" id="${purpose}-xml-preview" style="display:none;"></pre>
+    </div>
+  `;
+}
+['sales','purchase','stock'].forEach(buildPanel);
+
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('panel-' + btn.dataset.tab).classList.add('active');
+  });
+});
+
+async function uploadExcel(purpose) {
+  const fileInput = document.getElementById(`${purpose}-file`);
+  const statusDiv = document.getElementById(`${purpose}-upload-status`);
+  if (!fileInput.files.length) { statusDiv.innerHTML = '<div class="status err">Choose a file first.</div>'; return; }
+  const fd = new FormData();
+  fd.append('file', fileInput.files[0]);
+  fd.append('purpose', purpose);
+  fd.append('company_name', document.getElementById(`${purpose}-company`).value);
+  statusDiv.innerHTML = '<div class="status">Uploading…</div>';
+  try {
+    const res = await fetch('/excel/upload', {method:'POST', body: fd});
+    const data = await res.json();
+    if (data.error) { statusDiv.innerHTML = `<div class="status err">${data.error}</div>`; return; }
+    statusDiv.innerHTML = `<div class="status ok">Loaded ${data.row_count} rows. Columns detected: ${data.headers.length}</div>`;
+    renderMapping(purpose, data);
+    document.getElementById(`${purpose}-map-card`).style.display = 'block';
+  } catch(e) {
+    statusDiv.innerHTML = `<div class="status err">Upload failed: ${e}</div>`;
+  }
+}
+
+function renderMapping(purpose, data) {
+  const fields = purpose === 'stock'
+    ? ['item_name','hsn_code','unit','opening_qty','opening_rate','opening_value']
+    : data.fields;
+  const mapTable = document.getElementById(`${purpose}-mapping-table`);
+  let html = '<tr><th>Tally Field</th><th>Spreadsheet Column</th></tr>';
+  fields.forEach(f => {
+    const current = data.mapping[f] || '';
+    let opts = '<option value="">— none —</option>';
+    data.headers.forEach(h => {
+      opts += `<option value="${h}" ${h===current?'selected':''}>${h}</option>`;
+    });
+    html += `<tr><td>${FIELD_LABELS[f]||f}</td><td><select data-field="${f}" id="${purpose}-map-${f}">${opts}</select></td></tr>`;
+  });
+  mapTable.innerHTML = html;
+
+  const prevTable = document.getElementById(`${purpose}-preview-table`);
+  if (data.preview.length) {
+    let phtml = '<tr>' + data.headers.map(h=>`<th>${h}</th>`).join('') + '</tr>';
+    data.preview.forEach(r => {
+      phtml += '<tr>' + data.headers.map(h=>`<td>${r[h] ?? ''}</td>`).join('') + '</tr>';
+    });
+    prevTable.innerHTML = phtml;
+  }
+}
+
+// Shows the download links in the order they must be imported into Tally.
+function downloadBox(data) {
+  if (!data.masters_download_url) {
+    return `<div class="status ok">Done! <a href="${data.download_url}" download>Download ${data.filename}</a></div>`;
+  }
+  return `<div class="status ok">Done! Import these two files into Tally in this order:<br>
+    1. <a href="${data.masters_download_url}" download>${data.masters_filename}</a> &mdash; creates any missing ledgers, units and stock items<br>
+    2. <a href="${data.download_url}" download>${data.filename}</a> &mdash; the vouchers</div>`;
+}
+
+async function generateXml(purpose) {
+  const statusDiv = document.getElementById(`${purpose}-gen-status`);
+  const fields = purpose === 'stock'
+    ? ['item_name','hsn_code','unit','opening_qty','opening_rate','opening_value']
+    : Object.keys(FIELD_LABELS).filter(f=>!['opening_qty','opening_rate','opening_value'].includes(f));
+  const mapping = {};
+  fields.forEach(f => {
+    const el = document.getElementById(`${purpose}-map-${f}`);
+    if (el && el.value) mapping[f] = el.value;
+  });
+  const company_name = document.getElementById(`${purpose}-company`).value;
+  statusDiv.innerHTML = '<div class="status">Generating XML…</div>';
+  try {
+    const res = await fetch('/excel/generate', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({purpose, mapping, company_name})
+    });
+    const data = await res.json();
+    if (data.error) { statusDiv.innerHTML = `<div class="status err">${data.error}</div>`; return; }
+    statusDiv.innerHTML = downloadBox(data);
+    const pre = document.getElementById(`${purpose}-xml-preview`);
+    pre.style.display = 'block';
+    pre.textContent = data.preview_xml + '\n...';
+  } catch(e) {
+    statusDiv.innerHTML = `<div class="status err">Generation failed: ${e}</div>`;
+  }
+}
+
+// ---------------- PDF tab ----------------
+let pdfRowsCache = [];
+const PDF_ROW_FIELDS = ['date','voucher_number','party_name','gstin','item_name','quantity','unit','rate','amount','cgst_amount','sgst_amount','igst_amount'];
+
+async function uploadPdf() {
+  const fileInput = document.getElementById('pdf-file');
+  const statusDiv = document.getElementById('pdf-upload-status');
+  if (!fileInput.files.length) { statusDiv.innerHTML = '<div class="status err">Choose a PDF first.</div>'; return; }
+  const fd = new FormData();
+  fd.append('file', fileInput.files[0]);
+  fd.append('voucher_type', document.getElementById('pdf-vtype').value);
+  fd.append('company_name', document.getElementById('pdf-company').value);
+  statusDiv.innerHTML = '<div class="status">Extracting…</div>';
+  try {
+    const res = await fetch('/pdf/upload', {method:'POST', body: fd});
+    const data = await res.json();
+    if (data.error) { statusDiv.innerHTML = `<div class="status err">${data.error}</div>`; return; }
+    statusDiv.innerHTML = `<div class="status ok">Extracted ${data.rows.length} line item(s). Review below.</div>`;
+    pdfRowsCache = data.rows;
+    renderPdfRows();
+    document.getElementById('pdf-review-card').style.display = 'block';
+  } catch(e) {
+    statusDiv.innerHTML = `<div class="status err">Upload failed: ${e}</div>`;
+  }
+}
+
+function renderPdfRows() {
+  const table = document.getElementById('pdf-rows-table');
+  let html = '<tr>' + PDF_ROW_FIELDS.map(f=>`<th>${FIELD_LABELS[f]||f}</th>`).join('') + '</tr>';
+  pdfRowsCache.forEach((row, idx) => {
+    html += '<tr>' + PDF_ROW_FIELDS.map(f => `<td><input type="text" style="width:100px;margin:0;" value="${row[f] ?? ''}" onchange="updatePdfCell(${idx}, '${f}', this.value)"></td>`).join('') + '</tr>';
+  });
+  table.innerHTML = html;
+}
+function updatePdfCell(idx, field, value) {
+  pdfRowsCache[idx][field] = value;
+}
+
+async function generatePdfXml() {
+  const statusDiv = document.getElementById('pdf-gen-status');
+  statusDiv.innerHTML = '<div class="status">Generating XML…</div>';
+  try {
+    const res = await fetch('/pdf/generate', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({
+        rows: pdfRowsCache,
+        voucher_type: document.getElementById('pdf-vtype').value,
+        company_name: document.getElementById('pdf-company').value
+      })
+    });
+    const data = await res.json();
+    if (data.error) { statusDiv.innerHTML = `<div class="status err">${data.error}</div>`; return; }
+    statusDiv.innerHTML = downloadBox(data);
+    const pre = document.getElementById('pdf-xml-preview');
+    pre.style.display = 'block';
+    pre.textContent = data.preview_xml + '\n...';
+  } catch(e) {
+    statusDiv.innerHTML = `<div class="status err">Generation failed: ${e}</div>`;
+  }
+}
+</script>
+</body>
+</html>

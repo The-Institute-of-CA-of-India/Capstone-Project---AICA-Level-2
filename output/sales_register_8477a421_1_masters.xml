@@ -1,0 +1,73 @@
+<ENVELOPE>
+ <HEADER>
+  <TALLYREQUEST>Import Data</TALLYREQUEST>
+ </HEADER>
+ <BODY>
+  <IMPORTDATA>
+   <REQUESTDESC>
+    <REPORTNAME>All Masters</REPORTNAME>
+    <STATICVARIABLES>
+     
+    </STATICVARIABLES>
+   </REQUESTDESC>
+   <REQUESTDATA>
+    <TALLYMESSAGE xmlns:UDF="TallyUDF">
+        <UNIT NAME="Nos" ACTION="Create">
+         <NAME>Nos</NAME>
+         <ISSIMPLEUNIT>Yes</ISSIMPLEUNIT>
+         <SYMBOL>Nos</SYMBOL>
+         <FORMALNAME>Nos</FORMALNAME>
+         <DECIMALPLACES>2</DECIMALPLACES>
+        </UNIT></TALLYMESSAGE><TALLYMESSAGE xmlns:UDF="TallyUDF">
+        <LEDGER NAME="ABC Traders" ACTION="Create">
+         <NAME>ABC Traders</NAME>
+         <PARENT>Sundry Debtors</PARENT>
+         <ISBILLWISEON>Yes</ISBILLWISEON>
+         <PARTYGSTIN>27ABCDE1234F1Z5</PARTYGSTIN><GSTREGISTRATIONTYPE>Regular</GSTREGISTRATIONTYPE>
+        </LEDGER></TALLYMESSAGE><TALLYMESSAGE xmlns:UDF="TallyUDF">
+        <LEDGER NAME="Sales Account" ACTION="Create">
+         <NAME>Sales Account</NAME>
+         <PARENT>Sales Accounts</PARENT>
+         <ISBILLWISEON>No</ISBILLWISEON>
+         
+        </LEDGER></TALLYMESSAGE><TALLYMESSAGE xmlns:UDF="TallyUDF">
+        <LEDGER NAME="CGST" ACTION="Create">
+         <NAME>CGST</NAME>
+         <PARENT>Duties &amp; Taxes</PARENT>
+         <ISBILLWISEON>No</ISBILLWISEON>
+         
+        </LEDGER></TALLYMESSAGE><TALLYMESSAGE xmlns:UDF="TallyUDF">
+        <LEDGER NAME="SGST" ACTION="Create">
+         <NAME>SGST</NAME>
+         <PARENT>Duties &amp; Taxes</PARENT>
+         <ISBILLWISEON>No</ISBILLWISEON>
+         
+        </LEDGER></TALLYMESSAGE><TALLYMESSAGE xmlns:UDF="TallyUDF">
+        <LEDGER NAME="XYZ Pvt Ltd" ACTION="Create">
+         <NAME>XYZ Pvt Ltd</NAME>
+         <PARENT>Sundry Debtors</PARENT>
+         <ISBILLWISEON>Yes</ISBILLWISEON>
+         <PARTYGSTIN>29XYZDE5678G1Z2</PARTYGSTIN><GSTREGISTRATIONTYPE>Regular</GSTREGISTRATIONTYPE>
+        </LEDGER></TALLYMESSAGE><TALLYMESSAGE xmlns:UDF="TallyUDF">
+        <LEDGER NAME="IGST" ACTION="Create">
+         <NAME>IGST</NAME>
+         <PARENT>Duties &amp; Taxes</PARENT>
+         <ISBILLWISEON>No</ISBILLWISEON>
+         
+        </LEDGER></TALLYMESSAGE><TALLYMESSAGE xmlns:UDF="TallyUDF">
+        <STOCKITEM NAME="Widget A" ACTION="Create">
+         <NAME>Widget A</NAME>
+         <BASEUNITS>Nos</BASEUNITS>
+         <GSTHSNCODE>8481</GSTHSNCODE><GSTHSNNAME>8481</GSTHSNNAME><HSNCODE>8481</HSNCODE>
+         
+        </STOCKITEM></TALLYMESSAGE><TALLYMESSAGE xmlns:UDF="TallyUDF">
+        <STOCKITEM NAME="Widget B" ACTION="Create">
+         <NAME>Widget B</NAME>
+         <BASEUNITS>Nos</BASEUNITS>
+         <GSTHSNCODE>8482</GSTHSNCODE><GSTHSNNAME>8482</GSTHSNNAME><HSNCODE>8482</HSNCODE>
+         
+        </STOCKITEM></TALLYMESSAGE>
+   </REQUESTDATA>
+  </IMPORTDATA>
+ </BODY>
+</ENVELOPE>

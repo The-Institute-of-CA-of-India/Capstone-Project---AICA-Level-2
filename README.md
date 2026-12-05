@@ -1,130 +1,129 @@
-# Vendor Name Matching
+# Excel/PDF → Tally XML Converter
 
-A desktop tool that checks the bank details in a payment file against an approved vendor master before the payment is released. It answers one question for every payment line: **does this account number and IFSC code really belong to the vendor named on the payment?**
+A self-contained web app that converts:
 
-Built by **Ritesh Dedhia**, Chartered Accountant, as a capstone project for the AICA Level 2 programme.
+1. **Excel sheets → Tally-importable XML** for:
+   - Sales Register (sales vouchers)
+   - Purchase Register (purchase vouchers)
+   - Stock Items (stock item masters, with optional opening balances)
+2. **PDF invoices → Tally-importable XML** (sales or purchase vouchers), using
+   heuristic text extraction with an on-screen review/edit step before XML
+   generation.
 
-![Main window showing results](docs/images/main_window_results.png)
+All XML follows Tally's standard `ENVELOPE / HEADER / BODY / IMPORTDATA`
+format and can be imported via:
 
-## The problem
+> **Gateway of Tally → Import Data → Vouchers / Masters**, or by selecting the
+> `.xml` file directly from that menu.
 
-Payment files prepared for RTGS or NEFT are checked by eye against vendor records. This is slow, and it misses the most dangerous error: a payment where the bank account is valid but belongs to a different party. Typical causes are a typing mistake, a changed bank account that was never verified, or a fraudulent instruction.
+(Works with Tally ERP 9 and Tally Prime, which both consume this XML dialect.)
 
-## What the tool does
+## 1. Install
 
-1. Loads a payment file (.xlsx) chosen by the user.
-2. Looks up each row in the **Unique Vendor Master** using **Beneficiary Account Number + IFSC Code**.
-3. Confirms that the **Beneficiary Account Name** agrees with the vendor registered against that account.
-4. Writes **Status** (`Matched` or `Not Matched`) and **Remarks** (the reason) into a copy of the payment file, shaded green or red.
-5. Never changes the original file. Every run saves a new time stamped file.
-6. **Print Verified PDF:** creates a PDF of the payment file with all its original columns on landscape pages, but only if every line is Matched. If any line is Not Matched, printing is refused.
-
-## Features
-
-| Area | Feature |
-|---|---|
-| Matching | Bank details are searched first, then the name is verified, so a valid account under the wrong name is caught |
-| Matching | Tolerates spacing, hyphens, upper or lower case, "&" and "and", "Private Limited" and "Pvt Ltd" |
-| Matching | Account numbers are read as text, so leading zeros are never lost |
-| Results | Summary cards, colour coded table and a reason for every failure |
-| Printing | **Print Verified PDF** is allowed only when every line is Matched, re-checks the master at click time and includes all original columns |
-| Vendor master | Edit inside the tool: add, change, delete, search, paste from Excel |
-| Vendor master | **Bulk upload** from Excel (add to existing, or replace) and **download** to Excel |
-| Vendor master | **Duplicate entries are not allowed**: the same account and IFSC cannot be saved twice |
-| Security | Editing the master needs an **admin passkey** (stored only as a salted hash) with lockout after three wrong attempts |
-| Safety | Automatic backup of the master before every save |
-| Setup | Installs its own libraries on first run, no manual setup needed |
-
-Printing is allowed only for a fully matched file. This is the PDF made from `Payment_Demo_AllMatched.xlsx`:
-
-![Verified PDF page](docs/images/verified_pdf_page.png)
-
-![Vendor master editor with a duplicate flagged](docs/images/master_editor_duplicate.png)
-
-## Quick start
-
-**Requirements:** Python 3.8 or newer (IDLE is enough) and an internet connection for the first run only.
-
-### Option 1: run the guided demo (recommended for review)
-
-```
-python prepare_demo.py --launch
+```bash
+cd tally_converter
+python3 -m venv venv
+source venv/bin/activate          # Windows: venv\Scripts\activate
+pip install -r requirements.txt
 ```
 
-This creates a separate `demo_workspace` folder, copies in the fictional demo data and opens the tool on it. Your real working folder is not touched. When the editor asks for a passkey for the first time, you can use `Demo@1234`.
+Requires Python 3.9+. Dependencies: Flask, pandas, openpyxl (Excel), pypdf (PDF).
 
-### Option 2: run the tool directly
+## 2. Run
 
-Open `Vendor_Name_Matching.py` in IDLE and press **F5**, or run:
-
-```
-python Vendor_Name_Matching.py
+```bash
+python app.py
 ```
 
-By default the tool uses the folder `C:\Day 5` on Windows (and `~/Day 5` on other systems) for the vendor master and the output files. To use another folder, set the environment variable `VENDOR_MATCH_FOLDER` before starting.
+Then open **http://localhost:5000** in a browser.
 
-### If a library is missing
+## 3. How to use
 
-The tool installs PyQt5, openpyxl and reportlab by itself. If that fails, run this single line:
+### Sales / Purchase Register (from Excel)
+1. Go to the "Sales Register" or "Purchase Register" tab.
+2. Upload your `.xlsx`/`.xls`/`.csv` file. Sample templates are in
+   `sample_templates/` — use them as a reference for column names, or just
+   upload your own file (headers can be named however you like).
+3. The app auto-detects which of your columns map to Date, Voucher No, Party
+   Name, Item Name, Qty, Rate, Amount, CGST/SGST/IGST, GSTIN, etc. Review and
+   correct the mapping dropdowns if needed.
+4. Click **Generate Tally XML**. You get **two files**:
+   - `…_1_masters.xml` — every ledger (parties, Sales/Purchase accounts,
+     CGST/SGST/IGST), unit and stock item the vouchers use. Created
+     automatically from your sheet.
+   - `…_2_vouchers.xml` — the invoices.
+5. In Tally, import **in this order**:
+   1. `Gateway of Tally → Import Data → Masters` → the `_1_masters.xml` file
+   2. `Gateway of Tally → Import Data → Vouchers` → the `_2_vouchers.xml` file
+
+Rows that share the same **Voucher Number** are automatically grouped into a
+single multi-line invoice voucher (so you can put every line item of one bill
+on its own Excel row).
+
+### Stock Items (from Excel)
+1. Go to the "Stock Items" tab, upload a sheet with Item Name (required),
+   and optionally HSN Code, Unit, Opening Qty, Opening Rate.
+2. Map columns (Opening Qty / Opening Rate / Opening Value are auto-detected),
+   generate XML, import via `Gateway of Tally → Import Data → Masters`.
+   The file also creates the units (Nos, Kgs, …) the items use, so it can be
+   imported into an empty company.
+
+### PDF → Tally XML
+1. Go to the "PDF → Tally XML" tab, choose Sales or Purchase, upload the
+   invoice PDF (must be a text-based PDF, not a scanned image).
+2. The app extracts invoice number, date, party name, GSTIN, line items
+   (description/qty/rate/amount) and CGST/SGST/IGST/total where it can find
+   them, and shows an editable table.
+3. **Always review the extracted fields** — PDF layouts vary, so check
+   amounts, dates, and GSTIN before generating XML.
+4. Click **Generate Tally XML** and import the two files in the order shown
+   (masters first, then vouchers), as described for the Excel registers.
+
+> Scanned/image-only PDFs are not supported out of the box (no OCR engine is
+> bundled). If you need that, the fields can still be entered manually in the
+> review table before generating XML — upload any PDF to open the editor and
+> type the values in directly.
+
+## 4. Before importing into Tally
+
+- **Masters first, vouchers second.** The masters file creates the parties,
+  ledgers, units and stock items the vouchers refer to, so nothing has to be
+  set up by hand. Existing items are left as they are (Tally reports them as
+  ignored, not as errors).
+- Import into a **backup/test company** first and check a few vouchers before
+  bulk-importing into your live data.
+- Voucher dates must fall inside the company's financial year, and voucher
+  numbers already present in Tally will be rejected as duplicates.
+- A stock item first created from a voucher has no opening balance. If you
+  also have a stock sheet with opening balances, import that sheet before the
+  vouchers, or it will not set the opening balance.
+
+## 5. Project structure
 
 ```
-pip install PyQt5 openpyxl reportlab
+tally_converter/
+├── app.py                     # Flask web server & routes
+├── core/
+│   ├── xml_builder.py         # low-level XML + date/amount helpers
+│   ├── excel_converter.py     # Excel row -> voucher/stock XML logic + column auto-mapping
+│   └── pdf_converter.py       # PDF text/line extraction -> voucher rows -> XML
+├── templates/index.html       # single-page UI (upload, map, preview, download)
+├── sample_templates/          # example Excel files to copy column headers from
+├── uploads/                   # uploaded files land here (runtime)
+├── output/                    # generated XML files land here (runtime)
+└── requirements.txt
 ```
 
-## Demo and test data
+## 6. Notes & limitations
 
-All data is **fictional**. See [`sample_data/EXPECTED_RESULTS.md`](sample_data/EXPECTED_RESULTS.md) for the correct answer to every row.
-
-| File | Expected result |
-|---|---|
-| `Payment_Demo_Mixed.xlsx` | 12 rows: 5 Matched, 7 Not Matched (covers every scenario) |
-| `Payment_Demo_AllMatched.xlsx` | 5 rows: 5 Matched |
-| `Payment_Demo_NewVendors.xlsx` | 3 Not Matched before the bulk upload, 3 Matched after it |
-| `Sample_Verified_Output.pdf` | What the Print Verified PDF button produces for `Payment_Demo_AllMatched.xlsx` |
-| `Bulk_Upload_Demo.xlsx` | 3 added, 2 duplicates, 1 name conflict and 1 incomplete row skipped |
-
-## Automated tests
-
-43 tests cover the cleaning rules, header handling, matching, backups, passkey, duplicate prevention, bulk upload, download, the editor window and the Print Verified PDF rules. They run without a screen and work only inside a temporary folder. A built-in safety check stops them if the tool ever points anywhere else, so real vendor masters, passkeys and backups (for example in `C:\Day 5`) are never touched.
-
-```
-python tests/test_vendor_name_matching.py
-```
-
-In IDLE, open the test file and press **F5**. The test file finds the tool automatically, whether it is saved in the `tests` folder or next to `Vendor_Name_Matching.py`, and it builds the demo data itself if the `sample_data` folder is missing.
-
-## Project structure
-
-```
-Ritesh-Dedhia-Vendor-Name-Matching/
-  README.md                       this file
-  Vendor_Name_Matching.py         the application (single file)
-  requirements.txt                libraries (PyQt5, openpyxl)
-  prepare_demo.py                 builds a clean demo folder, optional launch
-  sample_data/                    fictional master, payment files, bulk upload file, expected results
-  tests/                          automated test suite
-  docs/
-    TOOL_OVERVIEW.md              how the tool works (for the reviewer)
-    USER_GUIDE.md                 step by step usage
-    DEMO_SCRIPT.md                timed script for presenting and recording the demo
-    Capstone_Presentation.pptx    5 slide presentation
-    images/                       screenshots
-```
-
-## Documentation
-
-- [Tool overview](docs/TOOL_OVERVIEW.md)
-- [User guide](docs/USER_GUIDE.md)
-- [Demo script](docs/DEMO_SCRIPT.md)
-- [Presentation](docs/Capstone_Presentation.pptx)
-
-## Limitations
-
-- Excel `.xlsx` files only, with headers in row 1 and data from row 2. Only the first sheet is read.
-- Name matching is strict after normalisation. A near match such as "Sharma Traders" and "Sharma Trading Co" is deliberately reported as Not Matched, because payments should not pass on a guess.
-- The admin passkey protects the editor inside the tool. It does not encrypt the Excel file, so folder permissions should also restrict who can change the master file.
-- The tool supports one vendor master at a time.
-
-## Author
-
-Ritesh Dedhia, Chartered Accountant. Capstone project for AICA Level 2.
+- This is a lightweight, template-free converter: it builds "Invoice Voucher
+  View" sales/purchase vouchers with inventory + tax ledger allocations. It
+  does not model every GST edge case (e.g. multi-rate splits across several
+  tax percentages per row, TCS, e-way bill fields) — extend
+  `core/excel_converter.py` if you need those.
+- PDF extraction uses regex heuristics, not a layout-aware parser, so complex
+  multi-column invoice templates may need manual correction in the review
+  step.
+- The app runs single-process/in-memory per browser session (via a cookie),
+  fine for personal/small-office use. For multi-user deployment, swap the
+  in-memory `SESSIONS` dict for a proper database/cache.
