@@ -1,0 +1,130 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * InsureGuard theme. Values are HSL channels, used as hsl(var(--token)).
+ *
+ * Brand palette (exact hex):
+ *   teal   #0F9D8A  172 83% 34%
+ *   violet #6C4DF6  251 90% 63%
+ *   amber  #F5A623   37 91% 55%
+ *   coral  #FF6B5E    5 100% 68%
+ *   sky    #2D9CDB  202 71% 52%
+ *
+ * --primary is a slightly deeper teal in light mode so white button text
+ * meets WCAG AA contrast; charts and accents use the exact brand colours.
+ */
+
+@layer base {
+  :root {
+    --brand-teal: 172 83% 34%;
+    --brand-violet: 251 90% 63%;
+    --brand-amber: 37 91% 55%;
+    --brand-coral: 5 100% 68%;
+    --brand-sky: 202 71% 52%;
+    /* RAG yellow (renewals: 61-90 days). Not a brand colour; kept apart from amber.
+       -ink is the readable text shade on light backgrounds. */
+    --rag-yellow: 50 95% 52%;
+    --rag-yellow-ink: 45 100% 26%;
+
+    --background: 210 40% 98%;
+    --foreground: 230 25% 14%;
+    --card: 0 0% 100%;
+    --card-foreground: 230 25% 14%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 230 25% 14%;
+    --primary: 172 83% 27%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 251 90% 96%;
+    --secondary-foreground: 251 60% 35%;
+    --muted: 220 20% 95%;
+    --muted-foreground: 225 12% 42%;
+    --accent: 172 60% 94%;
+    --accent-foreground: 172 83% 22%;
+    --destructive: 5 75% 50%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 220 18% 89%;
+    --input: 220 18% 85%;
+    --ring: 172 83% 34%;
+    --radius: 0.75rem;
+
+    --chart-1: var(--brand-teal);
+    --chart-2: var(--brand-violet);
+    --chart-3: var(--brand-amber);
+    --chart-4: var(--brand-coral);
+    --chart-5: var(--brand-sky);
+
+    --sidebar: 0 0% 100%;
+    --sidebar-foreground: 230 20% 30%;
+    --sidebar-primary: 172 83% 27%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 172 60% 94%;
+    --sidebar-accent-foreground: 172 83% 22%;
+    --sidebar-border: 220 18% 90%;
+    --sidebar-ring: 172 83% 34%;
+  }
+
+  .dark {
+    --brand-teal: 172 70% 45%;
+    --brand-violet: 251 90% 72%;
+    --brand-amber: 37 95% 60%;
+    --brand-coral: 5 100% 72%;
+    --brand-sky: 202 80% 62%;
+    --rag-yellow: 52 95% 58%;
+    --rag-yellow-ink: 52 95% 66%;
+
+    --background: 232 30% 8%;
+    --foreground: 220 30% 94%;
+    --card: 232 26% 12%;
+    --card-foreground: 220 30% 94%;
+    --popover: 232 26% 12%;
+    --popover-foreground: 220 30% 94%;
+    --primary: 172 70% 45%;
+    --primary-foreground: 232 30% 8%;
+    --secondary: 251 40% 22%;
+    --secondary-foreground: 251 90% 88%;
+    --muted: 232 20% 18%;
+    --muted-foreground: 225 15% 68%;
+    --accent: 172 40% 16%;
+    --accent-foreground: 172 70% 70%;
+    --destructive: 5 85% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 232 18% 20%;
+    --input: 232 18% 24%;
+    --ring: 172 70% 45%;
+
+    --sidebar: 232 28% 10%;
+    --sidebar-foreground: 220 20% 78%;
+    --sidebar-primary: 172 70% 45%;
+    --sidebar-primary-foreground: 232 30% 8%;
+    --sidebar-accent: 172 40% 16%;
+    --sidebar-accent-foreground: 172 70% 70%;
+    --sidebar-border: 232 18% 18%;
+    --sidebar-ring: 172 70% 45%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* Indeterminate progress bar on /analyser while Claude is working. */
+@keyframes analyser-indeterminate {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(300%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  [class*="analyser-indeterminate"] { animation: none !important; width: 100% !important; opacity: 0.5; }
+}

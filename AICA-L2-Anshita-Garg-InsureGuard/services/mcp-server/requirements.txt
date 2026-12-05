@@ -1,0 +1,7 @@
+# InsureGuard MCP server (official MCP Python SDK, v2)
+mcp==2.3.0
+supabase==2.34.1
+pydantic==2.14.4
+
+# Tests
+pytest==9.2.0

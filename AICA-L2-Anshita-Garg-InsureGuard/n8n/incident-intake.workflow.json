@@ -1,0 +1,432 @@
+{
+  "name": "InsureGuard - Incident intake (draft claims for approval)",
+  "nodes": [
+    {
+      "parameters": {
+        "mailbox": "INBOX",
+        "postProcessAction": "read",
+        "downloadAttachments": false,
+        "format": "simple",
+        "options": {
+          "customEmailConfig": "[\"UNSEEN\"]"
+        }
+      },
+      "id": "8a1c4e20-5b7d-4f3a-9c61-2e4d6f80a101",
+      "name": "Incident email received",
+      "type": "n8n-nodes-base.emailReadImap",
+      "typeVersion": 2,
+      "position": [
+        0,
+        200
+      ],
+      "notes": "IMAP credential: the mailbox that receives incident reports. Reads unread mail and marks it read."
+    },
+    {
+      "parameters": {},
+      "id": "8a1c4e20-5b7d-4f3a-9c61-2e4d6f80a102",
+      "name": "Test: run with sample",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        420
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// n8n Code node \"Sample incident email\" (mode: Run Once for All Items).\n// For testing without a mailbox: produces one email in the same shape as the\n// Email Trigger (IMAP, format Simple). Synthetic: the policy IG/OFF/2025-26/0001\n// is in the seed data and the loss date is inside its period.\nreturn [\n  {\n    json: {\n      subject: 'Incident report: fire at Suvarnarekha terminal, policy IG/OFF/2025-26/0001',\n      from: 'Terminal Manager <terminal.manager@example.com>',\n      date: 'Wed, 11 Mar 2026 09:15:00 +0530',\n      textPlain: [\n        'Dear Risk Team,',\n        '',\n        'A fire broke out in the pump house at the Suvarnarekha onshore receiving terminal, Gujarat coast, at about 02:30 on 10 March 2026. '\n          + 'It started in a motor control panel, probably from an electrical short circuit. '\n          + 'The terminal fire team put it out by 05:00. No one was hurt.',\n        '',\n        'Two crude transfer pumps, the control panel and cabling in the pump house were damaged. '\n          + 'Our first estimate of the loss is INR 6.5 crore.',\n        '',\n        'Photos and the fire brigade report will follow.',\n        '',\n        'Regards,',\n        'Terminal Manager (synthetic)',\n      ].join('\\n'),\n      metadata: { 'message-id': '<sample-incident-0001@insureguard.example>' },\n    },\n  },\n];\n"
+      },
+      "id": "8a1c4e20-5b7d-4f3a-9c61-2e4d6f80a103",
+      "name": "Sample incident email",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        420
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "manual",
+        "assignments": {
+          "assignments": [
+            {
+              "id": "cfg-reviewTo",
+              "name": "reviewTo",
+              "value": "risk-cell@example.com",
+              "type": "string"
+            },
+            {
+              "id": "cfg-reviewFrom",
+              "name": "reviewFrom",
+              "value": "insureguard-alerts@example.com",
+              "type": "string"
+            },
+            {
+              "id": "cfg-aiApiUrl",
+              "name": "aiApiUrl",
+              "value": "http://127.0.0.1:8000",
+              "type": "string"
+            },
+            {
+              "id": "cfg-appUrl",
+              "name": "appUrl",
+              "value": "http://localhost:3000",
+              "type": "string"
+            },
+            {
+              "id": "cfg-subjectFilter",
+              "name": "subjectFilter",
+              "value": "incident",
+              "type": "string"
+            },
+            {
+              "id": "cfg-defaultNotificationDays",
+              "name": "defaultNotificationDays",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "cfg-asOf",
+              "name": "asOf",
+              "value": "",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "include": "all",
+        "options": {}
+      },
+      "id": "8a1c4e20-5b7d-4f3a-9c61-2e4d6f80a104",
+      "name": "Config",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        440,
+        300
+      ],
+      "notes": "Edit these values. reviewTo: YOUR address: every email from this workflow goes here, never to an insurer | reviewFrom: Sender (must be allowed by your SMTP account) | aiApiUrl: InsureGuard AI API (services/ai-api). Use 127.0.0.1, not localhost: n8n may resolve localhost to IPv6 ::1, where the API does not listen | appUrl: InsureGuard web app, for links (blank = no links) | subjectFilter: Only emails whose subject contains one of these words (comma-separated; blank = all) | defaultNotificationDays: Used only if a policy has no notification period recorded (blank = ask a person) | asOf: Blank = today in India. YYYY-MM-DD to test the days-left wording"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// n8n Code node \"Prepare email\" (mode: Run Once for All Items).\n// Input: emails from \"Incident email received\" (Email Trigger, IMAP, format Simple)\n// or from \"Sample incident email\". Output: one item per email to read, in the\n// shape POST /extract-incident expects. Emails whose subject does not contain\n// Config.subjectFilter are skipped, so ordinary mail never reaches the AI API.\n// Emails whose subject starts with \"[InsureGuard]\" (this workflow's own approval\n// and review emails) are always skipped, so the same inbox can be used for both.\nconst config = $('Config').first().json;\nconst filter = String(config.subjectFilter || '').trim().toLowerCase();\n\n// Small stable hash, used only when an email has no Message-ID.\nconst hash = (s) => {\n  let h = 5381;\n  for (const ch of String(s)) h = ((h * 33) ^ ch.codePointAt(0)) >>> 0;\n  return h.toString(16).padStart(8, '0');\n};\nconst text = (v) => (v === null || v === undefined ? '' : String(v)).trim();\nconst header = (json, name) => {\n  const meta = json.metadata || {};\n  const key = Object.keys(meta).find((k) => k.toLowerCase() === name);\n  return key ? text(meta[key]) : '';\n};\n\nreturn $input.all()\n  .map((item) => item.json)\n  .filter((json) => {\n    const subject = text(json.subject).toLowerCase();\n    // Never read this workflow's own emails (reviewTo may be the watched inbox).\n    if (subject.startsWith('[insureguard]')) return false;\n    return !filter || filter.split(',').map((f) => f.trim()).filter(Boolean).some((f) => subject.includes(f));\n  })\n  .map((json) => {\n    const subject = text(json.subject);\n    const sender = typeof json.from === 'object' && json.from ? text(json.from.text || json.from.value?.[0]?.address) : text(json.from);\n    const sentAt = text(json.date);\n    const body = text(json.textPlain || json.text);\n    const bodyHtml = text(json.textHtml || json.html);\n    const messageId = text(json.messageId) || header(json, 'message-id') || `no-message-id:${hash(`${sender}|${sentAt}|${subject}|${body.slice(0, 500)}`)}`;\n    return { json: { subject, body: body || null, body_html: body ? null : bodyHtml || null, sender, sent_at: sentAt || null, message_id: messageId } };\n  });\n"
+      },
+      "id": "8a1c4e20-5b7d-4f3a-9c61-2e4d6f80a105",
+      "name": "Prepare email",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        660,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Config').first().json.aiApiUrl.replace(/\\/+$/, '') }}/extract-incident",
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json) }}",
+        "options": {
+          "timeout": 180000
+        }
+      },
+      "id": "8a1c4e20-5b7d-4f3a-9c61-2e4d6f80a106",
+      "name": "Extract incident (AI API)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        880,
+        300
+      ],
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 5000,
+      "notes": "POST /extract-incident. Start the AI API first (see services/ai-api/README.md). No credential needed locally."
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- n8n node \"Match policy\" (Postgres, Execute Query).\n-- Finds the policy an incident email refers to, and the days its wording allows\n-- for notifying the loss. Always returns exactly one row, so the workflow can\n-- report \"no match\" instead of stopping.\n--\n-- Parameters (Query Parameters option, in this order):\n--   $1  policy number quoted in the email ('' if none)\n--   $2  date of loss, YYYY-MM-DD ('' if not stated)\n--   $3  Message-ID of the email ('' if none), to spot an email already drafted\n--\n-- Matching: the policy number must equal policies.policy_no, ignoring case and\n-- spaces. covers_loss_date says whether the date of loss is inside the period.\n--\n-- Notification days, first found of:\n--   1. policies.claim_notification_days  (the policy register)\n--   2. the latest verified AI analysis of the wording (claim_notification_period)\n--   3. the latest unverified AI analysis (flagged in the email)\n-- Dates are returned as text so n8n does not shift them by a time zone.\n\nwith input as (\n  select upper(regexp_replace(coalesce($1::text, ''), '\\s+', '', 'g')) as ref,\n         nullif(btrim(coalesce($2::text, '')), '')::date               as date_of_loss,\n         nullif(btrim(coalesce($3::text, '')), '')                     as message_id\n),\nmatched as (\n  select p.*\n  from public.policies p, input i\n  where i.ref <> ''\n    and upper(regexp_replace(p.policy_no, '\\s+', '', 'g')) = i.ref\n  limit 1\n),\nanalysis as (\n  select distinct on (a.verified)\n         a.verified,\n         (a.extracted -> 'claim_notification_period' ->> 'value')::integer as days,\n         a.extracted -> 'claim_notification_period' ->> 'source_clause'      as source_clause,\n         (a.extracted -> 'claim_notification_period' ->> 'page')::integer    as page\n  from public.policy_analyses a\n  join matched m on m.id = a.policy_id\n  where jsonb_typeof(a.extracted -> 'claim_notification_period' -> 'value') = 'number'\n    and (a.extracted -> 'claim_notification_period' ->> 'value')::numeric between 1 and 365\n  order by a.verified, a.created_at desc\n),\nverified_a   as (select * from analysis where verified),\nunverified_a as (select * from analysis where not verified)\nselect\n  i.ref                                                       as policy_reference,\n  i.date_of_loss::text                                        as date_of_loss,\n  m.id                                                        as policy_id,\n  m.policy_no,\n  m.status                                                    as policy_status,\n  m.insured_entity,\n  m.period_start::text                                        as period_start,\n  m.period_end::text                                          as period_end,\n  (m.id is not null and i.date_of_loss is not null\n   and i.date_of_loss between m.period_start and m.period_end) as covers_loss_date,\n  pc.name                                                     as class_name,\n  split_part(m.policy_no, '/', 2)                             as class_code,\n  b.name                                                      as broker,\n  (select ins.name\n     from public.policy_layers l\n     join public.insurers ins on ins.id = l.insurer_id\n    where l.policy_id = m.id and l.role = 'lead'\n    order by l.layer_from\n    limit 1)                                                  as lead_insurer,\n  coalesce(m.claim_notification_days, va.days, ua.days)       as notification_days,\n  case\n    when m.claim_notification_days is not null then 'policy register'\n    when va.days is not null then 'AI analysis of the wording (verified)'\n    when ua.days is not null then 'AI analysis of the wording (NOT verified)'\n  end                                                         as notification_basis,\n  case\n    when m.claim_notification_days is not null then null\n    when va.days is not null then va.source_clause\n    else ua.source_clause\n  end                                                         as notification_source_clause,\n  case\n    when m.claim_notification_days is not null then null\n    when va.days is not null then va.page\n    else ua.page\n  end                                                         as notification_source_page,\n  (select c.claim_no from public.claims c\n    where i.message_id is not null and c.source_ref = i.message_id\n    limit 1)                                                  as existing_claim_no\nfrom input i\nleft join matched m                 on true\nleft join public.policy_classes pc  on pc.id = m.class_id\nleft join public.brokers b          on b.id = m.broker_id\nleft join verified_a va             on true\nleft join unverified_a ua           on true;\n",
+        "options": {
+          "queryReplacement": "={{ [ ($json.policy_reference || {}).value || '', ($json.date_of_loss || {}).value || '', $('Prepare email').item.json.message_id ] }}"
+        }
+      },
+      "id": "8a1c4e20-5b7d-4f3a-9c61-2e4d6f80a107",
+      "name": "Match policy",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.5,
+      "position": [
+        1100,
+        300
+      ],
+      "notes": "Postgres credential: your Supabase database. Always returns one row (matched or not)."
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// n8n Code node \"Build draft claim\" (mode: Run Once for All Items).\n// Input: one row per email from \"Match policy\"; the paired AI extraction comes\n// from \"Extract incident (AI API)\" and the email from \"Prepare email\".\n// Output, per email:\n//   ready = true  -> fields for \"Save draft claim\", and the approval email\n//   ready = false -> an email saying what needs a person (no claim is saved)\n// Emails already turned into a draft (same Message-ID) are dropped.\n//\n// notification deadline = date of loss + notification days of the matched policy.\n//\n// SAFETY: every email goes to Config.reviewTo only. The intimation is a draft\n// inside that email; this workflow never writes to an insurer or broker.\nconst config = $('Config').first().json;\nconst reviewTo = String(config.reviewTo || '').trim();\nif (!reviewTo.includes('@')) {\n  throw new Error('Set reviewTo (your address, for draft intimations to approve) in the Config node.');\n}\n\nconst MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];\nconst ISO = /^\\d{4}-\\d{2}-\\d{2}$/;\nconst toUtc = (iso) => { const [y, m, d] = iso.split('-').map(Number); return Date.UTC(y, m - 1, d); };\nconst validIso = (iso) => typeof iso === 'string' && ISO.test(iso) && new Date(toUtc(iso)).toISOString().slice(0, 10) === iso;\nconst addDays = (iso, days) => new Date(toUtc(iso) + days * 86400000).toISOString().slice(0, 10);\nconst daysBetween = (a, b) => Math.round((toUtc(b) - toUtc(a)) / 86400000);\nconst fmtDate = (iso) => { const [y, m, d] = iso.split('-').map(Number); return `${d} ${MONTHS[m - 1]} ${y}`; };\nconst todayIst = () => new Date(Date.now() + 330 * 60000).toISOString().slice(0, 10);\nconst crore = (rupees) => {\n  const cr = Number(rupees) / 1e7;\n  return `INR ${cr.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} crore`;\n};\nconst esc = (s) => String(s ?? '').replace(/[&<>\"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '\"': '&quot;', \"'\": '&#39;' })[c]);\nconst hash = (s) => {\n  let h = 5381;\n  for (const ch of String(s)) h = ((h * 33) ^ ch.codePointAt(0)) >>> 0;\n  return h.toString(16).padStart(8, '0');\n};\n\nconst today = validIso(String(config.asOf || '').trim()) ? String(config.asOf).trim() : todayIst();\nconst defaultDays = Number.parseInt(String(config.defaultNotificationDays || '').trim(), 10);\nconst appUrl = String(config.appUrl || '').replace(/\\/+$/, '');\nconst from = String(config.reviewFrom || reviewTo).trim();\n\nconst FIELDS = [\n  ['date_of_loss', 'Date of loss'],\n  ['location', 'Location'],\n  ['cause', 'Cause'],\n  ['description', 'Description'],\n  ['estimated_loss', 'Estimated loss'],\n  ['policy_reference', 'Policy quoted'],\n];\nconst shown = (name, item) => {\n  if (!item || item.value === null || item.value === undefined || item.value === '') return 'not stated';\n  if (name === 'date_of_loss') return validIso(item.value) ? fmtDate(item.value) : String(item.value);\n  if (name === 'estimated_loss') return `${crore(item.value)} (preliminary)`;\n  return String(item.value);\n};\n\nfunction build(match, ai, email, index) {\n  const problems = [];\n  const value = (name) => (ai[name] && ai[name].value !== null && ai[name].value !== undefined && ai[name].value !== '' ? ai[name].value : null);\n  const dateOfLoss = validIso(value('date_of_loss')) ? value('date_of_loss') : null;\n\n  if (!value('policy_reference')) problems.push('The email does not quote a policy number, so no policy could be matched.');\n  else if (!match.policy_id) problems.push(`No policy in the register has the number ${match.policy_reference}.`);\n  if (!dateOfLoss) problems.push('The email does not give a date of loss that can be fixed to one day.');\n  if (match.policy_id && dateOfLoss && !match.covers_loss_date) {\n    problems.push(`The date of loss ${fmtDate(dateOfLoss)} is outside the policy period (${fmtDate(match.period_start)} to ${fmtDate(match.period_end)}).`);\n  }\n\n  let days = match.notification_days === null || match.notification_days === undefined ? null : Number(match.notification_days);\n  let basis = match.notification_basis || null;\n  if (match.policy_id && days === null) {\n    if (defaultDays >= 1 && defaultDays <= 365) {\n      days = defaultDays;\n      basis = 'DEFAULT from the n8n Config node: no notification period is recorded for this policy; check the wording';\n    } else {\n      problems.push(`No claim notification period is recorded for ${match.policy_no}. Add it to the policy or set defaultNotificationDays in Config.`);\n    }\n  }\n  for (const [name, label] of FIELDS) {\n    if (ai[name] && ai[name].provenance_check === 'not_found') problems.push(`${label}: the AI quote was not found in the email; check it by hand.`);\n  }\n\n  const ready = Boolean(match.policy_id && dateOfLoss && match.covers_loss_date && days !== null);\n  // Provenance-check failures are warnings when everything else is in place:\n  // the draft is still saved, and the approval email lists them.\n  const blocking = problems.filter((p) => !p.includes('AI quote was not found'));\n  const warnings = [...(ai.warnings || []), ...problems.filter((p) => p.includes('AI quote was not found'))];\n\n  const deadline = ready ? addDays(dateOfLoss, days) : null;\n  const daysLeft = deadline ? daysBetween(today, deadline) : null;\n  const urgency = deadline === null ? '' : daysLeft < 0 ? `OVERDUE by ${-daysLeft} day${daysLeft === -1 ? '' : 's'}` : daysLeft <= 3 ? `URGENT: ${daysLeft} day${daysLeft === 1 ? '' : 's'} left` : `${daysLeft} days left`;\n  const claimNo = ready ? `DRAFT/${match.class_code || 'X'}/${dateOfLoss.replace(/-/g, '')}/${hash(email.message_id)}` : null;\n\n  // Values with their source, in the shape claims.ai_extraction requires.\n  const aiExtraction = {};\n  for (const [name] of FIELDS) {\n    const item = ai[name];\n    if (!item || value(name) === null || !String(item.source_text || '').trim()) continue;\n    aiExtraction[name] = {\n      value: item.value,\n      source_clause: item.source_text,\n      page: 1,\n      provenance_check: item.provenance_check || null,\n      ...(item.as_written ? { as_written: item.as_written } : {}),\n    };\n  }\n\n  const facts = FIELDS.map(([name, label]) => ({ label, value: shown(name, ai[name]), quote: ai[name]?.source_text || '', check: ai[name]?.provenance_check || '' }));\n  const emailFacts = [\n    ['From', email.sender || 'not given'],\n    ['Sent', email.sent_at || 'not given'],\n    ['Subject', email.subject || '(no subject)'],\n  ];\n\n  if (!ready) {\n    const subject = `[InsureGuard] Incident email needs manual review: ${email.subject || '(no subject)'}`;\n    const text = [\n      'An incident report email could not be turned into a draft claim. Nothing was saved and nothing was sent to any insurer.',\n      '',\n      'What needs attention:',\n      ...blocking.map((p, i) => `${i + 1}. ${p}`),\n      '',\n      'Incident email:',\n      ...emailFacts.map(([k, v]) => `  ${k}: ${v}`),\n      '',\n      'What the AI read from it (check against the email):',\n      ...facts.map((f) => `  ${f.label}: ${f.value}${f.quote ? `  [source: \"${f.quote}\"]` : ''}`),\n      ...(warnings.length ? ['', 'Warnings:', ...warnings.map((w) => `  - ${w}`)] : []),\n      '',\n      'Next step: open a claim by hand in InsureGuard, or reply to the sender for the missing details.',\n      '',\n      'Automatic message from the InsureGuard incident intake workflow. All data is synthetic.',\n    ].join('\\n');\n    const html = `<!doctype html><html><body style=\"font-family:Arial,Helvetica,sans-serif;color:#1f2937;line-height:1.45;max-width:680px\">\n<h2 style=\"margin:0 0 8px;color:#b45309\">Incident email needs manual review</h2>\n<p style=\"padding:8px 12px;background:#fff7ed;border-left:3px solid #f59e0b;font-size:14px\">Nothing was saved and nothing was sent to any insurer.</p>\n<h3 style=\"font-size:15px;margin:16px 0 6px\">What needs attention</h3>\n<ol style=\"font-size:14px;padding-left:20px\">${blocking.map((p) => `<li>${esc(p)}</li>`).join('')}</ol>\n${factsTable(emailFacts.map(([k, v]) => ({ label: k, value: v })))}\n<h3 style=\"font-size:15px;margin:16px 0 6px\">What the AI read (check against the email)</h3>\n${factsTable(facts)}\n${warnings.length ? `<p style=\"font-size:13px;color:#92400e\"><strong>Warnings:</strong> ${esc(warnings.join(' '))}</p>` : ''}\n<p style=\"font-size:12px;color:#9ca3af\">Automatic message from the InsureGuard incident intake workflow. All data is synthetic.</p>\n</body></html>`;\n    return { ready: false, to: reviewTo, from, subject, text, html, problems: blocking, index };\n  }\n\n  const lead = match.lead_insurer || 'the lead insurer';\n  const via = match.broker ? ` (through ${match.broker})` : '';\n  const estimate = value('estimated_loss');\n  const letter = [\n    `Subject: Intimation of loss under policy ${match.policy_no}: ${value('cause') || 'loss'} on ${fmtDate(dateOfLoss)}`,\n    '',\n    `To: The Claims Department, ${lead}${via}`,\n    '',\n    'Dear Sir or Madam,',\n    '',\n    `We hereby give notice of a loss under ${match.class_name} policy ${match.policy_no} issued to ${match.insured_entity}.`,\n    '',\n    `Date of loss: ${fmtDate(dateOfLoss)}`,\n    `Location: ${value('location') || 'to be confirmed'}`,\n    `Cause: ${value('cause') || 'to be confirmed'}`,\n    `Description: ${value('description') || 'to be confirmed'}`,\n    `Preliminary estimate of loss: ${estimate !== null ? `${crore(estimate)}, subject to survey and adjustment` : 'not yet available'}`,\n    '',\n    'Please appoint a surveyor and let us know what information and documents you need. We will preserve the damaged property and take all reasonable steps to minimise the loss.',\n    '',\n    'This notice is given without prejudice to our rights under the policy.',\n    '',\n    'Yours faithfully,',\n    `Risk Cell, ${match.insured_entity}`,\n  ].join('\\n');\n\n  const subject = `[InsureGuard] APPROVAL NEEDED: draft intimation ${match.policy_no}, notify insurer by ${fmtDate(deadline)} (${urgency})`;\n  const policyLink = appUrl ? `${appUrl}/policies/${match.policy_id}` : null;\n  const deadlineLine = `Notify the insurer by ${fmtDate(deadline)} (${urgency}). Date of loss ${fmtDate(dateOfLoss)} + ${days} days; source: ${basis}${match.notification_source_clause ? `, \"${match.notification_source_clause}\" (page ${match.notification_source_page})` : ''}.`;\n\n  const text = [\n    'DRAFT FOR YOUR APPROVAL. Nothing has been sent to the insurer or the broker.',\n    'Check every fact against the incident email. If it is right, send the intimation below yourself.',\n    '',\n    `Draft claim: ${claimNo} (status Draft)`,\n    `Policy: ${match.policy_no} (${match.class_name}), ${match.insured_entity}`,\n    `Lead insurer: ${lead}${match.broker ? `; broker: ${match.broker}` : ''}`,\n    deadlineLine,\n    '',\n    'What the AI read from the email (with its source):',\n    ...facts.map((f) => `  ${f.label}: ${f.value}${f.quote ? `  [source: \"${f.quote}\"${f.check === 'verified' ? '' : ', NOT FOUND in the email'}]` : ''}`),\n    ...(warnings.length ? ['', 'Warnings:', ...warnings.map((w) => `  - ${w}`)] : []),\n    '',\n    'Incident email:',\n    ...emailFacts.map(([k, v]) => `  ${k}: ${v}`),\n    '',\n    '----- DRAFT INTIMATION (not sent) -----',\n    letter,\n    '----- END OF DRAFT -----',\n    '',\n    ...(policyLink ? [`Policy details: ${policyLink}`, ''] : []),\n    'Automatic message from the InsureGuard incident intake workflow. AI output must be checked against the original email. All data is synthetic.',\n  ].join('\\n');\n\n  const html = `<!doctype html><html><body style=\"font-family:Arial,Helvetica,sans-serif;color:#1f2937;line-height:1.45;max-width:680px\">\n<p style=\"padding:10px 12px;background:#fff1f0;border-left:4px solid #ff6b5e;font-size:14px;margin:0 0 12px\"><strong>Draft for your approval.</strong> Nothing has been sent to the insurer or the broker. Check every fact against the incident email, then send the intimation yourself.</p>\n<h2 style=\"margin:0 0 4px;color:#0b6e62\">Notify ${esc(lead)} by ${esc(fmtDate(deadline))}</h2>\n<p style=\"margin:0 0 16px;font-size:15px\"><strong style=\"color:${daysLeft <= 3 ? '#b91c1c' : '#0b6e62'}\">${esc(urgency)}</strong></p>\n${factsTable([\n    { label: 'Draft claim', value: `${claimNo} (Draft)` },\n    { label: 'Policy', value: `${match.policy_no} (${match.class_name})` },\n    { label: 'Insured', value: match.insured_entity },\n    { label: 'Lead insurer', value: lead },\n    { label: 'Broker', value: match.broker || 'direct' },\n    { label: 'Deadline basis', value: `${fmtDate(dateOfLoss)} + ${days} days (${basis})` },\n    ...(match.notification_source_clause ? [{ label: 'Notification clause', value: match.notification_source_clause, quote: `page ${match.notification_source_page}` }] : []),\n  ])}\n<h3 style=\"font-size:15px;margin:16px 0 6px\">What the AI read from the email</h3>\n${factsTable(facts)}\n${warnings.length ? `<p style=\"font-size:13px;color:#92400e\"><strong>Warnings:</strong> ${esc(warnings.join(' '))}</p>` : ''}\n<h3 style=\"font-size:15px;margin:16px 0 6px\">Draft intimation (not sent)</h3>\n<pre style=\"white-space:pre-wrap;font-family:inherit;font-size:14px;background:#f9fafb;border:1px dashed #9ca3af;padding:12px\">${esc(letter)}</pre>\n${factsTable(emailFacts.map(([k, v]) => ({ label: k, value: v })))}\n${policyLink ? `<p style=\"font-size:14px\"><a href=\"${esc(policyLink)}\">Policy details</a></p>` : ''}\n<p style=\"font-size:12px;color:#9ca3af\">Automatic message from the InsureGuard incident intake workflow. AI output must be checked against the original email. All data is synthetic.</p>\n</body></html>`;\n\n  return {\n    ready: true,\n    index,\n    to: reviewTo,\n    from,\n    subject,\n    text,\n    html,\n    // Fields for \"Save draft claim\"\n    claimNo,\n    policyId: match.policy_id,\n    dateOfLoss,\n    cause: value('cause') || '',\n    location: value('location') || '',\n    description: value('description') || '',\n    estimatedLoss: estimate === null ? '' : String(estimate),\n    notificationDays: days,\n    notificationBasis: basis,\n    notificationDeadline: deadline,\n    daysLeft,\n    sourceRef: email.message_id,\n    aiExtraction: JSON.stringify(aiExtraction),\n  };\n}\n\nfunction factsTable(rows) {\n  return `<table cellpadding=\"6\" style=\"border-collapse:collapse;font-size:14px;margin-bottom:12px;width:100%\">${rows\n    .map((r) => `<tr><td style=\"color:#6b7280;border-bottom:1px solid #e5e7eb;white-space:nowrap;vertical-align:top\">${esc(r.label)}</td><td style=\"border-bottom:1px solid #e5e7eb\"><strong>${esc(r.value)}</strong>${r.quote ? `<br><span style=\"color:#6b7280;font-size:12px\">Source: &ldquo;${esc(r.quote)}&rdquo;${r.check && r.check !== 'verified' ? ' <strong style=\"color:#b91c1c\">(not found in the email)</strong>' : ''}</span>` : ''}</td></tr>`)\n    .join('')}</table>`;\n}\n\nconst out = [];\n$input.all().forEach((item, i) => {\n  const match = item.json;\n  if (match.existing_claim_no) return; // this email was already drafted\n  const ai = $('Extract incident (AI API)').itemMatching(i).json;\n  const email = $('Prepare email').itemMatching(i).json;\n  out.push({ json: build(match, ai, email, i) });\n});\nreturn out;\n"
+      },
+      "id": "8a1c4e20-5b7d-4f3a-9c61-2e4d6f80a108",
+      "name": "Build draft claim",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1320,
+        300
+      ],
+      "notes": "Deadline = date of loss + notification days. All emails go to Config.reviewTo only."
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "cond-ready",
+              "leftValue": "={{ $json.ready }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "8a1c4e20-5b7d-4f3a-9c61-2e4d6f80a109",
+      "name": "Ready to save?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1540,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- n8n node \"Save draft claim\" (Postgres, Execute Query).\n-- Inserts the draft claim built by \"Build draft claim\". status is 'draft' and\n-- intimation_date is empty: nothing has been notified to insurers yet. reserve\n-- and paid stay 0; the first estimate goes in estimated_loss. ai_extraction keeps\n-- every AI value with its verbatim source text (page 1 = the email).\n-- If this email was already saved (same source_ref), nothing is inserted and no\n-- row is returned, so no second approval email is sent.\n--\n-- Parameters, in this order:\n--   $1 claim_no            $2 policy_id            $3 date_of_loss (YYYY-MM-DD)\n--   $4 cause_of_loss       $5 location             $6 description\n--   $7 estimated_loss (whole rupees, '' if none)   $8 notification_days\n--   $9 notification_basis  $10 notification_deadline (YYYY-MM-DD)\n--   $11 source_ref (email Message-ID)              $12 ai_extraction (JSON text)\n\ninsert into public.claims (\n  claim_no, policy_id, date_of_loss, intimation_date, cause_of_loss, location, description,\n  reserve, paid, status, estimated_loss, notification_days, notification_basis,\n  notification_deadline, source_ref, ai_extraction\n)\nvalues (\n  $1, $2::uuid, $3::date, null, nullif($4, ''), nullif($5, ''), nullif($6, ''),\n  0, 0, 'draft', nullif($7::text, '')::numeric, $8::integer, $9,\n  $10::date, $11, $12::jsonb\n)\non conflict (source_ref) do nothing\nreturning id as claim_id, claim_no, notification_deadline::text as notification_deadline;\n",
+        "options": {
+          "queryReplacement": "={{ [ $json.claimNo, $json.policyId, $json.dateOfLoss, $json.cause, $json.location, $json.description, $json.estimatedLoss, $json.notificationDays, $json.notificationBasis, $json.notificationDeadline, $json.sourceRef, $json.aiExtraction ] }}"
+        }
+      },
+      "id": "8a1c4e20-5b7d-4f3a-9c61-2e4d6f80a110",
+      "name": "Save draft claim",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.5,
+      "position": [
+        1760,
+        200
+      ],
+      "notes": "Same Postgres credential. Inserts status 'draft'; an email already saved returns no row, so no second email."
+    },
+    {
+      "parameters": {
+        "fromEmail": "={{ $('Build draft claim').item.json.from }}",
+        "toEmail": "={{ $('Build draft claim').item.json.to }}",
+        "subject": "={{ $('Build draft claim').item.json.subject }}",
+        "emailFormat": "both",
+        "text": "={{ $('Build draft claim').item.json.text }}",
+        "html": "={{ $('Build draft claim').item.json.html }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "8a1c4e20-5b7d-4f3a-9c61-2e4d6f80a111",
+      "name": "Email draft for approval",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        1980,
+        200
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "notes": "SMTP credential. Goes to Config.reviewTo only. The intimation inside is a draft: you send it yourself."
+    },
+    {
+      "parameters": {
+        "fromEmail": "={{ $json.from }}",
+        "toEmail": "={{ $json.to }}",
+        "subject": "={{ $json.subject }}",
+        "emailFormat": "both",
+        "text": "={{ $json.text }}",
+        "html": "={{ $json.html }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "8a1c4e20-5b7d-4f3a-9c61-2e4d6f80a112",
+      "name": "Email: needs manual review",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        1760,
+        420
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "notes": "SMTP credential. No policy match, no date of loss, or no notification period: nothing is saved."
+    },
+    {
+      "parameters": {
+        "width": 2200,
+        "height": 280,
+        "content": "## InsureGuard incident intake (draft claims)\nIncident email -> AI API `POST /extract-incident` (date of loss, location, cause, description, estimated loss, each with its source text) -> match the policy number in Supabase -> deadline = date of loss + the policy's notification days -> insert a claim with status **draft** -> email YOU a draft intimation to approve.\n\n**It never emails an insurer or broker.** Every email goes to Config `reviewTo`; you send the intimation yourself after checking it.\n\n**Before use:** run db/migrations/003_draft_claims.sql; start the AI API; set credentials: IMAP on *Incident email received*, Postgres on *Match policy* and *Save draft claim*, SMTP on both email nodes; edit *Config*. To test without a mailbox, click *Execute workflow* on *Test: run with sample*. See n8n/README.md."
+      },
+      "id": "8a1c4e20-5b7d-4f3a-9c61-2e4d6f80a113",
+      "name": "Read me",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        -120
+      ]
+    }
+  ],
+  "connections": {
+    "Incident email received": {
+      "main": [
+        [
+          {
+            "node": "Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Test: run with sample": {
+      "main": [
+        [
+          {
+            "node": "Sample incident email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sample incident email": {
+      "main": [
+        [
+          {
+            "node": "Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Config": {
+      "main": [
+        [
+          {
+            "node": "Prepare email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare email": {
+      "main": [
+        [
+          {
+            "node": "Extract incident (AI API)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract incident (AI API)": {
+      "main": [
+        [
+          {
+            "node": "Match policy",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Match policy": {
+      "main": [
+        [
+          {
+            "node": "Build draft claim",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build draft claim": {
+      "main": [
+        [
+          {
+            "node": "Ready to save?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ready to save?": {
+      "main": [
+        [
+          {
+            "node": "Save draft claim",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Email: needs manual review",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save draft claim": {
+      "main": [
+        [
+          {
+            "node": "Email draft for approval",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Kolkata",
+    "saveManualExecutions": true
+  },
+  "pinData": {},
+  "tags": []
+}

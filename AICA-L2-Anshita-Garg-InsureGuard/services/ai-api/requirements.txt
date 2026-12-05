@@ -1,0 +1,8 @@
+# InsureGuard AI API, runtime dependencies (Python 3.10+). Tests: requirements-dev.txt.
+fastapi>=0.165,<1
+uvicorn[standard]>=0.55,<1
+python-multipart>=0.0.34      # multipart/form-data file uploads
+pdfplumber>=0.11.11,<0.12     # per-page PDF text extraction
+anthropic>=2.16,<3            # Claude API
+supabase>=2.34,<3             # saves to policy_analyses with the service-role key
+pydantic>=2.11,<3
