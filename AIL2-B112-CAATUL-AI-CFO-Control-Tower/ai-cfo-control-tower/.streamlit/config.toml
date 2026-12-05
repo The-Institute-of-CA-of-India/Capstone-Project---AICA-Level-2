@@ -1,0 +1,25 @@
+[theme]
+base = "light"
+primaryColor = "#C9A227"          # gold accent
+backgroundColor = "#FFFFFF"       # white
+secondaryBackgroundColor = "#0A1F44"  # navy
+textColor = "#0A1F44"
+font = "sans serif"
+
+# The sidebar (navy background, holding the page nav) is themed separately from the
+# main body above — without this, Streamlit reused the navy textColor for the nav
+# links too, making every page name invisible against the navy sidebar except
+# whichever page the gold "selected" highlight happened to sit behind.
+[theme.sidebar]
+backgroundColor = "#0A1F44"       # navy
+secondaryBackgroundColor = "#13284F"  # slightly lighter navy, for widgets in the sidebar
+textColor = "#FFFFFF"             # white nav text — this is the actual fix
+primaryColor = "#C9A227"          # gold highlight bar behind the active page
+
+[server]
+headless = true
+enableCORS = false
+enableXsrfFilter = true
+
+[browser]
+gatherUsageStats = false
