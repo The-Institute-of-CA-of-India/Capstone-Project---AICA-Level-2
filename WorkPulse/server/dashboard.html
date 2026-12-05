@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WorkPulse Central</title>
+<style>
+  :root { --bg:#0A0A12; --card:#161626; --card2:#1E1E33; --border:#2A2A44; --text:#F4F3FF; --muted:#9C9CBC;
+          --a:#A855F7; --b:#F472B6; --c:#22D3EE; --good:#34D399; --warn:#FBBF24; --bad:#F87171; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:"Segoe UI",Inter,system-ui,sans-serif; }
+  header { padding:28px 36px; background:linear-gradient(120deg,var(--a),var(--b) 60%,var(--c)); }
+  header h1 { margin:0; font-size:28px; font-weight:900; }
+  header p { margin:4px 0 0; opacity:.9; }
+  main { padding:24px 36px; display:grid; gap:18px; }
+  .row { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:20px; padding:18px 20px; }
+  .card h2 { margin:0 0 12px; font-size:15px; }
+  .big { font-size:28px; font-weight:900; } .muted { color:var(--muted); font-size:12px; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th { text-align:left; color:var(--muted); font-weight:700; padding:8px 6px; border-bottom:1px solid var(--border); }
+  td { padding:8px 6px; border-bottom:1px solid var(--card2); }
+  .pill { padding:3px 10px; border-radius:10px; font-size:11px; font-weight:700; }
+  .ok { background:#0d3b2b; color:var(--good);} .delayed { background:#3b300d; color:var(--warn);}
+  .missing,.never { background:#3b1414; color:var(--bad);}
+  .bar { height:10px; border-radius:6px; background:linear-gradient(90deg,var(--a),var(--c)); }
+  input,button { background:var(--card2); color:var(--text); border:1px solid var(--border); border-radius:10px; padding:8px 12px; }
+  button { background:linear-gradient(120deg,var(--a),var(--b)); border:none; font-weight:700; cursor:pointer; }
+  #login { max-width:420px; margin:80px auto; }
+</style>
+</head>
+<body>
+<header><h1>☁️ WorkPulse Central</h1><p>Consolidated, opt-in activity summaries from registered devices</p></header>
+<div id="login" class="card">
+  <h2>Admin sign-in</h2>
+  <p class="muted">Enter the WORKPULSE_ADMIN_TOKEN configured on this server.</p>
+  <input id="tok" type="password" placeholder="admin token" style="width:100%">
+  <p><button onclick="login()">Open dashboard</button> <span id="err" class="muted"></span></p>
+</div>
+<main id="app" style="display:none">
+  <div class="row">
+    <div class="card"><div class="muted">Registered devices</div><div class="big" id="k_dev">–</div></div>
+    <div class="card"><div class="muted">Active time (7 days)</div><div class="big" id="k_act">–</div></div>
+    <div class="card"><div class="muted">Productive share</div><div class="big" id="k_prod">–</div></div>
+    <div class="card"><div class="muted">Devices needing attention</div><div class="big" id="k_warn">–</div></div>
+  </div>
+  <div class="card"><h2>Devices & sync status</h2><table id="devs"></table></div>
+  <div class="row" style="grid-template-columns:1fr 1fr">
+    <div class="card"><h2>Usage by device (7 days)</h2><table id="usage"></table></div>
+    <div class="card"><h2>Top applications across devices</h2><table id="apps"></table></div>
+  </div>
+  <p class="muted">Only aggregated daily summaries are stored. No window titles, files or documents are ever uploaded.</p>
+</main>
+<script>
+const fmt = s => { s = Math.round(s||0); const h = Math.floor(s/3600), m = Math.floor(s%3600/60); return h ? `${h}h ${m}m` : `${m}m`; };
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let token = sessionStorage.getItem("wp_admin") || "";
+async function api(p) { const r = await fetch(p, {headers: {"X-Admin-Token": token}}); if (!r.ok) throw new Error(r.status); return r.json(); }
+async function login() { token = document.getElementById("tok").value; sessionStorage.setItem("wp_admin", token); load(); }
+async function load() {
+  try {
+    const [devs, rep] = await Promise.all([api("/api/v1/devices"), api("/api/v1/report")]);
+    document.getElementById("login").style.display = "none"; document.getElementById("app").style.display = "grid";
+    const act = rep.devices.reduce((a,d)=>a+d.active,0), prod = rep.devices.reduce((a,d)=>a+d.productive,0);
+    k_dev.textContent = devs.length; k_act.textContent = fmt(act);
+    k_prod.textContent = act ? Math.round(prod/act*100)+"%" : "–";
+    k_warn.textContent = devs.filter(d=>d.sync_status!=="ok").length;
+    devs_el = document.getElementById("devs");
+    devs_el.innerHTML = "<tr><th>Device</th><th>Host</th><th>OS</th><th>Version</th><th>Last sync</th><th>Status</th></tr>" +
+      devs.map(d=>`<tr><td>${esc(d.device_name)}</td><td>${esc(d.hostname)}</td><td>${esc(d.os)}</td><td>${esc(d.app_version)}</td>
+      <td>${d.last_sync_ts ? new Date(d.last_sync_ts*1000).toLocaleString() : "never"}</td>
+      <td><span class="pill ${d.sync_status}">${d.sync_status}</span></td></tr>`).join("");
+    const max = Math.max(1, ...rep.devices.map(d=>d.active));
+    usage.innerHTML = "<tr><th>Device</th><th>Active</th><th></th><th>Productive</th><th>Avg score</th></tr>" +
+      rep.devices.map(d=>`<tr><td>${esc(d.device_name)}</td><td>${fmt(d.active)}</td>
+      <td style="width:35%"><div class="bar" style="width:${d.active/max*100}%"></div></td>
+      <td>${d.active?Math.round(d.productive/d.active*100):0}%</td><td>${d.avg_score}</td></tr>`).join("");
+    apps.innerHTML = "<tr><th>Application</th><th>Category</th><th>Time</th><th>Sessions</th></tr>" +
+      rep.apps.map(a=>`<tr><td>${esc(a.app)}</td><td>${esc(a.category)}</td><td>${fmt(a.seconds)}</td><td>${a.sessions}</td></tr>`).join("");
+  } catch (e) { document.getElementById("err").textContent = "Sign-in failed ("+e.message+")"; }
+}
+if (token) load();
+</script>
+</body>
+</html>

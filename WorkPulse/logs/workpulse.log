@@ -1,0 +1,44 @@
+2026-12-05 20:17:35,331 | INFO    | workpulse.main | Signed in as Aniket (admin)
+2026-12-05 20:17:35,405 | INFO    | workpulse.db | Schema migrated 0 -> 3
+2026-12-05 20:17:35,406 | INFO    | workpulse.db | Database opened at C:\Users\user\Desktop\New\main 2\database\users\aniket.db
+2026-12-05 20:17:39,509 | INFO    | workpulse.db | Backup written to C:\Users\user\Desktop\New\main 2\backups\workpulse_auto_20261205_201739.db
+2026-12-05 20:17:39,528 | INFO    | workpulse.bridge | Browser bridge listening on 127.0.0.1:47811
+2026-12-05 20:17:39,529 | INFO    | workpulse.tracker | Tracker started (provider available=True)
+2026-12-05 20:17:39,544 | INFO    | workpulse.hotkey | Global hotkey Ctrl+Alt+P registered
+2026-12-05 20:17:40,098 | INFO    | workpulse.main | WorkPulse 2.1.0 ready
+2026-12-05 20:19:04,178 | INFO    | workpulse.main | Signed in as Aniket (admin)
+2026-12-05 20:19:04,234 | INFO    | workpulse.db | Database opened at C:\Users\user\Desktop\New\main 2\database\users\aniket.db
+2026-12-05 20:19:04,239 | INFO    | workpulse.tracker | Recovered 1 session(s) after unexpected shutdown
+2026-12-05 20:19:04,297 | INFO    | workpulse.bridge | Browser bridge listening on 127.0.0.1:47811
+2026-12-05 20:19:04,302 | INFO    | workpulse.tracker | Tracker started (provider available=True)
+2026-12-05 20:19:04,306 | INFO    | workpulse.hotkey | Global hotkey Ctrl+Alt+P registered
+2026-12-05 20:19:04,897 | INFO    | workpulse.main | WorkPulse 2.1.0 ready
+2026-12-05 20:19:35,549 | INFO    | workpulse.main | Signed in as Aniket (admin)
+2026-12-05 20:19:35,567 | INFO    | workpulse.db | Database opened at C:\Users\user\Desktop\New\main 2\database\users\aniket.db
+2026-12-05 20:19:35,568 | INFO    | workpulse.tracker | Recovered 1 session(s) after unexpected shutdown
+2026-12-05 20:19:35,612 | INFO    | workpulse.bridge | Browser bridge listening on 127.0.0.1:47811
+2026-12-05 20:19:35,615 | INFO    | workpulse.tracker | Tracker started (provider available=True)
+2026-12-05 20:19:35,619 | INFO    | workpulse.hotkey | Global hotkey Ctrl+Alt+P registered
+2026-12-05 20:19:37,337 | INFO    | workpulse.main | WorkPulse 2.1.0 ready
+2026-12-05 21:36:54,969 | INFO    | workpulse.main | Signed in as Aniket (admin)
+2026-12-05 21:36:54,997 | INFO    | workpulse.db | Database opened at C:\Users\user\Desktop\New\main 2\database\users\aniket.db
+2026-12-05 21:36:54,997 | INFO    | workpulse.tracker | Recovered 1 session(s) after unexpected shutdown
+2026-12-05 21:36:55,050 | INFO    | workpulse.bridge | Browser bridge listening on 127.0.0.1:47811
+2026-12-05 21:36:55,051 | INFO    | workpulse.tracker | Tracker started (provider available=True)
+2026-12-05 21:36:55,052 | INFO    | workpulse.hotkey | Global hotkey Ctrl+Alt+P registered
+2026-12-05 21:36:59,593 | INFO    | workpulse.main | WorkPulse 2.1.0 ready
+2026-12-05 21:37:00,767 | INFO    | workpulse.main | Another instance is running; asked it to show.
+2026-12-05 22:55:08,225 | INFO    | workpulse.main | Signed in as Aniket (admin)
+2026-12-05 22:55:08,265 | INFO    | workpulse.db | Database opened at C:\Users\user\Desktop\New\main 2\database\users\aniket.db
+2026-12-05 22:55:08,266 | INFO    | workpulse.tracker | Recovered 1 session(s) after unexpected shutdown
+2026-12-05 22:55:08,337 | INFO    | workpulse.bridge | Browser bridge listening on 127.0.0.1:47811
+2026-12-05 22:55:08,338 | INFO    | workpulse.tracker | Tracker started (provider available=True)
+2026-12-05 22:55:08,351 | INFO    | workpulse.hotkey | Global hotkey Ctrl+Alt+P registered
+2026-12-05 22:55:11,077 | INFO    | workpulse.main | WorkPulse 2.1.0 ready
+2026-12-05 23:00:40,169 | INFO    | workpulse.main | Signed in as Aniket (admin)
+2026-12-05 23:00:40,184 | INFO    | workpulse.db | Database opened at C:\Users\user\Desktop\New\main 2\database\users\aniket.db
+2026-12-05 23:00:40,186 | INFO    | workpulse.tracker | Recovered 1 session(s) after unexpected shutdown
+2026-12-05 23:00:40,225 | INFO    | workpulse.bridge | Browser bridge listening on 127.0.0.1:47811
+2026-12-05 23:00:40,225 | INFO    | workpulse.tracker | Tracker started (provider available=True)
+2026-12-05 23:00:40,234 | INFO    | workpulse.hotkey | Global hotkey Ctrl+Alt+P registered
+2026-12-05 23:00:42,322 | INFO    | workpulse.main | WorkPulse 2.1.0 ready

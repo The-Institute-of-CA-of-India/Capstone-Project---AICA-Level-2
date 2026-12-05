@@ -1,0 +1,6 @@
+fastapi>=0.110
+uvicorn[standard]>=0.29
+sqlalchemy>=2.0
+pydantic>=2.6
+# PostgreSQL driver (only needed when WORKPULSE_DATABASE_URL points to PostgreSQL)
+psycopg[binary]>=3.1

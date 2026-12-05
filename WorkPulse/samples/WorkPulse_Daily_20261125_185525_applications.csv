@@ -1,0 +1,11 @@
+﻿application,executable,category,total_seconds,sessions,avg_seconds,longest_seconds,share_percent
+Microsoft Excel,excel.exe,Productive,7745.0,4,1936.2,2745.0,38.58
+Google Chrome,chrome.exe,Neutral,3230.0,4,807.5,1465.0,16.09
+Adobe Acrobat,acrobat.exe,Productive,2060.0,2,1030.0,1105.0,10.26
+Visual Studio Code,code.exe,Productive,1740.0,1,1740.0,1740.0,8.67
+Microsoft PowerPoint,powerpnt.exe,Productive,1580.0,1,1580.0,1580.0,7.87
+Microsoft Word,winword.exe,Productive,1495.0,1,1495.0,1495.0,7.45
+Microsoft Teams,ms-teams.exe,Communication,1195.0,1,1195.0,1195.0,5.95
+Microsoft Outlook,outlook.exe,Communication,485.0,1,485.0,485.0,2.42
+Spotify,spotify.exe,Entertainment,345.0,1,345.0,345.0,1.72
+File Explorer,explorer.exe,Neutral,200.0,1,200.0,200.0,1.0
