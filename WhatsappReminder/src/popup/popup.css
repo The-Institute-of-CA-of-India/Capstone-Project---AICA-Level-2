@@ -1,0 +1,400 @@
+/* WhatsApp Web jaisa palette; sirf system fonts (CSP remote resource allow nahi karta) */
+:root {
+  color-scheme: light dark;
+  --bar: #008069;
+  --go: #008069;
+  --go-text: #ffffff;
+  --accent: #00a884;
+  --surface: #ffffff;
+  --canvas: #f0f2f5;
+  --wall: #efeae2;
+  --bubble: #d9fdd3;
+  --ink: #111b21;
+  --muted: #54656f;
+  --line: #e9edef;
+  --field: #ffffff;
+  --bad: #b3261e;
+  --bad-bg: #fdecea;
+  --warn: #7a4f01;
+  --warn-bg: #fff3c4;
+  --good-bg: #e2f6ec;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bar: #161717;
+    --go: #144d37;
+    --go-text: #ffffff;
+    --accent: #21c063;
+    --surface: #161717;
+    --canvas: #0d0e0e;
+    --wall: #0d0e0e;
+    --bubble: #144d37;
+    --ink: #fafafa;
+    --muted: #a8abab;
+    --line: #2e2f2f;
+    --field: #222323;
+    --bad: #f8a5a0;
+    --bad-bg: #3b1d1f;
+    --warn: #ffd279;
+    --warn-bg: #322a16;
+    --good-bg: #10301f;
+  }
+  .go { border-color: #21c063; }
+  .avatar { background: var(--go); }
+  .tabs, .topbar { border-bottom: 1px solid var(--line); }
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  width: 400px;
+  height: 580px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  font: 13px/1.45 "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  background: var(--canvas);
+  color: var(--ink);
+}
+
+h1 { font-size: 17px; font-weight: 600; }
+h2 { font-size: 15px; font-weight: 600; }
+.muted { color: var(--muted); font-size: 12px; }
+.hidden { display: none !important; }
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  background: var(--bar);
+  color: #ffffff;
+}
+.topbar p { font-size: 12px; opacity: 0.85; }
+.brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.brand img { flex: none; width: 40px; height: 40px; object-fit: contain; padding: 4px; border-radius: 50%; background: #ffffff; }
+@media (prefers-color-scheme: dark) { .brand img { padding: 0; border-radius: 0; background: none; } }
+
+.notice { padding: 8px 14px; font-size: 12px; max-height: 96px; overflow-y: auto; border-bottom: 1px solid var(--line); }
+.notice.good { background: var(--good-bg); }
+.notice.bad { background: var(--bad-bg); color: var(--bad); }
+.notice.busy { background: var(--warn-bg); color: var(--warn); }
+
+.main { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.scroll { flex: 1; min-height: 0; overflow-y: auto; }
+
+.tabs { display: flex; background: var(--bar); }
+.tab {
+  flex: 1;
+  padding: 10px 4px 8px;
+  background: none;
+  border: none;
+  border-bottom: 3px solid transparent;
+  color: rgb(255 255 255 / 0.75);
+  font: 600 13px "Segoe UI", sans-serif;
+  cursor: pointer;
+}
+.tab[aria-selected="true"] { color: #ffffff; border-bottom-color: #ffffff; }
+@media (prefers-color-scheme: dark) {
+  .tab[aria-selected="true"] { color: var(--accent); border-bottom-color: var(--accent); }
+}
+.count {
+  display: inline-block;
+  min-width: 18px;
+  padding: 0 5px;
+  margin-left: 4px;
+  border-radius: 9px;
+  background: #25d366;
+  color: #0b141a;
+  font-size: 11px;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  background: var(--surface);
+  border-bottom: 8px solid var(--canvas);
+}
+.list { display: flex; flex-direction: column; gap: 8px; }
+
+.field { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); }
+input[type="text"], input[type="password"], textarea, select {
+  width: 100%;
+  padding: 8px 10px;
+  background: var(--field);
+  color: var(--ink);
+  border: 1px solid var(--muted);
+  border-radius: 8px;
+  font: 13px "Segoe UI", sans-serif;
+}
+textarea { resize: vertical; }
+.inline { display: flex; gap: 8px; }
+.check { display: flex; gap: 8px; align-items: flex-start; cursor: pointer; }
+.check input { margin-top: 3px; accent-color: var(--accent); }
+.modes { border: none; display: flex; flex-direction: column; gap: 8px; }
+.modes legend { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+.modes .check > span { display: flex; flex-direction: column; }
+.check input[type="radio"] { accent-color: var(--accent); }
+.members { display: flex; flex-direction: column; gap: 4px; max-height: 130px; overflow-y: auto; }
+.members:empty { display: none; }
+
+.btn {
+  padding: 8px 14px;
+  border-radius: 20px;
+  border: 1px solid transparent;
+  font: 600 12.5px "Segoe UI", sans-serif;
+  cursor: pointer;
+  transition: filter 0.15s;
+}
+.btn:hover:not(:disabled) { filter: brightness(1.08); }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.go { background: var(--go); color: var(--go-text); }
+.danger { background: #b3261e; color: #ffffff; }
+.quiet { background: transparent; color: var(--ink); border-color: var(--muted); }
+.link { background: none; color: var(--bad); padding: 4px 6px; }
+.onbar { background: transparent; color: #ffffff; border-color: rgb(255 255 255 / 0.6); }
+.wide { width: 100%; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.topbar :focus-visible, .tabs :focus-visible { outline-color: #ffffff; outline-offset: -3px; }
+
+.actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; padding: 10px 14px; }
+.actions.start { justify-content: flex-start; padding: 0; }
+
+.chat { background: var(--surface); }
+.chat-head, .portal { display: flex; align-items: center; gap: 10px; padding: 10px 14px; }
+.portal { padding: 6px 0; justify-content: space-between; }
+.avatar {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--accent);
+  color: #ffffff;
+  font-weight: 600;
+}
+.chat-name { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.chat-name > * { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.state { flex: none; padding: 2px 9px; border-radius: 10px; font-size: 11px; font-weight: 600; background: var(--canvas); color: var(--muted); }
+.state.pending_approval, .state.approved, .state.dispatching, .state.verification_pending { background: var(--warn-bg); color: var(--warn); }
+.state.sent { background: var(--good-bg); color: var(--ink); }
+.state.aborted, .state.failed { background: var(--bad-bg); color: var(--bad); }
+
+/* Wallpaper aur outgoing bubble: wahi text jo bheja jayega */
+.wall { padding: 12px 14px; background: var(--wall); display: flex; justify-content: flex-end; }
+.bubble {
+  position: relative;
+  max-width: 88%;
+  padding: 7px 10px 6px;
+  background: var(--bubble);
+  color: var(--ink);
+  border-radius: 8px 0 8px 8px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  box-shadow: 0 1px 1px rgb(11 20 26 / 0.15);
+}
+.bubble::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: -7px;
+  border-top: 8px solid var(--bubble);
+  border-right: 8px solid transparent;
+}
+.meta { display: block; margin-top: 3px; text-align: right; font-size: 11px; color: var(--muted); }
+@media (prefers-color-scheme: dark) { .meta { color: #b9d3c7; } }
+
+.note { margin: 8px 14px 0; padding: 7px 10px; border-radius: 8px; font-size: 12px; overflow-wrap: anywhere; }
+.panel .note { margin: 0; }
+.note.good { background: var(--good-bg); }
+.note.warn { background: var(--warn-bg); color: var(--warn); }
+.note.bad { background: var(--bad-bg); color: var(--bad); }
+
+.empty { padding: 28px 24px; text-align: center; color: var(--muted); }
+.empty strong { display: block; color: var(--ink); font-size: 14px; margin-bottom: 4px; }
+
+.credit {
+  flex: none;
+  margin-top: auto;
+  padding: 4px 14px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  color: var(--muted);
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+}
+
+.credit img { width: 44px; height: auto; }
+
+/* Confirmation sheet neeche se aata hai */
+.sheet {
+  width: 100%;
+  max-width: 100%;
+  max-height: 92%;
+  margin: auto 0 0;
+  padding: 16px 0 0;
+  border: none;
+  border-radius: 14px 14px 0 0;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 -4px 18px rgb(0 0 0 / 0.25);
+}
+.sheet[open] { display: flex; flex-direction: column; position: fixed; bottom: 0; animation: rise 0.18s ease-out; }
+.sheet::backdrop { background: rgb(11 20 26 / 0.6); }
+.sheet h2 { padding: 0 16px 10px; overflow-wrap: anywhere; }
+.sheet-body { overflow-y: auto; min-height: 0; }
+.sheet .bubble { max-height: 140px; overflow-y: auto; }
+.sheet .wall .bubble::after { display: none; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0 16px 10px; max-height: 92px; overflow-y: auto; }
+.chip { padding: 3px 10px; border-radius: 12px; background: var(--canvas); font-weight: 600; overflow-wrap: anywhere; }
+.effects { padding: 10px 16px 10px 34px; display: flex; flex-direction: column; gap: 5px; }
+.ack { padding: 10px 16px; border-top: 1px solid var(--line); font-weight: 600; }
+.sheet-actions { display: flex; justify-content: flex-end; gap: 8px; padding: 12px 16px; border-top: 1px solid var(--line); }
+
+@keyframes rise { from { transform: translateY(24px); } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+.bar-actions { display: flex; gap: 6px; }
+.bar-actions .btn { padding: 6px 10px; }
+.banner { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 14px; background: var(--warn-bg); color: var(--warn); font-size: 12px; }
+.banner .btn { flex: none; color: inherit; border-color: currentColor; }
+.filters { display: flex; gap: 6px; padding: 8px 14px; background: var(--surface); flex-wrap: wrap; }
+.filter { padding: 4px 12px; border-radius: 16px; border: 1px solid var(--line); background: var(--surface); color: var(--muted); font: 600 12px "Segoe UI", sans-serif; cursor: pointer; }
+.filter[aria-pressed="true"] { background: var(--bubble); color: var(--ink); border-color: transparent; }
+.ticks { color: #53bdeb; letter-spacing: -3px; }
+/* Wallpaper par halke bindu, WhatsApp doodle jaisa ehsaas bina unki image ke */
+.wall { background-image: radial-gradient(rgb(128 128 128 / 0.16) 1px, transparent 1px); background-size: 14px 14px; }
+.avatar { overflow: hidden; }
+.avatar img { width: 100%; height: 100%; object-fit: cover; }
+.btn.small { padding: 5px 10px; font-size: 12px; }
+.btn.start { align-self: flex-start; padding-left: 0; text-align: left; }
+.btn.link.start { color: var(--accent); }
+details summary { cursor: pointer; color: var(--muted); font-size: 12px; }
+details textarea, details .btn { margin-top: 8px; }
+.choices { display: flex; flex-direction: column; gap: 6px; padding: 10px 16px; }
+.choices .hint { margin: -2px 4px 4px; }
+.candidate { border-bottom: 1px solid var(--line); }
+.candidate .chat-name > * { white-space: normal; }
+.guide { margin: 0 16px 8px; width: calc(100% - 32px); font: 12px/1.4 Consolas, monospace; }
+.history { display: flex; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--line); font-size: 12px; }
+.history time { flex: none; color: var(--muted); }
+
+/* Full screen: tab mein khula ho toh WhatsApp jaisa beech wala column */
+body.full { width: 100%; height: 100vh; align-items: stretch; }
+body.full > * { width: 100%; max-width: 760px; margin-left: auto; margin-right: auto; }
+body.full #full-btn { display: none; }
+body.full .credit { margin-top: auto; }
+body.full .sheet { max-width: 760px; margin-inline: auto; }
+.bar-actions .btn { white-space: nowrap; }
+.summary-title { font-size: 15px; font-weight: 600; color: var(--accent); }
+details.panel[open] { display: flex; }
+details.panel summary { margin-bottom: 2px; }
+
+/* ---- Full screen dashboard (Expand): sidebar + grid cards, poori screen ka upyog ---- */
+body.full { width: 100%; height: 100vh; }
+body.full > * { max-width: none; }
+body.full .topbar { padding: 14px 24px; }
+body.full .main { flex-direction: row; }
+body.full .main > .tabs {
+  flex-direction: column; width: 230px; flex: none; padding: 16px 10px; gap: 4px;
+  background: var(--bar); border-bottom: none;
+}
+body.full .tab {
+  text-align: left; border-bottom: none; border-left: 3px solid transparent; border-radius: 10px;
+  padding: 11px 14px; font-size: 14px; color: rgb(255 255 255 / 0.8);
+}
+body.full .tab[aria-selected="true"] { border-left-color: #ffffff; background: rgb(255 255 255 / 0.12); color: #ffffff; }
+body.full .main > .scroll { flex: 1; padding: 18px 24px; min-width: 0; }
+body.full .tab-panel { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 14px; align-items: start; }
+body.full .tab-panel.hidden { display: none !important; }
+body.full .tab-panel > * { min-width: 0; margin: 0; }
+body.full .tab-panel > .list, body.full .tab-panel > .filters { grid-column: 1 / -1; }
+body.full .list { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 12px; }
+body.full .list > .empty { grid-column: 1 / -1; }
+body.full .panel { border-radius: 14px; border-bottom: none; margin: 0; }
+body.full .chat { border-radius: 14px; overflow: hidden; }
+body.full #tab-queue { grid-template-columns: minmax(300px, 380px) minmax(0, 1fr); }
+body.full #tab-queue > .filters { grid-column: 2; grid-row: 1; }
+body.full #tab-queue > #queue-list { grid-column: 2; grid-row: 2 / span 6; grid-template-columns: 1fr; }
+body.full #tab-queue > div.panel, body.full #tab-queue > details.panel { grid-column: 1; }
+body.full .sheet { max-width: 640px; margin-inline: auto; }
+body.full .credit { border-radius: 0; }
+
+body.full .tab { flex: none; }
+body.full .main > .tabs { align-content: flex-start; }
+
+/* ---- Icons aur halki animation ---- */
+.icon { width: 17px; height: 17px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.2s; }
+.with-icon { display: inline-flex; align-items: center; justify-content: center; gap: 7px; }
+.icon-only { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; padding: 0; border-radius: 50%; flex: none; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+button:hover > .icon { transform: translateY(-1px) scale(1.12); }
+button:hover > .icon-send { transform: translate(3px, -2px); }
+button:hover > .icon-trash { transform: rotate(-12deg) scale(1.1); }
+button:hover > .icon-again { transform: rotate(180deg); }
+button:hover > .icon-expand { transform: scale(1.25); }
+.tab.with-icon { justify-content: center; gap: 5px; padding-inline: 2px; }
+.tab[aria-selected="true"] > .icon { animation: pop 0.3s ease-out; }
+.tab-panel:not(.hidden) { animation: fade 0.18s ease-out; }
+@keyframes pop { 50% { transform: scale(1.3); } }
+@keyframes fade { from { opacity: 0.4; transform: translateY(4px); } }
+
+.btn.ai { align-self: flex-start; color: var(--accent); border-color: var(--accent); background: transparent; }
+.btn.ai > .icon { animation: twinkle 2.6s ease-in-out infinite; }
+@keyframes twinkle { 50% { transform: scale(1.2) rotate(12deg); } }
+
+.chip-ai { display: inline-flex; align-items: center; gap: 6px; max-width: 110px; padding: 5px 10px; border-radius: 16px; border: 1px solid rgb(255 255 255 / 0.4); background: transparent; color: #fff; font: 600 12px "Segoe UI", sans-serif; cursor: pointer; }
+.chip-ai span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pulse { width: 8px; height: 8px; border-radius: 50%; background: #9aa; flex: none; }
+.chip-ai.on .pulse { background: #25d366; animation: beat 1.8s ease-out infinite; }
+@keyframes beat { 0% { box-shadow: 0 0 0 0 rgb(37 211 102 / 0.7); } 70%, 100% { box-shadow: 0 0 0 7px rgb(37 211 102 / 0); } }
+.bar-actions { align-items: center; }
+.ai-status { padding: 8px 10px; border-radius: 8px; font-size: 12px; }
+.ai-status.ok { background: var(--good-bg); }
+.ai-status.warn { background: var(--warn-bg); color: var(--warn); }
+
+/* Poori screen par: form left, list right, khali jagah nahi */
+body.full .tab.with-icon { justify-content: flex-start; gap: 12px; padding-inline: 14px; }
+body.full #tab-sets, body.full #tab-rules, body.full #tab-history { grid-template-columns: minmax(340px, 460px) minmax(0, 1fr); }
+body.full #tab-sets > .list { grid-column: 2; grid-row: 1; }
+body.full #tab-rules > .panel:first-child { grid-column: 1; grid-row: 1 / span 2; }
+body.full #tab-rules > .list { grid-column: 2; grid-row: 1; }
+body.full #tab-rules > .panel:not(:first-child) { grid-column: 2; grid-row: 2; }
+body.full #tab-history > #audit-list { grid-column: 1; grid-row: 1; }
+body.full #tab-history > #trash-list { grid-column: 2; grid-row: 1; }
+body.full #tab-ai { grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); }
+
+/* Chhote popup mein icon upar, naam neeche; header ek line mein */
+body:not(.full) .tab.with-icon { flex-direction: column; gap: 2px; padding: 7px 2px 5px; font-size: 11px; position: relative; }
+body:not(.full) .tab .count { position: absolute; top: 3px; right: 8px; margin: 0; }
+body:not(.full) .topbar { gap: 8px; padding: 10px 12px; }
+body:not(.full) .topbar h1 { font-size: 14px; white-space: nowrap; }
+body:not(.full) .topbar p { display: none; }
+body:not(.full) .brand img { width: 32px; height: 32px; }
+body:not(.full) .bar-actions .icon-only { width: 32px; height: 32px; }
+body:not(.full) .chip-ai { max-width: 76px; }
+body:not(.full) .chip-ai span:last-child { font-size: 11px; }
+body.full #tab-rules { grid-template-rows: auto 1fr; }
+
+/* ---- Deadlines tab ---- */
+.found { display: flex; gap: 10px; align-items: flex-start; padding: 10px 0; border-bottom: 1px solid var(--line); cursor: pointer; }
+.found input { margin-top: 4px; accent-color: var(--accent); }
+.found-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.found-head { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.found-context { overflow-wrap: anywhere; }
+.state.kind-extended { background: var(--good-bg); color: var(--ink); }
+.state.kind-due { background: var(--warn-bg); color: var(--warn); }
+#found-panel .filters { padding: 0; }
+#scan-sources .portal { gap: 8px; }
+body:not(.full) .tab.with-icon { font-size: 10px; }
+body.full #tab-find { grid-template-columns: minmax(320px, 400px) minmax(0, 1fr); }
+body.full #tab-find > #found-panel { grid-column: 2; grid-row: 1; }
