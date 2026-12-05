@@ -1,0 +1,34 @@
+{% with s=u.summary %}<div class="box">
+<div class="row"><span class="b {{ u.head }}">{{ u.get_head_display }}</span><span class="b">{{ u.act }}</span><span class="b {{ s.impact }}">{{ s.impact }} impact</span>
+{% if s.approved %}<span class="b good">Approved {{ s.approved_at|date:"d-m-Y" }}</span>{% else %}<span class="b wait">{% if u.collected and not s.drafted %}Pending review{% else %}AI draft - pending review{% endif %}</span>{% endif %}{% if u.state != "new" %}<span class="b bad">{{ u.get_state_display }}</span>{% endif %}</div>
+<h2 style="margin:8px 0">{{ s.subject_line }}</h2>
+<form method="post" action="{% url 'flag' u.pk %}" class="row" style="margin-bottom:8px">{% csrf_token %}<input type="hidden" name="next" value="{% url 'detail' u.pk %}">
+<input name="nickname" value="{{ u.mine.nickname }}" maxlength="80" placeholder="Your own easy name (optional)" aria-label="Your own name for this update" style="flex:1 1 220px">
+<button class="pri">{% if u.mine.important %}Save name{% else %}★ Mark important{% endif %}</button>
+{% if u.mine.important %}<span class="b wait">★ In My Important</span><button form="unflag">Remove</button>{% endif %}</form>
+{% if u.mine.important %}<form id="unflag" method="post" action="{% url 'mark' u.pk 'important' %}">{% csrf_token %}<input type="hidden" name="next" value="{% url 'detail' u.pk %}"></form>{% endif %}
+<div class="small">{{ u.authority }} {{ u.type }} {{ u.number }} · issued {{ u.issue_date|date:"d-m-Y" }} · captured {{ u.captured|date:"d-m-Y" }}</div>
+{% if u.needs_manual_review and u.pdf %}<p class="warn bad">Scanned or unreadable document: check the PDF yourself.</p>{% endif %}
+{% if u.collected %}<p class="small">Imported automatically. The date shown is the publish date; confirm the date of issue in the PDF.{% if not u.pdf %} No PDF is stored: open the official link below.{% endif %}</p>{% endif %}
+{% if s.warnings %}<div class="warn bad">Check these against the PDF. They were not found in the document text:<div style="white-space:pre-line;font-weight:400">{{ s.warnings }}</div></div>{% endif %}
+{% if user.is_staff and not u.is_sample %}<div class="row" style="margin-top:8px">{% if u.pdf_text and not u.needs_manual_review %}<form method="post" action="{% url 'ai_draft' u.pk %}">{% csrf_token %}<button class="pri">AI draft</button></form>{% endif %}<a class="btn" href="{% url 'ai_manual' u.pk %}">Copy prompt / paste reply</a></div>{% endif %}
+{% if not s.drafted and u.collected %}<p class="warn wait">No summary yet. Only the website title is shown.</p>{% endif %}
+<dl><dt>Old position</dt><dd>{{ s.old_position }}</dd><dt>New position</dt><dd>{{ s.new_position }}</dd>
+<dt>Effective date</dt><dd>{{ s.effective_date }}</dd><dt>Due date</dt><dd>{{ s.due_date|date:"d-m-Y"|default:"Not specified in the document" }}</dd>
+<dt>Who is affected</dt><dd>{{ s.affected }}</dd><dt>Action required</dt><dd>{{ s.action }}</dd>
+<dt>Sections</dt><dd>{{ s.sections }}</dd><dt>Rules</dt><dd>{{ s.rules }}</dd><dt>Forms</dt><dd>{{ s.forms }}</dd>
+<dt>Amends or supersedes</dt><dd>{{ s.supersedes }}</dd><dt>Impact reason</dt><dd>{{ s.impact_reason }}</dd>
+{% if s.learning_points %}<dt>Learning points</dt><dd>{{ s.learning_points }}</dd>{% endif %}</dl>
+<p>{% if u.official_link %}<a href="{{ u.official_link }}" target="_blank" rel="noopener noreferrer">Official link</a>{% if u.is_sample %} <span class="small">(sample: opens the authority's website)</span>{% endif %}{% else %}Official link: not recorded{% endif %}</p>
+{% if u.pdf %}<iframe src="{% url 'pdf' u.pk %}" title="PDF preview"></iframe><p><a href="{% url 'pdf' u.pk %}" target="_blank">Open PDF</a></p>{% else %}<p>No PDF stored.</p>{% if user.is_staff %}<form method="post" action="{% url 'attach' u.pk %}" enctype="multipart/form-data" class="row">{% csrf_token %}<input type="file" name="pdf" accept="application/pdf" required><button>Attach PDF</button></form>{% endif %}{% endif %}
+<div class="row">
+<form method="post" action="{% url 'mark' u.pk 'read' %}">{% csrf_token %}<input type="hidden" name="next" value="{% url 'detail' u.pk %}"><button>{% if u.mine.read %}Mark unread{% else %}Mark as read{% endif %}</button></form>
+<a class="btn" href="{% url 'download' u.pk %}">Download study PDF</a>
+{% if user.is_staff %}<a class="btn" href="{% url 'edit' u.pk %}">Edit summary</a>
+{% if s.approved %}<a class="btn pri" href="{% url 'share' %}?kind=client&id={{ u.pk }}">Share with clients</a>{% else %}<span class="small">Client sharing is locked until approval.</span>{% endif %}
+<a class="btn" href="{% url 'share' %}?kind=staff&id={{ u.pk }}">Share with staff</a>{% endif %}</div>
+{% if user.is_staff and not s.approved %}<form method="post" action="{% url 'approve' u.pk %}" class="row" style="margin-top:8px">{% csrf_token %}{% if u.needs_manual_review or s.warnings %}<label><input type="checkbox" name="checked" value="1"> I checked the PDF myself</label>{% endif %}<button class="pri">Approve summary</button></form>{% endif %}
+<h3>Related updates</h3>{% for r in u.related.all %}<div><a href="{% url 'detail' r.pk %}">{{ r.number }}: {{ r.subject }}</a></div>{% empty %}<div class="small">None linked.</div>{% endfor %}
+<h3>Internal notes</h3>{% for n in u.notes.all %}<p>{{ n.text }}<br><span class="small">{{ n.author.username }} · {{ n.created|date:"d-m-Y H:i" }}</span></p>{% endfor %}
+<form method="post" action="{% url 'note' u.pk %}" class="row">{% csrf_token %}<input name="text" aria-label="New note" placeholder="Add a note" style="flex:1"><button>Add</button></form>
+</div>{% endwith %}

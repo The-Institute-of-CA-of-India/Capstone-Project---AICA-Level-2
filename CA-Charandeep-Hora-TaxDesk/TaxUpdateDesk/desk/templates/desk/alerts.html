@@ -1,0 +1,8 @@
+{% extends "desk/base.html" %}{% block content %}<h2 style="margin:0">Email and alerts</h2>
+<div class="box"><p><b>Gmail:</b> {% if address %}set up for {{ address }}{% else %}not set up. Run SET-GMAIL.bat on the dashboard computer.{% endif %}</p>
+{% if state.error %}<p class="warn bad">Last problem: {{ state.error }}</p>{% endif %}
+<p><b>Team recipients:</b> {% for p in people %}{{ p.username }} ({{ p.email }}){% if not forloop.last %}, {% endif %}{% empty %}none. Add email addresses on the <a href="{% url 'team' %}">Team</a> page.{% endfor %}</p>
+<ul><li>High-impact alert: soon after an item issued in the last 15 days is marked High.</li><li>Daily digest: 6:30 PM India time. Weekly digest: Saturday 6:30 PM.</li>
+<li>They are sent only while the dashboard is running; a missed digest goes when it next starts. A day with nothing new and no problem sends no daily mail.</li>
+<li>These go to the team only. Nothing goes to clients automatically.</li></ul>
+<form method="post" class="row">{% csrf_token %}<button class="pri" name="do" value="digest">Email me the last 7 days now</button></form></div>{% endblock %}

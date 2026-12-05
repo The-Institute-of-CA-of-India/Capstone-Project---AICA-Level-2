@@ -1,0 +1,9 @@
+Django>=5.2,<5.3
+waitress>=3,<4
+cryptography>=43
+reportlab>=4
+pypdf>=5
+cheroot>=10
+segno>=1.6
+tzdata
+truststore>=0.10

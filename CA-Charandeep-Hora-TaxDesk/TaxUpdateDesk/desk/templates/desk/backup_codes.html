@@ -1,0 +1,3 @@
+{% extends "desk/base.html" %}{% block content %}<div class="box" style="max-width:520px;margin:0 auto"><h2 style="margin-top:0">Save your backup codes</h2>
+<p>Each code works once, if your phone is not available. They are shown only now. Write them down and keep them safe.</p>
+<p style="font-family:monospace;font-size:17px">{% for c in codes %}{{ c }}<br>{% endfor %}</p><a class="btn pri" href="{% url 'home' %}">I have saved them</a></div>{% endblock %}

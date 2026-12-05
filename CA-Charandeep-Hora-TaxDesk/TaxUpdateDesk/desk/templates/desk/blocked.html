@@ -1,0 +1,2 @@
+{% extends "desk/base.html" %}{% block content %}<div class="box"><h2>Cannot share with clients yet</h2><p>These summaries are not approved:</p>
+<ul>{% for u in blocked %}<li><a href="{% url 'detail' u.pk %}">{{ u.subject }}</a></li>{% endfor %}</ul></div>{% endblock %}
