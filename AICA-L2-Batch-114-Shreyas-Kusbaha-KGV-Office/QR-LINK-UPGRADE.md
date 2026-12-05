@@ -1,0 +1,11 @@
+# KGV Office v1.0.1 - QR attendance correction
+
+Based on the latest AI Studio export supplied 1 Dec 2026. No change to Firestore rules, runtime/network settings, Firebase identifiers, office subnet, signing key, payroll review policy, Google automation or backup logic.
+
+- Employee QR now encodes the app's own root URL with a fragment containing the existing signed token. Fragments are not sent as HTTP URL paths or query strings; the application removes the fragment from the address bar after reading it. The token is submitted only to the existing authenticated attendance API after explicit confirmation.
+- Normal camera: scan, tap link, sign in if needed, confirm. On a private device the user may choose to stay signed in; default is session-only at login. Server account revocation, office-network and token checks still apply. A code may expire while signing in: scan a new one. No expiry extension, unauthenticated check-in, or bypass.
+- In-app camera: select check-in/out then Scan & record. The decoded same-origin URL or old-format personal token is submitted immediately for that selected action. Status/error visible above the controls. Wrong action rejected locally and binding/expiry validated by the backend. An explicit server receipt after the Firestore transaction is required for success.
+- Desktop QR refresh checks availability at the next rotation; closes and refreshes the register when the server reports the action is no longer available. The existing two-minute display pause and 30-second slot are retained. The director register can be refreshed manually.
+- No automatic wage deduction; preserve attendance, late-arrival and payroll review logic.
+
+Validation: 33 offline QR link assertions and 40 existing punctuality assertions, runtime, reporting and backup tests passed. TS/TSX syntax transpilation passed. Dependency installation did not complete in the authoring environment, so full TypeScript typechecking, application builds, Firebase integration and live browser testing remain required. Run `npm ci`, `node --experimental-strip-types scripts/test-qr-links.mjs`, existing scripts and emulator tests before deploying. Emulator boundary test now checks explicit server receipts.

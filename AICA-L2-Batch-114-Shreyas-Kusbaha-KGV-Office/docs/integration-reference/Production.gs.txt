@@ -1,0 +1,45 @@
+// Bound to the NEW private KGV Office production bridge spreadsheet. Do not deploy as a web app.
+// Change these only after checking previewKgv and recipient addresses.
+const KGV_EMAIL_ENABLED = false;
+const KGV_CALENDAR_ENABLED = false;
+const KGV_TZ = 'Asia/Kolkata';
+const KGV_MAX_AGE = 5*60*1000;
+function installKgv(){const s=SpreadsheetApp.getActiveSpreadsheet();if(!s||!s.getSheetByName('Snapshot'))throw Error('Open the KGV bridge sheet first.');PropertiesService.getScriptProperties().setProperty('KGV_SHEET_ID',s.getId());stopKgv();ScriptApp.newTrigger('runKgv').timeBased().everyHours(1).create();console.log('Hourly trigger installed.');}
+function stopKgv(){ScriptApp.getProjectTriggers().filter(t=>t.getHandlerFunction()==='runKgv').forEach(t=>ScriptApp.deleteTrigger(t));}
+function bridgeKgv(){const id=PropertiesService.getScriptProperties().getProperty('KGV_SHEET_ID');if(!id)throw Error('Run installKgv first.');return SpreadsheetApp.openById(id);}
+function readKgv(s,now){const p=PropertiesService.getScriptProperties(),base=p.getProperty('KGV_CLOUD_BASE'),token=p.getProperty('KGV_AUTOMATION_TOKEN');if(!base||!/^https:\/\/[a-z0-9.-]+\.(run\.app|ai\.studio)$/.test(base)||!token||!(/^[a-f0-9]{64}$/i.test(token)))throw Error('Configure private production bridge properties first.');const r=UrlFetchApp.fetch(base+'/api/automation/snapshot',{method:'get',headers:{Authorization:'Bearer '+token},followRedirects:false,muteHttpExceptions:true});if(r.getResponseCode()!==200)throw Error('Cloud snapshot unavailable. No delivery.');const v=JSON.parse(r.getContentText()),age=now-Date.parse(v.generatedAt);if(v.version!==1||v.mode!=='PRODUCTION'||!Number.isFinite(age)||age< -60000||age>300000||!Array.isArray(v.recipients)||!Array.isArray(v.calendar))throw Error('Invalid or stale production snapshot; no delivery.');return v;}
+function dayKgv(now){return Utilities.formatDate(new Date(now),KGV_TZ,'yyyy-MM-dd');}
+function countsKgv(dates,day){const r={soon:0,today:0,overdue:0};for(const d of dates){const n=(Date.parse(d+'T00:00:00Z')-Date.parse(day+'T00:00:00Z'))/86400000;if(n<0)r.overdue++;else if(n===0)r.today++;else if(n<=3)r.soon++;}return r;}
+function messageKgv(r,snapshot,day){const c=countsKgv(r.complianceDates,day);return 'KGV Office daily action summary\nSnapshot: '+snapshot.generatedAt+'\n\nActive tasks: '+r.activeTasks+'\nOverdue tasks: '+r.overdueTasks+'\nBlocked tasks: '+r.blockedTasks+'\nInformation owed by you: '+r.infoOwed+'\nInformation awaiting your verification: '+r.verifyOwed+'\nTask reviews owed: '+r.reviewOwed+'\nTransfer approvals: '+r.transferApprovals+'\nCompliance reviews: '+r.complianceReviews+'\nLeave approvals: '+r.leaveApprovals+'\nAttendance corrections: '+r.correctionApprovals+'\nCompliance due in 1-3 days: '+c.soon+'\nCompliance due today: '+c.today+'\nOverdue compliance: '+c.overdue+'\n\nOpen KGV Office for details. Snapshot may not reflect later changes. No client details included.';}
+function previewKgv(){const s=bridgeKgv(),now=Date.now(),v=readKgv(s,now);for(const r of v.recipients)console.log(r.email+'\n'+messageKgv(r,v,dayKgv(now)));console.log('Calendar entries: '+v.calendar.length+'; no messages sent or events changed.');}
+function runKgv(){const lock=LockService.getScriptLock();if(!lock.tryLock(1000))return;try{const s=bridgeKgv(),now=Date.now(),v=readKgv(s,now),day=dayKgv(now);if(KGV_CALENDAR_ENABLED)calendarKgv(s,v);if(!KGV_EMAIL_ENABLED||Number(Utilities.formatDate(new Date(now),KGV_TZ,'HH'))<9)return;const log=s.getSheetByName('DeliveryLog');if(log.getLastRow()===0)log.appendRow(['Key','Recipient','Status','UTC time']);const existing=new Set(log.getDataRange().getValues().slice(1).map(r=>String(r[0])));for(const r of v.recipients){if(typeof r.email!=='string'||! /^[A-Za-z0-9][A-Za-z0-9._+%-]*@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(r.email)||r.email.endsWith('.test'))continue;const key=day+'|'+r.email.toLowerCase();if(existing.has(key))continue;if(MailApp.getRemainingDailyQuota()<1)break;log.appendRow([key,r.email,'Reserved',new Date().toISOString()]);const row=log.getLastRow();SpreadsheetApp.flush();try{MailApp.sendEmail(r.email,'KGV Office daily action summary - '+day,messageKgv(r,v,day));log.getRange(row,3).setValue('Sent');}catch(e){log.getRange(row,3).setValue('Failed - review manually');console.error('Email send failed for a configured recipient.');}existing.add(key);}}finally{lock.releaseLock();}}
+function calendarKgv(s,v){const props=PropertiesService.getScriptProperties();let id=props.getProperty('KGV_CAL_ID'),cal=id?CalendarApp.getCalendarById(id):null;if(id&&!cal)throw Error('Dedicated calendar not accessible.');if(!cal){cal=CalendarApp.createCalendar('KGV Office Compliance',{timeZone:KGV_TZ});props.setProperty('KGV_CAL_ID',cal.getId());}if(cal.getTimeZone()!==KGV_TZ||Session.getScriptTimeZone()!==KGV_TZ)throw Error('Set Apps Script and calendar timezone to Asia/Kolkata.');const map=s.getSheetByName('CalendarMap');if(map.getLastRow()===0)map.appendRow(['Obligation key','Event ID','Date']);const rows=map.getDataRange().getValues().slice(1),old=new Map(rows.filter(r=>r[0]).map(r=>[String(r[0]),r]));const wanted=new Set();for(const c of v.calendar){if(!/^[a-f0-9]{24}$/.test(c.key)||!/^\d{4}-\d{2}-\d{2}$/.test(c.date))throw Error('Invalid calendar record.');wanted.add(c.key);const marker='KGV TEST managed '+c.key,prior=old.get(c.key);let event=prior?cal.getEventById(String(prior[1])):null;if(event&&event.getDescription()!==marker)throw Error('Managed event modified outside KGV. Review calendar.');const date=new Date(c.date+'T00:00:00+05:30');if(!event){event=cal.createAllDayEvent('[TEST] Compliance '+c.key.slice(0,8),date,{description:marker});if(prior){const row=rows.indexOf(prior)+2;map.getRange(row,2,1,2).setValues([[event.getId(),c.date]]);}else map.appendRow([c.key,event.getId(),c.date]);SpreadsheetApp.flush();}else if(Utilities.formatDate(event.getAllDayStartDate(),KGV_TZ,'yyyy-MM-dd')!==c.date){event.setAllDayDate(date);map.getRange(rows.indexOf(prior)+2,3).setValue(c.date);}}
+ for(let i=rows.length-1;i>=0;i--){const r=rows[i];if(!r[0]||wanted.has(String(r[0])))continue;const event=cal.getEventById(String(r[1]));if(event&&event.getDescription()!=='KGV TEST managed '+r[0])throw Error('Managed event modified outside KGV.');if(event)event.deleteEvent();map.deleteRow(i+2);}}
+
+
+// Separate daily backup job; ciphertext only. Do not enable until a recovery test succeeds.
+function installBackupKgv(){
+ const p=PropertiesService.getScriptProperties();
+ if(!p.getProperty('KGV_BACKUP_FOLDER_ID')||!p.getProperty('KGV_BACKUP_TOKEN')||!p.getProperty('KGV_CLOUD_BASE'))throw Error('Configure private backup properties first.');
+ stopBackupKgv();
+ ScriptApp.newTrigger('backupKgv').timeBased().everyDays(1).atHour(2).create();
+ console.log('Daily encrypted backup trigger installed.');
+}
+function stopBackupKgv(){ScriptApp.getProjectTriggers().filter(t=>t.getHandlerFunction()==='backupKgv').forEach(t=>ScriptApp.deleteTrigger(t));}
+function backupKgv(){
+ const lock=LockService.getScriptLock();if(!lock.tryLock(1000))return;
+ try{
+  const p=PropertiesService.getScriptProperties(),base=p.getProperty('KGV_CLOUD_BASE'),token=p.getProperty('KGV_BACKUP_TOKEN'),folderId=p.getProperty('KGV_BACKUP_FOLDER_ID');
+  if(!base||!/^https:\/\/[a-z0-9.-]+\.(run\.app|ai\.studio)$/.test(base)||!token||!(/^[a-f0-9]{64}$/i.test(token))||!folderId)throw Error('Backup properties incomplete.');
+  const folder=DriveApp.getFolderById(folderId);
+  if(folder.getSharingAccess()!==DriveApp.Access.PRIVATE)throw Error('Backup folder must not have link or public sharing.');
+  const name='KGV-Encrypted-Backup-'+dayKgv(Date.now())+'.json';
+  if(folder.getFilesByName(name).hasNext())return;
+  const r=UrlFetchApp.fetch(base+'/api/automation/backup',{headers:{Authorization:'Bearer '+token},followRedirects:false,muteHttpExceptions:true});
+  if(r.getResponseCode()!==200)throw Error('Encrypted backup unavailable.');
+  const raw=r.getContentText(),e=JSON.parse(raw);
+  if(e.format!=='KGV-BACKUP-1'||e.algorithm!=='RSA-OAEP-SHA256+AES-256-GCM+GZIP'||typeof e.ciphertext!=='string'||!e.ciphertext||!e.wrappedKey||!e.tag||!e.iv)throw Error('Invalid backup envelope.');
+  folder.createFile(name,raw,'application/json');
+  console.log('Encrypted backup saved.');
+ }finally{lock.releaseLock();}
+}

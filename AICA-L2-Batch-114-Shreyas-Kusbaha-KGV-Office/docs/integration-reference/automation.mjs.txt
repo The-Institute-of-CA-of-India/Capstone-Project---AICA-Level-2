@@ -1,0 +1,11 @@
+import {initializeApp,getApps} from 'firebase-admin/app';
+import {getFirestore} from 'firebase-admin/firestore';
+import {buildSnapshot} from './snapshot.mjs';
+import {config,publish} from './google.mjs';
+export function startAutomation(server){
+ if(process.env.FIREBASE_AUTH_EMULATOR_HOST!=='127.0.0.1:9099'||process.env.FIRESTORE_EMULATOR_HOST!=='127.0.0.1:8080')throw Error('Phase 8 only supports local emulators.');
+ const app=getApps().find(a=>a.name==='kgv-phase8')||initializeApp({projectId:'demo-kgv-office'},'kgv-phase8'),db=getFirestore(app);let busy=false,closed=false;
+ async function sync(){if(busy||closed)return;busy=true;try{const c=await config();if(!c?.enabled)return;const names=['users','employees','tasks','informationRequests','transferRequests','complianceObligations','leaveRequests','attendanceCorrections'];const data=await db.runTransaction(async tx=>{const result=await Promise.all(names.map(n=>tx.get(db.collection(n))));return Object.fromEntries(names.map((n,i)=>[n,result[i].docs.map(d=>({...d.data(),id:d.id}))]));},{readOnly:true});const snapshot=buildSnapshot(data,c.recipients);if(closed)return;const latest=await config();if(!latest?.enabled||latest.sheetId!==c.sheetId)return;await publish(c,snapshot);console.log('KGV Google TEST snapshot synced at '+snapshot.generatedAt);}catch(e){console.error('KGV Google sync failed: '+e.message);}finally{busy=false;}}
+ const timer=setInterval(sync,600000);server.httpServer?.once('close',()=>{closed=true;clearInterval(timer);});void sync();
+}
+
