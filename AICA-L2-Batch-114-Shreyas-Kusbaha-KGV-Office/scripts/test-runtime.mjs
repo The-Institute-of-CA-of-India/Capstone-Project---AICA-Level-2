@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import {officeAllowed,validRuntime} from '../server/runtime.mjs';
+const cfg={enabled:true,qrSigningKey:'a'.repeat(64),directHost:'example.run.app',officeIps:['203.0.113.10'],employeeAccessEnabled:true};
+assert(validRuntime(cfg));assert(!validRuntime({...cfg,enabled:false}));assert(!validRuntime({...cfg,qrSigningKey:'bad'}));
+assert(officeAllowed({host:'example.run.app','x-forwarded-for':'203.0.113.10'},cfg));
+assert(!officeAllowed({host:'example.run.app','x-forwarded-for':'203.0.113.10, 198.51.100.20'},cfg));
+assert(officeAllowed({host:'example.run.app','x-forwarded-for':'198.51.100.20, 203.0.113.10'},cfg));
+assert(!officeAllowed({host:'example.ai.studio','x-forwarded-for':'203.0.113.10'},cfg));
+assert(!officeAllowed({host:'example.run.app'},cfg));
+assert(!officeAllowed({host:'example.run.app','x-forwarded-for':'203.0.113.10'},{...cfg,employeeAccessEnabled:false}));
+assert(!officeAllowed({host:'example.run.app','x-forwarded-for':'invalid'},cfg));
+console.log('PASS: 10 deterministic runtime policy assertions (not proof of live proxy behaviour).');

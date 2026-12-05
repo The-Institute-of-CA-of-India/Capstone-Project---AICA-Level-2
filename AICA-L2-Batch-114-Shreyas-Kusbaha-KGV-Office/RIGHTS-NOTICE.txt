@@ -1,0 +1,7 @@
+KGV OFFICE - ICAI CAPSTONE SUBMISSION NOTICE
+
+This academic edition is submitted for the ICAI AICA Level 2 Certificate Course, Batch 114, subject to the declaration and submission terms accepted by the participant in ICAI's official submission form, including its ownership, publication and usage provisions. Nothing in this notice limits rights granted to ICAI under those terms.
+
+Third-party dependencies and other third-party materials retain their applicable licenses and attribution requirements. This notice does not independently grant a general open-source license.
+
+The submission uses fictional accounts and local emulators. It does not include the operational office database or production credentials. The reference integration material is not enabled in this academic edition.

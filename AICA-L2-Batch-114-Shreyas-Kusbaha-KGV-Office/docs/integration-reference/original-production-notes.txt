@@ -1,0 +1,77 @@
+REFERENCE ONLY — not activation instructions for this academic edition.
+# KGV Office v0.9.0 - production candidate (not approved for real data)
+
+Based on the exported AI Studio v0.8.0 source. Dependency versions and the resolved lockfile
+are unchanged (only application version metadata changed). Existing task, attendance, leave,
+compliance and report business logic is retained except for documented access-control changes.
+Do not grant database IAM permissions or activate production until the combined checks pass.
+
+## Mac verification
+Use Node 24 and the already installed Firebase CLI and Java. Run `npm ci`, `npm audit`,
+`npm run build`, then `npm run local`. The latter builds a separate emulator-only browser
+bundle, runs policy/backup/locked/report tests, starts synthetic Firebase emulators and runs
+the existing 16 boundary checks. No live data should be entered. Cloud build marker and
+emulator build marker prevent serving the wrong bundle.
+
+## Cloud configuration (for the subsequent combined configuration step, NOT yet authorised)
+The cloud startup explicitly selects cloud mode; Firebase project ID is `YOUR_OWN_FIREBASE_PROJECT`.
+No private service account key or Gemini API is required. The runtime additionally requires
+Cloud Run K_SERVICE `YOUR_OWN_CLOUD_SERVICE` (verify actual service name before proceeding).
+Use the current single service only and verify its runtime principal and that no other
+deployments share its privileges before granting access. Firestore browser rules remain deny-all.
+The necessary project IAM roles are Firestore Cloud Datastore User and Firebase Authentication
+Viewer (verify the minimum permissions before grant). The service does not need Auth Admin
+or a service-account key. The managed starter tier may limit identity/secret configuration.
+
+Create private Firestore document `systemConfig/runtime` with fields:
+- enabled: boolean false (only true for controlled synthetic acceptance after permissions reviewed)
+- employeeAccessEnabled: boolean false (do not enable until real network and spoofed header tests pass)
+- qrSigningKey: string 64 random hex characters, generated locally, never shared in chat/source
+- directHost: string exact direct Cloud Run *.run.app hostname, no scheme or path
+- officeIps: array of exact approved public egress IP strings (not private LAN addresses)
+- automationEnabled: boolean false
+- reminderRecipients: map of approved UID -> email
+- backupEnabled: boolean false
+- backupPublicKey: string RSA >=3072-bit public key PEM only
+No user-facing API can edit the runtime config. Never store a private key in Firestore.
+Create an authorised synthetic director `users/<UID>` with role director, status Active,
+name and email in the Firebase console. The old cloudtest UID is not to be authorised or
+linked. Create synthetic employee Auth accounts separately; use employee register's Link
+login button after creating matching active employee records. Account linkage and status
+changes are audited. Employee status changes set a session cutoff; new sign-in required
+on reactivation. Firebase disabled/revoked-token checks are made on each protected request.
+Directors can use remote access; employees are denied unless the network gate is enabled.
+The network gate uses the rightmost X-Forwarded-For value and only the verified direct
+run.app hostname; this assumption requires actual on-site/off-site and spoofing tests.
+A shared/dynamic IP or VPN may affect reliability; IP alone does not prove physical presence.
+An unauthorised user cannot access office APIs even if Firebase allows them to register.
+
+## Cloud reminders / backups (disabled until acceptance)
+Use a NEW private office-owned Google Sheet with tabs Snapshot, DeliveryLog, CalendarMap
+and a new Apps Script project; do not overwrite the existing local TEST bridge.
+Use google-automation/Production.gs; both email and calendar flags start false.
+Configure the private server Secrets KGV_AUTOMATION_TOKEN and KGV_BACKUP_TOKEN as
+different 64-character random hex strings. Set matching Apps Script properties with
+KGV_CLOUD_BASE (verified HTTPS cloud URL with no trailing slash); for backups set
+KGV_BACKUP_FOLDER_ID (private office Drive folder). Never put tokens in code or URL query.
+If the Starter Tier cannot propagate arbitrary server secrets, both scheduled features
+remain disabled; do not weaken the endpoint to make them work.
+Install reminder trigger with installKgv and preview before enabling delivery flags.
+Backups use installBackupKgv, daily, and only write encrypted JSON to the designated folder.
+Generate an RSA 3072-bit or stronger key pair offline, keep the private key safe offline,
+and store only the public PEM in the runtime document. Backup includes known business
+collections and task events, bounded to 5000 documents / 8 MiB plaintext; fails closed
+on unsupported values or size. It excludes Firebase Auth credentials, systemConfig,
+and any unknown collection. Offline recovery check:
+  node scripts/decrypt-backup.mjs encrypted.json private.pem new-private-output.json
+This authenticates/decrypts data only; there is no automatic Firestore restore or full
+Firebase Auth disaster-recovery procedure yet. Test recovery before enabling the job.
+Retain the private key independently of the office account and review Drive retention.
+
+## Remaining blockers
+Full npm build/typecheck, emulator regressions, actual Cloud Run runtime/IAM, disabled and
+revoked sessions, role/account linking, network anti-spoofing, QR across instances,
+Spark quota consumption, Apps Script secret propagation, email/calendar and encrypted
+backup delivery must still be verified. No native/background mobile push implementation
+in this candidate. In-app notifications are retained. No claim of production readiness
+or guaranteed zero cost. No real client or employee records until final acceptance.
