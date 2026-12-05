@@ -1,0 +1,234 @@
+{
+  "name": "InsureGuard - Renewal alerts (120/90/60/30 days)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "daysInterval": 1,
+              "triggerAtHour": 8,
+              "triggerAtMinute": 0
+            }
+          ]
+        }
+      },
+      "id": "6f0b8a52-0c1e-4c2a-9a51-1d2b3c4d5e01",
+      "name": "Daily 08:00 IST",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "manual",
+        "assignments": {
+          "assignments": [
+            {
+              "id": "cfg-alertTo",
+              "name": "alertTo",
+              "value": "risk-cell@example.com",
+              "type": "string"
+            },
+            {
+              "id": "cfg-alertFrom",
+              "name": "alertFrom",
+              "value": "insureguard-alerts@example.com",
+              "type": "string"
+            },
+            {
+              "id": "cfg-appUrl",
+              "name": "appUrl",
+              "value": "http://localhost:3000",
+              "type": "string"
+            },
+            {
+              "id": "cfg-thresholds",
+              "name": "thresholds",
+              "value": "120,90,60,30",
+              "type": "string"
+            },
+            {
+              "id": "cfg-asOf",
+              "name": "asOf",
+              "value": "",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": false,
+        "options": {}
+      },
+      "id": "6f0b8a52-0c1e-4c2a-9a51-1d2b3c4d5e02",
+      "name": "Config",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        300
+      ],
+      "notes": "Edit these values. alertTo: Address that receives renewal alerts | alertFrom: Sender address (must be allowed by your SMTP account) | appUrl: InsureGuard web app, for links in the email (blank = no links) | thresholds: Days before expiry that trigger an alert | asOf: Blank = today in India. Set YYYY-MM-DD to test, e.g. 2026-03-01",
+      "notesInFlow": false
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- Renewal alerts due today: active policies whose period_end is exactly one of\n-- the thresholds (days) from today, with no alert already sent for that\n-- threshold. Used by the \"Find due renewals\" Postgres node in\n-- n8n/renewal-alerts.workflow.json.\n--\n-- $1  as-of date 'YYYY-MM-DD', or '' for today in India (Asia/Kolkata)\n-- $2  thresholds as a comma-separated list, e.g. '120,90,60,30'\n--\n-- Dates are returned as text so n8n never shifts them by a time zone.\nwith params as (\n  select coalesce(nullif($1, '')::date, (now() at time zone 'Asia/Kolkata')::date) as today\n),\nthresholds as (\n  select distinct btrim(x)::int as days\n  from unnest(string_to_array($2, ',')) as x\n  where btrim(x) ~ '^[0-9]+$'\n),\ndue as (\n  select\n    p.id                                   as policy_id,\n    p.policy_no,\n    pc.name                                as class_name,\n    p.insured_entity,\n    p.period_end,\n    t.days                                 as threshold_days,\n    'renewal_' || t.days || 'd'            as alert_type,\n    pr.today                               as due_date,\n    p.broker_id\n  from public.policies p\n  join public.policy_classes pc on pc.id = p.class_id\n  cross join params pr\n  join thresholds t on p.period_end - pr.today = t.days\n  where p.status = 'active'\n)\nselect\n  d.policy_id,\n  d.policy_no,\n  d.class_name,\n  d.insured_entity,\n  d.period_end::text                       as period_end,\n  d.threshold_days                         as days_left,\n  d.alert_type,\n  d.due_date::text                         as due_date,\n  (select i.name\n     from public.policy_layers l\n     join public.insurers i on i.id = l.insurer_id\n    where l.policy_id = d.policy_id and l.role = 'lead'\n    order by l.layer_from\n    limit 1)                               as lead_insurer,\n  b.name                                   as broker,\n  (select h.premium::bigint\n     from public.premium_history h\n    where h.policy_id = d.policy_id\n    order by h.financial_year desc\n    limit 1)                               as latest_premium_inr,\n  (select h.financial_year\n     from public.premium_history h\n    where h.policy_id = d.policy_id\n    order by h.financial_year desc\n    limit 1)                               as latest_premium_fy,\n  coalesce((select jsonb_agg(rt.step order by rt.step)\n              from public.renewal_tasks rt\n             where rt.policy_id = d.policy_id\n               and rt.term_end = d.period_end\n               and rt.done), '[]'::jsonb)  as steps_done\nfrom due d\nleft join public.brokers b on b.id = d.broker_id\nwhere not exists (\n  select 1\n  from public.alerts a\n  where a.policy_id = d.policy_id\n    and a.alert_type = d.alert_type\n    and a.due_date = d.due_date\n    and a.sent_at is not null\n)\norder by d.threshold_days, d.policy_no;\n",
+        "options": {
+          "queryReplacement": "={{ [ $json.asOf, $json.thresholds ] }}"
+        }
+      },
+      "id": "6f0b8a52-0c1e-4c2a-9a51-1d2b3c4d5e03",
+      "name": "Find due renewals",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.5,
+      "position": [
+        440,
+        300
+      ],
+      "notes": "Postgres credential: your Supabase database (Project Settings > Database > Connection string)."
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// n8n Code node \"Build email\" (mode: Run Once for All Items).\n// Input: the rows from \"Find due renewals\", one per policy and threshold.\n// Output: one email per row, plus the fields \"Record alert\" needs.\n// Keep RENEWAL_STEPS in line with apps/web/lib/renewals/compute.ts.\nconst config = $('Config').first().json;\n\nif (!config.alertTo || !String(config.alertTo).includes('@')) {\n  throw new Error('Set alertTo (the address that receives renewal alerts) in the Config node.');\n}\n\nconst RENEWAL_STEPS = [\n  { key: 'info_to_broker', label: 'Information to broker', daysBefore: 90 },\n  { key: 'quotes_received', label: 'Quotes received', daysBefore: 45 },\n  { key: 'terms_finalised', label: 'Terms finalised', daysBefore: 30 },\n  { key: 'approval', label: 'Approval', daysBefore: 21 },\n  { key: 'cover_note', label: 'Cover note', daysBefore: 7 },\n  { key: 'premium_paid', label: 'Premium paid', daysBefore: 0 },\n];\nconst MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];\n\n// Dates arrive as 'YYYY-MM-DD' text; handle them as calendar dates (UTC maths, no local time zone).\nconst toUtc = (iso) => { const [y, m, d] = iso.split('-').map(Number); return Date.UTC(y, m - 1, d); };\nconst addDays = (iso, days) => new Date(toUtc(iso) + days * 86400000).toISOString().slice(0, 10);\nconst fmtDate = (iso) => { const [y, m, d] = iso.split('-').map(Number); return `${d} ${MONTHS[m - 1]} ${y}`; };\nconst crore = (rupees) => {\n  if (rupees === null || rupees === undefined || rupees === '') return 'not recorded';\n  const cr = Number(rupees) / 1e7;\n  return `INR ${cr.toLocaleString('en-IN', { minimumFractionDigits: cr >= 1000 ? 0 : 2, maximumFractionDigits: cr >= 1000 ? 0 : 2 })} crore`;\n};\nconst esc = (s) => String(s ?? '').replace(/[&<>\"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '\"': '&quot;', \"'\": '&#39;' })[c]);\n\nfunction buildEmail(row) {\nconst days = Number(row.days_left);\nconst expiry = row.period_end;\nconst today = row.due_date;\nconst done = new Set(Array.isArray(row.steps_done) ? row.steps_done : []);\nconst steps = RENEWAL_STEPS.map((s) => {\n  const target = addDays(expiry, -s.daysBefore);\n  return { ...s, target, done: done.has(s.key), overdue: !done.has(s.key) && target < today };\n});\nconst doneCount = steps.filter((s) => s.done).length;\nconst overdue = steps.filter((s) => s.overdue);\nconst next = steps.find((s) => !s.done);\n\nconst ACTIONS = {\n  120: [\n    'Start the renewal: agree the renewal approach (same programme, restructure, or go to market).',\n    `Prepare the renewal information pack (exposure values, 5-year claims history, risk improvements). The broker needs it by ${fmtDate(addDays(expiry, -90))}.`,\n  ],\n  90: [\n    'Send the renewal information pack to the broker now (target: 90 days before expiry).',\n    `Ask the broker for a quote timetable; quotes are due by ${fmtDate(addDays(expiry, -45))}.`,\n  ],\n  60: [\n    `Chase market quotes; they are due by ${fmtDate(addDays(expiry, -45))}.`,\n    'Compare the proposed wording with the expiring one in the InsureGuard AI Analyser (deductibles, sub-limits, exclusions, claim notification period).',\n  ],\n  30: [\n    'Finalise the terms now (target: 30 days before expiry).',\n    `Get internal approval by ${fmtDate(addDays(expiry, -21))} and the cover note by ${fmtDate(addDays(expiry, -7))}.`,\n    `Pay the premium before cover starts on ${fmtDate(addDays(expiry, 1))}. Under the Insurance Act, s. 64VB, there is no cover until the insurer receives the premium.`,\n  ],\n};\nconst actions = next\n  ? ACTIONS[days] ?? [`Review the renewal; the policy expires in ${days} days.`]\n  : ['All six checklist steps are done. Confirm the renewed policy documents have arrived and record the new term in InsureGuard.'];\n\nconst appUrl = String(config.appUrl || '').replace(/\\/+$/, '');\nconst renewalLink = appUrl ? `${appUrl}/renewals#renewal-${row.policy_id}` : null;\nconst policyLink = appUrl ? `${appUrl}/policies/${row.policy_id}` : null;\n\nconst subject = `[InsureGuard] Renewal in ${days} days: ${row.policy_no} (${row.class_name}), expires ${fmtDate(expiry)}`;\n\nconst facts = [\n  ['Policy', row.policy_no],\n  ['Class', row.class_name],\n  ['Insured', row.insured_entity],\n  ['Lead insurer', row.lead_insurer || 'not recorded'],\n  ['Broker', row.broker || 'direct'],\n  ['Expiry date', fmtDate(expiry)],\n  ['Days left', `${days} (as at ${fmtDate(today)})`],\n  ['Current premium', row.latest_premium_fy ? `${crore(row.latest_premium_inr)} (${row.latest_premium_fy})` : 'not recorded'],\n  ['Checklist', `${doneCount} of ${steps.length} steps done${next ? `; next: ${next.label}, target ${fmtDate(next.target)}` : '; complete'}`],\n];\n\nconst text = [\n  `Renewal alert: ${days} days to expiry`,\n  '',\n  ...facts.map(([k, v]) => `${k}: ${v}`),\n  '',\n  'What to do next:',\n  ...actions.map((a, i) => `${i + 1}. ${a}`),\n  ...(overdue.length ? ['', `Overdue checklist steps: ${overdue.map((s) => `${s.label} (target ${fmtDate(s.target)})`).join('; ')}`] : []),\n  '',\n  ...(renewalLink ? [`Renewal checklist: ${renewalLink}`, `Policy details: ${policyLink}`, ''] : []),\n  `Automatic ${days}-day alert from InsureGuard. All data is synthetic.`,\n].join('\\n');\n\nconst html = `<!doctype html><html><body style=\"font-family:Arial,Helvetica,sans-serif;color:#1f2937;line-height:1.45;max-width:640px\">\n<h2 style=\"margin:0 0 4px;color:#0b6e62\">Renewal in ${days} days</h2>\n<p style=\"margin:0 0 16px;color:#6b7280\">${esc(row.policy_no)} &middot; ${esc(row.class_name)} &middot; expires ${esc(fmtDate(expiry))}</p>\n<table cellpadding=\"6\" style=\"border-collapse:collapse;font-size:14px;margin-bottom:16px\">\n${facts.map(([k, v]) => `<tr><td style=\"color:#6b7280;border-bottom:1px solid #e5e7eb;white-space:nowrap\">${esc(k)}</td><td style=\"border-bottom:1px solid #e5e7eb\"><strong>${esc(v)}</strong></td></tr>`).join('\\n')}\n</table>\n<h3 style=\"margin:0 0 6px;font-size:15px\">What to do next</h3>\n<ol style=\"margin:0 0 16px;padding-left:20px;font-size:14px\">${actions.map((a) => `<li>${esc(a)}</li>`).join('')}</ol>\n${overdue.length ? `<p style=\"padding:8px 12px;background:#fff1f0;border-left:3px solid #ff6b5e;font-size:14px\"><strong>Overdue checklist steps:</strong> ${esc(overdue.map((s) => `${s.label} (target ${fmtDate(s.target)})`).join('; '))}</p>` : ''}\n${renewalLink ? `<p style=\"font-size:14px\"><a href=\"${esc(renewalLink)}\">Open the renewal checklist</a> &middot; <a href=\"${esc(policyLink)}\">Policy details</a></p>` : ''}\n<p style=\"font-size:12px;color:#9ca3af\">Automatic ${days}-day alert from InsureGuard. All data is synthetic.</p>\n</body></html>`;\n\nreturn {\n  to: String(config.alertTo).trim(),\n  from: String(config.alertFrom || '').trim(),\n  subject,\n  text,\n  html,\n  policyId: row.policy_id,\n  alertType: row.alert_type,\n  dueDate: row.due_date,\n};\n}\n\n// Skip anything that is not a due-renewal row (for example an empty result).\nreturn $input.all()\n  .map((item) => item.json)\n  .filter((row) => row && row.policy_id && row.period_end && row.due_date)\n  .map((row) => ({ json: buildEmail(row) }));\n"
+      },
+      "id": "6f0b8a52-0c1e-4c2a-9a51-1d2b3c4d5e04",
+      "name": "Build email",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        660,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "fromEmail": "={{ $json.from }}",
+        "toEmail": "={{ $json.to }}",
+        "subject": "={{ $json.subject }}",
+        "emailFormat": "both",
+        "text": "={{ $json.text }}",
+        "html": "={{ $json.html }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "6f0b8a52-0c1e-4c2a-9a51-1d2b3c4d5e05",
+      "name": "Send renewal email",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        880,
+        300
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "notes": "SMTP credential. For Gmail, swap in the Gmail node (Send) with the same To, Subject and HTML message."
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- Records one sent renewal alert. Used by the \"Record alert\" Postgres node.\n-- $1 policy_id (uuid), $2 alert_type (e.g. 'renewal_90d'), $3 due_date ('YYYY-MM-DD')\ninsert into public.alerts (policy_id, alert_type, due_date, sent_at, channel)\nvalues ($1::uuid, $2, $3::date, now(), 'email')\nreturning id, policy_id, alert_type, due_date::text as due_date, sent_at;\n",
+        "options": {
+          "queryReplacement": "={{ [ $('Build email').item.json.policyId, $('Build email').item.json.alertType, $('Build email').item.json.dueDate ] }}"
+        }
+      },
+      "id": "6f0b8a52-0c1e-4c2a-9a51-1d2b3c4d5e06",
+      "name": "Record alert",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.5,
+      "position": [
+        1100,
+        300
+      ],
+      "notes": "Same Postgres credential as Find due renewals. Runs only for emails that were sent."
+    },
+    {
+      "parameters": {
+        "width": 1180,
+        "height": 220,
+        "content": "## InsureGuard renewal alerts\nEvery day at 08:00 IST (workflow time zone Asia/Kolkata), emails one alert per active policy whose expiry is exactly 120, 90, 60 or 30 days away, unless that alert was already sent, then records it in `alerts`.\n\n**Before activating:** 1) set a Postgres credential (your Supabase database) on *Find due renewals* and *Record alert*; 2) set an SMTP credential on *Send renewal email*; 3) edit *Config* (alertTo, alertFrom, appUrl). To test with the synthetic data, set Config `asOf` to `2026-03-01` and run once. See n8n/README.md."
+      },
+      "id": "6f0b8a52-0c1e-4c2a-9a51-1d2b3c4d5e07",
+      "name": "Read me",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        20
+      ]
+    }
+  ],
+  "connections": {
+    "Daily 08:00 IST": {
+      "main": [
+        [
+          {
+            "node": "Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Config": {
+      "main": [
+        [
+          {
+            "node": "Find due renewals",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find due renewals": {
+      "main": [
+        [
+          {
+            "node": "Build email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build email": {
+      "main": [
+        [
+          {
+            "node": "Send renewal email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send renewal email": {
+      "main": [
+        [
+          {
+            "node": "Record alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Kolkata",
+    "saveManualExecutions": true
+  },
+  "pinData": {},
+  "tags": []
+}

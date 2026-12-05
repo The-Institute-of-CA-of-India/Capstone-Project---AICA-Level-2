@@ -1,0 +1,4 @@
+# Runtime dependencies plus what the tests need.
+-r requirements.txt
+pytest>=9,<10
+reportlab>=5,<6             # builds scanned and locked PDFs in tests

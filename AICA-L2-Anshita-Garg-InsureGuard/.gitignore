@@ -1,0 +1,16 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Node / Next.js
+node_modules/
+.next/
+
+# Python
+__pycache__/
+
+# Python virtual environments
+.venv/
+venv/
+.pytest_cache/

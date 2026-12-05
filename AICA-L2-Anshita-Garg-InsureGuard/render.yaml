@@ -1,0 +1,29 @@
+# Render Blueprint for the InsureGuard AI API (services/ai-api).
+# Render dashboard -> New -> Blueprint -> pick this repository.
+# Secrets marked sync: false are asked for once in the dashboard; they are never stored here.
+services:
+  - type: web
+    name: insureguard-ai-api
+    runtime: docker
+    rootDir: services/ai-api
+    dockerfilePath: ./Dockerfile
+    plan: free
+    region: singapore
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      # Exactly your Vercel production URL, no trailing slash, e.g. https://insureguard.vercel.app
+      - key: AI_API_CORS_ORIGINS
+        sync: false
+      - key: AI_API_MODEL
+        value: claude-opus-5-5
+      - key: AI_API_EFFORT
+        value: high
+      - key: AI_API_MAX_UPLOAD_MB
+        value: "10"

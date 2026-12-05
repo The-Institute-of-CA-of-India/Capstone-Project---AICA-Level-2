@@ -1,0 +1,9 @@
+# Binary files: never convert line endings (PDF byte offsets must stay exact).
+*.pdf binary
+*.png binary
+*.jpg binary
+*.woff binary
+*.ico binary
+# Windows batch files must keep CRLF line endings
+*.bat text eol=crlf
+*.cmd text eol=crlf
