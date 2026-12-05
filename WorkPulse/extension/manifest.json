@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "WorkPulse Companion",
+  "version": "2.1.0",
+  "description": "Sends ONLY the active tab's domain to the WorkPulse desktop app on this computer (127.0.0.1). No URLs, content or incognito tabs.",
+  "permissions": [
+    "tabs",
+    "storage",
+    "alarms",
+    "idle",
+    "notifications"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "options_page": "options.html",
+  "action": {
+    "default_title": "WorkPulse Companion",
+    "default_popup": "options.html"
+  },
+  "icons": {
+    "128": "icon128.png"
+  }
+}

@@ -1,0 +1,9 @@
+2026-12-05 21:43:38,816 | INFO    | workpulse.main | Another instance is running; asked it to show.
+2026-12-05 21:44:06,855 | INFO    | workpulse.main | Signed in as Aniket (admin)
+2026-12-05 21:44:06,908 | INFO    | workpulse.db | Schema migrated 0 -> 3
+2026-12-05 21:44:06,909 | INFO    | workpulse.db | Database opened at C:\Users\user\Desktop\New\main 2\dist\WorkPulse\database\users\aniket.db
+2026-12-05 21:44:10,971 | INFO    | workpulse.db | Backup written to C:\Users\user\Desktop\New\main 2\dist\WorkPulse\backups\workpulse_auto_20261205_214410.db
+2026-12-05 21:44:11,002 | INFO    | workpulse.bridge | Browser bridge listening on 127.0.0.1:47811
+2026-12-05 21:44:11,004 | INFO    | workpulse.tracker | Tracker started (provider available=True)
+2026-12-05 21:44:11,032 | INFO    | workpulse.hotkey | Global hotkey Ctrl+Alt+P registered
+2026-12-05 21:44:11,561 | INFO    | workpulse.main | WorkPulse 2.1.0 ready

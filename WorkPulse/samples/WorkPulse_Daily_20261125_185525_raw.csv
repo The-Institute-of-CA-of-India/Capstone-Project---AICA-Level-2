@@ -1,0 +1,21 @@
+﻿id,device_id,app_name,exe,pid,window_title,site,start_local,end_local,duration_seconds,category,day
+155,1cbd1a15-b554-49f7-911c-bba6d7f4fc6f,Adobe Acrobat,acrobat.exe,236,Vendor Contract.pdf - Adobe Acrobat Pro,,2026-11-25 09:24:05,2026-11-25 09:40:00,955.0,Productive,2026-11-25
+156,1cbd1a15-b554-49f7-911c-bba6d7f4fc6f,Microsoft Excel,excel.exe,137,Q4 Budget.xlsx - Excel,,2026-11-25 09:40:00,2026-11-25 10:25:45,2745.0,Productive,2026-11-25
+157,1cbd1a15-b554-49f7-911c-bba6d7f4fc6f,Google Chrome,chrome.exe,166,instagram.com,instagram.com,2026-11-25 10:25:45,2026-11-25 10:36:10,625.0,Entertainment,2026-11-25
+158,1cbd1a15-b554-49f7-911c-bba6d7f4fc6f,Google Chrome,chrome.exe,166,lofi beats - YouTube,youtube.com,2026-11-25 10:48:40,2026-11-25 10:53:35,295.0,Entertainment,2026-11-25
+158,1cbd1a15-b554-49f7-911c-bba6d7f4fc6f,Google Chrome,chrome.exe,166,How to use XLOOKUP - Google Search,,2026-11-25 10:53:35,2026-11-25 10:59:45,370.0,Neutral,2026-11-25
+159,1cbd1a15-b554-49f7-911c-bba6d7f4fc6f,Microsoft Teams,ms-teams.exe,1246,Daily stand-up | Microsoft Teams,,2026-11-25 10:59:45,2026-11-25 11:19:40,1195.0,Communication,2026-11-25
+160,1cbd1a15-b554-49f7-911c-bba6d7f4fc6f,Microsoft Excel,excel.exe,137,Sales Tracker.xlsx - Excel,,2026-11-25 11:19:40,2026-11-25 11:43:40,1440.0,Productive,2026-11-25
+161,1cbd1a15-b554-49f7-911c-bba6d7f4fc6f,Microsoft Outlook,outlook.exe,7093,Inbox - Outlook,,2026-11-25 11:43:40,2026-11-25 11:51:45,485.0,Communication,2026-11-25
+162,1cbd1a15-b554-49f7-911c-bba6d7f4fc6f,Visual Studio Code,code.exe,3048,analysis.py - reports - Visual Studio Code,,2026-11-25 11:51:45,2026-11-25 12:20:45,1740.0,Productive,2026-11-25
+163,1cbd1a15-b554-49f7-911c-bba6d7f4fc6f,Spotify,spotify.exe,4331,Spotify Premium,,2026-11-25 12:20:45,2026-11-25 12:26:30,345.0,Entertainment,2026-11-25
+164,1cbd1a15-b554-49f7-911c-bba6d7f4fc6f,Microsoft PowerPoint,powerpnt.exe,5478,Quarterly Review.pptx - PowerPoint,,2026-11-25 12:32:50,2026-11-25 12:59:10,1580.0,Productive,2026-11-25
+165,1cbd1a15-b554-49f7-911c-bba6d7f4fc6f,Microsoft Word,winword.exe,3850,Board Report Draft.docx - Word,,2026-11-25 12:59:10,2026-11-25 13:24:05,1495.0,Productive,2026-11-25
+166,1cbd1a15-b554-49f7-911c-bba6d7f4fc6f,Google Chrome,chrome.exe,166,chatgpt.com,chatgpt.com,2026-11-25 13:24:05,2026-11-25 13:32:00,475.0,Productive,2026-11-25
+167,1cbd1a15-b554-49f7-911c-bba6d7f4fc6f,File Explorer,explorer.exe,1482,Documents,,2026-11-25 13:44:10,2026-11-25 13:47:30,200.0,Neutral,2026-11-25
+168,1cbd1a15-b554-49f7-911c-bba6d7f4fc6f,Microsoft Excel,excel.exe,137,Q4 Budget.xlsx - Excel,,2026-11-25 13:47:30,2026-11-25 14:13:45,1575.0,Productive,2026-11-25
+169,1cbd1a15-b554-49f7-911c-bba6d7f4fc6f,Adobe Acrobat,acrobat.exe,236,Vendor Contract.pdf - Adobe Acrobat Pro,,2026-11-25 14:13:45,2026-11-25 14:32:10,1105.0,Productive,2026-11-25
+170,1cbd1a15-b554-49f7-911c-bba6d7f4fc6f,Microsoft Excel,excel.exe,137,Q4 Budget.xlsx - Excel,,2026-11-25 14:32:10,2026-11-25 15:05:15,1985.0,Productive,2026-11-25
+171,1cbd1a15-b554-49f7-911c-bba6d7f4fc6f,Google Chrome,chrome.exe,166,instagram.com,instagram.com,2026-11-25 15:05:15,2026-11-25 15:17:25,730.0,Entertainment,2026-11-25
+171,1cbd1a15-b554-49f7-911c-bba6d7f4fc6f,Google Chrome,chrome.exe,166,lofi beats - YouTube,youtube.com,2026-11-25 15:17:25,2026-11-25 15:26:00,515.0,Entertainment,2026-11-25
+171,1cbd1a15-b554-49f7-911c-bba6d7f4fc6f,Google Chrome,chrome.exe,166,How to use XLOOKUP - Google Search,,2026-11-25 15:26:00,2026-11-25 15:29:40,220.0,Neutral,2026-11-25

@@ -1,0 +1,17 @@
+WORKPULSE - START HERE
+======================
+
+1. EXTRACT FIRST: right-click WorkPulse.zip -> Extract All. Do not run anything from inside the zip.
+2. Install Python 3.12 from https://www.python.org/downloads/ and tick 'Add python.exe to PATH'.
+3. Open the extracted WorkPulse folder. Optional: run Install_Libraries.bat to install all
+   libraries one by one with an OK/FAILED list. Then double-click WorkPulse_Setup.bat.
+   The first run downloads packages (3-10 minutes, needs internet).
+4. Choose [1] Launch. First start: create your ADMIN account (username + password).
+   Add more people later in Users & Security.
+   Next time just double-click Start_WorkPulse.bat
+   (do NOT double-click main.py). Accept the welcome screen. The app also sits in the tray (bottom-right, ^ arrow).
+
+SOMETHING WRONG?
+- Choose [2] to see error messages, or [3] Diagnose.
+- Send logs\diagnose.txt (and logs\setup.log or logs\crash.log if present) for help.
+- See docs\TROUBLESHOOTING.md for common fixes.
