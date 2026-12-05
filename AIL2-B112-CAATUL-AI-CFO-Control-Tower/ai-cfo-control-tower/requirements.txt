@@ -1,0 +1,33 @@
+# AI-Powered CFO Finance Control Tower — dependencies
+# Tested and verified against Python 3.12 (also fine on 3.11/3.13).
+#
+# IMPORTANT: if your machine has Python 3.14 installed, use Python 3.12 instead for
+# this project (see README / setup guide for the no-admin per-user install command).
+# Python 3.14 is brand new — pandas, numpy and streamlit only ship wheels for it on
+# their newest major-version releases (e.g. pandas 3.x), which this project was not
+# built or tested against, and pandas 3.x contains breaking API changes vs pandas 2.x.
+# Rather than risk undiscovered bugs on launch day, this project targets the known,
+# tested, stable combination below, on Python 3.12.
+
+streamlit==1.40.1
+pandas==2.2.3
+# NOTE: pin NumPy 2.x here, not 1.x. Streamlit's own dependency on pyarrow has no upper
+# bound (pyarrow "doesn't tend to break the API on major version upgrades"), so whichever
+# pyarrow build pip resolves is typically a recent one — and recent pyarrow wheels are
+# built against NumPy 2.x's internal ABI and refuse to import at all against NumPy 1.x
+# ("pyarrow requires NumPy 2.0 or newer, found ..."). pandas 2.2.3 and streamlit 1.40.1
+# both declare support for NumPy 2.x, so this is a safe, compatible combination.
+numpy==2.0.2
+openpyxl==3.1.5
+xlsxwriter==3.2.0
+python-dotenv==1.0.1
+# NOTE: google-generativeai is deprecated/unmaintained as of late 2025 — this app uses the
+# current, Google-recommended unified SDK instead (import path: `from google import genai`).
+google-genai==1.*
+
+# Optional — only needed if you enable Supabase persistence (see .env.example).
+# The app runs fully on local SQLite if these are not installed.
+supabase==2.9.1
+
+# Dev/testing only — not required to run the app itself.
+pytest==8.3.3

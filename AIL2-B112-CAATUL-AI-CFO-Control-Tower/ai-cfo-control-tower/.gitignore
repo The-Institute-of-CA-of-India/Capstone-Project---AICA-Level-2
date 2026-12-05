@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+.venv/
+venv/
+*.db
+.streamlit/secrets.toml
+.DS_Store
+/data/uploads/
+/data/outputs/*.xlsx
+!/data/sample/*.xlsx

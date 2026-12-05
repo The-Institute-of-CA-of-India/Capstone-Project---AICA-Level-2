@@ -1,0 +1,181 @@
+{
+  "planted_exceptions": [
+    {
+      "voucher_no": "V202509-1481",
+      "type": "duplicate_transaction",
+      "reason": "Near-duplicate of voucher V202509-1377 (Bank Account - ICICI Bank on 2025-09-24), same amount, both legs reposted."
+    },
+    {
+      "voucher_no": "V202509-1482",
+      "type": "duplicate_transaction",
+      "reason": "Near-duplicate of voucher V202509-1078 (Service Income - Govt BPO Operations on 2025-09-17), same amount, both legs reposted."
+    },
+    {
+      "voucher_no": "V202509-1483",
+      "type": "duplicate_transaction",
+      "reason": "Near-duplicate of voucher V202509-1041 (Bank Account - HDFC Bank on 2025-09-12), same amount, both legs reposted."
+    },
+    {
+      "voucher_no": "V202509-1484",
+      "type": "duplicate_transaction",
+      "reason": "Near-duplicate of voucher V202509-1209 (Other Operating Income on 2025-09-29), same amount, both legs reposted."
+    },
+    {
+      "voucher_no": "V202509-1485",
+      "type": "duplicate_transaction",
+      "reason": "Near-duplicate of voucher V202509-1017 (Bank Account - ICICI Bank on 2025-09-15), same amount, both legs reposted."
+    },
+    {
+      "voucher_no": "V202509-1486",
+      "type": "duplicate_transaction",
+      "reason": "Near-duplicate of voucher V202509-1307 (Direct Manpower Cost - Operations on 2025-09-18), same amount, both legs reposted."
+    },
+    {
+      "voucher_no": "V202509-1487",
+      "type": "round_figure_transaction",
+      "reason": "Suspiciously round amount (INR 200,000) for an expense ledger."
+    },
+    {
+      "voucher_no": "V202509-1488",
+      "type": "round_figure_transaction",
+      "reason": "Suspiciously round amount (INR 500,000) for an expense ledger."
+    },
+    {
+      "voucher_no": "V202509-1489",
+      "type": "round_figure_transaction",
+      "reason": "Suspiciously round amount (INR 500,000) for an expense ledger."
+    },
+    {
+      "voucher_no": "V202509-1490",
+      "type": "round_figure_transaction",
+      "reason": "Suspiciously round amount (INR 500,000) for an expense ledger."
+    },
+    {
+      "voucher_no": "V202509-1491",
+      "type": "round_figure_transaction",
+      "reason": "Suspiciously round amount (INR 100,000) for an expense ledger."
+    },
+    {
+      "voucher_no": "V202509-1492",
+      "type": "round_figure_transaction",
+      "reason": "Suspiciously round amount (INR 100,000) for an expense ledger."
+    },
+    {
+      "voucher_no": "V202509-1493",
+      "type": "round_figure_transaction",
+      "reason": "Suspiciously round amount (INR 100,000) for an expense ledger."
+    },
+    {
+      "voucher_no": "V202509-1494",
+      "type": "round_figure_transaction",
+      "reason": "Suspiciously round amount (INR 1,500,000) for an expense ledger."
+    },
+    {
+      "voucher_no": "V202509-1495",
+      "type": "round_figure_transaction",
+      "reason": "Suspiciously round amount (INR 100,000) for an expense ledger."
+    },
+    {
+      "voucher_no": "V202509-1496",
+      "type": "round_figure_transaction",
+      "reason": "Suspiciously round amount (INR 250,000) for an expense ledger."
+    },
+    {
+      "voucher_no": "V202509-1497",
+      "type": "weekend_posting",
+      "reason": "Posted on a Sunday (2025-09-07); unusual for routine operating expense."
+    },
+    {
+      "voucher_no": "V202509-1498",
+      "type": "weekend_posting",
+      "reason": "Posted on a Saturday (2025-09-06); unusual for routine operating expense."
+    },
+    {
+      "voucher_no": "V202509-1499",
+      "type": "weekend_posting",
+      "reason": "Posted on a Saturday (2025-09-20); unusual for routine operating expense."
+    },
+    {
+      "voucher_no": "V202509-1500",
+      "type": "weekend_posting",
+      "reason": "Posted on a Sunday (2025-09-14); unusual for routine operating expense."
+    },
+    {
+      "voucher_no": "V202509-1501",
+      "type": "weekend_posting",
+      "reason": "Posted on a Sunday (2025-09-14); unusual for routine operating expense."
+    },
+    {
+      "voucher_no": "V202509-1502",
+      "type": "weekend_posting",
+      "reason": "Posted on a Saturday (2025-09-13); unusual for routine operating expense."
+    },
+    {
+      "voucher_no": "V202509-1503",
+      "type": "weekend_posting",
+      "reason": "Posted on a Sunday (2025-09-07); unusual for routine operating expense."
+    },
+    {
+      "voucher_no": "V202509-1504",
+      "type": "weekend_posting",
+      "reason": "Posted on a Sunday (2025-09-07); unusual for routine operating expense."
+    },
+    {
+      "voucher_no": "V202509-1505",
+      "type": "unusual_month_end_posting",
+      "reason": "Large provision (INR 629,973) passed in the last 2 days of the month."
+    },
+    {
+      "voucher_no": "V202509-1506",
+      "type": "unusual_month_end_posting",
+      "reason": "Large provision (INR 1,209,658) passed in the last 2 days of the month."
+    },
+    {
+      "voucher_no": "V202509-1507",
+      "type": "unusual_month_end_posting",
+      "reason": "Large provision (INR 710,758) passed in the last 2 days of the month."
+    },
+    {
+      "voucher_no": "V202509-1508",
+      "type": "unusual_month_end_posting",
+      "reason": "Large provision (INR 850,400) passed in the last 2 days of the month."
+    },
+    {
+      "voucher_no": "V202509-1509",
+      "type": "unusual_month_end_posting",
+      "reason": "Large provision (INR 710,264) passed in the last 2 days of the month."
+    },
+    {
+      "voucher_no": "V202509-1510",
+      "type": "unusual_month_end_posting",
+      "reason": "Large provision (INR 530,390) passed in the last 2 days of the month."
+    },
+    {
+      "voucher_no": "V202509-1511",
+      "type": "unusual_debit_credit_movement",
+      "reason": "Expense ledger 'Security & Housekeeping Charges' credited (reversed) INR 202,001 with no supporting cross-reference."
+    },
+    {
+      "voucher_no": "V202509-1512",
+      "type": "unusual_debit_credit_movement",
+      "reason": "Expense ledger 'Business Promotion Expenses' credited (reversed) INR 78,097 with no supporting cross-reference."
+    },
+    {
+      "voucher_no": "V202509-1513",
+      "type": "unusual_debit_credit_movement",
+      "reason": "Expense ledger 'Insurance' credited (reversed) INR 196,872 with no supporting cross-reference."
+    },
+    {
+      "voucher_no": "V202509-1514",
+      "type": "unusual_debit_credit_movement",
+      "reason": "Expense ledger 'Director's Remuneration' credited (reversed) INR 158,164 with no supporting cross-reference."
+    },
+    {
+      "voucher_no": "V202509-1515",
+      "type": "unusual_debit_credit_movement",
+      "reason": "Expense ledger 'Electricity Charges' credited (reversed) INR 113,475 with no supporting cross-reference."
+    }
+  ],
+  "company": "ABC Industries Private Limited",
+  "note": "Internal test fixture only \u2014 not shipped with sample data, not read by the app."
+}
