@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>SOP Maker</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="icons/icon32.png" alt="" width="28" height="28">
+    <div>
+      <h1>SOP Maker</h1>
+      <p class="sub">Record clicks &rarr; get a step-by-step PDF</p>
+    </div>
+  </header>
+
+  <section id="statusBox" class="status idle">
+    <span class="dot"></span>
+    <span id="statusText">Not recording</span>
+    <span id="timer" class="timer"></span>
+  </section>
+
+  <p id="stepInfo" class="stepinfo"></p>
+
+  <div class="buttons">
+    <button id="startBtn" class="btn start">&#9679;&nbsp; Start Recording</button>
+    <button id="stopBtn" class="btn stop" disabled>&#9632;&nbsp; Stop Recording</button>
+  </div>
+
+  <label class="opt">
+    <input type="checkbox" id="navOpt" checked>
+    Also capture page loads &amp; tab switches
+  </label>
+
+  <button id="openBtn" class="link" hidden>Open last SOP</button>
+
+  <p id="msg" class="msg" hidden></p>
+
+  <p class="hint">
+    While recording, every left-click gets a screenshot with a yellow marker.
+    Nothing is shown on the page. Press <b>Stop Recording</b> to review and save the PDF.
+  </p>
+
+  <script src="popup.js"></script>
+</body>
+</html>

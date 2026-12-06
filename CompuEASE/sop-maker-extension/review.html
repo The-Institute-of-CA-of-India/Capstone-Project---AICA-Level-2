@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>SOP Maker - Review</title>
+  <link rel="stylesheet" href="review.css">
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand"><img src="icons/icon32.png" alt="" width="26" height="26"> SOP Maker</div>
+    <div class="spacer"></div>
+    <span id="count" class="count"></span>
+    <button id="discardBtn" class="btn ghost">Discard SOP</button>
+    <button id="pdfBtn" class="btn primary">&#128196;&nbsp; Save as PDF</button>
+  </div>
+
+  <main>
+    <div id="recBanner" class="banner" hidden>
+      A recording is still in progress. Stop it from the extension icon to finish your SOP.
+    </div>
+    <div id="errBanner" class="banner err" hidden></div>
+
+    <section class="card meta">
+      <label for="titleInput">SOP title</label>
+      <input id="titleInput" type="text" maxlength="150" placeholder="Standard Operating Procedure">
+      <label for="purposeInput">Purpose / description (optional)</label>
+      <textarea id="purposeInput" rows="2" maxlength="600" placeholder="What does this procedure achieve, and who is it for?"></textarea>
+    </section>
+
+    <div id="empty" class="empty" hidden>
+      No steps recorded yet.<br>
+      Click the SOP Maker icon, press <b>Start Recording</b>, do your task, then press <b>Stop Recording</b>.
+    </div>
+
+    <div id="steps"></div>
+  </main>
+
+  <script src="lib/jspdf.umd.min.js"></script>
+  <script src="review.js"></script>
+</body>
+</html>
