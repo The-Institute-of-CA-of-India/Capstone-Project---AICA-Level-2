@@ -1,0 +1,17 @@
+Tally Insight - program files only (no company data)
+
+This package holds only the program. It has no company data, no saved loads,
+no Zoho connection details and no debug files.
+
+To set up on another computer:
+1. Install Python 3 (python.org; tick "Add Python to PATH").
+2. Extract this folder, for example to C:\TallyLocalHost.
+3. Open config.json and set "tally_port" to the port Tally uses
+   (currently 8080, as on your PC; Tally default is 9000).
+4. Open the company in Tally, then double-click Start_Tally_Insight.bat.
+5. Browse to http://localhost:8765 and use "Load / Refresh data".
+6. For other PCs on the LAN, run Allow_LAN_Access_Run_As_Admin.bat once as Administrator.
+
+Created automatically: the cache folder fills up when data is loaded,
+and zoho.json is created only if you connect Zoho Books.
+Do not copy those two to other people.
