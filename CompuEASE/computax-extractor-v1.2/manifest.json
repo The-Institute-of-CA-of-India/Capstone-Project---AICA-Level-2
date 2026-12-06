@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "CompuTax Password Extractor (ISJ)",
+  "version": "1.2.0",
+  "description": "Fills column D of a client CSV from CompuTax. Data stays in this browser.",
+  "permissions": ["storage"],
+  "content_scripts": [
+    { "matches": ["https://*.compu.tax/*"], "js": ["quiet.js"], "run_at": "document_start", "world": "MAIN" },
+    { "matches": ["https://*.compu.tax/*"], "js": ["content.js"], "run_at": "document_idle" }
+  ]
+}
