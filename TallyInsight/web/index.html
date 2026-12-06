@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tally Insight</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand" onclick="location.hash='#/dashboard'"><span class="logo">TI</span> Tally Insight</div>
+  <div class="owner">CA Deepak Jain</div>
+  <div class="ctx" id="ctx">No data loaded</div>
+  <div class="search">
+    <input id="gsearch" list="ledgerList" placeholder="Jump to ledger, group or voucher no..." autocomplete="off">
+    <datalist id="ledgerList"></datalist>
+  </div>
+  <button class="btn" onclick="location.hash='#/load'">Load / Refresh data</button>
+</header>
+<div class="layout">
+  <nav class="side" id="side">
+    <div class="navh">Overview</div>
+    <a href="#/dashboard">Dashboard</a>
+    <a href="#/insights">Insights &amp; Exceptions</a>
+    <a href="#/insights?tab=tds">TDS Liabilities (pending)</a>
+    <a href="#/insight/tdsRegister">TDS Register</a>
+    <a href="#/insights?tab=gst">GST Exceptions</a>
+    <div class="navh">Books</div>
+    <a href="#/daybook">Day Book</a>
+    <a href="#/registers/Sales">Sales Register</a>
+    <a href="#/registers/Purchase">Purchase Register</a>
+    <a href="#/cashbank">Cash &amp; Bank Books</a>
+    <a href="#/bankidle">Bank Balances &amp; Idle Funds</a>
+    <a href="#/vtypes">Voucher Type Summary</a>
+    <a href="#/ledgers">All Ledgers</a>
+    <div class="navh">Financial Statements</div>
+    <a href="#/tb">Trial Balance</a>
+    <a href="#/pl">Profit &amp; Loss A/c</a>
+    <a href="#/bs">Balance Sheet</a>
+    <a href="#/monthlypl">Monthly P&amp;L Trend</a>
+    <a href="#/ratios">Ratio Analysis</a>
+    <div class="navh">Parties</div>
+    <a href="#/parties/debtors">Debtors Analysis</a>
+    <a href="#/parties/creditors">Creditors Analysis</a>
+    <a href="#/ageing/debtors">Debtors Ageing</a>
+    <a href="#/ageing/creditors">Creditors Ageing</a>
+    <a href="#/msme">MSME Report</a>
+    <div class="navh">Cost Centres</div>
+    <a href="#/cc">Cost Centre Summary</a>
+    <a href="#/ccmatrix">Cost Centre x Ledger</a>
+    <a href="#/ledgercc">Ledger x Cost Centre</a>
+  </nav>
+  <main id="view"><div class="empty">Loading...</div></main>
+</div>
+<div id="toast"></div>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
