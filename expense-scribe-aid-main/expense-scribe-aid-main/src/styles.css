@@ -1,0 +1,164 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --font-display: var(--font-display-family);
+  --font-body: var(--font-body-family);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-brand: var(--brand);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-mint: var(--mint);
+  --color-peach: var(--peach);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-surface: var(--surface);
+}
+
+:root {
+  --radius: 0.875rem;
+  --font-display-family: "Orbitron", sans-serif;
+  --font-body-family: "Sora", sans-serif;
+
+  --paper: oklch(0.961 0.022 302.9);
+  --ink: oklch(0.2 0.062 297.9);
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --surface: oklch(1 0 0 / 70%);
+  --card: oklch(1 0 0);
+  --card-foreground: var(--ink);
+  --popover: oklch(1 0 0);
+  --popover-foreground: var(--ink);
+
+  --brand: oklch(0.491 0.241 292.6);
+  --primary: oklch(0.491 0.241 292.6);
+  --primary-foreground: oklch(1 0 0);
+  --accent: oklch(0.715 0.126 215.2);
+  --accent-foreground: oklch(1 0 0);
+  --mint: oklch(0.773 0.153 163.2);
+  --peach: oklch(0.758 0.159 55.9);
+  --success: oklch(0.56 0.16 150);
+  --success-foreground: oklch(1 0 0);
+
+
+  --secondary: oklch(1 0 0 / 70%);
+  --secondary-foreground: var(--ink);
+  --muted: oklch(0.94 0.02 300);
+  --muted-foreground: oklch(0.5 0.05 298);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(1 0 0);
+  --border: oklch(1 0 0 / 70%);
+  --input: oklch(0.9 0.025 300);
+  --ring: oklch(0.709 0.159 293.5);
+
+  --gradient-chrome: linear-gradient(135deg, #c4b5fd 0%, #a78bfa 40%, #22d3ee 100%);
+  --gradient-shine: linear-gradient(115deg, #a78bfa, #38bdf8, #67e8f9, #a78bfa);
+  --gradient-gloss: linear-gradient(180deg, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0) 46%);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-body-family);
+  }
+}
+
+@utility chk {
+  background: var(--gradient-chrome);
+}
+
+@utility gloss-top {
+  background: var(--gradient-gloss);
+}
+
+@utility btn-shine {
+  background: var(--gradient-shine);
+  background-size: 200% 200%;
+  animation: shimmer 3s linear infinite;
+}
+
+@utility floaty {
+  animation: floaty 9s ease-in-out infinite;
+}
+
+@utility action-green-label {
+  color: var(--success) !important;
+}
+
+@keyframes floaty {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+/* Daily capture feed: shows ~3 bills, then scrolls */
+.feed-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--success) color-mix(in oklab, var(--success) 14%, transparent);
+}
+
+.feed-scroll::-webkit-scrollbar {
+  width: 10px;
+}
+
+.feed-scroll::-webkit-scrollbar-track {
+  background: color-mix(in oklab, var(--success) 14%, transparent);
+  border-radius: 999px;
+}
+
+.feed-scroll::-webkit-scrollbar-thumb {
+  background: var(--success);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+  border-radius: 999px;
+}
+
+.feed-scroll::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in oklab, var(--success) 80%, white);
+}
