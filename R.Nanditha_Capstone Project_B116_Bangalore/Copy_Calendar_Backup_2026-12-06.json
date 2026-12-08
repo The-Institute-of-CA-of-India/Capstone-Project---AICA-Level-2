@@ -1,0 +1,649 @@
+{
+  "version": 1,
+  "exportedAt": "2026-12-06T11:48:03.342Z",
+  "holidays": [
+    {
+      "name": "Christmas Day",
+      "date": "2026-12-25",
+      "type": "fixed"
+    },
+    {
+      "name": "Republic Day",
+      "date": "2027-01-26",
+      "type": "fixed"
+    },
+    {
+      "name": "May Day / Labour Day",
+      "date": "2027-05-01",
+      "type": "fixed"
+    },
+    {
+      "name": "Eidul Azha (Bakrid)",
+      "date": "2027-05-17",
+      "type": "fixed"
+    },
+    {
+      "name": "Ganesha Festival / Vinayaka Vrata",
+      "date": "2027-09-04",
+      "type": "fixed"
+    },
+    {
+      "name": "Gandhi Jayanthi",
+      "date": "2027-10-02",
+      "type": "fixed"
+    },
+    {
+      "name": "Maha Navami / Ayudhapooja",
+      "date": "2027-10-08",
+      "type": "fixed"
+    },
+    {
+      "name": "Govardhan Puja / Diwali (Dipavali)",
+      "date": "2027-10-30",
+      "type": "fixed"
+    },
+    {
+      "name": "Christmas Day",
+      "date": "2027-12-25",
+      "type": "fixed"
+    },
+    {
+      "name": "New Year",
+      "date": "2027-01-01",
+      "type": "rh"
+    },
+    {
+      "name": "Makara Sankranthi",
+      "date": "2027-01-14",
+      "type": "rh"
+    },
+    {
+      "name": "Holi / Holika Dahan",
+      "date": "2027-03-22",
+      "type": "rh"
+    },
+    {
+      "name": "Good Friday",
+      "date": "2027-03-26",
+      "type": "rh"
+    },
+    {
+      "name": "Ugadi",
+      "date": "2027-04-07",
+      "type": "rh"
+    },
+    {
+      "name": "Last Day of Muharram",
+      "date": "2027-06-16",
+      "type": "rh"
+    },
+    {
+      "name": "Varamahalakshmi Vrata",
+      "date": "2027-08-13",
+      "type": "rh"
+    },
+    {
+      "name": "Id-E-Milad",
+      "date": "2027-08-15",
+      "type": "rh"
+    },
+    {
+      "name": "Balipadyami, Deepavali",
+      "date": "2027-10-31",
+      "type": "rh"
+    }
+  ],
+  "inventory": [
+    {
+      "id": 2,
+      "name": "Submission of MIS",
+      "bg": "#ffffff",
+      "color": "#bf9000"
+    },
+    {
+      "id": 1784192882825,
+      "name": "Review Payout List",
+      "bg": "#ffffff",
+      "color": "#c00000"
+    },
+    {
+      "id": 3,
+      "name": "TDS",
+      "bg": "#ffffff",
+      "color": "#000000"
+    },
+    {
+      "id": 1784192929630,
+      "name": "Get approvals from Dept Heads",
+      "bg": "#ffffff",
+      "color": "#c00000"
+    },
+    {
+      "id": 4,
+      "name": "Review Employee Dues workings",
+      "bg": "#ffffff",
+      "color": "#7030a0"
+    },
+    {
+      "id": 9,
+      "name": "GSTR-1",
+      "bg": "#ffffff",
+      "color": "#000000"
+    },
+    {
+      "id": 11,
+      "name": "GSTR-6",
+      "bg": "#ffffff",
+      "color": "#000000"
+    },
+    {
+      "id": 15,
+      "name": "GSTR-3B",
+      "bg": "#ffffff",
+      "color": "#000000"
+    },
+    {
+      "id": 18,
+      "name": "Review Tally backup",
+      "bg": "#ffffff",
+      "color": "#c00000"
+    },
+    {
+      "id": 21,
+      "name": "Upload Vendor payments",
+      "bg": "#ffffff",
+      "color": "#c00000"
+    },
+    {
+      "id": 22,
+      "name": "Upload Employee Dues payments",
+      "bg": "#ffffff",
+      "color": "#7030a0"
+    },
+    {
+      "id": 1784795799376,
+      "name": "Review Fund Request",
+      "bg": "#ffffff",
+      "color": "#bf9000"
+    },
+    {
+      "id": 31,
+      "name": "Month-end payments",
+      "bg": "#ffffff",
+      "color": "#000000"
+    },
+    {
+      "id": 35,
+      "name": "Fund Request meeting",
+      "bg": "#ffffff",
+      "color": "#bf9000"
+    },
+    {
+      "id": 1790234214530,
+      "name": "ESPP documents",
+      "bg": "#ffffff",
+      "color": "#bf9000"
+    },
+    {
+      "id": 1793078865040,
+      "name": "MSME returns",
+      "bg": "#ffffff",
+      "color": "#000000"
+    },
+    {
+      "id": 1793078904996,
+      "name": "TDS Returns",
+      "bg": "#ffffff",
+      "color": "#000000"
+    },
+    {
+      "id": 1793862230507,
+      "name": "EBRC Mapping & GST Refund",
+      "bg": "#ffffff",
+      "color": "#000000"
+    }
+  ],
+  "calData": {
+    "m11": {
+      "1": [],
+      "2": [
+        {
+          "master_id": 2,
+          "name": "Submission of MIS",
+          "bg": "#ffffff",
+          "color": "#bf9000"
+        }
+      ],
+      "3": [
+        {
+          "master_id": 1784192882825,
+          "name": "Review Payout List",
+          "bg": "#ffffff",
+          "color": "#c00000"
+        }
+      ],
+      "4": [
+        {
+          "master_id": 1784192929630,
+          "name": "Get approvals from Dept Heads",
+          "bg": "#ffffff",
+          "color": "#c00000"
+        }
+      ],
+      "7": [
+        {
+          "master_id": 3,
+          "name": "TDS",
+          "bg": "#ffffff",
+          "color": "#000000"
+        }
+      ],
+      "8": [
+        {
+          "master_id": 4,
+          "name": "Review Employee Dues workings",
+          "bg": "#ffffff",
+          "color": "#7030a0"
+        }
+      ],
+      "9": [
+        {
+          "master_id": 9,
+          "name": "GSTR-1",
+          "bg": "#ffffff",
+          "color": "#000000"
+        }
+      ],
+      "10": [
+        {
+          "master_id": 21,
+          "name": "Upload Vendor payments",
+          "bg": "#ffffff",
+          "color": "#c00000"
+        },
+        {
+          "master_id": 22,
+          "name": "Upload Employee Dues payments",
+          "bg": "#ffffff",
+          "color": "#7030a0"
+        }
+      ],
+      "11": [
+        {
+          "master_id": 11,
+          "name": "GSTR-6",
+          "bg": "#ffffff",
+          "color": "#000000"
+        }
+      ],
+      "14": [
+        {
+          "master_id": 18,
+          "name": "Review Tally backup",
+          "bg": "#ffffff",
+          "color": "#c00000"
+        }
+      ],
+      "15": [
+        {
+          "master_id": 1784795799376,
+          "name": "Review Fund Request",
+          "bg": "#ffffff",
+          "color": "#bf9000"
+        }
+      ],
+      "16": [],
+      "17": [
+        {
+          "master_id": 15,
+          "name": "GSTR-3B",
+          "bg": "#ffffff",
+          "color": "#000000"
+        }
+      ],
+      "18": [
+        {
+          "master_id": 35,
+          "name": "Fund Request meeting",
+          "bg": "#ffffff",
+          "color": "#bf9000"
+        }
+      ],
+      "21": [],
+      "22": [],
+      "23": [
+        {
+          "master_id": 1793862230507,
+          "name": "EBRC Mapping & GST Refund",
+          "bg": "#ffffff",
+          "color": "#000000"
+        }
+      ],
+      "24": [],
+      "28": [
+        {
+          "master_id": 31,
+          "name": "Month-end payments",
+          "bg": "#ffffff",
+          "color": "#000000"
+        }
+      ],
+      "29": [
+        {
+          "master_id": 1793078865040,
+          "name": "MSME returns",
+          "bg": "#ffffff",
+          "color": "#000000"
+        }
+      ],
+      "30": [
+        {
+          "master_id": 1793078904996,
+          "name": "TDS Returns",
+          "bg": "#ffffff",
+          "color": "#000000"
+        }
+      ],
+      "31": [
+        {
+          "master_id": 1790234214530,
+          "name": "ESPP documents",
+          "bg": "#ffffff",
+          "color": "#bf9000"
+        }
+      ]
+    },
+    "y2027m0": {
+      "4": [
+        {
+          "master_id": 2,
+          "name": "Submission of MIS",
+          "bg": "#ffffff",
+          "color": "#bf9000"
+        }
+      ],
+      "5": [
+        {
+          "master_id": 1784192882825,
+          "name": "Review Payout List",
+          "bg": "#ffffff",
+          "color": "#c00000"
+        }
+      ],
+      "6": [
+        {
+          "master_id": 1784192929630,
+          "name": "Get approvals from Dept Heads",
+          "bg": "#ffffff",
+          "color": "#c00000"
+        }
+      ],
+      "7": [
+        {
+          "master_id": 3,
+          "name": "TDS",
+          "bg": "#ffffff",
+          "color": "#000000"
+        }
+      ],
+      "8": [
+        {
+          "master_id": 4,
+          "name": "Review Employee Dues workings",
+          "bg": "#ffffff",
+          "color": "#7030a0"
+        }
+      ],
+      "11": [
+        {
+          "master_id": 9,
+          "name": "GSTR-1",
+          "bg": "#ffffff",
+          "color": "#000000"
+        }
+      ],
+      "12": [
+        {
+          "master_id": 21,
+          "name": "Upload Vendor payments",
+          "bg": "#ffffff",
+          "color": "#c00000"
+        },
+        {
+          "master_id": 22,
+          "name": "Upload Employee Dues payments",
+          "bg": "#ffffff",
+          "color": "#7030a0"
+        }
+      ],
+      "13": [
+        {
+          "master_id": 11,
+          "name": "GSTR-6",
+          "bg": "#ffffff",
+          "color": "#000000"
+        }
+      ],
+      "14": [
+        {
+          "master_id": 18,
+          "name": "Review Tally backup",
+          "bg": "#ffffff",
+          "color": "#c00000"
+        }
+      ],
+      "15": [
+        {
+          "master_id": 1784795799376,
+          "name": "Review Fund Request",
+          "bg": "#ffffff",
+          "color": "#bf9000"
+        }
+      ],
+      "19": [
+        {
+          "master_id": 15,
+          "name": "GSTR-3B",
+          "bg": "#ffffff",
+          "color": "#000000"
+        }
+      ],
+      "20": [
+        {
+          "master_id": 35,
+          "name": "Fund Request meeting",
+          "bg": "#ffffff",
+          "color": "#bf9000"
+        }
+      ],
+      "25": [
+        {
+          "master_id": 1793862230507,
+          "name": "EBRC Mapping & GST Refund",
+          "bg": "#ffffff",
+          "color": "#000000"
+        }
+      ],
+      "28": [
+        {
+          "master_id": 31,
+          "name": "Month-end payments",
+          "bg": "#ffffff",
+          "color": "#000000"
+        }
+      ],
+      "29": [
+        {
+          "master_id": 1793078865040,
+          "name": "MSME returns",
+          "bg": "#ffffff",
+          "color": "#000000"
+        },
+        {
+          "master_id": 1793078904996,
+          "name": "TDS Returns",
+          "bg": "#ffffff",
+          "color": "#000000"
+        },
+        {
+          "master_id": 1790234214530,
+          "name": "ESPP documents",
+          "bg": "#ffffff",
+          "color": "#bf9000"
+        }
+      ]
+    },
+    "m10": {},
+    "m0": {
+      "1": [
+        {
+          "master_id": 2,
+          "name": "Submission of MIS",
+          "bg": "#ffffff",
+          "color": "#bf9000"
+        }
+      ],
+      "2": [
+        {
+          "master_id": 1784192882825,
+          "name": "Review Payout List",
+          "bg": "#ffffff",
+          "color": "#c00000"
+        }
+      ],
+      "5": [
+        {
+          "master_id": 3,
+          "name": "TDS",
+          "bg": "#ffffff",
+          "color": "#000000"
+        }
+      ],
+      "6": [
+        {
+          "master_id": 1784192929630,
+          "name": "Get approvals from Dept Heads",
+          "bg": "#ffffff",
+          "color": "#c00000"
+        }
+      ],
+      "7": [
+        {
+          "master_id": 4,
+          "name": "Review Employee Dues workings",
+          "bg": "#ffffff",
+          "color": "#7030a0"
+        }
+      ],
+      "8": [
+        {
+          "master_id": 9,
+          "name": "GSTR-1",
+          "bg": "#ffffff",
+          "color": "#000000"
+        }
+      ],
+      "9": [
+        {
+          "master_id": 11,
+          "name": "GSTR-6",
+          "bg": "#ffffff",
+          "color": "#000000"
+        }
+      ],
+      "12": [
+        {
+          "master_id": 15,
+          "name": "GSTR-3B",
+          "bg": "#ffffff",
+          "color": "#000000"
+        }
+      ],
+      "13": [
+        {
+          "master_id": 18,
+          "name": "Review Tally backup",
+          "bg": "#ffffff",
+          "color": "#c00000"
+        }
+      ],
+      "14": [
+        {
+          "master_id": 21,
+          "name": "Upload Vendor payments",
+          "bg": "#ffffff",
+          "color": "#c00000"
+        }
+      ],
+      "15": [
+        {
+          "master_id": 22,
+          "name": "Upload Employee Dues payments",
+          "bg": "#ffffff",
+          "color": "#7030a0"
+        }
+      ],
+      "16": [
+        {
+          "master_id": 1784795799376,
+          "name": "Review Fund Request",
+          "bg": "#ffffff",
+          "color": "#bf9000"
+        }
+      ],
+      "19": [
+        {
+          "master_id": 31,
+          "name": "Month-end payments",
+          "bg": "#ffffff",
+          "color": "#000000"
+        }
+      ],
+      "20": [
+        {
+          "master_id": 35,
+          "name": "Fund Request meeting",
+          "bg": "#ffffff",
+          "color": "#bf9000"
+        }
+      ],
+      "21": [
+        {
+          "master_id": 1790234214530,
+          "name": "ESPP documents",
+          "bg": "#ffffff",
+          "color": "#bf9000"
+        }
+      ],
+      "22": [
+        {
+          "master_id": 1793078865040,
+          "name": "MSME returns",
+          "bg": "#ffffff",
+          "color": "#000000"
+        }
+      ],
+      "23": [
+        {
+          "master_id": 1793078904996,
+          "name": "TDS Returns",
+          "bg": "#ffffff",
+          "color": "#000000"
+        }
+      ],
+      "26": [
+        {
+          "master_id": 1793862230507,
+          "name": "EBRC Mapping & GST Refund",
+          "bg": "#ffffff",
+          "color": "#000000"
+        }
+      ]
+    },
+    "y2027m11": {},
+    "y2027m1": {}
+  },
+  "seeded": {
+    "h2027": true
+  }
+}
