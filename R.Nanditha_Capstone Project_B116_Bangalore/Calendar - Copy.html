@@ -1,0 +1,1335 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026 Planner</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Playfair+Display:wght@600&amp;display=swap" rel="stylesheet">
+<style>
+:root {
+  --primary: #00897b; --primary-light: #e0f2f1; --primary-dark: #00695c;
+  --accent: #00b8b0;
+  --bg: #f4f6f8; --card: #ffffff; --text: #1e2d3d; --muted: #607080;
+  --border: #dde3ea; --weekend: #f9fafb;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.07); --shadow: 0 4px 20px rgba(0,0,0,0.11);
+  --radius: 10px; --radius-sm: 6px;
+  --hol-bg: #e8f5fe; --hol-text: #0277bd; --hol-border: #b3d9f5;
+  --rh-bg: #fff8e1; --rh-text: #e65100; --rh-border: #ffe082;
+  --nav-bg: #1e2d3d; --nav-text: #8aafc8; --nav-active: #ffffff;
+  --btn-add: #00897b; --btn-add-hover: #00695c;
+  --btn-holiday: #37474f; --btn-holiday-hover: #263238;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 32px; }
+#app { padding: 20px 28px; max-width: 1500px; margin: 0 auto; }
+.hidden { display: none !important; }
+
+/* NAV */
+#top-nav-bar {
+  background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+  box-shadow: var(--shadow-sm); display: flex; align-items: center; margin-bottom: 14px;
+  height: 42px; overflow: visible;
+}
+.tab-home {
+  font-size: 13px; padding: 0 18px; background: none; border: none; border-right: 1px solid var(--border);
+  cursor: pointer; color: var(--muted); font-weight: 500; display: flex; align-items: center; gap: 6px; height: 100%;
+  transition: color 0.15s, background 0.15s;
+}
+.tab-home:hover { color: var(--text); background: var(--bg); }
+.month-tabs { display: flex; flex: 1; height: 100%; overflow: hidden; justify-content: center; }
+.month-tab {
+  padding: 0 13px; font-size: 13px; font-weight: 500; color: var(--muted); background: none; border: none;
+  border-bottom: 2px solid transparent; cursor: pointer; height: 100%; display: flex; align-items: center;
+  transition: color 0.15s;
+}
+.month-tab.active { color: var(--text); font-weight: 600; border-bottom-color: #00897b; }
+.month-tab:hover:not(.active) { color: var(--text); background: var(--bg); }
+.nav-arrows { display: flex; align-items: center; gap: 4px; padding: 0 14px; height: 100%; border-left: 1px solid var(--border); }
+.year-tabs { display:flex; gap:4px; align-items:center; }
+.year-tab { padding:7px 16px; font-size:13px; font-weight:600; font-family:inherit; border:1px solid var(--border); background:var(--card); color:var(--muted); border-radius:var(--radius-sm); cursor:pointer; transition:all 0.15s; }
+.year-tab:hover:not(.active) { background:var(--bg); color:var(--text); }
+.year-tab.active { background:var(--nav-bg); color:#fff; border-color:var(--nav-bg); }
+.tab-arrow { background: var(--bg); border: 1px solid var(--border); border-radius: 6px; cursor: pointer; font-size: 16px; color: var(--muted); width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; transition: all 0.15s; }
+.tab-arrow:hover { background: var(--border); color: var(--text); }
+</style>
+<script src="https://cdn.sheetjs.com/xlsx-0.20.0/package/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+<div id="app">
+<div id="top-nav-bar" class="hidden" style="margin-bottom:0;background:transparent;border:none;box-shadow:none;justify-content:flex-end;">
+  <span id="nav-title" style="display:none;padding:0 18px;font-size:14px;font-weight:600;color:var(--text);flex:1;"></span>
+  <div class="year-tabs" style="margin-right:12px;"><button class="year-tab active">2026</button><button class="year-tab">2027</button></div><div class="month-tabs" id="month-tabs" style="display:none;"></div>
+  <div class="nav-arrows" id="nav-arrows" style="display:none;">
+    <button class="tab-arrow" onclick="changeMonth(-1)">‹</button>
+    <button class="tab-arrow" onclick="changeMonth(1)">›</button>
+  </div>
+  <button class="tab-home" onclick="showMenu()" style="border:1px solid var(--border);border-radius:var(--radius-sm);padding:0 14px;height:36px;margin-left:auto;">⌂ Home</button>
+</div>
+
+<!-- DASHBOARD -->
+<div id="month-menu" class="">
+  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:28px;">
+    <div>
+      <div style="font-family:'Playfair Display',serif; font-size:2.4rem; color:var(--text); letter-spacing:-0.5px;" id="planner-title">2026 Planner</div>
+    </div>
+    <div style="display:flex; gap:10px; align-items:center;">
+      <div class="year-tabs"><button class="year-tab active">2026</button><button class="year-tab">2027</button></div>
+      <button id="today-btn-menu" style="font-size: 13px; padding: 7px 16px; background: var(--card); border-color: var(--border); border-radius: var(--radius-sm); cursor: pointer; color: var(--text); font-weight: 600; font-family: inherit; transition: 0.15s;" onmouseover="this.style.borderColor='#aaa'" onmouseout="this.style.borderColor='var(--border)'" onclick="goToToday()" title="Open today's month in the calendar">📅 Today</button>
+      <div style="display:flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius-sm);padding:6px 10px;">
+        <span id="autosave-indicator" style="width: 8px; height: 8px; border-radius: 50%; background: rgb(0, 137, 123); display: inline-block; flex-shrink: 0;" title="Auto-save status"></span>
+        <button class="btn-sm" onclick="exportData()" title="Export all data to JSON file">💾 Export</button>
+        <span style="color:var(--border);">|</span>
+        <button class="btn-sm" onclick="document.getElementById('import-file').click()" title="Import data from JSON file">📂 Import</button>
+        <span style="color:var(--border);">|</span>
+        <button class="btn-sm" id="autosave-btn" onclick="linkAutoSaveFile()" title="Auto-save is on. Click to change or unlink the file">🔗 Linked</button>
+      </div>
+      <input type="file" id="import-file" style="display:none" accept=".json" onchange="importData(event)">
+      <button class="btn-primary" onclick="openHolidayManager()">⚙ Holidays</button>
+      <button class="btn-primary" style="background:var(--btn-add);white-space:nowrap;" onclick="openMasterList()">📋 Tasks</button>
+    </div>
+  </div>
+  <div id="month-grid" style="display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-bottom:28px;"><div class="month-card"><div class="month-card-header"><span>January</span><span style="font-size:10px;background:rgba(255,255,255,0.25);padding:2px 8px;border-radius:20px;">18 tasks</span></div><div class="month-card-body"><div style="font-size:11px;color:#ccc;text-align:center;margin:auto;padding:16px 0;">No holidays</div></div></div><div class="month-card"><div class="month-card-header"><span>February</span></div><div class="month-card-body"><div style="font-size:11px;color:#ccc;text-align:center;margin:auto;padding:16px 0;">No holidays</div></div></div><div class="month-card"><div class="month-card-header"><span>March</span></div><div class="month-card-body"><div style="font-size:11px;color:#ccc;text-align:center;margin:auto;padding:16px 0;">No holidays</div></div></div><div class="month-card"><div class="month-card-header"><span>April</span></div><div class="month-card-body"><div style="font-size:11px;color:#ccc;text-align:center;margin:auto;padding:16px 0;">No holidays</div></div></div><div class="month-card"><div class="month-card-header"><span>May</span></div><div class="month-card-body"><div style="font-size:11px;color:#ccc;text-align:center;margin:auto;padding:16px 0;">No holidays</div></div></div><div class="month-card"><div class="month-card-header"><span>June</span></div><div class="month-card-body"><div style="font-size:11px;color:#ccc;text-align:center;margin:auto;padding:16px 0;">No holidays</div></div></div><div class="month-card"><div class="month-card-header"><span>July</span></div><div class="month-card-body"><div style="font-size:11px;color:#ccc;text-align:center;margin:auto;padding:16px 0;">No holidays</div></div></div><div class="month-card"><div class="month-card-header"><span>August</span></div><div class="month-card-body"><div style="font-size:11px;color:#ccc;text-align:center;margin:auto;padding:16px 0;">No holidays</div></div></div><div class="month-card"><div class="month-card-header"><span>September</span></div><div class="month-card-body"><div style="font-size:11px;color:#ccc;text-align:center;margin:auto;padding:16px 0;">No holidays</div></div></div><div class="month-card"><div class="month-card-header"><span>October</span></div><div class="month-card-body"><div style="font-size:11px;color:#ccc;text-align:center;margin:auto;padding:16px 0;">No holidays</div></div></div><div class="month-card"><div class="month-card-header"><span>November</span></div><div class="month-card-body"><div style="font-size:11px;color:#ccc;text-align:center;margin:auto;padding:16px 0;">No holidays</div></div></div><div class="month-card"><div class="month-card-header"><span>December</span><span style="font-size:10px;background:rgba(255,255,255,0.25);padding:2px 8px;border-radius:20px;">18 tasks</span></div><div class="month-card-body"><div class="month-hol-item"><span class="month-hol-badge fixed">25</span><span class="month-hol-name">Christmas Day</span></div></div></div></div>
+</div>
+
+<!-- HOLIDAY MANAGER -->
+<div id="holiday-view" class="hidden">
+  <div style="background:var(--card); border:1px solid var(--border); border-radius:var(--radius); padding:32px; max-width:920px; margin:0 auto; box-shadow:var(--shadow);">
+    <h2 style="font-family:'Playfair Display',serif; font-size:1.8rem; margin-bottom:24px; color:var(--text);">Holiday Manager</h2>
+    <div style="display:grid; grid-template-columns:1fr 1.6fr; gap:28px;">
+      <div style="background:var(--bg); padding:20px; border-radius:10px; border:1px solid var(--border);">
+        <div class="field-group">
+          <label class="field-label">Holiday Name</label>
+          <input class="field-input" type="text" id="h-name" placeholder="e.g. Republic Day">
+        </div>
+        <div class="field-group">
+          <label class="field-label">Date</label>
+          <input class="field-input" type="date" id="h-date" min="2026-01-01" max="2026-12-31">
+        </div>
+        <div class="field-group">
+          <label class="field-label">Type</label>
+          <select id="h-type" class="field-input">
+            <option value="fixed">Fixed Holiday</option>
+            <option value="rh">Restricted / Optional (RH)</option>
+          </select>
+        </div>
+        <button class="btn-primary" style="width:100%; margin-top:8px;" onclick="addHoliday()">+ Add Holiday</button>
+        <div style="margin-top:12px;border-top:1px solid var(--border);padding-top:12px;">
+          <label class="field-label">Import from Excel</label>
+          <input type="file" id="h-import-file" accept=".xlsx,.xls,.csv" style="display:none;" onchange="importHolidayExcel(event)">
+          <button class="btn-sm" style="width:100%;border:1px solid var(--border);border-radius:var(--radius-sm);padding:8px;margin-top:4px;" onclick="document.getElementById('h-import-file').click()">📂 Upload Excel/CSV</button>
+          <span style="font-size:9px;color:var(--muted);margin-top:4px;display:block;">Columns: Name, Date (DD-MM-YYYY), Type (fixed/rh)</span>
+        </div>
+      </div>
+      <div>
+        <div style="display:flex; gap:0; border:1px solid var(--border); border-radius:8px; overflow:hidden; margin-bottom:16px;">
+          <button id="btn-tab-fixed" class="htab active" onclick="filterHTab('fixed')">Fixed Holidays (8)</button>
+          <button id="btn-tab-rh" class="htab" onclick="filterHTab('rh')">Restricted / RH (9)</button>
+        </div>
+        <table style="width:100%; border-collapse:collapse; font-size:13px;"><tbody id="holiday-table-body"></tbody></table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MASTER LIST MANAGER -->
+<div id="master-list-view" class="hidden">
+  <div style="background:var(--card); border:1px solid var(--border); border-radius:var(--radius); padding:32px; max-width:960px; margin:0 auto; box-shadow:var(--shadow);">
+    <h2 style="font-family:'Playfair Display',serif; font-size:1.8rem; margin-bottom:24px; color:var(--text);">Master Task List</h2>
+    <div style="display:grid; grid-template-columns:1fr 2fr; gap:28px;">
+      <div style="background:var(--bg); padding:20px; border-radius:10px; border:1px solid var(--border);">
+        <div class="field-group">
+          <label class="field-label">Task Name</label>
+          <textarea class="field-input" id="ml-task-name" placeholder="e.g. P - Upload Payout List
+D - Review Payout List" rows="3" style="resize:vertical;"></textarea>
+          <span style="font-size:10px;color:var(--muted);margin-top:2px;">Shift+Enter for new line within same task</span>
+        </div>
+        <div class="field-group">
+          <label class="field-label">Font Colour</label>
+          <select id="ml-color" class="field-input">
+            <option value="#000000">Black</option>
+            <option value="#c00000">Red</option>
+            <option value="#7030a0">Purple</option>
+            <option value="#bf9000">Gold</option>
+          </select>
+        </div>
+        <button class="btn-add" style="margin-top:12px;" onclick="mlAddTask()">+ Add Task</button>
+      </div>
+      <div>
+        <input class="field-input" type="text" id="ml-search" placeholder="🔍 Search tasks..." oninput="mlRenderList()" style="margin-bottom:12px;">
+        <div style="display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap;">
+          <button class="ml-filter active" data-filter="all" onclick="mlFilter('all')">All</button>
+          <button class="ml-filter" data-filter="#000000" onclick="mlFilter('#000000')"><span style="color:#000000;">● Black</span></button>
+          <button class="ml-filter" data-filter="#c00000" onclick="mlFilter('#c00000')"><span style="color:#c00000;">● Red</span></button>
+          <button class="ml-filter" data-filter="#7030a0" onclick="mlFilter('#7030a0')"><span style="color:#7030a0;">● Purple</span></button>
+          <button class="ml-filter" data-filter="#bf9000" onclick="mlFilter('#bf9000')"><span style="color:#bf9000;">● Gold</span></button>
+        </div>
+        <div id="ml-list" style="max-height:420px;overflow-y:auto;"><div class="ml-item" draggable="true" ondragstart="mlDragStart(0)" ondragover="mlDragOver(event,0)" ondragleave="mlDragLeave(event)" ondrop="mlDrop(event,0)"><span class="ml-grip">⠿</span><span style="color:#c00000;font-weight:600;white-space:pre-line;line-height:1.5;flex:1;">P - Upload Payout List in AP Tool</span><div class="ml-item-actions"><button title="Rename" onclick="mlEditTask(1)">✎</button><button title="Change colour" onclick="mlRecolorTask(1,this)">🎨</button><button title="Delete" onclick="mlDeleteTask(1)">✕</button></div></div><div class="ml-item" draggable="true" ondragstart="mlDragStart(1)" ondragover="mlDragOver(event,1)" ondragleave="mlDragLeave(event)" ondrop="mlDrop(event,1)"><span class="ml-grip">⠿</span><span style="color:#bf9000;font-weight:600;white-space:pre-line;line-height:1.5;flex:1;">D - Submission of MIS</span><div class="ml-item-actions"><button title="Rename" onclick="mlEditTask(2)">✎</button><button title="Change colour" onclick="mlRecolorTask(2,this)">🎨</button><button title="Delete" onclick="mlDeleteTask(2)">✕</button></div></div><div class="ml-item" draggable="true" ondragstart="mlDragStart(2)" ondragover="mlDragOver(event,2)" ondragleave="mlDragLeave(event)" ondrop="mlDrop(event,2)"><span class="ml-grip">⠿</span><span style="color:#c00000;font-weight:600;white-space:pre-line;line-height:1.5;flex:1;">P - Review Payout List in AP Tool</span><div class="ml-item-actions"><button title="Rename" onclick="mlEditTask(1784192882825)">✎</button><button title="Change colour" onclick="mlRecolorTask(1784192882825,this)">🎨</button><button title="Delete" onclick="mlDeleteTask(1784192882825)">✕</button></div></div><div class="ml-item" draggable="true" ondragstart="mlDragStart(3)" ondragover="mlDragOver(event,3)" ondragleave="mlDragLeave(event)" ondrop="mlDrop(event,3)"><span class="ml-grip">⠿</span><span style="color:#000000;font-weight:600;white-space:pre-line;line-height:1.5;flex:1;">P - Send TDS workings
+D - Review TDS workings
+P - Make TDS payment</span><div class="ml-item-actions"><button title="Rename" onclick="mlEditTask(3)">✎</button><button title="Change colour" onclick="mlRecolorTask(3,this)">🎨</button><button title="Delete" onclick="mlDeleteTask(3)">✕</button></div></div><div class="ml-item" draggable="true" ondragstart="mlDragStart(4)" ondragover="mlDragOver(event,4)" ondragleave="mlDragLeave(event)" ondrop="mlDrop(event,4)"><span class="ml-grip">⠿</span><span style="color:#c00000;font-weight:600;white-space:pre-line;line-height:1.5;flex:1;">P - Send Payout List in AP Tool for approvals from Dept Heads
+D - Get approval from Das for Payout List</span><div class="ml-item-actions"><button title="Rename" onclick="mlEditTask(1784192929630)">✎</button><button title="Change colour" onclick="mlRecolorTask(1784192929630,this)">🎨</button><button title="Delete" onclick="mlDeleteTask(1784192929630)">✕</button></div></div><div class="ml-item" draggable="true" ondragstart="mlDragStart(5)" ondragover="mlDragOver(event,5)" ondragleave="mlDragLeave(event)" ondrop="mlDrop(event,5)"><span class="ml-grip">⠿</span><span style="color:#7030a0;font-weight:600;white-space:pre-line;line-height:1.5;flex:1;">P - Send Employee Dues workings for review
+D - Review Employee Dues workings</span><div class="ml-item-actions"><button title="Rename" onclick="mlEditTask(4)">✎</button><button title="Change colour" onclick="mlRecolorTask(4,this)">🎨</button><button title="Delete" onclick="mlDeleteTask(4)">✕</button></div></div><div class="ml-item" draggable="true" ondragstart="mlDragStart(6)" ondragover="mlDragOver(event,6)" ondragleave="mlDragLeave(event)" ondrop="mlDrop(event,6)"><span class="ml-grip">⠿</span><span style="color:#c00000;font-weight:600;white-space:pre-line;line-height:1.5;flex:1;">P - Send Ageing &amp; Paypro files
+D - Review Ageing &amp; Paypro files
+P - Upload vendor payments</span><div class="ml-item-actions"><button title="Rename" onclick="mlEditTask(5)">✎</button><button title="Change colour" onclick="mlRecolorTask(5,this)">🎨</button><button title="Delete" onclick="mlDeleteTask(5)">✕</button></div></div><div class="ml-item" draggable="true" ondragstart="mlDragStart(7)" ondragover="mlDragOver(event,7)" ondragleave="mlDragLeave(event)" ondrop="mlDrop(event,7)"><span class="ml-grip">⠿</span><span style="color:#7030a0;font-weight:600;white-space:pre-line;line-height:1.5;flex:1;">P - Send Employee Dues Paypro file
+D - Review Employee Dues Paypro file
+P - Upload Employee Dues payments</span><div class="ml-item-actions"><button title="Rename" onclick="mlEditTask(6)">✎</button><button title="Change colour" onclick="mlRecolorTask(6,this)">🎨</button><button title="Delete" onclick="mlDeleteTask(6)">✕</button></div></div><div class="ml-item" draggable="true" ondragstart="mlDragStart(8)" ondragover="mlDragOver(event,8)" ondragleave="mlDragLeave(event)" ondrop="mlDrop(event,8)"><span class="ml-grip">⠿</span><span style="color:#c00000;font-weight:600;white-space:pre-line;line-height:1.5;flex:1;">D - Get approval from Das for Payments</span><div class="ml-item-actions"><button title="Rename" onclick="mlEditTask(7)">✎</button><button title="Change colour" onclick="mlRecolorTask(7,this)">🎨</button><button title="Delete" onclick="mlDeleteTask(7)">✕</button></div></div><div class="ml-item" draggable="true" ondragstart="mlDragStart(9)" ondragover="mlDragOver(event,9)" ondragleave="mlDragLeave(event)" ondrop="mlDrop(event,9)"><span class="ml-grip">⠿</span><span style="color:#bf9000;font-weight:600;white-space:pre-line;line-height:1.5;flex:1;">P - Send Act vs Budg for review
+D - Review Act vs Budg</span><div class="ml-item-actions"><button title="Rename" onclick="mlEditTask(8)">✎</button><button title="Change colour" onclick="mlRecolorTask(8,this)">🎨</button><button title="Delete" onclick="mlDeleteTask(8)">✕</button></div></div><div class="ml-item" draggable="true" ondragstart="mlDragStart(10)" ondragover="mlDragOver(event,10)" ondragleave="mlDragLeave(event)" ondrop="mlDrop(event,10)"><span class="ml-grip">⠿</span><span style="color:#000000;font-weight:600;white-space:pre-line;line-height:1.5;flex:1;">P - Send GSTR-1 for review
+D - Review GSTR-1
+P - Upload GSTR-1</span><div class="ml-item-actions"><button title="Rename" onclick="mlEditTask(9)">✎</button><button title="Change colour" onclick="mlRecolorTask(9,this)">🎨</button><button title="Delete" onclick="mlDeleteTask(9)">✕</button></div></div><div class="ml-item" draggable="true" ondragstart="mlDragStart(11)" ondragover="mlDragOver(event,11)" ondragleave="mlDragLeave(event)" ondrop="mlDrop(event,11)"><span class="ml-grip">⠿</span><span style="color:#000000;font-weight:600;white-space:pre-line;line-height:1.5;flex:1;">P - Request Credit Card workings of previous month</span><div class="ml-item-actions"><button title="Rename" onclick="mlEditTask(10)">✎</button><button title="Change colour" onclick="mlRecolorTask(10,this)">🎨</button><button title="Delete" onclick="mlDeleteTask(10)">✕</button></div></div><div class="ml-item" draggable="true" ondragstart="mlDragStart(12)" ondragover="mlDragOver(event,12)" ondragleave="mlDragLeave(event)" ondrop="mlDrop(event,12)"><span class="ml-grip">⠿</span><span style="color:#000000;font-weight:600;white-space:pre-line;line-height:1.5;flex:1;">P - Send GSTR-6 for review
+D - Review GSTR-6
+P - Upload GSTR-6</span><div class="ml-item-actions"><button title="Rename" onclick="mlEditTask(11)">✎</button><button title="Change colour" onclick="mlRecolorTask(11,this)">🎨</button><button title="Delete" onclick="mlDeleteTask(11)">✕</button></div></div><div class="ml-item" draggable="true" ondragstart="mlDragStart(13)" ondragover="mlDragOver(event,13)" ondragleave="mlDragLeave(event)" ondrop="mlDrop(event,13)"><span class="ml-grip">⠿</span><span style="color:#000000;font-weight:600;white-space:pre-line;line-height:1.5;flex:1;">P - Review &amp; account Credit Card workings of previous month</span><div class="ml-item-actions"><button title="Rename" onclick="mlEditTask(12)">✎</button><button title="Change colour" onclick="mlRecolorTask(12,this)">🎨</button><button title="Delete" onclick="mlDeleteTask(12)">✕</button></div></div><div class="ml-item" draggable="true" ondragstart="mlDragStart(14)" ondragover="mlDragOver(event,14)" ondragleave="mlDragLeave(event)" ondrop="mlDrop(event,14)"><span class="ml-grip">⠿</span><span style="color:#000000;font-weight:600;white-space:pre-line;line-height:1.5;flex:1;">P - Send Contractor cost workings
+D - Review Contractor cost workings</span><div class="ml-item-actions"><button title="Rename" onclick="mlEditTask(13)">✎</button><button title="Change colour" onclick="mlRecolorTask(13,this)">🎨</button><button title="Delete" onclick="mlDeleteTask(13)">✕</button></div></div><div class="ml-item" draggable="true" ondragstart="mlDragStart(15)" ondragover="mlDragOver(event,15)" ondragleave="mlDragLeave(event)" ondrop="mlDrop(event,15)"><span class="ml-grip">⠿</span><span style="color:#c00000;font-weight:600;white-space:pre-line;line-height:1.5;flex:1;">P - Upload Payout List in AP Tool</span><div class="ml-item-actions"><button title="Rename" onclick="mlEditTask(14)">✎</button><button title="Change colour" onclick="mlRecolorTask(14,this)">🎨</button><button title="Delete" onclick="mlDeleteTask(14)">✕</button></div></div><div class="ml-item" draggable="true" ondragstart="mlDragStart(16)" ondragover="mlDragOver(event,16)" ondragleave="mlDragLeave(event)" ondrop="mlDrop(event,16)"><span class="ml-grip">⠿</span><span style="color:#000000;font-weight:600;white-space:pre-line;line-height:1.5;flex:1;">P - Send GSTR-3B for review
+D - Review GSTR-3B
+P - Make payment &amp; Upload GSTR-3B</span><div class="ml-item-actions"><button title="Rename" onclick="mlEditTask(15)">✎</button><button title="Change colour" onclick="mlRecolorTask(15,this)">🎨</button><button title="Delete" onclick="mlDeleteTask(15)">✕</button></div></div><div class="ml-item" draggable="true" ondragstart="mlDragStart(17)" ondragover="mlDragOver(event,17)" ondragleave="mlDragLeave(event)" ondrop="mlDrop(event,17)"><span class="ml-grip">⠿</span><span style="color:#000000;font-weight:600;white-space:pre-line;line-height:1.5;flex:1;">P - Credit Card payment upload</span><div class="ml-item-actions"><button title="Rename" onclick="mlEditTask(16)">✎</button><button title="Change colour" onclick="mlRecolorTask(16,this)">🎨</button><button title="Delete" onclick="mlDeleteTask(16)">✕</button></div></div><div class="ml-item" draggable="true" ondragstart="mlDragStart(18)" ondragover="mlDragOver(event,18)" ondragleave="mlDragLeave(event)" ondrop="mlDrop(event,18)"><span class="ml-grip">⠿</span><span style="color:#c00000;font-weight:600;white-space:pre-line;line-height:1.5;flex:1;">P - Review Payout List in AP Tool
+P - Send Payout List in AP Tool for approvals from Dept Heads
+D - Get approval from Das for Payout List</span><div class="ml-item-actions"><button title="Rename" onclick="mlEditTask(1784193084435)">✎</button><button title="Change colour" onclick="mlRecolorTask(1784193084435,this)">🎨</button><button title="Delete" onclick="mlDeleteTask(1784193084435)">✕</button></div></div><div class="ml-item" draggable="true" ondragstart="mlDragStart(19)" ondragover="mlDragOver(event,19)" ondragleave="mlDragLeave(event)" ondrop="mlDrop(event,19)"><span class="ml-grip">⠿</span><span style="color:#bf9000;font-weight:600;white-space:pre-line;line-height:1.5;flex:1;">D - Request FR Inputs internally</span><div class="ml-item-actions"><button title="Rename" onclick="mlEditTask(17)">✎</button><button title="Change colour" onclick="mlRecolorTask(17,this)">🎨</button><button title="Delete" onclick="mlDeleteTask(17)">✕</button></div></div><div class="ml-item" draggable="true" ondragstart="mlDragStart(20)" ondragover="mlDragOver(event,20)" ondragleave="mlDragLeave(event)" ondrop="mlDrop(event,20)"><span class="ml-grip">⠿</span><span style="color:#c00000;font-weight:600;white-space:pre-line;line-height:1.5;flex:1;">P - Send Tally backup for review
+D - Review Tally backup</span><div class="ml-item-actions"><button title="Rename" onclick="mlEditTask(18)">✎</button><button title="Change colour" onclick="mlRecolorTask(18,this)">🎨</button><button title="Delete" onclick="mlDeleteTask(18)">✕</button></div></div><div class="ml-item" draggable="true" ondragstart="mlDragStart(21)" ondragover="mlDragOver(event,21)" ondragleave="mlDragLeave(event)" ondrop="mlDrop(event,21)"><span class="ml-grip">⠿</span><span style="color:#c00000;font-weight:600;white-space:pre-line;line-height:1.5;flex:1;">P - Push memo entries
+P - Send Ageing &amp; Paypro files</span><div class="ml-item-actions"><button title="Rename" onclick="mlEditTask(19)">✎</button><button title="Change colour" onclick="mlRecolorTask(19,this)">🎨</button><button title="Delete" onclick="mlDeleteTask(19)">✕</button></div></div><div class="ml-item" draggable="true" ondragstart="mlDragStart(22)" ondragover="mlDragOver(event,22)" ondragleave="mlDragLeave(event)" ondrop="mlDrop(event,22)"><span class="ml-grip">⠿</span><span style="color:#7030a0;font-weight:600;white-space:pre-line;line-height:1.5;flex:1;">P - Send Employee Dues workings for review
+D - Review Employee Dues workings</span><div class="ml-item-actions"><button title="Rename" onclick="mlEditTask(20)">✎</button><button title="Change colour" onclick="mlRecolorTask(20,this)">🎨</button><button title="Delete" onclick="mlDeleteTask(20)">✕</button></div></div><div class="ml-item" draggable="true" ondragstart="mlDragStart(23)" ondragover="mlDragOver(event,23)" ondragleave="mlDragLeave(event)" ondrop="mlDrop(event,23)"><span class="ml-grip">⠿</span><span style="color:#c00000;font-weight:600;white-space:pre-line;line-height:1.5;flex:1;">D - Review Ageing &amp; Paypro files
+P - Upload Vendor payments</span><div class="ml-item-actions"><button title="Rename" onclick="mlEditTask(21)">✎</button><button title="Change colour" onclick="mlRecolorTask(21,this)">🎨</button><button title="Delete" onclick="mlDeleteTask(21)">✕</button></div></div><div class="ml-item" draggable="true" ondragstart="mlDragStart(24)" ondragover="mlDragOver(event,24)" ondragleave="mlDragLeave(event)" ondrop="mlDrop(event,24)"><span class="ml-grip">⠿</span><span style="color:#7030a0;font-weight:600;white-space:pre-line;line-height:1.5;flex:1;">P - Send Employee Dues Paypro file
+D - Review Employee Dues Paypro file
+P - Upload Employee Dues payments</span><div class="ml-item-actions"><button title="Rename" onclick="mlEditTask(22)">✎</button><button title="Change colour" onclick="mlRecolorTask(22,this)">🎨</button><button title="Delete" onclick="mlDeleteTask(22)">✕</button></div></div><div class="ml-item" draggable="true" ondragstart="mlDragStart(25)" ondragover="mlDragOver(event,25)" ondragleave="mlDragLeave(event)" ondrop="mlDrop(event,25)"><span class="ml-grip">⠿</span><span style="color:#bf9000;font-weight:600;white-space:pre-line;line-height:1.5;flex:1;">D - Receipt of Wired Funds</span><div class="ml-item-actions"><button title="Rename" onclick="mlEditTask(23)">✎</button><button title="Change colour" onclick="mlRecolorTask(23,this)">🎨</button><button title="Delete" onclick="mlDeleteTask(23)">✕</button></div></div><div class="ml-item" draggable="true" ondragstart="mlDragStart(26)" ondragover="mlDragOver(event,26)" ondragleave="mlDragLeave(event)" ondrop="mlDrop(event,26)"><span class="ml-grip">⠿</span><span style="color:#c00000;font-weight:600;white-space:pre-line;line-height:1.5;flex:1;">D - Get approval from Das for Payments</span><div class="ml-item-actions"><button title="Rename" onclick="mlEditTask(24)">✎</button><button title="Change colour" onclick="mlRecolorTask(24,this)">🎨</button><button title="Delete" onclick="mlDeleteTask(24)">✕</button></div></div><div class="ml-item" draggable="true" ondragstart="mlDragStart(27)" ondragover="mlDragOver(event,27)" ondragleave="mlDragLeave(event)" ondrop="mlDrop(event,27)"><span class="ml-grip">⠿</span><span style="color:#bf9000;font-weight:600;white-space:pre-line;line-height:1.5;flex:1;">D - Send EOD reminder mail for FR Inputs</span><div class="ml-item-actions"><button title="Rename" onclick="mlEditTask(25)">✎</button><button title="Change colour" onclick="mlRecolorTask(25,this)">🎨</button><button title="Delete" onclick="mlDeleteTask(25)">✕</button></div></div><div class="ml-item" draggable="true" ondragstart="mlDragStart(28)" ondragover="mlDragOver(event,28)" ondragleave="mlDragLeave(event)" ondrop="mlDrop(event,28)"><span class="ml-grip">⠿</span><span style="color:#000000;font-weight:600;white-space:pre-line;line-height:1.5;flex:1;">P - Mail HR for Interns &amp; Pluxee details</span><div class="ml-item-actions"><button title="Rename" onclick="mlEditTask(26)">✎</button><button title="Change colour" onclick="mlRecolorTask(26,this)">🎨</button><button title="Delete" onclick="mlDeleteTask(26)">✕</button></div></div><div class="ml-item" draggable="true" ondragstart="mlDragStart(29)" ondragover="mlDragOver(event,29)" ondragleave="mlDragLeave(event)" ondrop="mlDrop(event,29)"><span class="ml-grip">⠿</span><span style="color:#bf9000;font-weight:600;white-space:pre-line;line-height:1.5;flex:1;">D - Send FR Inputs</span><div class="ml-item-actions"><button title="Rename" onclick="mlEditTask(27)">✎</button><button title="Change colour" onclick="mlRecolorTask(27,this)">🎨</button><button title="Delete" onclick="mlDeleteTask(27)">✕</button></div></div><div class="ml-item" draggable="true" ondragstart="mlDragStart(30)" ondragover="mlDragOver(event,30)" ondragleave="mlDragLeave(event)" ondrop="mlDrop(event,30)"><span class="ml-grip">⠿</span><span style="color:#000000;font-weight:600;white-space:pre-line;line-height:1.5;flex:1;">P - Send Interns, Pluxee, Month-end Vendor payments workings &amp; paypro files
+D - Review Interns, Pluxee, Month-end Vendor payments workings &amp; paypro files</span><div class="ml-item-actions"><button title="Rename" onclick="mlEditTask(28)">✎</button><button title="Change colour" onclick="mlRecolorTask(28,this)">🎨</button><button title="Delete" onclick="mlDeleteTask(28)">✕</button></div></div><div class="ml-item" draggable="true" ondragstart="mlDragStart(31)" ondragover="mlDragOver(event,31)" ondragleave="mlDragLeave(event)" ondrop="mlDrop(event,31)"><span class="ml-grip">⠿</span><span style="color:#000000;font-weight:600;white-space:pre-line;line-height:1.5;flex:1;">D - Request New Joiners &amp; Exit List details internally</span><div class="ml-item-actions"><button title="Rename" onclick="mlEditTask(29)">✎</button><button title="Change colour" onclick="mlRecolorTask(29,this)">🎨</button><button title="Delete" onclick="mlDeleteTask(29)">✕</button></div></div><div class="ml-item" draggable="true" ondragstart="mlDragStart(32)" ondragover="mlDragOver(event,32)" ondragleave="mlDragLeave(event)" ondrop="mlDrop(event,32)"><span class="ml-grip">⠿</span><span style="color:#000000;font-weight:600;white-space:pre-line;line-height:1.5;flex:1;">D - Send Forex Advance sheet</span><div class="ml-item-actions"><button title="Rename" onclick="mlEditTask(30)">✎</button><button title="Change colour" onclick="mlRecolorTask(30,this)">🎨</button><button title="Delete" onclick="mlDeleteTask(30)">✕</button></div></div><div class="ml-item" draggable="true" ondragstart="mlDragStart(33)" ondragover="mlDragOver(event,33)" ondragleave="mlDragLeave(event)" ondrop="mlDrop(event,33)"><span class="ml-grip">⠿</span><span style="color:#000000;font-weight:600;white-space:pre-line;line-height:1.5;flex:1;">P - Upload month-end payments</span><div class="ml-item-actions"><button title="Rename" onclick="mlEditTask(31)">✎</button><button title="Change colour" onclick="mlRecolorTask(31,this)">🎨</button><button title="Delete" onclick="mlDeleteTask(31)">✕</button></div></div><div class="ml-item" draggable="true" ondragstart="mlDragStart(34)" ondragover="mlDragOver(event,34)" ondragleave="mlDragLeave(event)" ondrop="mlDrop(event,34)"><span class="ml-grip">⠿</span><span style="color:#000000;font-weight:600;white-space:pre-line;line-height:1.5;flex:1;">D - Update HC List</span><div class="ml-item-actions"><button title="Rename" onclick="mlEditTask(32)">✎</button><button title="Change colour" onclick="mlRecolorTask(32,this)">🎨</button><button title="Delete" onclick="mlDeleteTask(32)">✕</button></div></div><div class="ml-item" draggable="true" ondragstart="mlDragStart(35)" ondragover="mlDragOver(event,35)" ondragleave="mlDragLeave(event)" ondrop="mlDrop(event,35)"><span class="ml-grip">⠿</span><span style="color:#c00000;font-weight:600;white-space:pre-line;line-height:1.5;flex:1;">P - Send Tally backup for review
+D - Review Tally backup</span><div class="ml-item-actions"><button title="Rename" onclick="mlEditTask(33)">✎</button><button title="Change colour" onclick="mlRecolorTask(33,this)">🎨</button><button title="Delete" onclick="mlDeleteTask(33)">✕</button></div></div><div class="ml-item" draggable="true" ondragstart="mlDragStart(36)" ondragover="mlDragOver(event,36)" ondragleave="mlDragLeave(event)" ondrop="mlDrop(event,36)"><span class="ml-grip">⠿</span><span style="color:#000000;font-weight:600;white-space:pre-line;line-height:1.5;flex:1;">D - Get approval from Das for Payments</span><div class="ml-item-actions"><button title="Rename" onclick="mlEditTask(34)">✎</button><button title="Change colour" onclick="mlRecolorTask(34,this)">🎨</button><button title="Delete" onclick="mlDeleteTask(34)">✕</button></div></div><div class="ml-item" draggable="true" ondragstart="mlDragStart(37)" ondragover="mlDragOver(event,37)" ondragleave="mlDragLeave(event)" ondrop="mlDrop(event,37)"><span class="ml-grip">⠿</span><span style="color:#c00000;font-weight:600;white-space:pre-line;line-height:1.5;flex:1;">D - Check for international travel settlement entries</span><div class="ml-item-actions"><button title="Rename" onclick="mlEditTask(35)">✎</button><button title="Change colour" onclick="mlRecolorTask(35,this)">🎨</button><button title="Delete" onclick="mlDeleteTask(35)">✕</button></div></div><div class="ml-item" draggable="true" ondragstart="mlDragStart(38)" ondragover="mlDragOver(event,38)" ondragleave="mlDragLeave(event)" ondrop="mlDrop(event,38)"><span class="ml-grip">⠿</span><span style="color:#c00000;font-weight:600;white-space:pre-line;line-height:1.5;flex:1;">P - Push memo entries</span><div class="ml-item-actions"><button title="Rename" onclick="mlEditTask(36)">✎</button><button title="Change colour" onclick="mlRecolorTask(36,this)">🎨</button><button title="Delete" onclick="mlDeleteTask(36)">✕</button></div></div><div class="ml-item" draggable="true" ondragstart="mlDragStart(39)" ondragover="mlDragOver(event,39)" ondragleave="mlDragLeave(event)" ondrop="mlDrop(event,39)"><span class="ml-grip">⠿</span><span style="color:#c00000;font-weight:600;white-space:pre-line;line-height:1.5;flex:1;">D - Check for international travel settlement entries</span><div class="ml-item-actions"><button title="Rename" onclick="mlEditTask(1784193248143)">✎</button><button title="Change colour" onclick="mlRecolorTask(1784193248143,this)">🎨</button><button title="Delete" onclick="mlDeleteTask(1784193248143)">✕</button></div></div></div>
+        <div style="margin-top:12px;font-size:11px;color:var(--muted);" id="ml-count">Showing 40 of 40 tasks</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CALENDAR VIEW -->
+<div id="calendar-view" class="hidden">
+  <div style="display:grid; grid-template-columns:280px 1fr; gap:18px; align-items:start;">
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+      <div class="sidebar-section" style="flex:1;display:flex;flex-direction:column;min-height:0;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <div class="sidebar-heading" style="margin:0;">Master Tasks</div>
+          <span id="inv-count" style="font-size:11px;color:var(--muted);background:var(--bg);padding:2px 8px;border-radius:20px;border:1px solid var(--border);">0/18</span>
+        </div>
+        <input class="field-input" type="text" id="search-task" placeholder="🔍 Search..." oninput="renderInventory()" style="margin-bottom:8px;">
+        <div class="inventory-list" id="inventory-list"></div>
+        <div id="inv-empty" class="" style="text-align:center;padding:20px;color:var(--muted);font-size:12px;">
+          <div style="font-size:28px;margin-bottom:8px;">📋</div>
+          No master tasks yet.<br>Add from the Master List manager.
+        </div>
+      </div>
+    </div>
+    <!-- CALENDAR MAIN -->
+    <div id="print-area" style="display:flex;flex-direction:column;gap:12px;min-width:0;">
+      <div id="cal-nav-bar" style="background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow-sm);display:flex;align-items:center;height:42px;overflow:visible;">
+        <div class="year-tabs" style="border-right:1px solid var(--border);height:100%;padding:0 10px;"><button class="year-tab active">2026</button><button class="year-tab">2027</button></div><div class="month-tabs" id="month-tabs-cal" style="display:flex;flex:1;height:100%;justify-content:center;"><button class="month-tab">Jan</button><button class="month-tab">Feb</button><button class="month-tab">Mar</button><button class="month-tab">Apr</button><button class="month-tab">May</button><button class="month-tab">Jun</button><button class="month-tab">Jul</button><button class="month-tab">Aug</button><button class="month-tab">Sep</button><button class="month-tab">Oct</button><button class="month-tab">Nov</button><button class="month-tab active">Dec</button></div>
+        <div style="display:flex;align-items:center;gap:4px;padding:0 14px;height:100%;border-left:1px solid var(--border);">
+          <button class="tab-arrow" onclick="changeMonth(-1)">‹</button>
+          <button class="tab-arrow" onclick="changeMonth(1)">›</button>
+        </div>
+        <button class="tab-home" onclick="showMenu()" style="border-right:none;border-left:1px solid var(--border);margin-left:auto;">⌂ Home</button>
+      </div>
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px 24px;display:flex;justify-content:center;align-items:center;box-shadow:var(--shadow-sm);position:relative;">
+        <span style="font-family:'Playfair Display',serif;font-size:1.6rem;color:var(--text);" id="cal-month-name">December 2026</span>
+        <div style="position:absolute;right:20px;display:flex;gap:8px;">
+          <button id="today-btn" style="font-size: 12px; padding: 8px 16px; background: var(--bg); border-color: var(--border); border-top-style: ; border-top-width: ; border-right-style: ; border-right-width: ; border-bottom-style: ; border-bottom-width: ; border-left-style: ; border-left-width: ; border-image-source: ; border-image-slice: ; border-image-width: ; border-image-outset: ; border-image-repeat: ; border-radius: var(--radius-sm); cursor: pointer; color: var(--muted); font-weight: 500; transition: 0.15s;" onmouseover="this.style.borderColor='#aaa'" onmouseout="this.style.borderColor='var(--border)'" onclick="goToToday()" title="Jump to today">📅 Today</button>
+          <button id="autofill-btn" style="font-size: 11px; padding: 6px 12px; background: var(--primary-light); border: 1px solid var(--primary); border-radius: var(--radius-sm); cursor: pointer; color: var(--primary-dark); font-weight: 600; transition: 0.15s; display: none;" onclick="autoFillMonth()" title="Auto-assign tasks based on previous month">⚡ Auto-fill</button>
+          <button style="font-size: 12px; padding: 8px 16px; background: var(--bg); border-color: var(--border); border-top-style: ; border-top-width: ; border-right-style: ; border-right-width: ; border-bottom-style: ; border-bottom-width: ; border-left-style: ; border-left-width: ; border-image-source: ; border-image-slice: ; border-image-width: ; border-image-outset: ; border-image-repeat: ; border-radius: var(--radius-sm); cursor: pointer; color: var(--muted); font-weight: 500; transition: 0.15s;" onmouseover="this.style.borderColor='#aaa'" onmouseout="this.style.borderColor='var(--border)'" onclick="printCalendar()">🖨 Print</button>
+        </div>
+      </div>
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);">
+        <div class="day-headers">
+          <div class="day-hdr">Sun</div><div class="day-hdr">Mon</div><div class="day-hdr">Tue</div>
+          <div class="day-hdr">Wed</div><div class="day-hdr">Thu</div><div class="day-hdr">Fri</div><div class="day-hdr">Sat</div>
+        </div>
+        <div class="cal-grid" id="cal-days"><div class="day-cell faded"></div><div class="day-cell faded"></div><div class="day-cell"><span class="day-num">1</span></div><div class="day-cell"><span class="day-num">2</span><div class="cal-task" draggable="true" style="background: rgb(255, 255, 255); color: rgb(191, 144, 0);"><span title="Submission of MIS">Submission of MIS</span><div class="task-actions"><span class="action-icon" title="Mark done" onclick="toggleDone(2,0)">✓</span><span class="action-icon" title="Rename" onclick="editCal(2,0)">✎</span><span class="action-icon" title="Delete" onclick="deleteLocal(2,0)">✕</span></div></div></div><div class="day-cell"><span class="day-num">3</span><div class="cal-task" draggable="true" style="background: rgb(255, 255, 255); color: rgb(192, 0, 0);"><span title="Review Payout List">Review Payout List</span><div class="task-actions"><span class="action-icon" title="Mark done" onclick="toggleDone(3,0)">✓</span><span class="action-icon" title="Rename" onclick="editCal(3,0)">✎</span><span class="action-icon" title="Delete" onclick="deleteLocal(3,0)">✕</span></div></div></div><div class="day-cell"><span class="day-num">4</span><div class="cal-task" draggable="true" style="background: rgb(255, 255, 255); color: rgb(192, 0, 0);"><span title="Get approvals from Dept Heads">Get approvals from Dept Heads</span><div class="task-actions"><span class="action-icon" title="Mark done" onclick="toggleDone(4,0)">✓</span><span class="action-icon" title="Rename" onclick="editCal(4,0)">✎</span><span class="action-icon" title="Delete" onclick="deleteLocal(4,0)">✕</span></div></div></div><div class="day-cell weekend"><span class="day-num weekend-num">5</span></div><div class="day-cell weekend"><span class="day-num today weekend-num">6</span></div><div class="day-cell"><span class="day-num">7</span><div class="cal-task" draggable="true" style="background: rgb(255, 255, 255); color: rgb(0, 0, 0);"><span title="TDS">TDS</span><div class="task-actions"><span class="action-icon" title="Mark done" onclick="toggleDone(7,0)">✓</span><span class="action-icon" title="Rename" onclick="editCal(7,0)">✎</span><span class="action-icon" title="Delete" onclick="deleteLocal(7,0)">✕</span></div></div></div><div class="day-cell"><span class="day-num">8</span><div class="cal-task" draggable="true" style="background: rgb(255, 255, 255); color: rgb(112, 48, 160);"><span title="Review Employee Dues workings">Review Employee Dues workings</span><div class="task-actions"><span class="action-icon" title="Mark done" onclick="toggleDone(8,0)">✓</span><span class="action-icon" title="Rename" onclick="editCal(8,0)">✎</span><span class="action-icon" title="Delete" onclick="deleteLocal(8,0)">✕</span></div></div></div><div class="day-cell"><span class="day-num">9</span><div class="cal-task" draggable="true" style="background: rgb(255, 255, 255); color: rgb(0, 0, 0);"><span title="GSTR-1">GSTR-1</span><div class="task-actions"><span class="action-icon" title="Mark done" onclick="toggleDone(9,0)">✓</span><span class="action-icon" title="Rename" onclick="editCal(9,0)">✎</span><span class="action-icon" title="Delete" onclick="deleteLocal(9,0)">✕</span></div></div></div><div class="day-cell"><span class="day-num">10</span><div class="cal-task" draggable="true" style="background: rgb(255, 255, 255); color: rgb(192, 0, 0);"><span title="Upload Vendor payments">Upload Vendor payments</span><div class="task-actions"><span class="action-icon" title="Mark done" onclick="toggleDone(10,0)">✓</span><span class="action-icon" title="Rename" onclick="editCal(10,0)">✎</span><span class="action-icon" title="Delete" onclick="deleteLocal(10,0)">✕</span></div></div><div class="cal-task" draggable="true" style="background: rgb(255, 255, 255); color: rgb(112, 48, 160);"><span title="Upload Employee Dues payments">Upload Employee Dues payments</span><div class="task-actions"><span class="action-icon" title="Mark done" onclick="toggleDone(10,1)">✓</span><span class="action-icon" title="Rename" onclick="editCal(10,1)">✎</span><span class="action-icon" title="Delete" onclick="deleteLocal(10,1)">✕</span></div></div></div><div class="day-cell"><span class="day-num">11</span><div class="cal-task" draggable="true" style="background: rgb(255, 255, 255); color: rgb(0, 0, 0);"><span title="GSTR-6">GSTR-6</span><div class="task-actions"><span class="action-icon" title="Mark done" onclick="toggleDone(11,0)">✓</span><span class="action-icon" title="Rename" onclick="editCal(11,0)">✎</span><span class="action-icon" title="Delete" onclick="deleteLocal(11,0)">✕</span></div></div></div><div class="day-cell weekend"><span class="day-num weekend-num">12</span></div><div class="day-cell weekend"><span class="day-num weekend-num">13</span></div><div class="day-cell"><span class="day-num">14</span><div class="cal-task" draggable="true" style="background: rgb(255, 255, 255); color: rgb(192, 0, 0);"><span title="Review Tally backup">Review Tally backup</span><div class="task-actions"><span class="action-icon" title="Mark done" onclick="toggleDone(14,0)">✓</span><span class="action-icon" title="Rename" onclick="editCal(14,0)">✎</span><span class="action-icon" title="Delete" onclick="deleteLocal(14,0)">✕</span></div></div></div><div class="day-cell"><span class="day-num">15</span><div class="cal-task" draggable="true" style="background: rgb(255, 255, 255); color: rgb(191, 144, 0);"><span title="Review Fund Request">Review Fund Request</span><div class="task-actions"><span class="action-icon" title="Mark done" onclick="toggleDone(15,0)">✓</span><span class="action-icon" title="Rename" onclick="editCal(15,0)">✎</span><span class="action-icon" title="Delete" onclick="deleteLocal(15,0)">✕</span></div></div></div><div class="day-cell"><span class="day-num">16</span></div><div class="day-cell"><span class="day-num">17</span><div class="cal-task" draggable="true" style="background: rgb(255, 255, 255); color: rgb(0, 0, 0);"><span title="GSTR-3B">GSTR-3B</span><div class="task-actions"><span class="action-icon" title="Mark done" onclick="toggleDone(17,0)">✓</span><span class="action-icon" title="Rename" onclick="editCal(17,0)">✎</span><span class="action-icon" title="Delete" onclick="deleteLocal(17,0)">✕</span></div></div></div><div class="day-cell"><span class="day-num">18</span><div class="cal-task" draggable="true" style="background: rgb(255, 255, 255); color: rgb(191, 144, 0);"><span title="Fund Request meeting">Fund Request meeting</span><div class="task-actions"><span class="action-icon" title="Mark done" onclick="toggleDone(18,0)">✓</span><span class="action-icon" title="Rename" onclick="editCal(18,0)">✎</span><span class="action-icon" title="Delete" onclick="deleteLocal(18,0)">✕</span></div></div></div><div class="day-cell weekend"><span class="day-num weekend-num">19</span></div><div class="day-cell weekend"><span class="day-num weekend-num">20</span></div><div class="day-cell"><span class="day-num">21</span></div><div class="day-cell"><span class="day-num">22</span></div><div class="day-cell"><span class="day-num">23</span><div class="cal-task" draggable="true" style="background: rgb(255, 255, 255); color: rgb(0, 0, 0);"><span title="EBRC Mapping &amp; GST Refund">EBRC Mapping &amp; GST Refund</span><div class="task-actions"><span class="action-icon" title="Mark done" onclick="toggleDone(23,0)">✓</span><span class="action-icon" title="Rename" onclick="editCal(23,0)">✎</span><span class="action-icon" title="Delete" onclick="deleteLocal(23,0)">✕</span></div></div></div><div class="day-cell"><span class="day-num">24</span></div><div class="day-cell"><span class="day-num">25</span><div><span class="hol-label fixed" title="Christmas Day">Christmas Day</span></div></div><div class="day-cell weekend"><span class="day-num weekend-num">26</span></div><div class="day-cell weekend"><span class="day-num weekend-num">27</span></div><div class="day-cell"><span class="day-num">28</span><div class="cal-task" draggable="true" style="background: rgb(255, 255, 255); color: rgb(0, 0, 0);"><span title="Month-end payments">Month-end payments</span><div class="task-actions"><span class="action-icon" title="Mark done" onclick="toggleDone(28,0)">✓</span><span class="action-icon" title="Rename" onclick="editCal(28,0)">✎</span><span class="action-icon" title="Delete" onclick="deleteLocal(28,0)">✕</span></div></div></div><div class="day-cell"><span class="day-num">29</span><div class="cal-task" draggable="true" style="background: rgb(255, 255, 255); color: rgb(0, 0, 0);"><span title="MSME returns">MSME returns</span><div class="task-actions"><span class="action-icon" title="Mark done" onclick="toggleDone(29,0)">✓</span><span class="action-icon" title="Rename" onclick="editCal(29,0)">✎</span><span class="action-icon" title="Delete" onclick="deleteLocal(29,0)">✕</span></div></div></div><div class="day-cell"><span class="day-num">30</span><div class="cal-task" draggable="true" style="background: rgb(255, 255, 255); color: rgb(0, 0, 0);"><span title="TDS Returns">TDS Returns</span><div class="task-actions"><span class="action-icon" title="Mark done" onclick="toggleDone(30,0)">✓</span><span class="action-icon" title="Rename" onclick="editCal(30,0)">✎</span><span class="action-icon" title="Delete" onclick="deleteLocal(30,0)">✕</span></div></div></div><div class="day-cell"><span class="day-num">31</span><div class="cal-task" draggable="true" style="background: rgb(255, 255, 255); color: rgb(191, 144, 0);"><span title="ESPP documents">ESPP documents</span><div class="task-actions"><span class="action-icon" title="Mark done" onclick="toggleDone(31,0)">✓</span><span class="action-icon" title="Rename" onclick="editCal(31,0)">✎</span><span class="action-icon" title="Delete" onclick="deleteLocal(31,0)">✕</span></div></div></div><div class="day-cell faded"></div><div class="day-cell faded"></div></div>
+      </div>
+    </div><!-- end print-area -->
+  </div><!-- end calendar grid -->
+</div><!-- end calendar-view -->
+</div><!-- end #app -->
+
+<!-- STATUS BAR -->
+<div id="save-status-bar">
+  <span id="save-dot" class=""></span>
+  <span id="save-status-text">Last saved: 06 Dec, 05:11:49 pm</span>
+</div>
+
+<!-- CONFIRM MODAL -->
+<div id="confirm-modal" class="hidden" style="position:fixed;inset:0;background:rgba(30,45,61,0.6);backdrop-filter:blur(2px);display:flex;align-items:center;justify-content:center;z-index:99999;padding:16px;">
+  <div style="background:#fff;border-radius:14px;width:100%;max-width:380px;box-shadow:0 20px 60px rgba(0,0,0,0.25);overflow:hidden;border:1px solid var(--border);">
+    <div style="padding:16px 20px;background:var(--nav-bg);color:#fff;display:flex;align-items:center;gap:10px;">
+      <span id="confirm-modal-icon" style="font-size:18px;"></span>
+      <h3 id="confirm-modal-title" style="font-size:14px;font-weight:700;margin:0;"></h3>
+    </div>
+    <div style="padding:20px;">
+      <p id="confirm-modal-msg" style="font-size:13px;color:var(--muted);line-height:1.6;margin:0 0 16px 0;"></p>
+      <div style="display:flex;justify-content:flex-end;gap:8px;">
+        <button id="confirm-modal-cancel" style="padding:8px 16px;background:var(--bg);border:1px solid var(--border);border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;color:var(--text);font-family:inherit;">Cancel</button>
+        <button id="confirm-modal-ok" style="padding:8px 18px;border:none;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;color:#fff;font-family:inherit;"></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="cal-toast" style="display: none; position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); z-index: 99999; padding: 12px 22px; border-radius: 12px; font-size: 13px; font-weight: 600; color: rgb(255, 255, 255); box-shadow: rgba(0, 0, 0, 0.2) 0px 8px 24px; background: var(--nav-bg); opacity: 0;">⚡ Auto-filled January with 18 tasks</div>
+
+<style>
+/* BUTTONS */
+.btn-primary { background:var(--btn-holiday); color:#fff; border:none; padding:8px 16px; border-radius:var(--radius-sm); height:auto; font-weight:600; font-size:13px; cursor:pointer; font-family:inherit; transition:background 0.15s; display:inline-flex; align-items:center; gap:6px; white-space:nowrap; }
+.btn-primary:hover { background:var(--btn-holiday-hover); }
+.btn-add { background:var(--btn-add); color:#fff; border:none; padding:8px 16px; border-radius:var(--radius-sm); height:auto; font-weight:600; font-size:12px; cursor:pointer; font-family:inherit; transition:background 0.15s; display:inline-flex; align-items:center; justify-content:center; width:100%; white-space:nowrap; }
+.btn-add:hover { background:var(--btn-add-hover); }
+.btn-outline { background:#fff; color:var(--text); border:1px solid var(--border); padding:8px 14px; border-radius:var(--radius-sm); height:auto; font-weight:500; font-size:13px; cursor:pointer; font-family:inherit; transition:all 0.15s; display:inline-flex; align-items:center; gap:6px; white-space:nowrap; }
+.btn-outline:hover { border-color:#9baec0; color:var(--text); background:var(--bg); }
+.btn-sm { background:none; border:none; cursor:pointer; font-size:12px; font-weight:600; color:var(--muted); font-family:inherit; padding:3px 6px; border-radius:4px; transition:all 0.15s; white-space:nowrap; }
+.btn-sm:hover { color:var(--text); background:var(--bg); }
+
+/* MONTH CARDS */
+.month-card { background:var(--card); border:1px solid var(--border); border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow-sm); transition:all 0.2s ease; cursor:pointer; }
+.month-card:hover { border-color:var(--primary); transform:translateY(-3px); box-shadow:0 8px 24px rgba(0,0,0,0.12); }
+.month-card-header { padding:14px 16px; background:var(--nav-bg); color:rgba(255,255,255,0.9); font-weight:600; font-size:14px; display:flex; justify-content:space-between; align-items:center; letter-spacing:0.02em; }
+.month-card-body { padding:14px; display:flex; flex-direction:column; gap:6px; min-height:100px; }
+.month-hol-item { display:flex; align-items:center; gap:8px; line-height:1.3; }
+.month-hol-badge { font-size:10px; font-weight:700; padding:2px 6px; border-radius:4px; white-space:nowrap; }
+.month-hol-badge.fixed { background:var(--hol-bg); color:var(--hol-text); border:1px solid var(--hol-border); }
+.month-hol-badge.rh { background:var(--rh-bg); color:var(--rh-text); border:1px solid var(--rh-border); }
+.month-hol-name { font-size:11.5px; color:var(--text); flex:1; }
+
+/* SIDEBAR */
+.sidebar { background:var(--card); border:1px solid var(--border); border-radius:var(--radius); padding:0; position:sticky; top:0; box-shadow:var(--shadow-sm); display:flex; flex-direction:column; overflow:visible; z-index:100; max-height:calc(100vh - 50px); }
+.sidebar-section { padding:12px 14px; display:flex; flex-direction:column; gap:8px; }
+.sidebar-heading { font-size:11px; font-weight:700; color:var(--primary-dark); text-transform:uppercase; letter-spacing:0.08em; }
+.sidebar-divider { height:1px; background:var(--border); margin:0; }
+
+/* INVENTORY */
+.inventory-list { display:flex; flex-direction:column; gap:3px; overflow-y:auto; padding:2px; flex:1; }
+.inv-task { position:relative; padding:5px 36px 5px 9px; border-radius:5px; font-size:9px; font-weight:500; cursor:grab; border:1px solid var(--border); line-height:1.35; word-wrap:break-word; white-space:normal; display:block; overflow:visible; transition:box-shadow 0.12s, transform 0.12s; box-shadow:0 1px 2px rgba(0,0,0,0.05); }
+.inv-task:hover { box-shadow:0 3px 10px rgba(0,0,0,0.18); transform:translateY(-1px); }
+
+/* TASK ACTIONS */
+.task-actions { position:absolute; top:0; right:0; bottom:0; background:rgba(255,255,255,0.92); backdrop-filter:blur(2px); display:flex; align-items:center; gap:2px; padding:0 6px; opacity:0; pointer-events:none; transition:opacity 0.15s; border-radius:0 6px 6px 0; z-index:10; }
+.inv-task:hover .task-actions, .cal-task:hover .task-actions { opacity:1 !important; pointer-events:auto !important; }
+.action-icon { cursor:pointer; font-size:12px; color:var(--muted); padding:4px; border-radius:4px; transition:all 0.12s; }
+.action-icon:hover { color:var(--text); background:rgba(0,0,0,0.06); }
+
+/* CALENDAR GRID */
+.day-headers, .cal-grid { display:grid; grid-template-columns:0.4fr repeat(5,1fr) 0.4fr; }
+.day-hdr { background:var(--nav-bg); color:rgba(255,255,255,0.7); text-align:center; padding:12px 4px; font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:0.08em; }
+.day-hdr:first-child, .day-hdr:last-child { color:rgba(255,200,200,0.7); }
+.day-cell { min-height:120px; padding:8px; border-right:1px solid var(--border); border-bottom:1px solid var(--border); position:relative; z-index:1; overflow:visible; transition:background 0.15s; vertical-align:top; }
+.day-cell:hover { background:#f0f7fa; }
+.day-cell.weekend { background:#f7f8fa; }
+.day-cell.weekend:hover { background:#eff3f6; }
+.day-cell.faded { opacity:0.2; pointer-events:none; }
+.day-cell.drag-over { background:#e0f2f1 !important; outline:2px dashed var(--primary); outline-offset:-2px; }
+.day-num { font-size:12px; font-weight:700; color:var(--text); display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px; border-radius:50%; margin-bottom:4px; }
+.day-num.weekend-num { color:var(--muted); }
+.day-num.today { background:var(--primary); color:#fff; }
+.hol-label { font-size:8px; font-weight:600; padding:2px 6px; border-radius:3px; margin-bottom:4px; display:inline-block; max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.hol-label.fixed { background:var(--hol-bg); color:var(--hol-text); border:1px solid var(--hol-border); }
+.hol-label.rh { background:var(--rh-bg); color:var(--rh-text); border:1px solid var(--rh-border); }
+.cal-task { position:relative; padding:4px 38px 4px 7px; border-radius:4px; font-size:9.5px; font-weight:500; border:none; margin-top:3px; line-height:1.35; cursor:grab; white-space:pre-line; overflow:hidden; display:block; transition:box-shadow 0.12s, transform 0.12s; box-shadow:0 1px 2px rgba(0,0,0,0.08); }
+.cal-task:hover { box-shadow:0 3px 8px rgba(0,0,0,0.18); transform:translateY(-1px); }
+.cal-done { opacity:0.4; }
+
+/* FORM FIELDS */
+.field-group { display:flex; flex-direction:column; gap:3px; margin-bottom:8px; }
+.field-label { font-size:9px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:0.07em; }
+.field-input { width:100%; padding:6px 10px; border:1px solid var(--border); border-radius:6px; font-family:inherit; font-size:11px; background:#fff; outline:none; color:var(--text); transition:border 0.15s; }
+.field-input:focus { border-color:#aaa; box-shadow:0 0 0 3px rgba(0,0,0,0.05); }
+
+/* COLOR PICKER */
+.color-picker-container { position:relative; overflow:visible; }
+.color-preview { display:flex; justify-content:space-between; align-items:center; padding:8px 12px; background:#fff; border:1px solid var(--border); border-radius:7px; cursor:pointer; transition:border 0.15s; }
+.color-preview:hover { border-color:#aaa; }
+.palette-wrap { position:absolute; top:calc(100% + 6px); left:0; width:260px; background:#fff; border:1px solid var(--border); border-radius:10px; padding:12px; z-index:9999; box-shadow:var(--shadow); }
+.palette-label { font-size:9px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:0.08em; margin-bottom:5px; }
+.palette-grid { display:grid; grid-template-columns:repeat(10,1fr); gap:3px; }
+.swatch { aspect-ratio:1; border-radius:2px; cursor:pointer; border:0.5px solid rgba(0,0,0,0.1); transition:transform 0.1s; }
+.swatch:hover { transform:scale(1.3); z-index:2; outline:1.5px solid #333; }
+
+/* HOLIDAY TABS */
+.htab { flex:1; padding:8px; font-size:11px; font-weight:500; background:#fff; border:none; cursor:pointer; color:var(--muted); font-family:inherit; transition:all 0.15s; }
+.htab.active { background:var(--bg); color:var(--text); font-weight:700; }
+.htab:hover:not(.active) { background:var(--bg); }
+.h-row td { padding:7px 10px; border-bottom:1px solid var(--border); font-size:11px; }
+.h-row:last-child td { border-bottom:none; }
+.h-remove { background:none; border:none; cursor:pointer; color:#ccc; font-size:16px; padding:2px 6px; border-radius:4px; transition:all 0.15s; }
+.h-remove:hover { color:#e53935; background:#fdecea; }
+
+/* STATUS BAR */
+#save-status-bar { position:fixed; bottom:0; left:0; right:0; background:#f4f6f8; color:#607080; font-size:11px; font-weight:500; padding:6px 20px; display:flex; align-items:center; gap:8px; z-index:9999; border-top:1px solid #dde3ea; }
+
+/* MASTER LIST FILTERS */
+.ml-filter { padding:4px 10px; font-size:10px; font-weight:600; border:1px solid var(--border); border-radius:20px; background:#fff; cursor:pointer; font-family:inherit; color:var(--muted); transition:all 0.15s; }
+.ml-filter.active { background:var(--nav-bg); color:#fff; border-color:var(--nav-bg); }
+.ml-filter:hover:not(.active) { background:var(--bg); border-color:#aaa; }
+.ml-item { display:flex; align-items:center; gap:8px; padding:6px 10px; border-bottom:1px solid var(--border); font-size:11px; transition:background 0.1s; cursor:grab; }
+.ml-item:active { cursor:grabbing; }
+.ml-grip { color:var(--border); font-size:12px; cursor:grab; user-select:none; }
+.ml-item:hover { background:var(--bg); }
+.ml-item:last-child { border-bottom:none; }
+.ml-item-actions { display:flex; gap:4px; margin-left:auto; opacity:0; transition:opacity 0.15s; }
+.ml-item:hover .ml-item-actions { opacity:1; }
+.ml-item-actions button { background:none; border:none; cursor:pointer; font-size:13px; padding:3px 5px; border-radius:4px; color:var(--muted); transition:all 0.12s; }
+.ml-item-actions button:hover { background:rgba(0,0,0,0.06); color:var(--text); }
+#save-dot { width:7px; height:7px; border-radius:50%; background:#00897b; display:inline-block; flex-shrink:0; }
+#save-dot.saving { background:#f59e0b; animation:pulse 0.5s infinite; }
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.2} }
+
+/* PRINT */
+@media print {
+  body * { visibility: hidden; }
+  #print-area, #print-area * { visibility: visible; }
+  #print-area { position: fixed; top: 0; left: 0; width: 100%; }
+  #save-status-bar { display: none; }
+}
+</style>
+
+<script>
+function safeParse(key, fallback) {
+  try { const v = localStorage.getItem(key); return (v && v !== 'undefined' && v !== 'null') ? JSON.parse(v) : fallback; }
+  catch(e) { return fallback; }
+}
+
+const MONTHS_SHORT = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const MONTHS_FULL  = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+let activeColor = {bg:"#b4c6e7"};
+const YEARS = [2026, 2027];
+let currentYear = parseInt(localStorage.getItem('sp26c-year')) || 2026;
+if(!YEARS.includes(currentYear)) currentYear = 2026;
+// Data key for a month. 2026 keeps the legacy 'm0'..'m11' keys so existing data is untouched.
+function mkey(m, y) { y = (y === undefined) ? currentYear : y; return y === 2026 ? 'm'+m : 'y'+y+'m'+m; }
+let currentMonth = 0, hFilter = 'fixed', dragPayload = null, editingTaskId = null;
+
+// --- EMBEDDED DEFAULT DATA ---
+const DEFAULT_HOLIDAYS = [{"name":"Christmas Day","date":"2026-12-25","type":"fixed"},{"name":"Republic Day","date":"2027-01-26","type":"fixed"},{"name":"May Day / Labour Day","date":"2027-05-01","type":"fixed"},{"name":"Eidul Azha (Bakrid)","date":"2027-05-17","type":"fixed"},{"name":"Ganesha Festival / Vinayaka Vrata","date":"2027-09-04","type":"fixed"},{"name":"Gandhi Jayanthi","date":"2027-10-02","type":"fixed"},{"name":"Maha Navami / Ayudhapooja","date":"2027-10-08","type":"fixed"},{"name":"Govardhan Puja / Diwali (Dipavali)","date":"2027-10-30","type":"fixed"},{"name":"Christmas Day","date":"2027-12-25","type":"fixed"},{"name":"New Year","date":"2027-01-01","type":"rh"},{"name":"Makara Sankranthi","date":"2027-01-14","type":"rh"},{"name":"Holi / Holika Dahan","date":"2027-03-22","type":"rh"},{"name":"Good Friday","date":"2027-03-26","type":"rh"},{"name":"Ugadi","date":"2027-04-07","type":"rh"},{"name":"Last Day of Muharram","date":"2027-06-16","type":"rh"},{"name":"Varamahalakshmi Vrata","date":"2027-08-13","type":"rh"},{"name":"Id-E-Milad","date":"2027-08-15","type":"rh"},{"name":"Balipadyami, Deepavali","date":"2027-10-31","type":"rh"}];
+const DEFAULT_INVENTORY = [{"id":2,"name":"Submission of MIS","bg":"#ffffff","color":"#bf9000"},{"id":1784192882825,"name":"Review Payout List","bg":"#ffffff","color":"#c00000"},{"id":3,"name":"TDS","bg":"#ffffff","color":"#000000"},{"id":1784192929630,"name":"Get approvals from Dept Heads","bg":"#ffffff","color":"#c00000"},{"id":4,"name":"Review Employee Dues workings","bg":"#ffffff","color":"#7030a0"},{"id":9,"name":"GSTR-1","bg":"#ffffff","color":"#000000"},{"id":11,"name":"GSTR-6","bg":"#ffffff","color":"#000000"},{"id":15,"name":"GSTR-3B","bg":"#ffffff","color":"#000000"},{"id":18,"name":"Review Tally backup","bg":"#ffffff","color":"#c00000"},{"id":21,"name":"Upload Vendor payments","bg":"#ffffff","color":"#c00000"},{"id":22,"name":"Upload Employee Dues payments","bg":"#ffffff","color":"#7030a0"},{"id":1784795799376,"name":"Review Fund Request","bg":"#ffffff","color":"#bf9000"},{"id":31,"name":"Month-end payments","bg":"#ffffff","color":"#000000"},{"id":35,"name":"Fund Request meeting","bg":"#ffffff","color":"#bf9000"},{"id":1790234214530,"name":"ESPP documents","bg":"#ffffff","color":"#bf9000"},{"id":1793078865040,"name":"MSME returns","bg":"#ffffff","color":"#000000"},{"id":1793078904996,"name":"TDS Returns","bg":"#ffffff","color":"#000000"},{"id":1793862230507,"name":"EBRC Mapping & GST Refund","bg":"#ffffff","color":"#000000"}];
+const DEFAULT_CALDATA = {"m11":{"1":[],"2":[{"master_id":2,"name":"Submission of MIS","bg":"#ffffff","color":"#bf9000"}],"3":[{"master_id":1784192882825,"name":"Review Payout List","bg":"#ffffff","color":"#c00000"}],"4":[{"master_id":1784192929630,"name":"Get approvals from Dept Heads","bg":"#ffffff","color":"#c00000"}],"7":[{"master_id":3,"name":"TDS","bg":"#ffffff","color":"#000000"}],"8":[{"master_id":4,"name":"Review Employee Dues workings","bg":"#ffffff","color":"#7030a0"}],"9":[{"master_id":9,"name":"GSTR-1","bg":"#ffffff","color":"#000000"}],"10":[{"master_id":21,"name":"Upload Vendor payments","bg":"#ffffff","color":"#c00000"},{"master_id":22,"name":"Upload Employee Dues payments","bg":"#ffffff","color":"#7030a0"}],"11":[{"master_id":11,"name":"GSTR-6","bg":"#ffffff","color":"#000000"}],"14":[{"master_id":18,"name":"Review Tally backup","bg":"#ffffff","color":"#c00000"}],"15":[{"master_id":1784795799376,"name":"Review Fund Request","bg":"#ffffff","color":"#bf9000"}],"16":[],"17":[{"master_id":15,"name":"GSTR-3B","bg":"#ffffff","color":"#000000"}],"18":[{"master_id":35,"name":"Fund Request meeting","bg":"#ffffff","color":"#bf9000"}],"21":[],"22":[],"23":[{"master_id":1793862230507,"name":"EBRC Mapping & GST Refund","bg":"#ffffff","color":"#000000"}],"24":[],"28":[{"master_id":31,"name":"Month-end payments","bg":"#ffffff","color":"#000000"}],"29":[{"master_id":1793078865040,"name":"MSME returns","bg":"#ffffff","color":"#000000"}],"30":[{"master_id":1793078904996,"name":"TDS Returns","bg":"#ffffff","color":"#000000"}],"31":[{"master_id":1790234214530,"name":"ESPP documents","bg":"#ffffff","color":"#bf9000"}]},"y2027m0":{"4":[{"master_id":2,"name":"Submission of MIS","bg":"#ffffff","color":"#bf9000"}],"5":[{"master_id":1784192882825,"name":"Review Payout List","bg":"#ffffff","color":"#c00000"}],"6":[{"master_id":1784192929630,"name":"Get approvals from Dept Heads","bg":"#ffffff","color":"#c00000"}],"7":[{"master_id":3,"name":"TDS","bg":"#ffffff","color":"#000000"}],"8":[{"master_id":4,"name":"Review Employee Dues workings","bg":"#ffffff","color":"#7030a0"}],"11":[{"master_id":9,"name":"GSTR-1","bg":"#ffffff","color":"#000000"}],"12":[{"master_id":21,"name":"Upload Vendor payments","bg":"#ffffff","color":"#c00000"},{"master_id":22,"name":"Upload Employee Dues payments","bg":"#ffffff","color":"#7030a0"}],"13":[{"master_id":11,"name":"GSTR-6","bg":"#ffffff","color":"#000000"}],"14":[{"master_id":18,"name":"Review Tally backup","bg":"#ffffff","color":"#c00000"}],"15":[{"master_id":1784795799376,"name":"Review Fund Request","bg":"#ffffff","color":"#bf9000"}],"19":[{"master_id":15,"name":"GSTR-3B","bg":"#ffffff","color":"#000000"}],"20":[{"master_id":35,"name":"Fund Request meeting","bg":"#ffffff","color":"#bf9000"}],"25":[{"master_id":1793862230507,"name":"EBRC Mapping & GST Refund","bg":"#ffffff","color":"#000000"}],"28":[{"master_id":31,"name":"Month-end payments","bg":"#ffffff","color":"#000000"}],"29":[{"master_id":1793078865040,"name":"MSME returns","bg":"#ffffff","color":"#000000"},{"master_id":1793078904996,"name":"TDS Returns","bg":"#ffffff","color":"#000000"},{"master_id":1790234214530,"name":"ESPP documents","bg":"#ffffff","color":"#bf9000"}]},"m10":{},"m0":{"1":[{"master_id":2,"name":"Submission of MIS","bg":"#ffffff","color":"#bf9000"}],"2":[{"master_id":1784192882825,"name":"Review Payout List","bg":"#ffffff","color":"#c00000"}],"5":[{"master_id":3,"name":"TDS","bg":"#ffffff","color":"#000000"}],"6":[{"master_id":1784192929630,"name":"Get approvals from Dept Heads","bg":"#ffffff","color":"#c00000"}],"7":[{"master_id":4,"name":"Review Employee Dues workings","bg":"#ffffff","color":"#7030a0"}],"8":[{"master_id":9,"name":"GSTR-1","bg":"#ffffff","color":"#000000"}],"9":[{"master_id":11,"name":"GSTR-6","bg":"#ffffff","color":"#000000"}],"12":[{"master_id":15,"name":"GSTR-3B","bg":"#ffffff","color":"#000000"}],"13":[{"master_id":18,"name":"Review Tally backup","bg":"#ffffff","color":"#c00000"}],"14":[{"master_id":21,"name":"Upload Vendor payments","bg":"#ffffff","color":"#c00000"}],"15":[{"master_id":22,"name":"Upload Employee Dues payments","bg":"#ffffff","color":"#7030a0"}],"16":[{"master_id":1784795799376,"name":"Review Fund Request","bg":"#ffffff","color":"#bf9000"}],"19":[{"master_id":31,"name":"Month-end payments","bg":"#ffffff","color":"#000000"}],"20":[{"master_id":35,"name":"Fund Request meeting","bg":"#ffffff","color":"#bf9000"}],"21":[{"master_id":1790234214530,"name":"ESPP documents","bg":"#ffffff","color":"#bf9000"}],"22":[{"master_id":1793078865040,"name":"MSME returns","bg":"#ffffff","color":"#000000"}],"23":[{"master_id":1793078904996,"name":"TDS Returns","bg":"#ffffff","color":"#000000"}],"26":[{"master_id":1793862230507,"name":"EBRC Mapping & GST Refund","bg":"#ffffff","color":"#000000"}]},"y2027m11":{},"y2027m1":{}};
+// -----------------------------
+
+// Load data — try all known localStorage keys for inventory recovery
+// Holidays: prefer the browser copy (updated on every save, like tasks); fall back to the copy embedded in the file.
+const _lsHolidays = safeParse('sp26c-holidays-v2', null);
+const _holidaysFromLS = Array.isArray(_lsHolidays) && _lsHolidays.length > 0;
+let holidays = _holidaysFromLS ? _lsHolidays : DEFAULT_HOLIDAYS.map(h => ({...h}));
+// Seed 2027 with the fixed-date national holidays if none exist yet (add the rest in Holiday Manager)
+// Drafted from the standard Indian holiday calendar; festival dates are tentative (moon-based) and editable in Holiday Manager.
+const HOLIDAYS_2027 = [
+  {name:'Republic Day',date:'2027-01-26',type:'fixed'},
+  {name:'May Day / Labour Day',date:'2027-05-01',type:'fixed'},
+  {name:'Eidul Azha (Bakrid)',date:'2027-05-17',type:'fixed'},
+  {name:'Ganesha Festival / Vinayaka Vrata',date:'2027-09-04',type:'fixed'},
+  {name:'Gandhi Jayanthi',date:'2027-10-02',type:'fixed'},
+  {name:'Maha Navami / Ayudhapooja',date:'2027-10-08',type:'fixed'},
+  {name:'Govardhan Puja / Diwali (Dipavali)',date:'2027-10-30',type:'fixed'},
+  {name:'Christmas Day',date:'2027-12-25',type:'fixed'},
+  {name:'New Year',date:'2027-01-01',type:'rh'},
+  {name:'Makara Sankranthi',date:'2027-01-14',type:'rh'},
+  {name:'Holi / Holika Dahan',date:'2027-03-22',type:'rh'},
+  {name:'Good Friday',date:'2027-03-26',type:'rh'},
+  {name:'Ugadi',date:'2027-04-07',type:'rh'},
+  {name:'Last Day of Muharram',date:'2027-06-16',type:'rh'},
+  {name:'Varamahalakshmi Vrata',date:'2027-08-13',type:'rh'},
+  {name:'Id-E-Milad',date:'2027-08-15',type:'rh'},
+  {name:'Balipadyami, Deepavali',date:'2027-10-31',type:'rh'}
+];
+// Seed flags live in the file (auto-save) and in Export/Import, so deleted holidays don't come back.
+const DEFAULT_SEEDED = {"h2027":true};
+// Take the flags from the same source the holidays came from, so they always match.
+let seeded = _holidaysFromLS ? {h2027:false, ...(safeParse('sp26c-seeded', null) || {})} : {...DEFAULT_SEEDED};
+if(!seeded.h2027) {
+  HOLIDAYS_2027.forEach(s => { if(!holidays.some(h => h.date === s.date && h.name === s.name)) holidays.push({...s}); });
+  seeded.h2027 = true;
+}
+let calData   = safeParse('sp26c-caldata', null) || JSON.parse(JSON.stringify(DEFAULT_CALDATA));
+let inventory = safeParse('sp26c-master-inventory-v10', null);
+const INV_VERSION = 'v3-grouped';
+if (!inventory || inventory.length === 0 || localStorage.getItem('sp26c-inv-version') !== INV_VERSION) {
+  inventory = DEFAULT_INVENTORY.map(t => ({...t}));
+  localStorage.setItem('sp26c-inv-version', INV_VERSION);
+  localStorage.setItem('sp26c-master-inventory-v10', JSON.stringify(inventory));
+}
+
+function save() {
+  const dot = document.getElementById('save-dot');
+  const txt = document.getElementById('save-status-text');
+  if(dot) dot.classList.add('saving');
+  if(txt) txt.textContent = 'Saving...';
+  localStorage.setItem('sp26c-master-inventory-v10', JSON.stringify(inventory));
+  localStorage.setItem('sp26c-caldata', JSON.stringify(calData));
+  localStorage.setItem('sp26c-holidays-v2', JSON.stringify(holidays));
+  if(autoSaveHandle) saveToFileHandle();
+  const now = new Date();
+  const ts = now.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+  const ds = now.toLocaleDateString('en-IN',{day:'2-digit',month:'short'});
+  setTimeout(() => {
+    if(dot) dot.classList.remove('saving');
+    if(txt) txt.textContent = `Last saved: ${ds}, ${ts}${autoSaveHandle?' · Auto-saving to file':''}`;
+  }, 300);
+}
+
+function fmt(dateStr) {
+  if(!dateStr) return '';
+  const p = dateStr.split('-');
+  return `${p[2]}-${MONTHS_SHORT[parseInt(p[1])-1]}-${p[0]}`;
+}
+function contrast(hex) {
+  if(!hex || hex.length < 7) return '#000';
+  const r=parseInt(hex.slice(1,3),16), g=parseInt(hex.slice(3,5),16), b=parseInt(hex.slice(5,7),16);
+  return (r*299+g*587+b*114)/1000 > 128 ? '#000' : '#fff';
+}
+</script>
+
+<script>
+// NAV
+window.showMenu = () => {
+  ['calendar-view','holiday-view','master-list-view'].forEach(id => document.getElementById(id).classList.add('hidden'));
+  document.getElementById('top-nav-bar').classList.add('hidden');
+  document.getElementById('month-menu').classList.remove('hidden');
+  buildMonthGrid();
+};
+window.openCalendar = (idx) => {
+  currentMonth = idx;
+  document.getElementById('month-menu').classList.add('hidden');
+  document.getElementById('holiday-view').classList.add('hidden');
+  document.getElementById('master-list-view').classList.add('hidden');
+  document.getElementById('top-nav-bar').classList.add('hidden');
+  document.getElementById('calendar-view').classList.remove('hidden');
+  document.getElementById('cal-month-name').textContent = MONTHS_FULL[idx] + ' ' + currentYear;
+  buildMonthTabs(); renderCalendar(); renderInventory();
+};
+window.openHolidayManager = () => {
+  document.getElementById('month-menu').classList.add('hidden');
+  document.getElementById('calendar-view').classList.add('hidden');
+  document.getElementById('master-list-view').classList.add('hidden');
+  document.getElementById('top-nav-bar').classList.remove('hidden');
+  document.getElementById('holiday-view').classList.remove('hidden');
+  renderHolidays();
+};
+window.openMasterList = () => {
+  document.getElementById('month-menu').classList.add('hidden');
+  document.getElementById('calendar-view').classList.add('hidden');
+  document.getElementById('holiday-view').classList.add('hidden');
+  document.getElementById('top-nav-bar').classList.remove('hidden');
+  document.getElementById('master-list-view').classList.remove('hidden');
+  mlRenderList();
+};
+function updateYearUI() {
+  document.querySelectorAll('.year-tabs').forEach(c => {
+    c.innerHTML = '';
+    YEARS.forEach(y => {
+      const b = document.createElement('button');
+      b.className = 'year-tab' + (y === currentYear ? ' active' : '');
+      b.textContent = y; b.onclick = () => setYear(y); c.appendChild(b);
+    });
+  });
+  const pt = document.getElementById('planner-title'); if(pt) pt.textContent = currentYear + ' Planner';
+  document.title = currentYear + ' Planner';
+  const hd = document.getElementById('h-date');
+  if(hd) { hd.min = currentYear + '-01-01'; hd.max = currentYear + '-12-31'; hd.value = ''; }
+}
+window.setYear = (y) => {
+  currentYear = y; localStorage.setItem('sp26c-year', String(y));
+  updateYearUI();
+  const vis = id => !document.getElementById(id).classList.contains('hidden');
+  if(vis('calendar-view')) openCalendar(currentMonth);
+  else if(vis('holiday-view')) renderHolidays();
+  else if(vis('month-menu')) buildMonthGrid();
+};
+window.goToToday = () => {
+  const t = new Date();
+  if(YEARS.includes(t.getFullYear()) && t.getFullYear() !== currentYear) {
+    currentYear = t.getFullYear(); localStorage.setItem('sp26c-year', String(currentYear)); updateYearUI();
+  }
+  openCalendar(t.getMonth());
+  const el = document.querySelector('.day-num.today');
+  if(el) el.scrollIntoView({behavior:'smooth', block:'center'});
+};
+window.changeMonth = (d) => { const n = currentMonth+d; if(n>=0&&n<=11) openCalendar(n); };
+
+function buildMonthTabs() {
+  const el = document.getElementById('month-tabs-cal'); if(!el) return;
+  el.innerHTML = '';
+  MONTHS_SHORT.forEach((m,i) => {
+    const b = document.createElement('button');
+    b.className = 'month-tab'+(i===currentMonth?' active':'');
+    b.textContent = m; b.onclick = () => openCalendar(i); el.appendChild(b);
+  });
+}
+
+function buildMonthGrid() {
+  const grid = document.getElementById('month-grid'); if(!grid) return;
+  grid.innerHTML = '';
+  MONTHS_FULL.forEach((m,i) => {
+    const key = mkey(i);
+    const tasks = calData[key] ? Object.values(calData[key]).flat().length : 0;
+    const mPrefix = `${currentYear}-${String(i+1).padStart(2,'0')}`;
+    const mHols = holidays.filter(h => h.date.startsWith(mPrefix)).sort((a,b)=>a.date.localeCompare(b.date));
+    const card = document.createElement('div'); card.className = 'month-card';
+    card.onclick = () => openCalendar(i);
+    let html = `<div class="month-card-header"><span>${m}</span>${tasks?`<span style="font-size:10px;background:rgba(255,255,255,0.25);padding:2px 8px;border-radius:20px;">${tasks} tasks</span>`:''}</div><div class="month-card-body">`;
+    if(mHols.length) {
+      mHols.forEach(h => {
+        const day = parseInt(h.date.split('-')[2]);
+        html += `<div class="month-hol-item"><span class="month-hol-badge ${h.type==='rh'?'rh':'fixed'}">${day}</span><span class="month-hol-name">${h.name}</span></div>`;
+      });
+    } else { html += '<div style="font-size:11px;color:#ccc;text-align:center;margin:auto;padding:16px 0;">No holidays</div>'; }
+    card.innerHTML = html + '</div>'; grid.appendChild(card);
+  });
+}
+
+// HOLIDAYS
+function renderHolidays() {
+  const tbody = document.getElementById('holiday-table-body');
+  const yh = holidays.filter(h=>h.date.startsWith(String(currentYear)));
+  const bf=document.getElementById('btn-tab-fixed'), br=document.getElementById('btn-tab-rh');
+  if(bf) bf.textContent='Fixed Holidays ('+yh.filter(h=>(h.type||'fixed')==='fixed').length+')';
+  if(br) br.textContent='Restricted / RH ('+yh.filter(h=>h.type==='rh').length+')';
+  const list = yh.filter(h=>(h.type||'fixed')===hFilter).sort((a,b)=>a.date.localeCompare(b.date));
+  tbody.innerHTML = list.length ? list.map((h,idx) =>
+    `<tr class="h-row"><td style="font-weight:600;width:120px;font-size:12px;">${fmt(h.date)}</td><td>${h.name}</td><td style="text-align:right;white-space:nowrap;"><button class="h-remove" onclick="editHoliday('${h.date}','${h.name.replace(/'/g,"\\'")}')" title="Edit">✎</button><button class="h-remove" onclick="removeHoliday('${h.date}','${h.name.replace(/'/g,"\\'")}')">✕</button></td></tr>`
+  ).join('') : `<tr><td colspan="3" style="text-align:center;padding:20px;color:var(--muted);font-size:13px;">No holidays in this category</td></tr>`;
+}
+window.editHoliday = (date, name) => {
+  const h = holidays.find(x => x.date===date && x.name===name);
+  if(!h) return;
+  const row = event.target.closest('.h-row');
+  const cells = row.querySelectorAll('td');
+  // Replace with inline inputs
+  cells[0].innerHTML = `<input class="field-input" type="date" value="${h.date}" min="${currentYear}-01-01" max="${currentYear}-12-31" id="h-edit-date" style="width:130px;">`;
+  cells[1].innerHTML = `<input class="field-input" type="text" value="${h.name}" id="h-edit-name" style="width:100%;">`;
+  cells[2].innerHTML = `<button class="h-remove" style="color:var(--primary);font-size:13px;" onclick="saveHolidayEdit('${date}','${name.replace(/'/g,"\\'")}')">✓</button><button class="h-remove" onclick="renderHolidays()">✕</button>`;
+};
+window.saveHolidayEdit = (oldDate, oldName) => {
+  const h = holidays.find(x => x.date===oldDate && x.name===oldName);
+  if(!h) return;
+  const newDate = document.getElementById('h-edit-date').value;
+  const newName = document.getElementById('h-edit-name').value.trim();
+  if(newDate) h.date = newDate;
+  if(newName) h.name = newName;
+  save(); renderHolidays();
+};
+window.filterHTab = (t) => {
+  hFilter = t;
+  document.getElementById('btn-tab-fixed').classList.toggle('active', t==='fixed');
+  document.getElementById('btn-tab-rh').classList.toggle('active', t==='rh');
+  renderHolidays();
+};
+window.addHoliday = () => {
+  const n=document.getElementById('h-name').value.trim();
+  const d=document.getElementById('h-date').value;
+  const t=document.getElementById('h-type').value;
+  if(n&&d){ holidays.push({name:n,date:d,type:t}); save(); renderHolidays(); document.getElementById('h-name').value=''; }
+};
+window.removeHoliday = (date,name) => { holidays=holidays.filter(h=>!(h.date===date&&h.name===name)); save(); renderHolidays(); };
+
+window.importHolidayExcel = (e) => {
+  const file = e.target.files[0]; if(!file) return;
+  const reader = new FileReader();
+  reader.onload = (ev) => {
+    try {
+      let rows = [];
+      if(file.name.endsWith('.csv')) {
+        // Parse CSV
+        const text = ev.target.result;
+        const lines = text.split(/\r?\n/).filter(l=>l.trim());
+        lines.forEach((line,i) => {
+          if(i===0) return; // skip header
+          const cols = line.split(',').map(c=>c.trim().replace(/^"|"$/g,''));
+          if(cols.length >= 2) rows.push(cols);
+        });
+      } else {
+        // Parse Excel using SheetJS
+        if(!window.XLSX) { alert('Excel parser not loaded. Check internet connection.'); return; }
+        const wb = XLSX.read(ev.target.result, {type:'array'});
+        const ws = wb.Sheets[wb.SheetNames[0]];
+        const data = XLSX.utils.sheet_to_json(ws, {header:1});
+        data.forEach((row,i) => { if(i===0) return; if(row.length>=2) rows.push(row); });
+      }
+      // Parse rows into holidays
+      let added = 0;
+      rows.forEach(cols => {
+        const name = String(cols[0]||'').trim();
+        let dateStr = String(cols[1]||'').trim();
+        const type = String(cols[2]||'fixed').trim().toLowerCase();
+        if(!name || !dateStr) return;
+        // Try to parse date — support DD-MM-YYYY, DD/MM/YYYY, YYYY-MM-DD, Excel serial
+        let isoDate = '';
+        if(/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) { isoDate = dateStr; }
+        else if(/^\d{1,2}[-\/]\d{1,2}[-\/]\d{2,4}$/.test(dateStr)) {
+          const parts = dateStr.split(/[-\/]/);
+          const day = parts[0].padStart(2,'0');
+          const mon = parts[1].padStart(2,'0');
+          let yr = parts[2]; if(yr.length===2) yr='20'+yr;
+          isoDate = `${yr}-${mon}-${day}`;
+        } else if(!isNaN(dateStr)) {
+          // Excel serial date
+          const d = new Date((parseInt(dateStr)-25569)*86400000);
+          isoDate = d.toISOString().split('T')[0];
+        }
+        if(!isoDate || !YEARS.some(y=>isoDate.startsWith(String(y)))) return;
+        const hType = (type==='rh'||type==='restricted') ? 'rh' : 'fixed';
+        holidays.push({name, date:isoDate, type:hType});
+        added++;
+      });
+      save(); renderHolidays();
+      showToast(`Imported ${added} holidays`);
+    } catch(err) { showToast('Error parsing file: '+err.message, true); }
+  };
+  if(file.name.endsWith('.csv')) reader.readAsText(file);
+  else reader.readAsArrayBuffer(file);
+  e.target.value = '';
+};
+</script>
+
+<script>
+// COLOR PICKER
+function buildPalette() {
+  const tg = document.getElementById('theme-grid'), sg = document.getElementById('std-grid');
+  if(!tg||!sg) return;
+  const base = ["#ffffff","#000000","#e7e6e6","#44546a","#4472c4","#ed7d31","#a5a5a5","#ffc000","#5b9bd5","#70ad47"];
+  const shades = [0.8,0.6,0.4,0.25,0.1];
+  tg.innerHTML=''; base.forEach(c=>tg.appendChild(mkSwatch(c)));
+  shades.forEach(s=>base.forEach((b,bi)=>{
+    let c=b;
+    if(b==="#ffffff") c=['#f2f2f2','#d9d9d9','#bfbfbf','#a6a6a6','#7f7f7f'][shades.indexOf(s)];
+    else if(b==="#000000") c=['#7f7f7f','#595959','#3f3f3f','#262626','#0c0c0c'][shades.indexOf(s)];
+    else c=b+Math.floor(s*255).toString(16).padStart(2,'0');
+    tg.appendChild(mkSwatch(c));
+  }));
+  const stds=["#c00000","#ff0000","#ffc000","#ffff00","#92d050","#00b050","#00b0f0","#0070c0","#002060","#7030a0"];
+  sg.innerHTML=stds.map(c=>`<div class="swatch" style="background:${c}" onclick="selectColor('${c}')"></div>`).join('');
+}
+function mkSwatch(c) {
+  const d=document.createElement('div'); d.className='swatch'; d.style.background=c;
+  d.onclick=(e)=>{e.stopPropagation();selectColor(c);}; return d;
+}
+function selectColor(c) {
+  if(editingTaskId) {
+    if(editingTaskId.type==='master'){ const t=inventory.find(x=>x.id===editingTaskId.id); if(t) t.bg=c; }
+    else { const t=calData[mkey(currentMonth)][editingTaskId.day]?.[editingTaskId.idx]; if(t) t.bg=c; }
+    editingTaskId=null;
+  } else {
+    activeColor={bg:c};
+    document.getElementById('preview-swatch').style.background=c;
+  }
+  document.getElementById('palette-dropdown').classList.add('hidden');
+  save(); renderInventory(); renderCalendar();
+}
+window.toggleColorPicker = (e) => { e.stopPropagation(); document.getElementById('palette-dropdown').classList.toggle('hidden'); };
+document.addEventListener('click', e => { if(!e.target.closest('.color-picker-container')){ document.getElementById('palette-dropdown')?.classList.add('hidden'); editingTaskId=null; } });
+
+// ACTION HTML
+function getActions(id, isCal=false, day=null, idx=null) {
+  const del = isCal?`deleteLocal(${day},${idx})`:`removeFromInventory(${id})`;
+  const edt = isCal?`editCal(${day},${idx})`:`editTask(${id})`;
+  const done = isCal?`<span class="action-icon" title="Mark done" onclick="toggleDone(${day},${idx})">✓</span>`:'';
+  return `<div class="task-actions">${done}<span class="action-icon" title="Rename" onclick="${edt}">✎</span><span class="action-icon" title="Delete" onclick="${del}">✕</span></div>`;
+}
+
+// INVENTORY
+window.renderInventory = () => {
+  const el=document.getElementById('inventory-list');
+  const empty=document.getElementById('inv-empty');
+  const counter=document.getElementById('inv-count');
+  if(!el) return;
+  const q=(document.getElementById('search-task')?.value||'').toLowerCase();
+  // Get IDs of tasks already dropped in this month
+  const key=mkey(currentMonth);
+  const usedIds = new Set();
+  if(calData[key]) Object.values(calData[key]).forEach(dayTasks => dayTasks.forEach(t => usedIds.add(t.master_id)));
+  // Filter: search match + not already used this month
+  const filtered=inventory.filter(t=>t.name.toLowerCase().includes(q) && !usedIds.has(t.id));
+  if(counter) counter.textContent=`${filtered.length}/${inventory.length}`;
+  if(filtered.length===0){ el.innerHTML=''; if(empty) empty.classList.remove('hidden'); return; }
+  if(empty) empty.classList.add('hidden');
+  el.innerHTML=filtered.map(t=>`<div class="inv-task" style="background:${t.bg};color:${t.color||contrast(t.bg)}" draggable="true" ondragstart="dragPayload={source:'inventory',master_id:${t.id},name:'${t.name.replace(/'/g,"\\'").replace(/\n/g,"\\n")}',bg:'${t.bg}',color:'${t.color||''}'}">⠿ ${t.name.replace(/\n/g,'<br>')}${getActions(t.id)}</div>`).join('');
+};
+window.addToInventory = () => {
+  const n=document.getElementById('task-name').value.trim(); if(!n) return;
+  inventory.push({id:Date.now(),name:n,bg:activeColor.bg,color:''});
+  document.getElementById('task-name').value=''; save(); renderInventory();
+};
+window.removeFromInventory = (id) => { if(confirm('Delete this master task?')){ inventory=inventory.filter(x=>x.id!==id); save(); renderInventory(); } };
+window.editTask = (id) => {
+  const t=inventory.find(x=>x.id===id); if(!t) return;
+  const el=document.getElementById('inventory-list');
+  const items=el.querySelectorAll('.inv-task');
+  for(const item of items) {
+    if(item.querySelector(`[onclick="editTask(${id})"]`)) {
+      const ta=document.createElement('textarea');
+      ta.className='field-input';
+      ta.style.cssText='width:100%;font-size:10px;min-height:50px;resize:vertical;padding:5px 7px;line-height:1.4;';
+      ta.value=t.name;
+      item.innerHTML='';
+      item.style.padding='4px';
+      item.appendChild(ta);
+      item.draggable=false;
+      ta.focus(); ta.select();
+      const saveEdit=()=>{
+        const val=ta.value.trim();
+        if(val&&val!==t.name){t.name=val;save();}
+        renderInventory(); renderCalendar();
+      };
+      ta.addEventListener('blur',saveEdit);
+      ta.addEventListener('keydown',(e)=>{
+        if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();ta.blur();}
+        if(e.key==='Escape'){ta.value=t.name;ta.blur();}
+      });
+      break;
+    }
+  }
+};
+window.openRecolor = (id,e) => { mlRecolorTask(id, e?.target); };
+window.editCal = (d,i) => {
+  const t=calData[mkey(currentMonth)][d]?.[i]; if(!t) return;
+  const cells=document.querySelectorAll('.cal-task');
+  let idx=0;
+  const key=mkey(currentMonth);
+  // Find the right cal-task element
+  const el=document.getElementById('cal-days');
+  const allTasks=el.querySelectorAll('.cal-task');
+  let count=0;
+  for(const cell of allTasks){
+    const dayEl=cell.closest('.day-cell');
+    const dayNum=parseInt(dayEl.querySelector('.day-num')?.textContent);
+    if(dayNum===d){ if(count===i){ 
+      const ta=document.createElement('textarea');
+      ta.className='field-input';
+      ta.style.cssText='width:100%;font-size:11px;min-height:100px;resize:vertical;padding:6px 8px;line-height:1.4;position:absolute;top:30px;left:0;right:0;z-index:20;box-shadow:0 4px 12px rgba(0,0,0,0.15);';
+      ta.value=t.name;
+      const dayEl=cell.closest('.day-cell');
+      dayEl.style.position='relative';
+      dayEl.appendChild(ta);
+      cell.draggable=false;
+      ta.focus(); ta.select();
+      const saveEdit=()=>{
+        const val=ta.value.trim();
+        if(val&&val!==t.name){t.name=val;save();}
+        ta.remove();
+        renderCalendar();
+      };
+      ta.addEventListener('blur',saveEdit);
+      ta.addEventListener('keydown',(e)=>{
+        if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();ta.blur();}
+        if(e.key==='Escape'){ta.value=t.name;ta.blur();}
+      });
+      return;
+    } count++; }
+  }
+};
+window.openRecolorCal = (d,i,e) => {
+  const t=calData[mkey(currentMonth)][d]?.[i]; if(!t) return;
+  const colors = ['#000000','#c00000','#7030a0','#bf9000'];
+  const names = ['Black','Red','Purple','Gold'];
+  const sel = document.createElement('select');
+  sel.className = 'field-input';
+  sel.style.cssText = 'position:absolute;top:0;right:40px;width:90px;font-size:10px;padding:2px 4px;z-index:20;';
+  colors.forEach((c,idx) => { const o = document.createElement('option'); o.value=c; o.textContent=names[idx]; if(t.color===c) o.selected=true; sel.appendChild(o); });
+  sel.onchange = () => { t.color=sel.value; save(); renderCalendar(); };
+  sel.onblur = () => sel.remove();
+  e.target.closest('.cal-task').appendChild(sel);
+  sel.focus();
+};
+window.deleteLocal = (d,i) => { calData[mkey(currentMonth)][d].splice(i,1); save(); renderCalendar(); renderInventory(); };
+window.toggleDone = (d,i) => { const t=calData[mkey(currentMonth)][d][i]; t.done=!t.done; save(); renderCalendar(); };
+
+// CALENDAR
+window.renderCalendar = () => {
+  const el=document.getElementById('cal-days'); if(!el) return;
+  el.innerHTML='';
+  const key=mkey(currentMonth); if(!calData[key]) calData[key]={};
+  const firstDay=new Date(currentYear,currentMonth,1).getDay();
+  const totalDays=new Date(currentYear,currentMonth+1,0).getDate();
+  const today=new Date(); const isCurrentMonth=(today.getFullYear()===currentYear&&today.getMonth()===currentMonth);
+  for(let i=0;i<firstDay;i++){ const c=document.createElement('div'); c.className='day-cell faded'; el.appendChild(c); }
+  for(let d=1;d<=totalDays;d++){
+    const dow=new Date(currentYear,currentMonth,d).getDay();
+    const cell=document.createElement('div');
+    cell.className='day-cell'+(dow===0||dow===6?' weekend':'');
+    const hol=holidays.find(h=>h.date===`${currentYear}-${String(currentMonth+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`);
+    const isToday=isCurrentMonth&&today.getDate()===d;
+    const isWeekend=dow===0||dow===6;
+    let html=`<span class="day-num${isToday?' today':''}${isWeekend?' weekend-num':''}">${d}</span>`;
+    html+=hol?`<div><span class="hol-label ${hol.type==='rh'?'rh':'fixed'}" title="${hol.name}">${hol.name}</span></div>`:'';
+    cell.innerHTML=html;
+    const isFixedHol = hol && hol.type === 'fixed';
+    const isDropBlocked = isWeekend || isFixedHol;
+    if(calData[key][d]) calData[key][d].forEach((t,i)=>{
+      const dv=document.createElement('div'); dv.className='cal-task'+(t.done?' cal-done':'');
+      dv.style.background=t.bg; dv.style.color=t.color||contrast(t.bg); dv.draggable=true;
+      dv.innerHTML=`<span title="${t.name.replace(/\n/g,' | ')}">${t.name.replace(/\n/g,'<br>')}</span>${getActions(t.master_id,true,d,i)}`;
+      dv.ondragstart=(e)=>{e.stopPropagation();dragPayload={source:'calendar',fromDay:d,fromIdx:i,master_id:t.master_id,name:t.name,bg:t.bg,color:t.color||'',done:t.done||false};};
+      dv.ondragover=(e)=>{if(isDropBlocked)return;e.preventDefault();e.stopPropagation();dv.style.borderTop='2px solid var(--primary)';};
+      dv.ondragleave=()=>{dv.style.borderTop='';};
+      dv.ondrop=(e)=>{
+        e.stopPropagation();
+        dv.style.borderTop='';
+        if(isDropBlocked)return;
+        if(!calData[key][d]) calData[key][d]=[];
+        const item={master_id:dragPayload.master_id,name:dragPayload.name,bg:dragPayload.bg,color:dragPayload.color||'',done:dragPayload.done||false};
+        if(dragPayload.source==='calendar'&&calData[key][dragPayload.fromDay]){
+          calData[key][dragPayload.fromDay].splice(dragPayload.fromIdx,1);
+        }
+        const targetIdx=calData[key][d].indexOf(t);
+        calData[key][d].splice(targetIdx>=0?targetIdx:0,0,item);
+        save(); renderCalendar(); renderInventory();
+      };
+      cell.appendChild(dv);
+    });
+    cell.ondragover=e=>{ if(isDropBlocked) return; e.preventDefault(); cell.classList.add('drag-over');};
+    cell.ondragleave=()=>cell.classList.remove('drag-over');
+    cell.ondrop=()=>{
+      cell.classList.remove('drag-over');
+      if(isDropBlocked) return;
+      if(!calData[key][d]) calData[key][d]=[];
+      if(dragPayload.source==='calendar'&&calData[key][dragPayload.fromDay]){
+        calData[key][dragPayload.fromDay].splice(dragPayload.fromIdx,1);
+      }
+      calData[key][d].push({master_id:dragPayload.master_id,name:dragPayload.name,bg:dragPayload.bg,color:dragPayload.color||''});
+      save(); renderCalendar(); renderInventory();
+    };
+    el.appendChild(cell);
+  }
+  const rem=(7-((firstDay+totalDays)%7))%7;
+  for(let i=0;i<rem;i++){ const c=document.createElement('div'); c.className='day-cell faded'; el.appendChild(c); }
+  // Hide auto-fill button if all tasks are assigned
+  const afBtn=document.getElementById('autofill-btn');
+  if(afBtn){
+    const usedIds=new Set();
+    if(calData[key]) Object.values(calData[key]).forEach(tasks=>tasks.forEach(t=>usedIds.add(t.master_id)));
+    afBtn.style.display=(usedIds.size>=inventory.length)?'none':'inline-block';
+  }
+};
+
+window.exportData = () => {
+  const snapshot = { version:1, exportedAt:new Date().toISOString(), holidays, inventory, calData, seeded };
+  const a = document.createElement('a');
+  const dateStr = new Date().toISOString().split('T')[0];
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(snapshot,null,2)], {type:'application/json'}));
+  a.download = `Calendar_Backup_${dateStr}.json`;
+  a.click();
+};
+window.importData = async (e) => {
+  const file = e.target.files[0]; if(!file) return;
+  const r = new FileReader();
+  r.onload = async (ev) => {
+    try {
+      const p = JSON.parse(ev.target.result);
+      if(!p.holidays && !p.inventory) { showToast('Invalid backup file', true); return; }
+      const dateStr = p.exportedAt ? new Date(p.exportedAt).toLocaleString('en-IN') : 'unknown date';
+      const confirmed = await showConfirm({
+        title: 'Import Backup',
+        message: `Import backup from ${dateStr}? This will replace ALL current data and cannot be undone.`,
+        okLabel: 'Import & Replace',
+        okColor: '#c00000',
+        icon: '📂'
+      });
+      if(!confirmed) return;
+      holidays = p.holidays || holidays;
+      inventory = p.inventory || inventory;
+      calData = p.calData || calData;
+      // Older backups have no seed flags: treat 2027 as seeded if the backup already has 2027 holidays.
+      seeded = p.seeded || { h2027: holidays.some(h => h.date.startsWith('2027')) };
+      // Persist to the browser first, then wait for the linked file write to finish before reloading.
+      localStorage.setItem('sp26c-master-inventory-v10', JSON.stringify(inventory));
+      localStorage.setItem('sp26c-caldata', JSON.stringify(calData));
+      localStorage.setItem('sp26c-holidays-v2', JSON.stringify(holidays));
+      localStorage.setItem('sp26c-seeded', JSON.stringify(seeded));
+      if(autoSaveHandle) await saveToFileHandle();
+      location.reload();
+    } catch(err) { showToast('Error reading file: '+err.message, true); }
+  };
+  r.readAsText(file);
+  e.target.value = '';
+};
+
+// ── Auto-save via File System Access API ──
+let autoSaveHandle = null;
+async function saveToFileHandle() {
+  if(!autoSaveHandle) return;
+  try {
+    const doctype = '<!DOCTYPE html>\n';
+    const html = doctype + document.documentElement.outerHTML;
+    const updated = html
+      .replace(/const DEFAULT_HOLIDAYS = \[[\s\S]*?\];/, `const DEFAULT_HOLIDAYS = ${JSON.stringify(holidays)};`)
+      .replace(/const DEFAULT_INVENTORY = \[[\s\S]*?\];/, `const DEFAULT_INVENTORY = ${JSON.stringify(inventory)};`)
+      .replace(/const DEFAULT_CALDATA = \{[\s\S]*?\};/, `const DEFAULT_CALDATA = ${JSON.stringify(calData)};`)
+      .replace(/const DEFAULT_SEEDED = \{[^}]*\};/, `const DEFAULT_SEEDED = ${JSON.stringify(seeded)};`);
+    const writable = await autoSaveHandle.createWritable();
+    await writable.write(updated);
+    await writable.close();
+    updateAutoSaveIndicator(true);
+  } catch(err) { console.warn('Auto-save failed:', err); updateAutoSaveIndicator(false); }
+}
+window.linkAutoSaveFile = async () => {
+  if(!window.showSaveFilePicker) { showToast('Auto-save requires Chrome or Edge. Use Export instead.', true); return; }
+  if(autoSaveHandle) {
+    const confirmed = await showConfirm({
+      title: 'Auto-save Linked',
+      message: 'Auto-save is currently active. What would you like to do?',
+      okLabel: 'Choose Different File',
+      okColor: 'var(--btn-holiday)',
+      icon: '🔗'
+    });
+    if(!confirmed) {
+      autoSaveHandle = null; pendingHandle = null;
+      idbHandle('delete');
+      setAutoSaveButton('unlinked');
+      showToast('Auto-save unlinked');
+      return;
+    }
+  }
+  // A file was linked in an earlier session: re-grant access with one click instead of picking it again.
+  if(!autoSaveHandle && pendingHandle) {
+    try {
+      if(await pendingHandle.requestPermission({mode:'readwrite'}) === 'granted') {
+        autoSaveHandle = pendingHandle; pendingHandle = null;
+        setAutoSaveButton('linked');
+        await saveToFileHandle();
+        showToast('Auto-save reconnected');
+        return;
+      }
+    } catch(err) { /* handle unusable (file moved/deleted) — fall through to the picker */ }
+    pendingHandle = null; idbHandle('delete');
+  }
+  try {
+    autoSaveHandle = await window.showSaveFilePicker({
+      suggestedName: 'Calendar.html',
+      types: [{description:'HTML File', accept:{'text/html':['.html']}}]
+    });
+    idbHandle('put', autoSaveHandle);
+    setAutoSaveButton('linked');
+    saveToFileHandle();
+    showToast('Auto-save linked successfully');
+  } catch(err) { /* user cancelled */ }
+};
+
+// ── Remember the linked file across reloads (browsers allow storing file handles in IndexedDB) ──
+let pendingHandle = null;
+function idbHandle(op, value) {
+  return new Promise(resolve => {
+    try {
+      const req = indexedDB.open('sp26c-autosave', 1);
+      req.onupgradeneeded = () => req.result.createObjectStore('handles');
+      req.onerror = () => resolve(null);
+      req.onsuccess = () => {
+        try {
+          const tx = req.result.transaction('handles', op === 'get' ? 'readonly' : 'readwrite');
+          const st = tx.objectStore('handles');
+          const r = op === 'get' ? st.get('calendar') : op === 'put' ? st.put(value, 'calendar') : st.delete('calendar');
+          r.onsuccess = () => resolve(op === 'get' ? r.result || null : true);
+          r.onerror = () => resolve(null);
+        } catch(e) { resolve(null); }
+      };
+    } catch(e) { resolve(null); }
+  });
+}
+// The button text/dot are saved into the HTML by auto-save, so always reset them to the real state on load.
+function setAutoSaveButton(state) {
+  const btn = document.getElementById('autosave-btn'); if(!btn) return;
+  const cfg = {
+    linked:    ['🔗 Linked',    'Auto-save is on. Click to change or unlink the file'],
+    reconnect: ['🔗 Reconnect', 'Auto-save file found. Click to allow saving to it again'],
+    unlinked:  ['🔗 Link file', 'Link a file for automatic saving']
+  }[state];
+  btn.textContent = cfg[0]; btn.title = cfg[1];
+  updateAutoSaveIndicator(state === 'linked');
+}
+async function restoreAutoSave() {
+  setAutoSaveButton('unlinked');
+  if(!window.showSaveFilePicker) return;
+  const h = await idbHandle('get');
+  if(!h || !h.queryPermission) return;
+  try {
+    if(await h.queryPermission({mode:'readwrite'}) === 'granted') { autoSaveHandle = h; setAutoSaveButton('linked'); }
+    else { pendingHandle = h; setAutoSaveButton('reconnect'); }
+  } catch(e) { /* ignore */ }
+}
+
+// Styled confirm dialog (matches FD Tracker)
+function showConfirm({ title, message, okLabel='Confirm', okColor='#c00000', icon='⚠️' }={}) {
+  return new Promise(resolve => {
+    document.getElementById('confirm-modal-icon').textContent = icon;
+    document.getElementById('confirm-modal-title').textContent = title;
+    document.getElementById('confirm-modal-msg').textContent = message;
+    const okBtn = document.getElementById('confirm-modal-ok');
+    okBtn.textContent = okLabel;
+    okBtn.style.background = okColor;
+    const modal = document.getElementById('confirm-modal');
+    modal.classList.remove('hidden');
+    function cleanup(result) {
+      modal.classList.add('hidden');
+      okBtn.replaceWith(okBtn.cloneNode(true));
+      document.getElementById('confirm-modal-cancel').replaceWith(
+        document.getElementById('confirm-modal-cancel').cloneNode(true)
+      );
+      resolve(result);
+    }
+    document.getElementById('confirm-modal-ok').addEventListener('click', ()=>cleanup(true), {once:true});
+    document.getElementById('confirm-modal-cancel').addEventListener('click', ()=>cleanup(false), {once:true});
+  });
+}
+function showToast(msg, isError=false) {
+  const t = document.getElementById('cal-toast');
+  t.textContent = msg;
+  t.style.background = isError ? '#c00000' : 'var(--nav-bg)';
+  t.style.display = 'block';
+  t.style.opacity = '1';
+  setTimeout(()=>{ t.style.opacity='0'; setTimeout(()=>{ t.style.display='none'; }, 300); }, 2500);
+}
+function updateAutoSaveIndicator(active) {
+  const dot = document.getElementById('autosave-indicator');
+  if(dot) dot.style.background = active ? '#00897b' : 'var(--muted)';
+}
+
+// Override save to also auto-save to file
+const _origSave = save;
+function save() {
+  const dot = document.getElementById('save-dot');
+  const txt = document.getElementById('save-status-text');
+  if(dot) dot.classList.add('saving');
+  if(txt) txt.textContent = 'Saving...';
+  localStorage.setItem('sp26c-master-inventory-v10', JSON.stringify(inventory));
+  localStorage.setItem('sp26c-caldata', JSON.stringify(calData));
+  localStorage.setItem('sp26c-holidays-v2', JSON.stringify(holidays));
+  localStorage.setItem('sp26c-seeded', JSON.stringify(seeded));
+  if(autoSaveHandle) saveToFileHandle();
+  const now = new Date();
+  const ts = now.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+  const ds = now.toLocaleDateString('en-IN',{day:'2-digit',month:'short'});
+  setTimeout(() => {
+    if(dot) dot.classList.remove('saving');
+    if(txt) txt.textContent = `Last saved: ${ds}, ${ts}${autoSaveHandle?' · Auto-saving to file':''}`;
+  }, 300);
+}
+// AUTO-FILL MONTH FROM PREVIOUS MONTH
+window.autoFillMonth = async () => {
+  const key = mkey(currentMonth);
+  // Check if current month already has tasks
+  if(calData[key] && Object.values(calData[key]).flat().length > 0) {
+    const confirmed = await showConfirm({
+      title: 'Auto-fill Month',
+      message: 'This month already has tasks assigned. Auto-fill will clear them and reassign. Continue?',
+      okLabel: 'Clear & Auto-fill',
+      okColor: 'var(--primary)',
+      icon: '⚡'
+    });
+    if(!confirmed) return;
+  }
+
+  // Get previous month's data to learn the pattern
+  const prevKey = currentMonth > 0 ? mkey(currentMonth - 1) : mkey(11, currentYear - 1);
+  const prevData = calData[prevKey] || {};
+
+  // Get working days for current month (not weekends, not fixed holidays)
+  const totalDays = new Date(currentYear, currentMonth + 1, 0).getDate();
+  const workingDays = [];
+  for(let d = 1; d <= totalDays; d++) {
+    const dow = new Date(currentYear, currentMonth, d).getDay();
+    if(dow === 0 || dow === 6) continue; // skip weekends
+    const dateStr = `${currentYear}-${String(currentMonth+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const hol = holidays.find(h => h.date === dateStr && h.type === 'fixed');
+    if(hol) continue; // skip fixed holidays
+    workingDays.push(d);
+  }
+
+  // Get working days from previous month for pattern matching
+  const prevMonth = currentMonth > 0 ? currentMonth - 1 : 11;
+  const prevYear = currentMonth > 0 ? currentYear : currentYear - 1;
+  const prevTotalDays = new Date(prevYear, prevMonth + 1, 0).getDate();
+  const prevWorkingDays = [];
+  for(let d = 1; d <= prevTotalDays; d++) {
+    const dow = new Date(prevYear, prevMonth, d).getDay();
+    if(dow === 0 || dow === 6) continue;
+    const dateStr = `${prevYear}-${String(prevMonth+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const hol = holidays.find(h => h.date === dateStr && h.type === 'fixed');
+    if(hol) continue;
+    prevWorkingDays.push(d);
+  }
+
+  // Build new month data
+  calData[key] = {};
+
+  if(Object.keys(prevData).length > 0) {
+    // Map tasks from previous month by working day index
+    const prevDayToIndex = {};
+    prevWorkingDays.forEach((d, i) => prevDayToIndex[d] = i);
+
+    // Collect all tasks by their working day index
+    const tasksByWorkingDay = {};
+    for(const [day, tasks] of Object.entries(prevData)) {
+      const dayNum = parseInt(day);
+      const wdIdx = prevDayToIndex[dayNum];
+      if(wdIdx !== undefined && tasks.length > 0) {
+        tasksByWorkingDay[wdIdx] = tasks.map(t => ({master_id:t.master_id, name:t.name, bg:t.bg, color:t.color||''}));
+      }
+    }
+
+    // Assign to current month's working days by same index
+    // If previous month had more working days, compress extra tasks into last available day
+    for(const [idxStr, tasks] of Object.entries(tasksByWorkingDay)) {
+      let idx = parseInt(idxStr);
+      if(idx >= workingDays.length) idx = workingDays.length - 1; // compress into last day
+      const targetDay = workingDays[idx];
+      if(!calData[key][targetDay]) calData[key][targetDay] = [];
+      calData[key][targetDay].push(...tasks);
+    }
+  } else {
+    // No previous month data — distribute all master tasks evenly across working days
+    const tasksPerDay = Math.ceil(inventory.length / workingDays.length);
+    let taskIdx = 0;
+    for(let wdIdx = 0; wdIdx < workingDays.length && taskIdx < inventory.length; wdIdx++) {
+      const targetDay = workingDays[wdIdx];
+      calData[key][targetDay] = [];
+      for(let j = 0; j < tasksPerDay && taskIdx < inventory.length; j++, taskIdx++) {
+        const t = inventory[taskIdx];
+        calData[key][targetDay].push({master_id:t.id, name:t.name, bg:t.bg, color:t.color||''});
+      }
+    }
+  }
+
+  // Verify all master tasks are assigned — add any missing ones to the last working day
+  const assignedIds = new Set();
+  Object.values(calData[key]).forEach(tasks => tasks.forEach(t => assignedIds.add(t.master_id)));
+  const missing = inventory.filter(t => !assignedIds.has(t.id));
+  if(missing.length > 0) {
+    const lastDay = workingDays[workingDays.length - 1];
+    if(!calData[key][lastDay]) calData[key][lastDay] = [];
+    missing.forEach(t => {
+      calData[key][lastDay].push({master_id:t.id, name:t.name, bg:t.bg, color:t.color||''});
+    });
+  }
+
+  save(); renderCalendar(); renderInventory();
+  showToast(`⚡ Auto-filled ${MONTHS_FULL[currentMonth]} with ${Object.values(calData[key]).flat().length} tasks`);
+};
+
+window.printCalendar = () => {
+  const area = document.getElementById('print-area');
+  const win = window.open('','_blank','width=1100,height=800');
+  win.document.write(`<!DOCTYPE html><html><head><title>${document.getElementById('cal-month-name').textContent}</title>
+  <style>
+    body{font-family:sans-serif;margin:20px;color:#1c1917;}
+    .day-headers,.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);}
+    .day-hdr{background:#1e2d3d;color:#8aafc8;text-align:center;padding:8px 4px;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;}
+    .day-cell{min-height:90px;padding:5px;border-right:1px solid #e7e5e4;border-bottom:1px solid #e7e5e4;vertical-align:top;}
+    .day-cell.weekend{background:#fafaf9;}
+    .day-cell.faded{opacity:.25;}
+    .day-num{font-size:10px;font-weight:600;color:#78716c;background:#f5f5f4;padding:1px 6px;border-radius:3px;display:inline-block;margin-bottom:2px;}
+    .hol-label{font-size:7.5px;font-weight:700;padding:1px 4px;border-radius:2px;display:inline-block;margin-bottom:2px;}
+    .hol-label.fixed{background:#eff6ff;color:#1d4ed8;}
+    .hol-label.rh{background:#fefce8;color:#854d0e;}
+    .cal-task{font-size:9px;font-weight:600;padding:3px 6px;border-radius:3px;margin-top:2px;display:block;border:1px solid rgba(0,0,0,.08);}
+    h2{font-size:1.4rem;margin-bottom:14px;font-weight:600;}
+  </style></head><body>`);
+  win.document.write(`<h2>${document.getElementById('cal-month-name').textContent}</h2>`);
+  win.document.write(area.querySelector('.day-headers').outerHTML);
+  win.document.write(area.querySelector('.cal-grid').outerHTML);
+  win.document.write('</body></html>');
+  win.document.close();
+  win.focus();
+  setTimeout(()=>{ win.print(); win.close(); }, 400);
+};
+
+// MASTER LIST MANAGER
+let mlActiveFilter = 'all';
+let mlDragIdx = null;
+window.mlFilter = (f) => {
+  mlActiveFilter = f;
+  document.querySelectorAll('.ml-filter').forEach(b => b.classList.toggle('active', b.dataset.filter === f));
+  mlRenderList();
+};
+window.mlAddTask = () => {
+  const el = document.getElementById('ml-task-name');
+  const n = el.value.trim();
+  const c = document.getElementById('ml-color').value;
+  if(!n) return;
+  inventory.push({id:Date.now(), name:n, bg:'#ffffff', color:c});
+  el.value = '';
+  save(); mlRenderList();
+};
+window.mlEditTask = (id) => {
+  const t = inventory.find(x=>x.id===id); if(!t) return;
+  const items = document.querySelectorAll('.ml-item');
+  for(const item of items) {
+    if(item.querySelector(`[onclick="mlEditTask(${id})"]`)) {
+      const span = item.querySelector('span[style*="color"]');
+      const original = t.name;
+      const ta = document.createElement('textarea');
+      ta.className = 'field-input';
+      ta.style.cssText = 'flex:1;font-size:11px;min-height:40px;resize:vertical;';
+      ta.value = original;
+      span.replaceWith(ta);
+      ta.focus();
+      ta.select();
+      const saveEdit = () => {
+        const val = ta.value.trim();
+        if(val && val !== original) { t.name = val; save(); }
+        mlRenderList();
+      };
+      ta.addEventListener('blur', saveEdit);
+      ta.addEventListener('keydown', (e) => {
+        if(e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); ta.blur(); }
+        if(e.key === 'Escape') { ta.value = original; ta.blur(); }
+      });
+      break;
+    }
+  }
+};
+window.mlRecolorTask = (id, btn) => {
+  const t = inventory.find(x=>x.id===id); if(!t) return;
+  // Remove any existing inline dropdown
+  document.querySelectorAll('.ml-color-select').forEach(el=>el.remove());
+  const sel = document.createElement('select');
+  sel.className = 'field-input ml-color-select';
+  sel.style.cssText = 'width:120px;font-size:12px;padding:4px 8px;margin-left:8px;';
+  sel.innerHTML = `<option value="#000000" ${t.color==='#000000'?'selected':''}>Black</option><option value="#c00000" ${t.color==='#c00000'?'selected':''}>Red</option><option value="#7030a0" ${t.color==='#7030a0'?'selected':''}>Purple</option><option value="#bf9000" ${t.color==='#bf9000'?'selected':''}>Gold</option>`;
+  sel.onchange = () => { t.color = sel.value; save(); mlRenderList(); };
+  sel.onblur = () => { setTimeout(()=>sel.remove(), 150); };
+  btn.parentElement.after(sel);
+  sel.focus();
+};
+window.mlDeleteTask = async (id) => {
+  const confirmed = await showConfirm({ title:'Delete Task', message:'Are you sure you want to delete this task?', okLabel:'Delete', okColor:'#c00000', icon:'🗑️' });
+  if(confirmed) { inventory = inventory.filter(x=>x.id!==id); save(); mlRenderList(); }
+};
+window.mlDragStart = (idx) => { mlDragIdx = idx; };
+window.mlDragOver = (e, idx) => {
+  e.preventDefault();
+  e.currentTarget.style.borderTop = '2px solid var(--primary)';
+};
+window.mlDragLeave = (e) => { e.currentTarget.style.borderTop = ''; };
+window.mlDrop = (e, targetIdx) => {
+  e.currentTarget.style.borderTop = '';
+  if(mlDragIdx === null || mlDragIdx === targetIdx) return;
+  const item = inventory.splice(mlDragIdx, 1)[0];
+  inventory.splice(targetIdx > mlDragIdx ? targetIdx - 1 : targetIdx, 0, item);
+  mlDragIdx = null;
+  save(); mlRenderList();
+};
+window.mlRenderList = () => {
+  const el = document.getElementById('ml-list'); if(!el) return;
+  const q = (document.getElementById('ml-search')?.value||'').toLowerCase();
+  let list = inventory.filter(t => t.name.toLowerCase().includes(q));
+  if(mlActiveFilter !== 'all') list = list.filter(t => t.color === mlActiveFilter);
+  const countEl = document.getElementById('ml-count');
+  if(countEl) countEl.textContent = `Showing ${list.length} of ${inventory.length} tasks`;
+  el.innerHTML = list.length ? list.map((t,i) => {
+    const realIdx = inventory.indexOf(t);
+    return `<div class="ml-item" draggable="true" ondragstart="mlDragStart(${realIdx})" ondragover="mlDragOver(event,${realIdx})" ondragleave="mlDragLeave(event)" ondrop="mlDrop(event,${realIdx})"><span class="ml-grip">⠿</span><span style="color:${t.color||'#000'};font-weight:600;white-space:pre-line;line-height:1.5;flex:1;">${t.name}</span><div class="ml-item-actions"><button title="Rename" onclick="mlEditTask(${t.id})">✎</button><button title="Change colour" onclick="mlRecolorTask(${t.id},this)">🎨</button><button title="Delete" onclick="mlDeleteTask(${t.id})">✕</button></div></div>`;
+  }).join('') : `<div style="text-align:center;padding:30px;color:var(--muted);font-size:13px;">No tasks match the filter</div>`;
+};
+
+window.onload = () => {
+  restoreAutoSave();
+  updateYearUI();
+  buildMonthGrid();
+  // Textarea Enter handler
+  const ta = document.getElementById('ml-task-name');
+  if(ta) ta.addEventListener('keydown', (e) => { if(e.key==='Enter' && !e.shiftKey){ e.preventDefault(); mlAddTask(); } });
+  const txt=document.getElementById('save-status-text');
+  const count=inventory.length;
+  if(txt) txt.textContent = 'Ready';
+};
+</script>
+
+
+</body></html>
