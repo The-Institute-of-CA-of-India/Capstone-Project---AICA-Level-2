@@ -1,0 +1,7 @@
+starlette==1.10.0
+uvicorn==0.54.0
+pydantic==2.14.4
+tzdata==2026.6
+# needed only to run the tests
+httpx2==2.16.2
+requests==2.34.2
