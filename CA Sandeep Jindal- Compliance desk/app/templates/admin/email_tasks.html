@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Email-to-task{% endblock %}
+{% block content %}
+<header class="page-header">
+  <div>
+    <p class="breadcrumb"><a href="{{ url_for('admin.settings_home') }}">Settings</a> / Email-to-task</p>
+    <h1>Email-to-task</h1>
+    <p class="subtitle">Admins and Managers can create a special task by sending an email to {{ gmail or 'the firm\'s Gmail' }}.</p>
+  </div>
+  <form method="post" action="{{ url_for('email_tasks.toggle') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button type="submit" class="btn {{ 'btn-secondary' if on else 'btn-primary' }}">{{ 'Switch off' if on else 'Switch on' }}</button>
+  </form>
+</header>
+
+{% if not gmail_ready %}
+  <div class="alert error">Gmail is not set up. <a href="{{ url_for('email_settings.gmail_page') }}">Settings → Gmail</a> (IMAP must also be on in Gmail).</div>
+{% endif %}
+<div class="alert {{ 'success' if on else 'info' }}" role="status">
+  Email-to-task is <strong>{{ 'ON' if on else 'OFF' }}</strong>.{% if on %} The inbox is checked every 5 minutes while the app is running.{% endif %}
+</div>
+
+<div class="two-col">
+  <section class="card">
+    <h2>How to send a task</h2>
+    <p>Send an email to <strong>{{ gmail or 'the firm\'s Gmail address' }}</strong> with a subject like:</p>
+    <p class="code-line">TASK @Neha Bank reconciliation – Demo Alpha Traders – 11 Dec</p>
+    <ul class="muted">
+      <li><strong>@Name</strong> – first name, full name without spaces (@NehaSharma) or the part of their email before @.</li>
+      <li><strong>Client</strong> – optional; close spellings are understood.</li>
+      <li><strong>Date</strong> – 11 Dec, 11/12/2026, 2026-12-11, today, tomorrow or a weekday.</li>
+      <li>Separate the parts with a dash (– or -) or |. The email body becomes the task's notes.</li>
+    </ul>
+    <p class="muted">You get a reply confirming the task, or explaining what could not be understood.</p>
+    <h3 class="section-title">Who can send tasks</h3>
+    <p class="muted">Only these Admin and Manager addresses, and only when Gmail confirms the mail really came from them.
+      Mails from anyone else are ignored and get no reply.</p>
+    <ul>{% for s in senders %}<li>{{ s.name }} – {{ s.email }}</li>{% endfor %}</ul>
+  </section>
+
+  <section class="card">
+    <h2>Check now (for testing)</h2>
+    <form method="post" action="{{ url_for('email_tasks.check_now') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button type="submit" class="btn btn-primary" {% if not gmail_ready %}disabled{% endif %}>Check inbox now</button>
+    </form>
+    <h3 class="section-title">Last check</h3>
+    <p>{{ last or 'Not checked yet.' }}</p>
+    <h3 class="section-title">Tasks created by email</h3>
+    {% if recent %}
+      <ul class="history">{% for r in recent %}<li><span class="muted">{{ r.created_at[:16] }}</span> · {{ r.details }}</li>{% endfor %}</ul>
+    {% else %}
+      <p class="muted">None yet.</p>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

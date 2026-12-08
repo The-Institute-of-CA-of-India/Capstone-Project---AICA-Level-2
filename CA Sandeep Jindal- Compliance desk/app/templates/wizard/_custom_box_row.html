@@ -1,0 +1,17 @@
+{# One custom dashboard box row. Expects: box (dict), custom_colours (dict hex -> name). #}
+<tr>
+  <td><input name="custom_name" value="{{ box.name }}" maxlength="30" aria-label="Box name" placeholder="e.g. Professional tax"></td>
+  <td>
+    <span class="colour-pick">
+      <span class="swatch" style="background: {{ box.colour }};" aria-hidden="true"></span>
+      <select name="custom_colour" data-colour aria-label="Box colour">
+        {% for hex, label in custom_colours.items() %}
+          <option value="{{ hex }}" {% if hex == box.colour %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+    </span>
+  </td>
+  <td class="row-action">
+    <button type="button" class="btn-icon" data-remove-row aria-label="Remove this box" title="Remove">&times;</button>
+  </td>
+</tr>

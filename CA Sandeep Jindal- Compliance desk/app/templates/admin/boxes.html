@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Dashboard boxes{% endblock %}
+{% block content %}
+<header class="page-header">
+  <div>
+    <p class="breadcrumb"><a href="{{ url_for('admin.settings_home') }}">Settings</a> / Dashboard boxes</p>
+    <h1>Dashboard boxes</h1>
+    <p class="subtitle">Switched-off boxes are hidden from the dashboard; their tasks are kept.</p>
+  </div>
+</header>
+
+{% if errors %}
+  <div class="alert error" role="alert"><ul>{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul></div>
+{% endif %}
+
+<form method="post" action="{{ url_for('boxes.boxes_save') }}" class="card">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <h2>Boxes</h2>
+  <div class="toggle-grid">
+    {% for m in modules %}
+      <label class="toggle-card">
+        <span class="swatch" style="background: {{ m.colour }};" aria-hidden="true"></span>
+        <span class="toggle-name">{{ m.name }}{% if m.is_custom %} <small class="muted">custom</small>{% endif %}</span>
+        <input type="checkbox" name="enabled" value="{{ m.id }}" class="switch" {% if m.enabled %}checked{% endif %}>
+      </label>
+    {% endfor %}
+  </div>
+  <h3 class="section-title">Due dates</h3>
+  <label class="toggle-card wide">
+    <span class="toggle-name">Show original and revised dates
+      <small class="muted">When CBIC/CBDT extend a deadline, show "Original: X → Revised: Y".</small></span>
+    <input type="checkbox" name="show_revised" value="1" class="switch" {% if show_revised %}checked{% endif %}>
+  </label>
+  <p class="muted small-text">Which deadlines are shown: <strong>Active</strong> = due this calendar month, overdue or
+    already started; <strong>Upcoming</strong> = due later in this quarter; anything after this quarter stays out of view
+    until its quarter begins. This changes by itself on the 1st of each month and quarter.</p>
+  <div class="form-actions"><span></span><button type="submit" class="btn btn-primary">Save</button></div>
+</form>
+
+<form method="post" action="{{ url_for('boxes.box_new') }}" class="card form-card">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <h2>Add a custom box</h2>
+  <p class="muted">For anything else you track, e.g. Professional tax or Shops &amp; establishment. Add its compliances with Settings → Rules → "+ Add a compliance", or one-off work with "+ New task".</p>
+  <div class="form-grid cols-3">
+    <div class="field span-2">
+      <label for="name">Box name</label>
+      <input id="name" name="name" value="{{ new.name or '' }}" maxlength="30" placeholder="e.g. Professional tax">
+    </div>
+    <div class="field">
+      <label for="colour">Colour</label>
+      <span class="colour-pick">
+        <span class="swatch" style="background: {{ new.colour or (colours | first) }};" aria-hidden="true"></span>
+        <select id="colour" name="colour" data-colour>
+          {% for hex, label in colours.items() %}<option value="{{ hex }}" {% if hex == new.colour %}selected{% endif %}>{{ label }}</option>{% endfor %}
+        </select>
+      </span>
+    </div>
+  </div>
+  <div class="form-actions"><span></span><button type="submit" class="btn btn-primary">Add box</button></div>
+</form>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/wizard.js') }}"></script>{% endblock %}

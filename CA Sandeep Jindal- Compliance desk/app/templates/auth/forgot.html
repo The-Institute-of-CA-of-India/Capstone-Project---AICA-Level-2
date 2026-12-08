@@ -1,0 +1,21 @@
+{% extends "auth/layout.html" %}
+{% block title %}Forgot password{% endblock %}
+{% block card %}
+<h1 class="auth-title">Forgot your password?</h1>
+{% if email_ready %}
+  <p class="muted">Enter the email you log in with. We'll send a 6-digit code to it, which you then use to choose a new password.</p>
+  <form method="post" class="auth-form">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="field">
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" value="{{ email }}" autocomplete="username" required autofocus>
+    </div>
+    <button type="submit" class="btn btn-primary btn-block">Send code</button>
+  </form>
+  <p class="small"><a href="{{ url_for('reset.reset') }}">I already have a code</a></p>
+{% else %}
+  <div class="alert info">Email is not set up in Compliance Desk yet, so codes cannot be sent.
+    Please ask an Admin to reset your password for you.</div>
+{% endif %}
+<p class="small"><a href="{{ url_for('auth.login') }}">Back to log in</a></p>
+{% endblock %}

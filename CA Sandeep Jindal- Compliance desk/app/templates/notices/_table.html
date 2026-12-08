@@ -1,0 +1,23 @@
+{# The notices table, used on the Notices page and on each client page. Expects: notices, today. #}
+<div class="table-wrap">
+  <table class="data-table">
+    <thead>
+      <tr><th>Client</th><th>Type</th><th>Reference · section</th><th>Received</th><th>Reply due</th><th>Hearing</th><th>Handled by</th><th>Status</th></tr>
+    </thead>
+    <tbody>
+      {% for n in notices %}
+        {% set reply_late = n.status == 'Open' and n.reply_due and n.reply_due < today %}
+        <tr{% if n.status == 'Closed' %} class="row-inactive"{% endif %}>
+          <td><a class="client-link" href="{{ url_for('notices.notice_view', notice_id=n.id) }}">{{ n.client_name }}</a></td>
+          <td><span class="notice-pill notice-{{ n.module | lower }}">{{ n.module }}</span></td>
+          <td>{{ n.reference_no or '—' }}{% if n.section %} <span class="muted">· {{ n.section }}</span>{% endif %}</td>
+          <td class="nowrap">{{ n.date_received | nice_date }}</td>
+          <td class="nowrap">{% if n.reply_due %}<strong{% if reply_late %} class="overdue-date"{% endif %}>{{ 'Overdue · ' if reply_late }}{{ n.reply_due | nice_date(weekday=true) }}</strong>{% else %}—{% endif %}</td>
+          <td class="nowrap">{{ n.hearing_date | nice_date(weekday=true) if n.hearing_date else '—' }}</td>
+          <td>{{ n.staff_name or '—' }}</td>
+          <td><span class="status-pill {{ {'Open': 'st-awaiting', 'Reply filed': 'st-progress', 'Closed': 'st-closed'}[n.status] }}">{{ n.status }}</span></td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>

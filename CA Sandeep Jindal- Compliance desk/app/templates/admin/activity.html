@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Activity log{% endblock %}
+{% block content %}
+<header class="page-header">
+  <div>
+    <p class="breadcrumb"><a href="{{ url_for('admin.settings_home') }}">Settings</a> / Activity log</p>
+    <h1>Activity log</h1>
+    <p class="subtitle">The latest {{ limit }} entries, newest first. Entries cannot be edited or deleted.</p>
+  </div>
+</header>
+
+<section class="card">
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>When</th><th>Who</th><th>Action</th><th>Item</th><th>Details</th></tr></thead>
+      <tbody>
+        {% for e in entries %}
+          <tr>
+            <td class="nowrap">{{ e.created_at }}</td>
+            <td>{{ e.user_name or '—' }}</td>
+            <td><span class="action-pill">{{ e.action | replace('_', ' ') }}</span></td>
+            <td class="nowrap">{% if e.table_name %}{{ e.table_name }}{% if e.record_id %} #{{ e.record_id }}{% endif %}{% endif %}</td>
+            <td>{{ e.details or '' }}</td>
+          </tr>
+        {% else %}
+          <tr><td colspan="5" class="muted">Nothing recorded yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

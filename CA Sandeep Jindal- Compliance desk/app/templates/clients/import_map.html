@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Match columns{% endblock %}
+{% block content %}
+<header class="page-header">
+  <div>
+    <p class="breadcrumb"><a href="{{ url_for('clients.clients_list') }}">Clients</a> /
+      <a href="{{ url_for('clients_import.upload_page') }}">Bulk import</a> / Match columns</p>
+    <h1>Match the columns</h1>
+    <p class="subtitle">Step 2 of 3 · {{ job.filename }} · {{ job.rows | length }} rows found</p>
+  </div>
+</header>
+
+{% if errors %}
+  <div class="alert error" role="alert"><ul>{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul></div>
+{% endif %}
+
+<form method="post">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <section class="card">
+    <p class="muted">For each column in your file, choose what it contains. Columns set to "Ignore" are not imported.
+      Recognised headings are already chosen for you.</p>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>Column in your file</th><th>First values</th><th>Import as</th></tr></thead>
+        <tbody>
+          {% for heading in job.headings %}
+            {% set i = loop.index0 %}
+            <tr>
+              <td><strong>{{ heading }}</strong></td>
+              <td class="muted">{{ samples[i] | reject('equalto', '') | join(' · ') or '(empty)' }}</td>
+              <td>
+                <label class="sr-only" for="col_{{ i }}">Import "{{ heading }}" as</label>
+                <select id="col_{{ i }}" name="col_{{ i }}">
+                  <option value="">Ignore</option>
+                  {% for key, label in fields.items() %}
+                    <option value="{{ key }}" {% if job.mapping.get(i|string) == key %}selected{% endif %}>{{ label }}</option>
+                  {% endfor %}
+                </select>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card form-card">
+    <div class="field narrow">
+      <label for="default_type">Type for rows where it is blank and cannot be worked out from the PAN</label>
+      <select id="default_type" name="default_type">
+        <option value="">None – flag those rows as errors</option>
+        {% for key, label in types.items() %}<option value="{{ key }}" {% if job.default_type == key %}selected{% endif %}>{{ label }}</option>{% endfor %}
+      </select>
+    </div>
+  </section>
+
+  <div class="form-actions">
+    <button type="submit" class="btn btn-secondary" form="cancel-form">Cancel import</button>
+    <button type="submit" class="btn btn-primary">Check rows</button>
+  </div>
+</form>
+<form id="cancel-form" method="post" action="{{ url_for('clients_import.cancel') }}">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+</form>
+{% endblock %}

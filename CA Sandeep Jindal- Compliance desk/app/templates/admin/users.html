@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Users{% endblock %}
+{% block content %}
+<header class="page-header">
+  <div>
+    <p class="breadcrumb"><a href="{{ url_for('admin.settings_home') }}">Settings</a> / Users</p>
+    <h1>Users</h1>
+    <p class="subtitle">{{ users | selectattr('active') | list | length }} active · {{ users | rejectattr('active') | list | length }} disabled</p>
+  </div>
+  <a class="btn btn-primary" href="{{ url_for('admin.user_new') }}">+ Add user</a>
+</header>
+
+<section class="card">
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr><th>Name</th><th>Email (login)</th><th>Access level</th><th>Designation</th><th>Status</th><th>Last login</th><th><span class="sr-only">Actions</span></th></tr>
+      </thead>
+      <tbody>
+        {% for u in users %}
+          <tr>
+            <td><strong>{{ u.name }}</strong>{% if u.id == g.user.id %} <span class="muted">(you)</span>{% endif %}</td>
+            <td>{{ u.email }}</td>
+            <td><span class="role-pill role-{{ u.role }}">{{ role_labels[u.role] }}</span></td>
+            <td>{{ u.designation or '—' }}</td>
+            <td>
+              {% if not u.active %}<span class="status-pill off">Disabled</span>
+              {% elif u.must_change_password %}<span class="status-pill pending">Temporary password</span>
+              {% else %}<span class="status-pill on">Active</span>{% endif %}
+            </td>
+            <td>{{ u.last_login or 'Never' }}</td>
+            <td><a class="btn btn-secondary btn-small" href="{{ url_for('admin.user_edit', user_id=u.id) }}">Edit</a></td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

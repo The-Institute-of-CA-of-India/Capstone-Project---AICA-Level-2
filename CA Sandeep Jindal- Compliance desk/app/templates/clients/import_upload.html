@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Bulk import{% endblock %}
+{% block content %}
+<header class="page-header">
+  <div>
+    <p class="breadcrumb"><a href="{{ url_for('clients.clients_list') }}">Clients</a> / Bulk import</p>
+    <h1>Bulk import clients</h1>
+    <p class="subtitle">Step 1 of 3 – upload · then match columns · then check and import</p>
+  </div>
+</header>
+
+<section class="card form-card">
+  <h2>1. Get the template (optional)</h2>
+  <p class="muted">The template has the right headings and dropdowns for Type, GST, Yes/No and ITR.
+    You can also upload your own Excel or Word file – you will match its columns in the next step.</p>
+  <p><a class="btn btn-secondary" href="{{ url_for('clients_import.template') }}">Download Excel template</a></p>
+</section>
+
+<section class="card form-card">
+  <h2>2. Upload your file</h2>
+  <ul class="muted">
+    <li><strong>Excel (.xlsx):</strong> the first sheet is read; the first filled row must be the headings.</li>
+    <li><strong>Word (.docx):</strong> the first table is read; its first row must be the headings.</li>
+    <li>Nothing is saved until you check the preview and click Import. The uploaded file is deleted straight after reading.</li>
+  </ul>
+  <form method="post" action="{{ url_for('clients_import.upload') }}" enctype="multipart/form-data" class="inline-form">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label class="sr-only" for="file">Excel or Word file</label>
+    <input id="file" type="file" name="file" accept=".xlsx,.docx" required>
+    <button type="submit" class="btn btn-primary">Upload and continue</button>
+  </form>
+</section>
+{% endblock %}

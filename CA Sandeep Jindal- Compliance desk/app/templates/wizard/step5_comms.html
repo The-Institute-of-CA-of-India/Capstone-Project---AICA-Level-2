@@ -1,0 +1,74 @@
+{% extends "wizard/layout.html" %}
+{% block panel %}
+<h2 class="panel-title">Email, WhatsApp &amp; backup</h2>
+<p class="muted">You can skip Gmail for now and add it later in Settings.</p>
+
+<form method="post" class="wizard-form" novalidate>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+  {# ---------- Gmail ---------- #}
+  <h3 class="section-title">Gmail for sending emails</h3>
+  <div class="form-grid cols-2">
+    <div class="field">
+      <label for="gmail_address">Gmail address</label>
+      <input id="gmail_address" name="gmail_address" type="email" value="{{ data.gmail_address }}" placeholder="yourfirm@gmail.com" autocomplete="off">
+    </div>
+    <div class="field">
+      <label for="gmail_app_password">Gmail App Password</label>
+      <input id="gmail_app_password" name="gmail_app_password" type="password" autocomplete="new-password"
+             placeholder="{% if password_saved %}Saved – leave blank to keep it{% else %}16 letters, e.g. abcd efgh ijkl mnop{% endif %}">
+    </div>
+  </div>
+  <details class="help">
+    <summary>How do I get a Gmail App Password?</summary>
+    <ol>
+      <li>Open your Google Account → <strong>Security</strong> and turn on <strong>2-Step Verification</strong>.</li>
+      <li>Search for <strong>App passwords</strong> in the Google Account search bar.</li>
+      <li>Create one named "Compliance Desk" and copy the 16 letters shown.</li>
+    </ol>
+    <p>It is saved only in the <code>.env</code> file on this PC – never in the database.</p>
+  </details>
+  <div class="test-email-row">
+    <button type="button" class="btn btn-secondary" id="send-test-email" data-url="{{ url_for('setup.test_email') }}">Send test email</button>
+    <span id="test-email-status" class="test-status" role="status" aria-live="polite"></span>
+  </div>
+
+  {# ---------- WhatsApp ---------- #}
+  <h3 class="section-title">WhatsApp</h3>
+  <div class="field narrow">
+    <label for="country_code">Country code for WhatsApp numbers</label>
+    <div class="prefix-input"><span aria-hidden="true">+</span>
+      <input id="country_code" name="country_code" value="{{ data.country_code }}" inputmode="numeric" maxlength="3">
+    </div>
+  </div>
+
+  {# ---------- Backup ---------- #}
+  <h3 class="section-title">Daily backup to Google Drive</h3>
+  <div class="form-grid cols-2">
+    <div class="field">
+      <label for="backup_folder">Backup folder (Google Drive for desktop)</label>
+      <input id="backup_folder" name="backup_folder" value="{{ data.backup_folder }}" placeholder="G:\My Drive\Compliance Desk Backups">
+    </div>
+    <div class="field">
+      <label for="backup_time">Backup time</label>
+      <input id="backup_time" name="backup_time" type="time" value="{{ data.backup_time }}">
+    </div>
+  </div>
+
+  {# ---------- Reminder days ---------- #}
+  <h3 class="section-title">Remind staff before a deadline</h3>
+  <div class="chips" role="group" aria-label="Reminder days">
+    {% for d in reminder_choices %}
+      <label class="chip">
+        <input type="checkbox" name="reminder_days" value="{{ d }}" {% if d in data.reminder_days %}checked{% endif %}>
+        <span>{% if d == 0 %}On the due date{% elif d == 1 %}1 day before{% else %}{{ d }} days before{% endif %}</span>
+      </label>
+    {% endfor %}
+  </div>
+
+  <div class="form-actions">
+    <a class="btn btn-secondary" href="{{ step_url(4) }}">Back</a>
+    <button type="submit" class="btn btn-primary">Save and continue</button>
+  </div>
+</form>
+{% endblock %}

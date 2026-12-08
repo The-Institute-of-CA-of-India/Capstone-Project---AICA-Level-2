@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% from "_macros.html" import status_pill, due_cell with context %}
+{% block title %}{{ task.title }}{% endblock %}
+{% block content %}
+<header class="page-header">
+  <div>
+    <p class="breadcrumb"><a href="{{ back or url_for('tasks.tasks_list') }}">{{ 'Back' if back else 'Tasks' }}</a> / Task</p>
+    <h1>{{ task.title }}</h1>
+    <p class="subtitle">
+      {% if task.module_name %}<span class="box-chip small" style="background: {{ task.colour }}; color: {{ task.text_colour }};">{{ task.module_name }}</span>{% endif %}
+      {% if task.client_id %}<a href="{{ url_for('clients.client_view', client_id=task.client_id) }}">{{ task.client_name }}</a>{% else %}Internal task{% endif %}
+      · {{ status_pill(task.status, task.due) }}
+    </p>
+  </div>
+  <div class="header-actions">
+    {% if task.is_special and can_manage %}
+      <form method="post" action="{{ url_for('special.whatsapp_open', task_id=task.id) }}" target="_blank">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button type="submit" class="btn btn-whatsapp">{{ 'Send WhatsApp again' if task.whatsapp_status else 'Send WhatsApp' }}</button>
+      </form>
+    {% endif %}
+    {% if task.client_id %}<a class="btn btn-email" href="{{ url_for('email.compose', client_id=task.client_id) }}">Email client</a>{% endif %}
+  </div>
+</header>
+
+<div class="two-col">
+  <section class="card">
+    <h2>Details</h2>
+    <dl class="details">
+      <dt>Due date</dt><dd>{{ due_cell(task, today, show_revised) }}</dd>
+      {% if task.period %}<dt>Period</dt><dd>{{ task.title.split(' – ')[1] if ' – ' in task.title else task.period }}</dd>{% endif %}
+      <dt>Assigned to</dt><dd>{{ task.staff_name or 'Not assigned' }}</dd>
+      <dt>Created</dt><dd>{{ task.created_at[:10] | nice_date }}{{ ' (automatically, from the due-date rules)' if task.rule_id else '' }}</dd>
+      {% if task.completed_at %}<dt>Filed / closed on</dt><dd>{{ task.completed_at[:10] | nice_date }}</dd>{% endif %}
+      {% if task.notes %}<dt>Notes</dt><dd>{{ task.notes }}</dd>{% endif %}
+      {% if task.is_special %}<dt>WhatsApp</dt><dd>{{ task.whatsapp_status or 'Not sent yet' }}</dd>{% endif %}
+    </dl>
+  </section>
+
+  <section class="card">
+    <h2>Update</h2>
+    <form method="post">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <input type="hidden" name="next" value="{{ back or '' }}">
+      <div class="field">
+        <label for="status">Status</label>
+        <select id="status" name="status">
+          {% for s in statuses %}<option value="{{ s }}" {% if s == task.status %}selected{% endif %}>{{ s }}</option>{% endfor %}
+        </select>
+      </div>
+      {% if can_manage %}
+        <div class="field">
+          <label for="assigned_to">Assigned to</label>
+          <select id="assigned_to" name="assigned_to">
+            <option value="">Not assigned</option>
+            {% for u in users %}<option value="{{ u.id }}" {% if u.id == task.assigned_to %}selected{% endif %}>{{ u.name }}</option>{% endfor %}
+          </select>
+        </div>
+        {% if task.original_due %}
+          <div class="field">
+            <label for="due_date">Due date for this task</label>
+            <input id="due_date" name="due_date" type="date" value="{{ task.due }}">
+            <small class="muted">Changes only this task, e.g. a company whose AGM is not on 30 September.
+              The standard date ({{ task.original_due | nice_date }}) is kept and shown as "Original".</small>
+          </div>
+        {% endif %}
+      {% endif %}
+      <div class="field">
+        <label for="remarks">Remarks</label>
+        <textarea id="remarks" name="remarks" rows="4" placeholder="e.g. Client sent bank statements on 3 Dec; waiting for purchase register">{{ task.remarks or '' }}</textarea>
+      </div>
+      <button type="submit" class="btn btn-primary">Save</button>
+    </form>
+  </section>
+</div>
+
+<section class="card">
+  <h2>History</h2>
+  {% if history %}
+    <ul class="history">
+      {% for h in history %}<li><span class="muted">{{ h.created_at[:16] }}</span> · {{ h.user_name or 'System' }} · {{ h.details }}</li>{% endfor %}
+    </ul>
+  {% else %}
+    <p class="muted">No changes yet.</p>
+  {% endif %}
+</section>
+{% endblock %}

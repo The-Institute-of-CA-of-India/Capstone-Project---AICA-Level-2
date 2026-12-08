@@ -1,0 +1,20 @@
+{# One editable row for a person. Used by steps 2 and 3, and inside <template> for "+ Add row".
+   Expects: p (dict, may be empty), with_role (bool), roles (dict). #}
+<tr>
+  <td><input name="name" value="{{ p.name }}" aria-label="Name" placeholder="Full name"></td>
+  <td><input name="email" type="email" value="{{ p.email }}" aria-label="Email (login)" placeholder="name@yourfirm.com"></td>
+  <td><input name="whatsapp" value="{{ p.whatsapp }}" aria-label="WhatsApp number" placeholder="10-digit mobile" inputmode="tel"></td>
+  <td><input name="designation" value="{{ p.designation }}" aria-label="Designation" placeholder="e.g. Partner"></td>
+  {% if with_role %}
+  <td>
+    <select name="role" aria-label="Access level">
+      {% for value, label in roles.items() %}
+        <option value="{{ value }}" {% if p.role == value %}selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+  </td>
+  {% endif %}
+  <td class="row-action">
+    <button type="button" class="btn-icon" data-remove-row aria-label="Remove this row" title="Remove row">&times;</button>
+  </td>
+</tr>

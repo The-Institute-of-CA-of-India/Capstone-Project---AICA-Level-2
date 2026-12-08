@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Notices{% endblock %}
+{% block content %}
+<header class="page-header">
+  <div>
+    <h1>Notices</h1>
+    <p class="subtitle">{{ notices | length }} notice{{ '' if notices | length == 1 else 's' }}
+      {% if g.user.role == 'staff' %}· for your clients{% endif %}</p>
+  </div>
+  {% if can_manage %}<a class="btn btn-primary" href="{{ url_for('notices.notice_new') }}">+ Add notice</a>{% endif %}
+</header>
+
+<form method="get" class="card filter-bar">
+  <div class="field">
+    <label for="type">Type</label>
+    <select id="type" name="type">
+      <option value="">GST and Income-tax</option>
+      {% for key, label in types.items() %}<option value="{{ key }}" {% if filters.type == key %}selected{% endif %}>{{ label }}s</option>{% endfor %}
+    </select>
+  </div>
+  <div class="field">
+    <label for="status">Status</label>
+    <select id="status" name="status">
+      <option value="active" {% if filters.status == 'active' %}selected{% endif %}>Not closed</option>
+      {% for s in statuses %}<option value="{{ s }}" {% if filters.status == s %}selected{% endif %}>{{ s }}</option>{% endfor %}
+      <option value="all" {% if filters.status == 'all' %}selected{% endif %}>All</option>
+    </select>
+  </div>
+  <div class="field grow">
+    <label for="q">Client, reference or section</label>
+    <input id="q" name="q" value="{{ filters.q }}">
+  </div>
+  <label class="check-inline"><input type="checkbox" name="overdue" value="1" {% if filters.overdue %}checked{% endif %}> Reply overdue only</label>
+  <div class="filter-actions">
+    <button type="submit" class="btn btn-primary">Show</button>
+    <a class="btn btn-ghost" href="{{ url_for('notices.notices_list') }}">Clear</a>
+  </div>
+</form>
+
+<section class="card">
+  {% if notices %}
+    {% include "notices/_table.html" %}
+  {% else %}
+    <div class="empty-state">
+      <h2>No notices found</h2>
+      <p class="muted">{% if can_manage %}Record a GST or Income-tax notice with "+ Add notice".{% else %}Try other filters.{% endif %}</p>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

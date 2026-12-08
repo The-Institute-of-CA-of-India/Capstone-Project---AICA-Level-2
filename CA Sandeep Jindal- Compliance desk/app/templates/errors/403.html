@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}No access{% endblock %}
+{% block content %}
+<header class="page-header">
+  <div>
+    <h1>You don't have access to this page</h1>
+    <p class="subtitle">Your access level ({{ role_labels[g.user.role] }}) does not include this screen.</p>
+  </div>
+</header>
+<section class="card placeholder">
+  <p class="muted">If you need it for your work, please ask an Admin to change your access level.</p>
+  <p><a class="btn btn-primary" href="{{ url_for('pages.dashboard') }}">Go to dashboard</a></p>
+</section>
+{% endblock %}

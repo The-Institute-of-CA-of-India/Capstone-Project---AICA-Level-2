@@ -1,0 +1,24 @@
+{% extends "auth/layout.html" %}
+{% block title %}Log in{% endblock %}
+{% block card %}
+<h1 class="auth-title">Log in</h1>
+<p class="muted">Use the email address and password your Admin gave you.</p>
+
+{% if error %}<div class="alert error" role="alert">{{ error }}</div>{% endif %}
+
+<form method="post" action="{{ url_for('auth.login') }}" class="auth-form">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  {% if next_page %}<input type="hidden" name="next" value="{{ next_page }}">{% endif %}
+
+  <div class="field">
+    <label for="email">Email</label>
+    <input id="email" name="email" type="email" value="{{ email }}" autocomplete="username" required autofocus>
+  </div>
+  <div class="field">
+    <label for="password">Password</label>
+    <input id="password" name="password" type="password" autocomplete="current-password" required>
+  </div>
+  <button type="submit" class="btn btn-primary btn-block">Log in</button>
+</form>
+<p class="small"><a href="{{ url_for('reset.forgot') }}">Forgot password?</a> <span class="muted">– a code is sent to your registered email.</span></p>
+{% endblock %}

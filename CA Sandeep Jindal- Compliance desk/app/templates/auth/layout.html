@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Log in{% endblock %} · Compliance Desk</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="auth-body">
+  <main class="auth-page">
+    <div class="auth-brand">
+      <span class="brand-logo brand-logo-lg" aria-hidden="true">CD</span>
+      <div>
+        <div class="auth-app-name">Compliance Desk</div>
+        <div class="muted">{{ firm_name }}</div>
+      </div>
+    </div>
+
+    <section class="card auth-card">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+          <div class="alert {{ category }}" role="status">{{ message }}</div>
+        {% endfor %}
+      {% endwith %}
+      {% block card %}{% endblock %}
+    </section>
+
+    <footer class="footer auth-footer">
+      &copy; {{ current_year }} Compliance Desk. All rights reserved. Licensed for use only by the authorised firm.
+    </footer>
+  </main>
+  <script src="{{ url_for('static', filename='js/password.js') }}"></script>
+</body>
+</html>

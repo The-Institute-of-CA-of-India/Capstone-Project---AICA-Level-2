@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Notice – {{ notice.client_name }}{% endblock %}
+{% block content %}
+<header class="page-header">
+  <div>
+    <p class="breadcrumb"><a href="{{ url_for('notices.notices_list') }}">Notices</a> / {{ notice.reference_no or 'Notice' }}</p>
+    <h1>{{ types[notice.module] }}{% if notice.reference_no %} {{ notice.reference_no }}{% endif %}</h1>
+    <p class="subtitle">
+      <a href="{{ url_for('clients.client_view', client_id=notice.client_id) }}">{{ notice.client_name }}</a>
+      · <span class="status-pill {{ {'Open': 'st-awaiting', 'Reply filed': 'st-progress', 'Closed': 'st-closed'}[notice.status] }}">{{ notice.status }}</span>
+    </p>
+  </div>
+  {% if can_manage %}<a class="btn btn-primary" href="{{ url_for('notices.notice_edit', notice_id=notice.id) }}">Edit notice</a>{% endif %}
+</header>
+
+<div class="two-col">
+  <section class="card">
+    <h2>Details</h2>
+    <dl class="details">
+      <dt>Type</dt><dd><span class="notice-pill notice-{{ notice.module | lower }}">{{ notice.module }}</span> {{ types[notice.module] }}</dd>
+      <dt>Reference no.</dt><dd>{{ notice.reference_no or '—' }}</dd>
+      <dt>Section</dt><dd>{{ notice.section or '—' }}</dd>
+      <dt>Received on</dt><dd>{{ notice.date_received | nice_date }}</dd>
+      <dt>Reply due</dt><dd>{{ notice.reply_due | nice_date(weekday=true) if notice.reply_due else '—' }}</dd>
+      <dt>Hearing</dt><dd>{{ notice.hearing_date | nice_date(weekday=true) if notice.hearing_date else '—' }}</dd>
+      <dt>Handled by</dt><dd>{{ notice.staff_name or 'Not assigned' }}</dd>
+      <dt>Remarks</dt><dd>{{ notice.remarks or '—' }}</dd>
+    </dl>
+  </section>
+
+  <section class="card">
+    <h2>Next action</h2>
+    {% if notice.task_id %}
+      <p><strong>{{ notice.task_title }}</strong></p>
+      <p>Due {{ notice.next_date | nice_date(weekday=true) }} · task status: {{ notice.task_status }}</p>
+      <p><a class="btn btn-secondary" href="{{ url_for('tasks.task_detail', task_id=notice.task_id) }}">Open the task</a></p>
+      <p class="muted small-text">When the reply task is marked Filed, the notice moves to "Reply filed" and the task
+        moves to the hearing date (if there is one). Finishing the hearing task closes the notice.</p>
+    {% else %}
+      <p class="muted">No task linked.</p>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

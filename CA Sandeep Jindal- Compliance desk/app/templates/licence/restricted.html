@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Too many users{% endblock %}
+{% block content %}
+<header class="page-header">
+  <div>
+    <h1>More users than the licence allows</h1>
+    <p class="subtitle">{{ status.message }}</p>
+  </div>
+</header>
+<section class="card placeholder">
+  {% if g.user.role == 'admin' %}
+    <p>Disable users who no longer need access, or upload a licence with more users.</p>
+    <p class="header-actions">
+      <a class="btn btn-primary" href="{{ url_for('admin.users_list') }}">Settings → Users</a>
+      <a class="btn btn-secondary" href="{{ url_for('licensing.licence_page') }}">Settings → Licence</a>
+    </p>
+  {% else %}
+    <p class="muted">Please ask an Admin to fix this. Your data is safe.</p>
+  {% endif %}
+</section>
+{% endblock %}

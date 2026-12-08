@@ -1,0 +1,50 @@
+{% extends "wizard/layout.html" %}
+{% block panel %}
+<h2 class="panel-title">Dashboard boxes</h2>
+<p class="muted">Switch on the areas your firm handles. Each becomes a coloured box on the dashboard.</p>
+
+<form method="post" class="wizard-form" novalidate>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+  <div class="toggle-grid">
+    {% for m in modules %}
+      <label class="toggle-card">
+        <span class="swatch" style="background: {{ m.colour }};" aria-hidden="true"></span>
+        <span class="toggle-name">{{ m.name }}</span>
+        <input type="checkbox" name="enabled" value="{{ m.code }}" class="switch" {% if m.code in data.enabled %}checked{% endif %}>
+      </label>
+    {% endfor %}
+  </div>
+
+  <h3 class="section-title">Custom boxes</h3>
+  <p class="muted">For anything else you track, e.g. Professional tax or Shops &amp; establishment. (ROC, EPF &amp; ESIC and FCRA already have their own boxes above.)</p>
+  <div class="table-wrap">
+    <table class="edit-table">
+      <thead><tr><th>Box name</th><th>Colour</th><th><span class="sr-only">Remove</span></th></tr></thead>
+      <tbody id="custom-rows">
+        {% for box in data.custom %}
+          {% include "wizard/_custom_box_row.html" %}
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <template id="custom-template">
+    {% set box = {'name': '', 'colour': custom_colours | first} %}{% include "wizard/_custom_box_row.html" %}
+  </template>
+  <button type="button" class="btn btn-ghost" data-add-row="custom">+ Add custom box</button>
+
+  <h3 class="section-title">Due dates</h3>
+  <label class="toggle-card wide">
+    <span class="toggle-name">
+      Show original and revised dates
+      <small class="muted">When CBIC/CBDT extend a deadline, show "Original: X → Revised: Y".</small>
+    </span>
+    <input type="checkbox" name="show_revised" value="1" class="switch" {% if data.show_revised %}checked{% endif %}>
+  </label>
+
+  <div class="form-actions">
+    <a class="btn btn-secondary" href="{{ step_url(3) }}">Back</a>
+    <button type="submit" class="btn btn-primary">Save and continue</button>
+  </div>
+</form>
+{% endblock %}

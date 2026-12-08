@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Setup complete · Compliance Desk</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="wizard-body">
+  <div class="wizard-page">
+    <header class="wizard-head">
+      <span class="brand-logo brand-logo-lg" aria-hidden="true">CD</span>
+      <div>
+        <h1>{{ firm.name }} is ready</h1>
+        <p class="subtitle">Setup is complete. Here are the temporary passwords for everyone.</p>
+      </div>
+    </header>
+
+    <section class="card done-card">
+      <p class="alert warning" role="alert">
+        <strong>These passwords are shown only once.</strong> Print this page or note them down now.
+        Each person will be asked to choose their own password the first time they log in.
+      </p>
+
+      <div class="table-wrap">
+        <table class="data-table passwords">
+          <thead><tr><th>Name</th><th>Login (email)</th><th>Access level</th><th>Temporary password</th></tr></thead>
+          <tbody>
+            {% for a in accounts %}
+              <tr><td>{{ a.name }}</td><td>{{ a.email }}</td><td>{{ a.role }}</td><td><code class="temp-password">{{ a.password }}</code></td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="form-actions no-print">
+        <button type="button" class="btn btn-secondary" data-print>Print passwords</button>
+        <a class="btn btn-primary" href="{{ url_for('pages.dashboard') }}">Go to dashboard</a>
+      </div>
+    </section>
+  </div>
+  <script src="{{ url_for('static', filename='js/wizard.js') }}"></script>
+</body>
+</html>

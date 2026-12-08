@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}Check and import{% endblock %}
+{% set importable = counts.ok + counts.warning %}
+{% block content %}
+<header class="page-header">
+  <div>
+    <p class="breadcrumb"><a href="{{ url_for('clients.clients_list') }}">Clients</a> /
+      <a href="{{ url_for('clients_import.upload_page') }}">Bulk import</a> / Check</p>
+    <h1>Check before importing</h1>
+    <p class="subtitle">Step 3 of 3 · {{ job.filename }} · nothing has been saved yet</p>
+  </div>
+</header>
+
+<section class="status-strip">
+  <div class="card stat"><span class="stat-label">Ready</span><span class="stat-value ok">{{ counts.ok }}</span></div>
+  <div class="card stat"><span class="stat-label">Imported with a warning</span><span class="stat-value warn">{{ counts.warning }}</span></div>
+  <div class="card stat"><span class="stat-label">Errors – will be skipped</span><span class="stat-value err">{{ counts.error }}</span></div>
+</section>
+
+<section class="card">
+  <div class="table-wrap">
+    <table class="data-table preview-table">
+      <thead>
+        <tr><th>Row</th><th>Result</th><th>Client</th><th>Type</th><th>PAN</th><th>GSTIN</th><th>Email</th><th>Staff</th><th>Compliances</th></tr>
+      </thead>
+      <tbody>
+        {% for r in results %}
+          <tr class="preview-{{ r.status }}">
+            <td>{{ r.row }}</td>
+            <td>
+              {% if r.status == 'ok' %}<span class="status-pill on">✓ OK</span>
+              {% elif r.status == 'warning' %}<span class="status-pill pending">⚠ Warning</span>
+              {% else %}<span class="status-pill err">✕ Error</span>{% endif %}
+              {% if r.errors or r.warnings or r.notes %}
+                <ul class="row-messages">
+                  {% for m in r.errors %}<li class="msg-error">{{ m }}</li>{% endfor %}
+                  {% for m in r.warnings %}<li class="msg-warning">{{ m }}</li>{% endfor %}
+                  {% for m in r.notes %}<li class="muted">{{ m }}</li>{% endfor %}
+                </ul>
+              {% endif %}
+            </td>
+            <td>{{ r.data.name or '—' }}</td>
+            <td>{{ types.get(r.data.type, '—') }}</td>
+            <td class="mono">{{ r.data.pan or '—' }}</td>
+            <td class="mono">{{ r.data.gstin or '—' }}</td>
+            <td>{{ r.data.email or '—' }}</td>
+            <td>{{ r.staff_name or '—' }}</td>
+            <td class="small-text">{{ r.rule_names | join(', ') or '—' }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<div class="form-actions">
+  <div class="inline-form">
+    <form method="post" action="{{ url_for('clients_import.cancel') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button type="submit" class="btn btn-secondary">Cancel</button>
+    </form>
+    <a class="btn btn-ghost" href="{{ url_for('clients_import.map_columns') }}">← Change column matching</a>
+  </div>
+  <form method="post" action="{{ url_for('clients_import.confirm') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button type="submit" class="btn btn-primary" {% if not importable %}disabled{% endif %}>
+      Import {{ importable }} client{{ '' if importable == 1 else 's' }}{% if counts.error %} (skip {{ counts.error }}){% endif %}
+    </button>
+  </form>
+</div>
+{% endblock %}

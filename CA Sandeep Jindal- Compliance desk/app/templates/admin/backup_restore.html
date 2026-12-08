@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Restore backup{% endblock %}
+{% block content %}
+<header class="page-header">
+  <div>
+    <p class="breadcrumb"><a href="{{ url_for('admin.settings_home') }}">Settings</a> /
+      <a href="{{ url_for('backup.page') }}">Backup</a> / Restore</p>
+    <h1>Restore {{ name }}?</h1>
+  </div>
+</header>
+
+<div class="alert error" role="alert">
+  <strong>This replaces ALL current data</strong> – clients, tasks, notices, users and settings – with the data in this backup.
+  Anything changed after the backup was made will be lost. A copy of the current data is saved first.
+</div>
+{% if error %}<div class="alert error" role="alert">{{ error }}</div>{% endif %}
+
+<section class="card form-card">
+  <div class="table-wrap">
+    <table class="data-table report-table">
+      <thead><tr><th></th><th>Clients</th><th>Tasks</th><th>Notices</th><th>Users</th></tr></thead>
+      <tbody>
+        <tr><td><strong>In this backup</strong></td><td>{{ backup.clients }}</td><td>{{ backup.tasks }}</td><td>{{ backup.notices }}</td><td>{{ backup.users }}</td></tr>
+        <tr><td><strong>Now</strong></td><td>{{ current.clients }}</td><td>{{ current.tasks }}</td><td>{{ current.notices }}</td><td>{{ current.users }}</td></tr>
+      </tbody>
+    </table>
+  </div>
+  {% if not backup.healthy %}<p class="alert error">This backup failed its integrity check and cannot be restored.</p>{% endif %}
+
+  <form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="field narrow">
+      <label for="confirm">Type RESTORE to confirm</label>
+      <input id="confirm" name="confirm" autocomplete="off" required>
+    </div>
+    <div class="form-actions">
+      <a class="btn btn-secondary" href="{{ url_for('backup.page') }}">Cancel</a>
+      <button type="submit" class="btn btn-danger" {% if not backup.healthy %}disabled{% endif %}>Restore this backup</button>
+    </div>
+  </form>
+</section>
+{% endblock %}

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Setup · Step {{ current }} of 6 · Compliance Desk</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="wizard-body">
+  <div class="wizard-page">
+
+    <header class="wizard-head">
+      <span class="brand-logo brand-logo-lg" aria-hidden="true">CD</span>
+      <div>
+        <h1>Welcome to Compliance Desk</h1>
+        <p class="subtitle">Let's set up your firm. It takes about 5 minutes, and you can change everything later in Settings.</p>
+      </div>
+    </header>
+
+    <div class="wizard-shell">
+      {# ---------- Left: list of steps ---------- #}
+      <nav class="wizard-steps" aria-label="Setup steps">
+        <ol>
+          {% for num, title, hint in steps %}
+            {% set state = 'current' if num == current else ('done' if num in completed else 'todo') %}
+            <li class="wstep {{ state }}">
+              {% if num <= open_step and num != current %}<a href="{{ step_url(num) }}">{% else %}<div{% if num == current %} aria-current="step"{% endif %}>{% endif %}
+                <span class="wstep-num" aria-hidden="true">{% if state == 'done' %}&#10003;{% else %}{{ num }}{% endif %}</span>
+                <span class="wstep-text">
+                  <strong>{{ title }}</strong>
+                  <small>{{ hint }}{% if state == 'done' %} · done{% endif %}</small>
+                </span>
+              {% if num <= open_step and num != current %}</a>{% else %}</div>{% endif %}
+            </li>
+          {% endfor %}
+        </ol>
+      </nav>
+
+      {# ---------- Right: the current step ---------- #}
+      <section class="wizard-panel">
+        <p class="step-label">Step {{ current }} of 6</p>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% for category, message in messages %}
+            <div class="alert {{ category }}" role="status">{{ message }}</div>
+          {% endfor %}
+        {% endwith %}
+
+        {% if errors %}
+          <div class="alert error" role="alert">
+            <strong>Please fix the following:</strong>
+            <ul>{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul>
+          </div>
+        {% endif %}
+
+        {% block panel %}{% endblock %}
+      </section>
+    </div>
+
+    <footer class="footer wizard-footer">
+      &copy; Compliance Desk. All rights reserved. Licensed for use only by the authorised firm.
+    </footer>
+  </div>
+  <script src="{{ url_for('static', filename='js/wizard.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/password.js') }}"></script>
+</body>
+</html>

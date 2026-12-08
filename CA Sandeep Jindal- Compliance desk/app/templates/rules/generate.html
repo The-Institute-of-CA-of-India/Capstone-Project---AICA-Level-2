@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Generate tasks{% endblock %}
+{% block content %}
+<header class="page-header">
+  <div>
+    <p class="breadcrumb"><a href="{{ url_for('admin.settings_home') }}">Settings</a> /
+      <a href="{{ url_for('rules.rules_page') }}">Rules &amp; revised dates</a> / Generate tasks</p>
+    <h1>Generate tasks for a year</h1>
+    <p class="subtitle">Creates every deadline of the year for all active clients, from their ticked compliances.
+      Running it again is safe – existing tasks are never duplicated.</p>
+  </div>
+</header>
+
+<section class="card form-card">
+  <form method="get" class="inline-form">
+    <div class="field">
+      <label for="fy">Financial year</label>
+      <select id="fy" name="fy">
+        {% for y in years %}<option value="{{ y }}" {% if y == start_year %}selected{% endif %}>FY {{ fy_text(y) }}</option>{% endfor %}
+      </select>
+    </div>
+    <label class="toggle-card">
+      <span class="toggle-name">Also create deadlines that have already passed
+        <small class="muted">Off: only deadlines from today ({{ today | nice_date }}) onwards.</small></span>
+      <input type="checkbox" name="past" value="1" class="switch" {% if include_past %}checked{% endif %}>
+    </label>
+    <button type="submit" class="btn btn-secondary">Count tasks</button>
+  </form>
+</section>
+
+<section class="card form-card">
+  {% if planned %}
+    <h2>{{ planned | length }} new task{{ '' if planned | length == 1 else 's' }} for FY {{ fy_text(start_year) }}</h2>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>Client</th><th>New tasks</th></tr></thead>
+        <tbody>{% for name, count in by_client %}<tr><td>{{ name }}</td><td>{{ count }}</td></tr>{% endfor %}</tbody>
+      </table>
+    </div>
+    <form method="post" class="form-actions">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <input type="hidden" name="fy" value="{{ start_year }}">
+      <input type="hidden" name="past" value="{{ '1' if include_past else '' }}">
+      <span class="muted">Each task is assigned to the client's staff member and starts as Pending.</span>
+      <button type="submit" class="btn btn-primary">Create {{ planned | length }} task{{ '' if planned | length == 1 else 's' }}</button>
+    </form>
+  {% else %}
+    <h2>Nothing new to create</h2>
+    <p class="muted">All tasks for FY {{ fy_text(start_year) }} already exist{% if not include_past %} (from today onwards){% endif %},
+      or no active client has compliances ticked.</p>
+  {% endif %}
+</section>
+{% endblock %}

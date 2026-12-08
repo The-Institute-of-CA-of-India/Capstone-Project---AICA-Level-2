@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% block title %}Clients{% endblock %}
+{% block content %}
+<header class="page-header">
+  <div>
+    <h1>Clients</h1>
+    <p class="subtitle">
+      {% if g.user.role == 'staff' %}Clients assigned to you · {% endif %}{{ total }} client{{ '' if total == 1 else 's' }}
+    </p>
+  </div>
+  {% if can_manage %}
+    <div class="header-actions">
+      <a class="btn btn-secondary" href="{{ url_for('clients_import.upload_page') }}">Bulk import</a>
+      <a class="btn btn-primary" href="{{ url_for('clients.client_new') }}">+ Add client</a>
+    </div>
+  {% endif %}
+</header>
+
+{# ---------- Search and filters (a normal GET form, so the address can be bookmarked) ---------- #}
+<form method="get" class="card filter-bar" role="search">
+  <div class="field grow">
+    <label for="q">Search</label>
+    <input id="q" name="q" value="{{ filters.q }}" placeholder="Name, PAN or GSTIN">
+  </div>
+  <div class="field">
+    <label for="type">Type</label>
+    <select id="type" name="type">
+      <option value="">All types</option>
+      {% for key, label in types.items() %}<option value="{{ key }}" {% if filters.type == key %}selected{% endif %}>{{ label }}</option>{% endfor %}
+    </select>
+  </div>
+  {% if g.user.role != 'staff' %}
+    <div class="field">
+      <label for="staff">Assigned to</label>
+      <select id="staff" name="staff">
+        <option value="">Anyone</option>
+        <option value="none" {% if filters.staff == 'none' %}selected{% endif %}>Not assigned</option>
+        {% for u in users %}<option value="{{ u.id }}" {% if filters.staff == u.id|string %}selected{% endif %}>{{ u.name }}</option>{% endfor %}
+      </select>
+    </div>
+  {% endif %}
+  <div class="field">
+    <label for="status">Status</label>
+    <select id="status" name="status">
+      {% for key, label in [('active', 'Active'), ('inactive', 'Inactive'), ('all', 'All')] %}
+        <option value="{{ key }}" {% if filters.status == key %}selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="filter-actions">
+    <button type="submit" class="btn btn-primary">Search</button>
+    <a class="btn btn-ghost" href="{{ url_for('clients.clients_list') }}">Clear</a>
+  </div>
+</form>
+
+<section class="card">
+  {% if clients %}
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>Client</th><th>Type</th><th>PAN</th><th>GSTIN</th><th>Assigned to</th><th>Compliances</th></tr></thead>
+        <tbody>
+          {% for c in clients %}
+            <tr{% if not c.active %} class="row-inactive"{% endif %}>
+              <td>
+                <a class="client-link" href="{{ url_for('clients.client_view', client_id=c.id) }}">{{ c.name }}</a>
+                {% if not c.active %}<span class="status-pill off">Inactive</span>{% endif %}
+                {% if not c.email %}<span class="status-pill pending" title="No email address">No email</span>{% endif %}
+              </td>
+              <td>{{ types[c.type] }}</td>
+              <td class="mono">{{ c.pan or '—' }}</td>
+              <td class="mono">{{ c.gstin or '—' }}</td>
+              <td>{{ c.staff_name or '—' }}</td>
+              <td>
+                <div class="box-chips">
+                  {% for b in boxes.get(c.id, []) %}
+                    <span class="box-chip small" style="background: {{ b.colour }}; color: {{ b.text_colour }};">{{ b.name }}</span>
+                  {% else %}<span class="muted">None ticked</span>{% endfor %}
+                </div>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    {% if pages > 1 %}
+      <nav class="pagination" aria-label="Pages">
+        {% if page > 1 %}<a class="btn btn-secondary btn-small" href="{{ url_for('clients.clients_list', page=page - 1, **filters) }}">← Previous</a>{% endif %}
+        <span class="muted">Page {{ page }} of {{ pages }}</span>
+        {% if page < pages %}<a class="btn btn-secondary btn-small" href="{{ url_for('clients.clients_list', page=page + 1, **filters) }}">Next →</a>{% endif %}
+      </nav>
+    {% endif %}
+  {% else %}
+    <div class="empty-state">
+      <h2>No clients found</h2>
+      {% if filters.q or filters.type or filters.staff or filters.status != 'active' %}
+        <p class="muted">Try a different search, or <a href="{{ url_for('clients.clients_list') }}">clear the filters</a>.</p>
+      {% elif can_manage %}
+        <p class="muted">Add your first client, or import many at once from Excel or Word.</p>
+      {% else %}
+        <p class="muted">No clients have been assigned to you yet.</p>
+      {% endif %}
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

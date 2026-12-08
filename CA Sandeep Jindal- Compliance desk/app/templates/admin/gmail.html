@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Gmail{% endblock %}
+{% block content %}
+<header class="page-header">
+  <div>
+    <p class="breadcrumb"><a href="{{ url_for('admin.settings_home') }}">Settings</a> / Gmail</p>
+    <h1>Gmail</h1>
+    <p class="subtitle">The Gmail account used to send client emails and save drafts. The App Password is kept only in the <code>.env</code> file on this PC.</p>
+  </div>
+</header>
+
+{% if errors %}
+  <div class="alert error" role="alert"><ul>{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul></div>
+{% endif %}
+
+<form method="post" class="card form-card">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <h2>Gmail account</h2>
+  <div class="form-grid cols-2">
+    <div class="field">
+      <label for="gmail_address">Gmail address</label>
+      <input id="gmail_address" name="gmail_address" type="email" value="{{ data.gmail_address }}" placeholder="yourfirm@gmail.com" autocomplete="off">
+    </div>
+    <div class="field">
+      <label for="gmail_app_password">Gmail App Password</label>
+      <input id="gmail_app_password" name="gmail_app_password" type="password" autocomplete="new-password"
+             placeholder="{% if password_saved %}Saved – leave blank to keep it{% else %}16 letters{% endif %}">
+    </div>
+  </div>
+  <details class="help">
+    <summary>How do I get a Gmail App Password?</summary>
+    <ol>
+      <li>Google Account → <strong>Security</strong> → turn on <strong>2-Step Verification</strong>.</li>
+      <li>Search for <strong>App passwords</strong>, create one called "Compliance Desk", and copy the 16 letters.</li>
+      <li>For "Save as Gmail draft", IMAP must be on: Gmail → See all settings → <strong>Forwarding and POP/IMAP</strong> → Enable IMAP.</li>
+    </ol>
+  </details>
+  <div class="test-email-row">
+    <button type="button" class="btn btn-secondary" id="send-test-email" data-url="{{ url_for('email_settings.gmail_test') }}">Send test email</button>
+    <span id="test-email-status" class="test-status" role="status" aria-live="polite"></span>
+  </div>
+
+  <h2 class="section-title">Test mode</h2>
+  <label class="toggle-card wide">
+    <span class="toggle-name">Send every email to one test address instead of the client
+      <small class="muted">Keep this on while trying the app with dummy data. Subjects are marked "[TEST – meant for …]".</small></span>
+    <input type="checkbox" name="test_mode" value="1" class="switch" {% if data.test_mode %}checked{% endif %}>
+  </label>
+  <div class="field narrow">
+    <label for="test_address">Test address</label>
+    <input id="test_address" name="test_address" type="email" value="{{ data.test_address }}"
+           placeholder="{{ test_address_default or 'your own email address' }}">
+    <small class="muted">Leave blank to use the Gmail address above.</small>
+  </div>
+
+  <div class="form-actions"><span></span><button type="submit" class="btn btn-primary">Save</button></div>
+</form>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/wizard.js') }}"></script>{% endblock %}

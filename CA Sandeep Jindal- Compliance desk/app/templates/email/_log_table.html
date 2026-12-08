@@ -1,0 +1,23 @@
+{# Emails and Gmail drafts recorded in email_log. Expects: emails. #}
+<div class="table-wrap">
+  <table class="data-table">
+    <thead><tr><th>When</th><th>Client</th><th>Subject</th><th>To</th><th>By</th><th>How</th></tr></thead>
+    <tbody>
+      {% for e in emails %}
+        <tr>
+          <td class="nowrap">{{ e.sent_at[:10] | nice_date }} <span class="muted">{{ e.sent_at[11:16] }}</span></td>
+          <td>{{ e.client_name or '—' }}</td>
+          <td>
+            <details class="email-body">
+              <summary>{{ e.subject }}</summary>
+              <pre>{{ e.body }}</pre>
+            </details>
+          </td>
+          <td>{{ e.to_address }}{% if e.cc %}<br><span class="muted small-text">cc {{ e.cc }}</span>{% endif %}</td>
+          <td>{{ e.sent_by_name or '—' }}</td>
+          <td><span class="status-pill {{ 'st-filed' if e.method == 'sent' else 'st-pending' }}">{{ 'Sent' if e.method == 'sent' else 'Gmail draft' }}</span></td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>

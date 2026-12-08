@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Licence{% endblock %}
+{% set p = status.payload or {} %}
+{% block content %}
+<header class="page-header">
+  <div>
+    <p class="breadcrumb"><a href="{{ url_for('admin.settings_home') }}">Settings</a> / Licence</p>
+    <h1>Licence</h1>
+    <p class="subtitle">This copy of Compliance Desk is licensed to the firm and computer below.</p>
+  </div>
+</header>
+
+{% if status.over_limit %}<div class="alert error" role="alert">{{ status.message }}</div>{% endif %}
+
+<div class="two-col">
+  <section class="card">
+    <h2>Current licence</h2>
+    <dl class="details">
+      <dt>Licensed to</dt><dd><strong>{{ p.firm }}</strong></dd>
+      <dt>Licence no.</dt><dd class="mono">{{ p.licence_id or '—' }}</dd>
+      <dt>Valid until</dt><dd>{{ p.expiry | nice_date(weekday=true) }}
+        <span class="status-pill {{ 'st-awaiting' if status.days_left is not none and status.days_left <= 15 else 'st-filed' }}">
+          {{ status.days_left }} day{{ '' if status.days_left == 1 else 's' }} left</span></dd>
+      <dt>Users</dt><dd>{{ status.active_users }} active of {{ p.max_users }} allowed</dd>
+      <dt>Issued</dt><dd>{{ p.issued | nice_date if p.issued else '—' }}</dd>
+      <dt>Renewals</dt><dd>{{ p.contact or 'the software owner' }}</dd>
+      <dt>Last checked</dt><dd>{{ last_verified or '—' }}</dd>
+    </dl>
+  </section>
+
+  <section class="card">
+    <h2>This computer</h2>
+    <div class="machine-id-row">
+      <code id="machine-id" class="machine-id">{{ machine or 'Could not be read' }}</code>
+      <button type="button" class="btn btn-secondary" data-copy-target="machine-id">Copy</button>
+    </div>
+    <span class="muted small-text" data-copy-status role="status"></span>
+
+    <h3 class="section-title">Replace the licence (renewal)</h3>
+    <form method="post" action="{{ url_for('licensing.upload') }}" enctype="multipart/form-data">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <input type="hidden" name="from" value="settings">
+      <div class="field">
+        <label for="licence">New licence.key</label>
+        <input id="licence" type="file" name="licence" accept=".key,.json,.txt" required>
+      </div>
+      <button type="submit" class="btn btn-primary">Upload licence</button>
+    </form>
+    <p class="muted small-text">The current licence stays in use unless the new one is valid for this computer.</p>
+  </section>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/licence.js') }}"></script>{% endblock %}

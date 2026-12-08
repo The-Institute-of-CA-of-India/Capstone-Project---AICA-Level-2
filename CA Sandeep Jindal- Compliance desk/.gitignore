@@ -1,0 +1,16 @@
+.env
+data/
+*.db
+venv/
+__pycache__/
+build/
+dist/
+*.key
+private_key*
+backups/
+
+# Licence generator and its keys live ONLY on the owner's computer, outside this project (CLAUDE.md section 10)
+license_generator.py
+licence_generator.py
+CD-Licensing/
+*.pem

@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Settings{% endblock %}
+{% block content %}
+<header class="page-header">
+  <div>
+    <h1>Settings</h1>
+    <p class="subtitle">Admin only. Changes here affect everyone in the firm.</p>
+  </div>
+</header>
+
+<section class="settings-grid">
+  <a class="card settings-tile" href="{{ url_for('admin.users_list') }}">
+    <h2>Users</h2>
+    <p class="muted">Add people, change access levels, disable accounts and reset passwords.</p>
+  </a>
+  <a class="card settings-tile" href="{{ url_for('admin.activity') }}">
+    <h2>Activity log</h2>
+    <p class="muted">Who changed what, and when – logins, password changes and every data change.</p>
+  </a>
+  <a class="card settings-tile" href="{{ url_for('rules.rules_page') }}">
+    <h2>Rules &amp; revised dates</h2>
+    <p class="muted">Standard due dates, "checked" ticks, and CBIC/CBDT extensions.</p>
+  </a>
+  <a class="card settings-tile" href="{{ url_for('rules.generate_tasks') }}">
+    <h2>Generate tasks</h2>
+    <p class="muted">Create a whole financial year's deadlines for every active client.</p>
+  </a>
+  <a class="card settings-tile" href="{{ url_for('boxes.boxes_page') }}">
+    <h2>Dashboard boxes</h2>
+    <p class="muted">Switch boxes on or off, add custom boxes, show original and revised dates.</p>
+  </a>
+  <a class="card settings-tile" href="{{ url_for('email_settings.templates_page') }}">
+    <h2>Email templates</h2>
+    <p class="muted">Subjects, opening lines for each tone, and document checklists.</p>
+  </a>
+  <a class="card settings-tile" href="{{ url_for('email_settings.gmail_page') }}">
+    <h2>Gmail</h2>
+    <p class="muted">Gmail address and App Password, test email, and test mode.</p>
+  </a>
+  <a class="card settings-tile" href="{{ url_for('reminders.reminders_page') }}">
+    <h2>Reminders</h2>
+    <p class="muted">Daily reminder emails to staff: time, reminder days, and "Send reminders now".</p>
+  </a>
+  <a class="card settings-tile" href="{{ url_for('email_tasks.page') }}">
+    <h2>Email-to-task</h2>
+    <p class="muted">Turn "TASK @Name …" emails from Admins and Managers into tasks.</p>
+  </a>
+  <a class="card settings-tile" href="{{ url_for('backup.page') }}">
+    <h2>Backup</h2>
+    <p class="muted">Daily copy to the Google Drive folder, "Back up now", and restore.</p>
+  </a>
+  <a class="card settings-tile" href="{{ url_for('licensing.licence_page') }}">
+    <h2>Licence</h2>
+    <p class="muted">Licensed firm, expiry date, users allowed, Machine ID, and renewal upload.</p>
+  </a>
+  <a class="card settings-tile" href="{{ url_for('firm.firm_page') }}">
+    <h2>Firm details</h2>
+    <p class="muted">Name, FRN, GSTIN, PAN, email, phone and address.</p>
+  </a>
+  <a class="card settings-tile" href="{{ url_for('server.server_page') }}">
+    <h2>Server</h2>
+    <p class="muted">Address for other office PCs, where the data is kept, and Stop Compliance Desk.</p>
+  </a>
+</section>
+{% endblock %}

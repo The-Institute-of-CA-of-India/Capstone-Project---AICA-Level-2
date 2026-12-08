@@ -1,0 +1,51 @@
+{% extends "wizard/layout.html" %}
+{% block panel %}
+<div class="panel-title-row">
+  <h2 class="panel-title">Staff members</h2>
+  <span class="counter-pill" data-counter="staff" aria-live="polite"></span>
+</div>
+<p class="muted">Add your team – there is no limit. Staff see and update only their own tasks.</p>
+
+{# ---------- Import from Excel (a separate form, because it uploads a file) ---------- #}
+<div class="import-card">
+  <div>
+    <strong>Have a list already?</strong>
+    <span class="muted">Download the template, fill it in Excel, then upload it. Rows will appear below for you to check.</span>
+  </div>
+  <div class="import-actions">
+    <a class="btn btn-secondary" href="{{ url_for('setup.staff_template') }}">Download template</a>
+    <form method="post" action="{{ url_for('setup.staff_import') }}" enctype="multipart/form-data" class="inline-form">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label class="sr-only" for="staff-file">Excel file</label>
+      <input id="staff-file" type="file" name="file" accept=".xlsx" required>
+      <button type="submit" class="btn btn-secondary">Import from Excel</button>
+    </form>
+  </div>
+</div>
+
+<form method="post" class="wizard-form" novalidate>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+  <div class="table-wrap">
+    <table class="edit-table">
+      <thead>
+        <tr><th>Name *</th><th>Email (login) *</th><th>WhatsApp</th><th>Designation</th><th><span class="sr-only">Remove</span></th></tr>
+      </thead>
+      <tbody id="staff-rows">
+        {% for p in data or [{}] %}
+          {% set with_role = false %}{% include "wizard/_person_row.html" %}
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <template id="staff-template">
+    {% set p = {} %}{% set with_role = false %}{% include "wizard/_person_row.html" %}
+  </template>
+  <button type="button" class="btn btn-ghost" data-add-row="staff">+ Add row</button>
+
+  <div class="form-actions">
+    <a class="btn btn-secondary" href="{{ step_url(2) }}">Back</a>
+    <button type="submit" class="btn btn-primary">Save and continue</button>
+  </div>
+</form>
+{% endblock %}

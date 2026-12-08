@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}Backup{% endblock %}
+{% block content %}
+<header class="page-header">
+  <div>
+    <p class="breadcrumb"><a href="{{ url_for('admin.settings_home') }}">Settings</a> / Backup</p>
+    <h1>Backup</h1>
+    <p class="subtitle">A daily copy of all data into the Google Drive for desktop folder. The newest {{ keep }} copies are kept.</p>
+  </div>
+  <form method="post" action="{{ url_for('backup.backup_now') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button type="submit" class="btn btn-primary" {% if problem %}disabled{% endif %}>Back up now</button>
+  </form>
+</header>
+
+{% if errors %}
+  <div class="alert error" role="alert"><ul>{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul></div>
+{% elif problem %}
+  <div class="alert warning" role="status">{{ problem }}</div>
+{% endif %}
+
+<div class="two-col">
+  <form method="post" class="card">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <h2>Settings</h2>
+    <label class="toggle-card">
+      <span class="toggle-name">Daily backup</span>
+      <input type="checkbox" name="enabled" value="1" class="switch" {% if on %}checked{% endif %}>
+    </label>
+    <div class="field" style="margin-top: 16px;">
+      <label for="folder">Backup folder (Google Drive for desktop)</label>
+      <input id="folder" name="folder" value="{{ folder }}" placeholder="G:\My Drive\Compliance Desk Backups">
+    </div>
+    <div class="field narrow">
+      <label for="time">Time</label>
+      <input id="time" name="time" type="time" value="{{ time_text }}">
+    </div>
+    <p class="muted small-text">The live data stays in the app's data folder on this PC; only copies go to Google Drive.
+      If the PC is off at backup time, the backup is made when the app next starts that day.</p>
+    <div class="form-actions"><span></span><button type="submit" class="btn btn-primary">Save</button></div>
+  </form>
+
+  <section class="card">
+    <h2>Last backup</h2>
+    <p>{{ last or 'No backup made yet.' }}</p>
+    <h3 class="section-title">Restoring</h3>
+    <p class="muted">Restoring replaces ALL current data with the chosen copy. Before restoring, the app saves a copy of the
+      current data ("before a restore"), so a mistaken restore can be undone by restoring that copy.</p>
+  </section>
+</div>
+
+<section class="card">
+  <h2>Backups in the folder</h2>
+  {% if backups %}
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>File</th><th>Kind</th><th>Made</th><th>Size</th><th><span class="sr-only">Restore</span></th></tr></thead>
+        <tbody>
+          {% for b in backups %}
+            <tr>
+              <td class="mono">{{ b.name }}</td>
+              <td>{{ b.kind }}</td>
+              <td class="nowrap">{{ b.made.strftime('%a, %d %b %Y %H:%M') }}</td>
+              <td>{{ b.size_kb }} KB</td>
+              <td><a class="btn btn-secondary btn-small" href="{{ url_for('backup.restore_page', name=b.name) }}">Restore…</a></td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <p class="muted">No backups found{% if problem %} – the folder is not available{% endif %}.</p>
+  {% endif %}
+</section>
+{% endblock %}

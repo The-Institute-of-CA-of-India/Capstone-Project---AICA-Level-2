@@ -1,0 +1,91 @@
+{% extends "wizard/layout.html" %}
+{% block panel %}
+<h2 class="panel-title">Review and finish</h2>
+<p class="muted">Check everything below. Use the step list on the left to change anything.</p>
+
+{% if error_steps %}
+  <p class="alert warning">Go back to step{{ 's' if error_steps|length > 1 }}
+    {% for n in error_steps %}<a href="{{ step_url(n) }}">{{ n }}</a>{{ ', ' if not loop.last }}{% endfor %}
+    to fix the problems listed above.</p>
+{% endif %}
+
+{% set firm = draft.firm %}
+<div class="summary-grid">
+  <div class="summary-card">
+    <div class="summary-head"><h3>Firm</h3><a href="{{ step_url(1) }}">Edit</a></div>
+    <p><strong>{{ firm.name }}</strong></p>
+    <p class="muted">
+      {% if firm.frn %}FRN {{ firm.frn }} · {% endif %}{% if firm.gstin %}GSTIN {{ firm.gstin }} · {% endif %}{% if firm.pan %}PAN {{ firm.pan }}{% endif %}
+    </p>
+    <p class="muted">{{ firm.email }}{% if firm.phone %} · {{ firm.phone }}{% endif %}</p>
+    {% if firm.address %}<p class="muted">{{ firm.address }}</p>{% endif %}
+    <p class="muted">Starting with FY {{ firm.start_fy }}</p>
+  </div>
+
+  <div class="summary-card">
+    <div class="summary-head"><h3>Email, WhatsApp &amp; backup</h3><a href="{{ step_url(5) }}">Edit</a></div>
+    {% set c = draft.comms %}
+    <p>Gmail: {% if c.gmail_address %}<strong>{{ c.gmail_address }}</strong> <span class="muted">(app password {{ 'saved in .env' if password_saved else 'missing' }})</span>{% else %}<span class="muted">not set up yet</span>{% endif %}</p>
+    <p>WhatsApp country code: +{{ c.country_code }}</p>
+    <p>Backup: {% if c.backup_folder %}{{ c.backup_folder }} at {{ c.backup_time or '—' }}{% else %}<span class="muted">not set up yet</span>{% endif %}</p>
+    <p>Reminders: {% for d in c.reminder_days %}{{ 'on the due date' if d == 0 else d ~ ' day' ~ ('s' if d > 1) ~ ' before' }}{{ ', ' if not loop.last }}{% endfor %}</p>
+  </div>
+</div>
+
+<div class="summary-card">
+  <div class="summary-head"><h3>Partners &amp; admins ({{ draft.partners|length }})</h3><a href="{{ step_url(2) }}">Edit</a></div>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Name</th><th>Email (login)</th><th>WhatsApp</th><th>Access level</th></tr></thead>
+      <tbody>
+        {% for p in draft.partners %}
+          <tr><td>{{ p.name }}</td><td>{{ p.email }}</td><td>{{ p.whatsapp or '—' }}</td><td>{{ roles[p.role] }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="summary-card">
+  <div class="summary-head"><h3>Staff ({{ draft.staff|length }})</h3><a href="{{ step_url(3) }}">Edit</a></div>
+  {% if draft.staff %}
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>Name</th><th>Email (login)</th><th>WhatsApp</th><th>Designation</th></tr></thead>
+        <tbody>
+          {% for p in draft.staff %}
+            <tr><td>{{ p.name }}</td><td>{{ p.email }}</td><td>{{ p.whatsapp or '—' }}</td><td>{{ p.designation or '—' }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <p class="muted">No staff added. Admins can add staff later in Settings.</p>
+  {% endif %}
+</div>
+
+<div class="summary-card">
+  <div class="summary-head"><h3>Dashboard boxes</h3><a href="{{ step_url(4) }}">Edit</a></div>
+  <div class="box-chips">
+    {% for m in modules if m.code in draft.boxes.enabled %}
+      <span class="box-chip" style="background: {{ m.colour }}; color: {{ m.text_colour }};">{{ m.name }}</span>
+    {% endfor %}
+    {% for box in draft.boxes.custom %}
+      <span class="box-chip" style="background: {{ box.colour }}; color: #FFFFFF;">{{ box.name }}</span>
+    {% endfor %}
+  </div>
+  <p class="muted">Original and revised dates: {{ 'shown' if draft.boxes.show_revised else 'hidden' }}</p>
+</div>
+
+<form method="post" class="wizard-form">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <p class="alert info">
+    When you click <strong>Finish setup</strong>, everyone gets a temporary password. It is shown
+    <strong>only once</strong> on the next screen – print it or note it down before leaving the page.
+  </p>
+  <div class="form-actions">
+    <a class="btn btn-secondary" href="{{ step_url(5) }}">Back</a>
+    <button type="submit" class="btn btn-primary" {% if errors %}disabled{% endif %}>Finish setup</button>
+  </div>
+</form>
+{% endblock %}

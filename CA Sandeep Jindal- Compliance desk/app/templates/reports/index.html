@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% block title %}Reports{% endblock %}
+{% block content %}
+<header class="page-header">
+  <div>
+    <h1>Reports</h1>
+    <p class="subtitle">Tasks due {{ f.start | nice_date }} to {{ f.end | nice_date }} · {{ total.total }} task{{ '' if total.total == 1 else 's' }}</p>
+  </div>
+</header>
+
+<form method="get" class="card filter-bar">
+  <div class="field">
+    <label for="start">Due from</label>
+    <input id="start" name="start" type="date" value="{{ f.start }}">
+  </div>
+  <div class="field">
+    <label for="end">Due to</label>
+    <input id="end" name="end" type="date" value="{{ f.end }}">
+  </div>
+  <div class="field">
+    <label for="module">Box</label>
+    <select id="module" name="module">
+      <option value="">All boxes</option>
+      {% for m in modules %}<option value="{{ m.id }}" {% if f.module == m.id|string %}selected{% endif %}>{{ m.name }}</option>{% endfor %}
+    </select>
+  </div>
+  <div class="field">
+    <label for="staff">Assigned to</label>
+    <select id="staff" name="staff">
+      <option value="">Anyone</option>
+      <option value="none" {% if f.staff == 'none' %}selected{% endif %}>Not assigned</option>
+      {% for u in users %}<option value="{{ u.id }}" {% if f.staff == u.id|string %}selected{% endif %}>{{ u.name }}</option>{% endfor %}
+    </select>
+  </div>
+  <div class="field">
+    <label for="status">Status</label>
+    <select id="status" name="status">
+      <option value="all" {% if f.status == 'all' %}selected{% endif %}>All</option>
+      <option value="open" {% if f.status == 'open' %}selected{% endif %}>Open</option>
+      <option value="done" {% if f.status == 'done' %}selected{% endif %}>Filed or closed</option>
+      {% for s in statuses %}<option value="{{ s }}" {% if f.status == s %}selected{% endif %}>{{ s }}</option>{% endfor %}
+    </select>
+  </div>
+  <div class="filter-actions">
+    <button type="submit" class="btn btn-primary">Show</button>
+    <a class="btn btn-ghost" href="{{ url_for('reports.reports_page') }}">This year</a>
+  </div>
+</form>
+
+<section class="card">
+  <div class="card-head">
+    <h2>Download to Excel</h2>
+  </div>
+  <div class="download-row">
+    <a class="btn btn-primary" href="{{ url_for('reports.tasks_excel', **links) }}">Tasks report (with the filters above)</a>
+    <a class="btn btn-secondary" href="{{ url_for('reports.notices_excel') }}">Notices register</a>
+    <a class="btn btn-secondary" href="{{ url_for('reports.clients_excel') }}">Client list</a>
+  </div>
+  <p class="muted small-text">On time = filed or closed on or before the due date; late = after it.
+    The due date is the revised date if there is one, otherwise the standard date.</p>
+</section>
+
+{% for title, rows, first_column in [('By box', boxes, 'Box'), ('By staff', people, 'Assigned to')] %}
+  <section class="card">
+    <h2>{{ title }}</h2>
+    {% if rows %}
+      <div class="table-wrap">
+        <table class="data-table report-table">
+          <thead><tr><th>{{ first_column }}</th><th>Total</th><th>Open</th><th>Overdue</th><th>Filed / closed</th><th>On time</th><th>Late</th></tr></thead>
+          <tbody>
+            {% for r in rows %}
+              <tr>
+                <td>{% if r.colour is defined and r.colour %}<span class="swatch" style="background: {{ r.colour }};" aria-hidden="true"></span> {% endif %}{{ r.name }}</td>
+                <td>{{ r.total }}</td><td>{{ r.open_count }}</td>
+                <td{% if r.overdue %} class="overdue-date"{% endif %}>{{ r.overdue }}</td>
+                <td>{{ r.done }}</td><td>{{ r.on_time }}</td>
+                <td{% if r.late %} class="overdue-date"{% endif %}>{{ r.late }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+          <tfoot>
+            <tr><th>Total</th><th>{{ total.total }}</th><th>{{ total.open_count }}</th><th>{{ total.overdue }}</th>
+                <th>{{ total.done }}</th><th>{{ total.on_time }}</th><th>{{ total.late }}</th></tr>
+          </tfoot>
+        </table>
+      </div>
+    {% else %}
+      <p class="muted">No tasks match these filters.</p>
+    {% endif %}
+  </section>
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Compliance calendar{% endblock %}
+{% block content %}
+<header class="page-header">
+  <div>
+    <h1>Compliance calendar</h1>
+    <p class="subtitle">{{ total }} deadline{{ '' if total == 1 else 's' }} in {{ shown.strftime('%B %Y') }} · {{ open_total }} still open
+      {% if g.user.role == 'staff' %}· your tasks{% endif %} · moves to the next month on the 1st</p>
+  </div>
+</header>
+
+<form method="get" class="card filter-bar">
+  <div class="field">
+    <label for="module">Box</label>
+    <select id="module" name="module">
+      <option value="">All boxes</option>
+      {% for m in modules %}<option value="{{ m.id }}" {% if module == m.id|string %}selected{% endif %}>{{ m.name }}</option>{% endfor %}
+    </select>
+  </div>
+  {% if g.user.role != 'staff' %}
+    <div class="field">
+      <label for="staff">Assigned to</label>
+      <select id="staff" name="staff">
+        <option value="">Anyone</option>
+        {% for u in users %}<option value="{{ u.id }}" {% if staff == u.id|string %}selected{% endif %}>{{ u.name }}</option>{% endfor %}
+      </select>
+    </div>
+  {% endif %}
+  <div class="filter-actions"><button type="submit" class="btn btn-primary">Show</button></div>
+</form>
+
+<section class="card">
+  <table class="big-cal">
+    <thead><tr>{% for d in ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'] %}<th scope="col">{{ d }}</th>{% endfor %}</tr></thead>
+    <tbody>
+      {% for week in weeks %}
+        <tr>
+          {% for day in week %}
+            {% set key = day.isoformat() %}
+            {% set items = by_day.get(key, []) if day.month == shown.month else [] %}
+            <td class="{% if day.month != shown.month %}other{% endif %}{% if day == today %} today{% endif %}{% if items %} has-items{% endif %}">
+              <div class="big-cal-day">
+                <span class="day-number">{{ day.day }}</span>
+                {% if items %}<span class="day-weekday">{{ day.strftime('%a') }}</span>{% endif %}
+              </div>
+              {% for t in items[:chips] %}
+                <a class="cal-chip{% if t.status in ('Filed', 'Closed') %} done{% endif %}"
+                   href="{{ url_for('tasks.task_detail', task_id=t.id, next=request.full_path) }}"
+                   style="background: {{ t.colour or '#55527A' }}; color: {{ t.text_colour or '#FFFFFF' }};"
+                   title="{{ t.title }} – {{ t.client_name or 'Internal' }} ({{ t.status }})">
+                  {{ t.client_name or 'Internal' }} · {{ t.title.split(' – ')[0] }}
+                </a>
+              {% endfor %}
+              {% if items | length > chips %}
+                <a class="cal-more" href="{{ url_for('tasks.tasks_list', date=key, status='all', module=module, staff=staff) }}">+{{ items | length - chips }} more</a>
+              {% endif %}
+            </td>
+          {% endfor %}
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <p class="muted small-text">Filed and closed deadlines are shown faded and struck through. Click a deadline to open it, or "+ more" to see the whole day.</p>
+</section>
+{% endblock %}

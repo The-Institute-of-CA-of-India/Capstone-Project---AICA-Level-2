@@ -1,0 +1,193 @@
+{% extends "base.html" %}
+{% from "_macros.html" import status_pill, due_cell, number with context %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+
+{# ---------- Header: greeting, date, search and actions ---------- #}
+<header class="page-header dash-header">
+  <div>
+    <h1>{{ greeting }}</h1>
+    <p class="subtitle">
+      {{ today_text }} ·
+      {{ number(strip.this_week ~ (' deadline' if strip.this_week == 1 else ' deadlines') ~ ' this week',
+                url_for('tasks.tasks_list', week=1), can_open_tasks, 'header-week') }} ·
+      {{ number(strip.overdue ~ ' overdue', url_for('tasks.tasks_list', overdue=1), can_open_tasks, 'header-overdue') }}
+      {% if g.user.role == 'staff' %}· <span class="muted">your tasks</span>{% endif %}
+    </p>
+  </div>
+  {% if can_open_tasks %}
+    <div class="header-actions">
+      <form method="get" action="{{ url_for('clients.clients_list') }}" class="search-box" role="search">
+        <label class="sr-only" for="dash-search">Search clients</label>
+        <input id="dash-search" name="q" placeholder="Search client, PAN, GSTIN">
+      </form>
+      <a class="btn btn-email" href="{{ url_for('email.compose') }}">Email to client</a>
+      {% if can_manage %}<a class="btn btn-primary" href="{{ url_for('tasks.task_new') }}">+ New task</a>{% endif %}
+    </div>
+  {% endif %}
+</header>
+
+{# ---------- One coloured box per switched-on module ---------- #}
+<section class="module-grid" aria-label="Compliance boxes">
+  {% for b in boxes %}
+    <div class="module-box" style="background: {{ b.colour }}; color: {{ b.text_colour }};">
+      <div class="module-name">{{ b.name }}</div>
+      <div class="module-count">
+        {{ number(b.open_count, url_for('tasks.tasks_list', module=b.id), can_open_tasks, 'box-' ~ b.code ~ '-open', 'big box-link') }} active
+      </div>
+      {% if b.upcoming_count %}
+        <div class="upcoming-line">+ {{ number(b.upcoming_count ~ ' upcoming', url_for('tasks.tasks_list', module=b.id, status='upcoming'), can_open_tasks, 'box-' ~ b.code ~ '-upcoming', 'box-link') }}</div>
+      {% endif %}
+      <div class="pill-row">
+        <span class="pill">{{ number(b.week_count ~ ' this week', url_for('tasks.tasks_list', module=b.id, week=1), can_open_tasks, 'box-' ~ b.code ~ '-week', 'box-link') }}</span>
+        <span class="pill{% if b.overdue_count %} pill-alert{% endif %}">{{ number(b.overdue_count ~ ' overdue', url_for('tasks.tasks_list', module=b.id, overdue=1), can_open_tasks, 'box-' ~ b.code ~ '-overdue', 'box-link') }}</span>
+      </div>
+    </div>
+  {% endfor %}
+  {% if is_admin %}
+    <a class="module-box add-box" href="{{ url_for('boxes.boxes_page') }}">
+      <div class="plus" aria-hidden="true">+</div>
+      <div class="add-title">Add a box</div>
+      <div class="add-hint">e.g. Professional tax, Shops &amp; establishment</div>
+    </a>
+  {% endif %}
+</section>
+
+{# ---------- Status strip ---------- #}
+<section class="status-strip" aria-label="Status summary">
+  <div class="card stat"><span class="stat-label">Filed this month</span>
+    {{ number(strip.filed, url_for('tasks.tasks_list', status='all', filed=month), can_open_tasks, 'strip-filed', 'stat-value ok') }}</div>
+  <div class="card stat"><span class="stat-label">In progress</span>
+    {{ number(strip.in_progress, url_for('tasks.tasks_list', status='In progress'), can_open_tasks, 'strip-progress', 'stat-value blue') }}</div>
+  <div class="card stat"><span class="stat-label">Awaiting client data</span>
+    {{ number(strip.awaiting, url_for('tasks.tasks_list', status='Awaiting data'), can_open_tasks, 'strip-awaiting', 'stat-value warn') }}</div>
+  <div class="card stat"><span class="stat-label">Overdue</span>
+    {{ number(strip.overdue, url_for('tasks.tasks_list', overdue=1), can_open_tasks, 'strip-overdue', 'stat-value err') }}</div>
+</section>
+
+<div class="dash-columns">
+  {# ---------- Left: due in the next 7 days ---------- #}
+  <section class="card dash-main">
+    <div class="card-head">
+      <h2>Due in the next 7 days</h2>
+      {% if can_open_tasks %}<a href="{{ url_for('tasks.tasks_list') }}">View all tasks</a>{% endif %}
+    </div>
+    {% if rows %}
+      <div class="table-wrap">
+        <table class="data-table next7">
+          <thead><tr><th>Client</th><th>Compliance</th><th>Due date</th><th>Assigned</th><th>Status</th><th><span class="sr-only">Action</span></th></tr></thead>
+          <tbody>
+            {% for r in rows %}
+              {% set t = r.task %}
+              <tr>
+                <td>
+                  {% if r.grouped %}
+                    {% if can_open_tasks %}<a class="client-link" href="{{ url_for('tasks.tasks_list', rule=r.rule_id, period=r.period, date=r.due) }}">{{ r.count }} clients</a>
+                    {% else %}<strong>{{ r.count }} clients</strong>{% endif %}
+                  {% elif can_open_tasks %}
+                    <a class="client-link" href="{{ url_for('tasks.task_detail', task_id=t.id, next=request.path) }}">{{ t.client_name or 'Internal' }}</a>
+                  {% else %}<strong>{{ t.client_name or 'Internal' }}</strong>{% endif %}
+                </td>
+                <td><span class="module-text" style="color: {{ t.colour if t.colour and t.text_colour == '#FFFFFF' else '#1E1B3A' }};">{{ r.rule_name }}</span>{% if r.period_label %} · {{ r.period_label }}{% endif %}</td>
+                <td class="nowrap">{{ due_cell(t, today.isoformat(), show_revised) }}</td>
+                <td>{{ r.staff_name or '—' }}</td>
+                <td>{{ status_pill(r.status) }}</td>
+                <td>
+                  {% if not r.grouped and t.client_id and can_open_tasks %}
+                    <a class="btn btn-outline-email btn-small" href="{{ url_for('email.compose', client_id=t.client_id) }}">Email client</a>
+                  {% endif %}
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% if more_rows and can_open_tasks %}
+        <p class="small-text"><a href="{{ url_for('tasks.tasks_list') }}">More deadlines – view all tasks</a></p>
+      {% endif %}
+      {% if show_revised %}<p class="muted small-text">Revised dates come from Settings → Rules &amp; revised dates, entered when CBIC or CBDT extends a deadline.</p>{% endif %}
+    {% else %}
+      <p class="muted">Nothing overdue and nothing due in the next 7 days. 🎉</p>
+    {% endif %}
+  </section>
+
+  <div class="dash-side">
+    {# ---------- Month calendar with coloured marks ---------- #}
+    <section class="card">
+      <div class="card-head">
+        <h2>{{ today.strftime('%B %Y') }}</h2>
+        {% if can_open_tasks %}<a href="{{ url_for('pages.calendar') }}">Open calendar</a>{% endif %}
+      </div>
+      <table class="mini-cal">
+        <thead><tr>{% for d in ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'] %}<th scope="col">{{ d }}</th>{% endfor %}</tr></thead>
+        <tbody>
+          {% for week in weeks %}
+            <tr>
+              {% for day in week %}
+                {% set key = day.isoformat() %}
+                {% set day_marks = marks.get(key, []) if day.month == today.month else [] %}
+                <td>
+                  {% if day.month != today.month %}
+                    <span class="cal-day other"></span>
+                  {% elif day_marks %}
+                    {% set top = day_marks[0] %}
+                    {% set label = day_marks | map(attribute='n') | sum ~ ' deadlines: ' ~ (day_marks | map(attribute='module_name') | join(', ')) %}
+                    {% if can_open_tasks %}
+                      <a class="cal-day marked{% if day == today %} today{% endif %}" href="{{ url_for('tasks.tasks_list', date=key) }}"
+                         style="background: {{ top.colour }}; color: {{ top.text_colour }};" title="{{ label }}" aria-label="{{ day.day }}: {{ label }}" data-day="{{ key }}">
+                        {{ day.day }}{% if day_marks | length > 1 %}<span class="cal-dots" aria-hidden="true">{% for m in day_marks[1:4] %}<i style="background: {{ m.colour }};"></i>{% endfor %}</span>{% endif %}
+                      </a>
+                    {% else %}
+                      <span class="cal-day marked{% if day == today %} today{% endif %}" style="background: {{ top.colour }}; color: {{ top.text_colour }};" title="{{ label }}" data-day="{{ key }}">{{ day.day }}</span>
+                    {% endif %}
+                  {% else %}
+                    <span class="cal-day{% if day == today %} today{% endif %}">{{ day.day }}</span>
+                  {% endif %}
+                </td>
+              {% endfor %}
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% if legend %}
+        <div class="legend">{% for name, colour in legend.items() %}<span><i style="background: {{ colour }};"></i>{{ name }}</span>{% endfor %}</div>
+      {% endif %}
+    </section>
+
+    {# ---------- Special tasks: one-off work with a WhatsApp alert ---------- #}
+    <section class="card">
+      <div class="card-head">
+        <h2>Special tasks</h2>
+        {% if can_manage %}<a class="btn btn-whatsapp btn-small" href="{{ url_for('special.special_new') }}">+ Assign</a>{% endif %}
+      </div>
+      {% for t in specials %}
+        {% set link = url_for('tasks.task_detail', task_id=t.id) if can_open_tasks else '' %}
+        <{{ 'a' if link else 'div' }} class="special-task" {% if link %}href="{{ link }}"{% endif %} data-special="{{ t.id }}">
+          <strong>{{ t.title }}{% if t.client_name and t.client_name not in t.title %} – {{ t.client_name }}{% endif %}</strong>
+          <span class="muted">{{ (t.created_by_name or 'Office').split()[0] }} → {{ (t.staff_name or 'Not assigned').split()[0] }} · due {{ t.due | nice_date(weekday=true) }}</span>
+          {% if t.whatsapp_status %}<span class="wa-status">{{ t.whatsapp_status }} ✓</span>
+          {% else %}<span class="wa-status pending">WhatsApp not sent yet</span>{% endif %}
+        </{{ 'a' if link else 'div' }}>
+      {% else %}
+        <p class="muted">No open special tasks.{% if can_manage %} Use "+ Assign" to give someone a one-off task with a WhatsApp alert.{% endif %}</p>
+      {% endfor %}
+    </section>
+
+    {# ---------- Staff workload (not shown to staff) ---------- #}
+    {% if people %}
+      <section class="card">
+        <h2>Staff workload</h2>
+        <ul class="workload">
+          {% for p in people %}
+            <li>
+              <span class="wl-name">{{ p.name }}</span>
+              <span class="wl-bar" aria-hidden="true"><span style="width: {{ p.percent }}%; background: {{ p.colour }};"></span></span>
+              <span class="wl-count">{{ number(p.n ~ (' task' if p.n == 1 else ' tasks'), url_for('tasks.tasks_list', staff=p.id), can_open_tasks, 'workload-' ~ p.id) }}</span>
+            </li>
+          {% endfor %}
+        </ul>
+      </section>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

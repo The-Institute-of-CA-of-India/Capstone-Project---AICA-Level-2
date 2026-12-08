@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}New task{% endblock %}
+{% block content %}
+<header class="page-header">
+  <div>
+    <p class="breadcrumb"><a href="{{ url_for('tasks.tasks_list') }}">Tasks</a> / New</p>
+    <h1>New task</h1>
+    <p class="subtitle">A one-off piece of work. Regular compliances are created automatically from each client's checklist.</p>
+  </div>
+</header>
+
+<section class="card form-card">
+  {% if errors %}
+    <div class="alert error" role="alert"><ul>{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul></div>
+  {% endif %}
+  <form method="post" novalidate>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="form-grid cols-2">
+      <div class="field span-2">
+        <label for="title">What needs to be done <span class="req">*</span></label>
+        <input id="title" name="title" value="{{ data.title }}" placeholder="e.g. Bank reconciliation – Demo Alpha Traders" required>
+      </div>
+      <div class="field">
+        <label for="client_id">Client (optional)</label>
+        <select id="client_id" name="client_id">
+          <option value="">Internal – no client</option>
+          {% for c in clients %}<option value="{{ c.id }}" {% if data.client_id == c.id|string %}selected{% endif %}>{{ c.name }}</option>{% endfor %}
+        </select>
+      </div>
+      <div class="field">
+        <label for="module_id">Dashboard box (optional)</label>
+        <select id="module_id" name="module_id">
+          <option value="">None</option>
+          {% for m in modules %}<option value="{{ m.id }}" {% if data.module_id == m.id|string %}selected{% endif %}>{{ m.name }}</option>{% endfor %}
+        </select>
+      </div>
+      <div class="field">
+        <label for="due">Due date <span class="req">*</span></label>
+        <input id="due" name="due" type="date" value="{{ data.due }}" required>
+      </div>
+      <div class="field">
+        <label for="assigned_to">Assigned to</label>
+        <select id="assigned_to" name="assigned_to">
+          <option value="">Not assigned</option>
+          {% for u in users %}<option value="{{ u.id }}" {% if data.assigned_to == u.id|string %}selected{% endif %}>{{ u.name }}</option>{% endfor %}
+        </select>
+      </div>
+      <div class="field span-2">
+        <label for="remarks">Remarks</label>
+        <textarea id="remarks" name="remarks" rows="3">{{ data.remarks }}</textarea>
+      </div>
+    </div>
+    <div class="form-actions">
+      <a class="btn btn-secondary" href="{{ url_for('tasks.tasks_list') }}">Cancel</a>
+      <button type="submit" class="btn btn-primary">Create task</button>
+    </div>
+  </form>
+</section>
+{% endblock %}

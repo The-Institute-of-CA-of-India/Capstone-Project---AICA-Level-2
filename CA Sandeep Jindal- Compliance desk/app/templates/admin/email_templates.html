@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Email templates{% endblock %}
+{% block content %}
+<header class="page-header">
+  <div>
+    <p class="breadcrumb"><a href="{{ url_for('admin.settings_home') }}">Settings</a> / Email templates</p>
+    <h1>Email templates</h1>
+    <p class="subtitle">The words used on the Email to client screen. Edit the subject, the opening line for each tone, and the document checklist.</p>
+  </div>
+</header>
+
+<section class="settings-grid">
+  {% for t in templates %}
+    {% set colour, text_colour = colours.get(t.topic, ('#4F46E5', '#FFFFFF')) %}
+    <a class="card settings-tile" href="{{ url_for('email_settings.template_edit', template_id=t.id) }}">
+      <span class="box-chip" style="background: {{ colour }}; color: {{ text_colour }}; align-self: flex-start;">{{ t.topic }}</span>
+      <p><strong>{{ t.subject_template }}</strong></p>
+      <p class="muted">{{ (t.checklist or '').splitlines() | length }} documents in the checklist</p>
+    </a>
+  {% endfor %}
+</section>
+{% endblock %}

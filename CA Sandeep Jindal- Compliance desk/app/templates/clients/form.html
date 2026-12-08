@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+{% set editing = client is not none %}
+{% block title %}{{ 'Edit ' ~ client.name if editing else 'Add client' }}{% endblock %}
+{% block content %}
+<header class="page-header">
+  <div>
+    <p class="breadcrumb"><a href="{{ url_for('clients.clients_list') }}">Clients</a> /
+      {% if editing %}<a href="{{ url_for('clients.client_view', client_id=client.id) }}">{{ client.name }}</a> / Edit{% else %}Add{% endif %}</p>
+    <h1>{{ 'Edit client' if editing else 'Add client' }}</h1>
+  </div>
+</header>
+
+{% if errors %}
+  <div class="alert error" role="alert">
+    <strong>Please fix the following:</strong>
+    <ul>{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul>
+  </div>
+{% endif %}
+
+<form method="post" novalidate id="client-form">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+  <section class="card">
+    <h2>Client details</h2>
+    <div class="form-grid cols-3">
+      <div class="field span-2">
+        <label for="name">Client name <span class="req">*</span></label>
+        <input id="name" name="name" value="{{ data.name or '' }}" maxlength="200" required>
+      </div>
+      <div class="field">
+        <label for="type">Type <span class="req">*</span></label>
+        <select id="type" name="type" data-client-type>
+          {% for key, label in types.items() %}<option value="{{ key }}" {% if data.type == key %}selected{% endif %}>{{ label }}</option>{% endfor %}
+        </select>
+      </div>
+      <div class="field">
+        <label for="pan">PAN</label>
+        <input id="pan" name="pan" value="{{ data.pan or '' }}" maxlength="10" class="upper" placeholder="AAAAA9999A">
+      </div>
+      <div class="field">
+        <label for="gstin">GSTIN</label>
+        <input id="gstin" name="gstin" value="{{ data.gstin or '' }}" maxlength="15" class="upper" placeholder="15 characters">
+        <small class="muted">If you give only the GSTIN, the PAN is taken from it.</small>
+      </div>
+      <div class="field">
+        <label for="assigned_user_id">Assigned to</label>
+        <select id="assigned_user_id" name="assigned_user_id">
+          <option value="">Not assigned</option>
+          {% for u in users %}<option value="{{ u.id }}" {% if data.assigned_user_id == u.id %}selected{% endif %}>{{ u.name }}</option>{% endfor %}
+        </select>
+      </div>
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" value="{{ data.email or '' }}">
+      </div>
+      <div class="field">
+        <label for="mobile">Mobile / WhatsApp</label>
+        <input id="mobile" name="mobile" value="{{ data.mobile or '' }}" inputmode="tel" placeholder="10-digit mobile">
+      </div>
+      <div class="field">
+        <label for="contact_person">Contact person</label>
+        <input id="contact_person" name="contact_person" value="{{ data.contact_person or '' }}">
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="panel-title-row">
+      <h2>Applicable compliances</h2>
+      <span class="counter-pill" data-rule-counter aria-live="polite"></span>
+    </div>
+    <p class="muted">Tick everything this client needs. The due dates and tasks are created from these automatically.
+      Items that do not apply to the selected type are hidden.</p>
+
+    <div class="preset-row" role="group" aria-label="Quick select">
+      <span class="field-label">Quick select:</span>
+      {% for key, p in presets.items() %}
+        <button type="button" class="chip-btn" data-preset="{{ p.ids | join(',') }}">+ {{ p.label }}</button>
+      {% endfor %}
+      <button type="button" class="chip-btn clear" data-preset-clear>Clear all</button>
+    </div>
+
+    <div class="rule-groups">
+      {% for module_name, colour, text_colour, rules in groups %}
+        <fieldset class="rule-group">
+          <legend><span class="swatch" style="background: {{ colour }};" aria-hidden="true"></span>{{ module_name }}</legend>
+          {% for r in rules %}
+            <label class="rule-option" data-applies-to="{{ r.applies_to }}">
+              <input type="checkbox" name="rule_ids" value="{{ r.id }}" {% if r.id in rule_ids %}checked{% endif %}>
+              <span>{{ r.name }} <small class="muted">· {{ r.frequency }}</small></span>
+            </label>
+          {% endfor %}
+        </fieldset>
+      {% endfor %}
+    </div>
+  </section>
+
+  <div class="form-actions sticky-actions">
+    <a class="btn btn-secondary" href="{{ url_for('clients.client_view', client_id=client.id) if editing else url_for('clients.clients_list') }}">Cancel</a>
+    <button type="submit" class="btn btn-primary">{{ 'Save changes' if editing else 'Add client' }}</button>
+  </div>
+</form>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/clients.js') }}"></script>{% endblock %}

@@ -1,0 +1,143 @@
+{% extends "base.html" %}
+{% block title %}Email to client{% endblock %}
+{% set tpl = choices.template %}
+{% block content %}
+<header class="page-header">
+  <div>
+    <h1>Email to client</h1>
+    <p class="subtitle">Pick the client and topic, tick what you need, and the draft writes itself. Review it before sending.</p>
+  </div>
+</header>
+
+{% if test[0] %}
+  <div class="alert warning" role="status">
+    <strong>Test mode is on.</strong> Emails and Gmail drafts go to <strong>{{ test[1] or '(no test address set)' }}</strong>,
+    not to the client. {% if g.user.role == 'admin' %}<a href="{{ url_for('email_settings.gmail_page') }}">Change in Settings → Gmail</a>.{% else %}An Admin can switch it off in Settings.{% endif %}
+  </div>
+{% endif %}
+
+{% if not clients %}
+  <section class="card"><p class="muted">{% if g.user.role == 'staff' %}No clients are assigned to you yet.{% else %}Add a client first.{% endif %}</p></section>
+{% else %}
+<form method="post" id="email-form" class="email-layout" data-preview-url="{{ url_for('email.preview') }}">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <input type="hidden" name="items_sent" value="1">
+
+  {# ================= Left: the choices ================= #}
+  <section class="card email-choices">
+    <div class="form-grid cols-2">
+      <div class="field">
+        <label for="client_id">1 · Client</label>
+        <select id="client_id" name="client_id" required>
+          <option value="">Choose a client…</option>
+          {% for c in clients %}<option value="{{ c.id }}" {% if choices.client and choices.client.id == c.id %}selected{% endif %}>{{ c.name }}</option>{% endfor %}
+        </select>
+      </div>
+      <div class="field">
+        <label for="period">Period</label>
+        <input id="period" name="period" value="{{ choices.period }}" placeholder="e.g. FY 2025-26 or notice reference">
+      </div>
+    </div>
+
+    <fieldset class="email-step">
+      <legend class="field-label">2 · Topic</legend>
+      <div class="topic-pills">
+        {% for t in templates %}
+          <label class="topic-pill" style="--topic: {{ t.colour if t.text_colour == '#FFFFFF' else '#B45309' }}; --topic-bg: {{ t.colour }}; --topic-text: {{ t.text_colour }};">
+            <input type="radio" name="topic" value="{{ t.id }}" {% if tpl and tpl.id == t.id %}checked{% endif %}>
+            <span>{{ t.topic }}</span>
+          </label>
+        {% endfor %}
+      </div>
+    </fieldset>
+
+    <fieldset class="email-step">
+      <div class="checklist-head">
+        <legend class="field-label">3 · Documents required <span class="item-count" data-item-count></span></legend>
+        <span>
+          <button type="button" class="link-btn" data-select-all>Select all</button> ·
+          <button type="button" class="link-btn" data-clear-all>Clear all</button>
+        </span>
+      </div>
+      <div class="checklist" data-checklist>
+        {% for item in (tpl['items'] if tpl else []) %}
+          <label class="check-item"><input type="checkbox" name="item" value="{{ item }}" {% if item in choices['items'] %}checked{% endif %}> <span>{{ item }}</span></label>
+        {% endfor %}
+        {% for item in choices['items'] if tpl and item not in tpl['items'] %}
+          <label class="check-item custom"><input type="checkbox" name="item" value="{{ item }}" checked> <span>{{ item }}</span></label>
+        {% endfor %}
+      </div>
+      <div class="add-item">
+        <label class="sr-only" for="custom-item">Add your own item</label>
+        <input id="custom-item" placeholder="Add your own item, e.g. Partner's capital account" maxlength="200">
+        <button type="button" class="btn btn-secondary" data-add-item>+ Add</button>
+      </div>
+    </fieldset>
+
+    <div class="form-grid cols-2">
+      <fieldset class="email-step">
+        <legend class="field-label">4 · Tone</legend>
+        <div class="tone-pills">
+          {% for key, label in tones.items() %}
+            <label class="tone-pill"><input type="radio" name="tone" value="{{ key }}" {% if choices.tone == key %}checked{% endif %}><span>{{ label }}</span></label>
+          {% endfor %}
+        </div>
+      </fieldset>
+      <div class="field">
+        <label for="reply">Reply by</label>
+        <select id="reply" name="reply">
+          {% for key, label in reply_choices.items() %}<option value="{{ key }}" {% if choices.reply == key %}selected{% endif %}>{{ label }}</option>{% endfor %}
+        </select>
+        <input type="date" name="reply_date" id="reply_date" value="{{ choices.reply_date }}" min="{{ today }}"
+               aria-label="Reply-by date" {% if choices.reply != 'date' %}hidden{% endif %}>
+      </div>
+    </div>
+    <noscript><p class="muted small-text">Change your choices, then click "Update preview": <button type="submit" formaction="{{ url_for('email.compose') }}" formmethod="get" class="btn btn-secondary btn-small">Update preview</button></p></noscript>
+  </section>
+
+  {# ================= Right: the live draft ================= #}
+  <section class="card email-preview" aria-live="polite">
+    <div class="preview-head" data-preview-head style="background: {{ tpl.colour if tpl else '#4F46E5' }}; color: {{ tpl.text_colour if tpl else '#FFFFFF' }};">
+      Draft · <span data-preview-topic>{{ tpl.topic if tpl else '' }}</span>
+    </div>
+    <div class="preview-body">
+      <dl class="preview-fields">
+        <dt>To</dt><dd data-preview-to>{% if mail %}{{ mail.to_name }} &lt;{{ mail.to_email or 'no email address' }}&gt;{% else %}Choose a client{% endif %}</dd>
+        <dt>Cc</dt><dd data-preview-cc>{% if mail and mail.cc_email %}{{ mail.cc_name }} (assigned staff){% else %}—{% endif %}</dd>
+        <dt>Subject</dt><dd data-preview-subject><strong>{{ mail.subject if mail else '' }}</strong></dd>
+      </dl>
+      <div class="preview-text" data-preview-text>{{ mail.body if mail else '' }}</div>
+      <p class="test-note" data-preview-test {% if not (mail and mail.test_note) %}hidden{% endif %}>{{ mail.test_note if mail else '' }}</p>
+      <ul class="problems" data-preview-problems>
+        {% for p in (mail.problems if mail else []) %}<li>{{ p }}</li>{% endfor %}
+      </ul>
+    </div>
+    <div class="preview-actions">
+      <button type="submit" class="btn btn-primary" formaction="{{ url_for('email.send') }}" data-send
+              {% if not (mail and mail.can_send) %}disabled{% endif %}>Send email</button>
+      <button type="submit" class="btn btn-secondary" formaction="{{ url_for('email.draft') }}" data-draft
+              {% if not (mail and mail.can_send) %}disabled{% endif %}>Save as Gmail draft</button>
+      <button type="submit" class="btn btn-whatsapp" formaction="{{ url_for('email.whatsapp') }}" formtarget="_blank" data-whatsapp
+              {% if not mail %}disabled{% endif %}>Share on WhatsApp</button>
+      <button type="button" class="btn btn-ghost" data-copy {% if not mail %}disabled{% endif %}>Copy text</button>
+      <span class="muted small-text" data-copy-status role="status"></span>
+    </div>
+    <p class="muted small-text preview-footnote" data-whatsapp-note {% if mail and mail.has_mobile %}hidden{% endif %}>
+      No mobile number for this client – WhatsApp will ask you to choose the contact.</p>
+  </section>
+</form>
+{% endif %}
+
+<section class="card">
+  <h2>Recently sent</h2>
+  {% if recent %}
+    {% set emails = recent %}
+    {% include "email/_log_table.html" %}
+  {% else %}
+    <p class="muted">Nothing sent yet.</p>
+  {% endif %}
+</section>
+
+<script type="application/json" id="templates-data">{{ templates | tojson }}</script>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/email.js') }}"></script>{% endblock %}

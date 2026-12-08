@@ -1,0 +1,36 @@
+{# Small pieces reused by the dashboard, calendar and tasks screens. #}
+
+{# A coloured pill for a task status. A Pending task due after this month shows as "Upcoming"
+   (later this quarter) or "Later" (after this quarter), in grey. Import this file "with context". #}
+{% macro status_pill(status, due=None) -%}
+  {%- set css = {'Pending': 'st-pending', 'Awaiting data': 'st-awaiting', 'In progress': 'st-progress',
+                 'Filed': 'st-filed', 'Closed': 'st-closed', 'Mixed': 'st-pending'} -%}
+  {%- if status == 'Pending' and due and upcoming_after and due > upcoming_after -%}
+    {%- if later_after and due > later_after -%}
+      <span class="status-pill st-upcoming" title="Due after this quarter – comes into view on the 1st of its quarter">Later</span>
+    {%- else -%}
+      <span class="status-pill st-upcoming" title="Due later this quarter – becomes Pending on the 1st of its month">Upcoming</span>
+    {%- endif -%}
+  {%- else -%}
+    <span class="status-pill {{ css.get(status, 'st-pending') }}">{{ status }}</span>
+  {%- endif -%}
+{%- endmacro %}
+
+{# The due date: "Original -> Revised" when extended, red "Overdue" when late. #}
+{% macro due_cell(task, today, show_revised=true, weekday=true) -%}
+  {%- set done = task.status in ('Filed', 'Closed') -%}
+  {%- set overdue = not done and task.due < today -%}
+  {% if task.revised_due and show_revised %}
+    <span class="original-date">Original: {{ task.original_due | nice_date }}</span><br>
+    <strong class="revised-date{% if overdue %} overdue-date{% endif %}">Revised: {{ task.revised_due | nice_date(weekday=weekday) }}</strong>
+  {% else %}
+    <strong{% if overdue %} class="overdue-date"{% endif %}>{% if overdue %}Overdue · {% endif %}{{ task.due | nice_date(weekday=weekday) }}</strong>
+    {% if task.rule_id and not overdue %}<br><span class="muted small-text">Standard date</span>{% endif %}
+  {% endif %}
+{%- endmacro %}
+
+{# A dashboard number: a link to the matching task list, or plain text for people without the Tasks screen. #}
+{% macro number(value, href, can_link, stat, css='') -%}
+  {% if can_link %}<a href="{{ href }}" class="{{ css }}" data-stat="{{ stat }}">{{ value }}</a>
+  {%- else %}<span class="{{ css }}" data-stat="{{ stat }}">{{ value }}</span>{% endif %}
+{%- endmacro %}

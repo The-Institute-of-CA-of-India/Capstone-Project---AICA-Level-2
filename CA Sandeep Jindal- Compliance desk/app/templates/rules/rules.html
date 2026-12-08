@@ -1,0 +1,141 @@
+{% extends "base.html" %}
+{% block title %}Rules & revised dates{% endblock %}
+{% block content %}
+<header class="page-header">
+  <div>
+    <p class="breadcrumb"><a href="{{ url_for('admin.settings_home') }}">Settings</a> / Rules &amp; revised dates</p>
+    <h1>Rules &amp; revised dates</h1>
+    <p class="subtitle">Standard due dates for each compliance, and extensions announced by CBIC/CBDT.</p>
+  </div>
+  <div class="header-actions">
+    <a class="btn btn-secondary" href="{{ url_for('rules.generate_tasks') }}">Generate tasks for a year</a>
+    <a class="btn btn-primary" href="{{ url_for('custom_rules.rule_new') }}">+ Add a compliance</a>
+  </div>
+</header>
+
+{% if unchecked %}
+  <div class="alert warning" role="status">
+    <strong>{{ unchecked }} rule{{ '' if unchecked == 1 else 's' }} still need{{ 's' if unchecked == 1 else '' }} checking.</strong>
+    Compare each standard date with the current CBIC/CBDT notifications, then click <em>Mark as checked</em>.
+    The GSTR-3B (QRMP) 22nd/24th state groups are listed in <code>app/duedates.py</code> – please check those too.
+  </div>
+{% endif %}
+
+{# ---------- Enter a revised date ---------- #}
+<section class="card">
+  <h2>Enter a revised date (extension)</h2>
+  <p class="muted">Every open task for that compliance and period moves to the new date. Filed and closed tasks are not changed.</p>
+
+  <form method="get" class="inline-form year-switch">
+    <label for="fy-switch" class="field-label">Financial year</label>
+    <select id="fy-switch" name="fy">
+      {% for y in years %}<option value="{{ y }}" {% if y == start_year %}selected{% endif %}>FY {{ fy_text(y) }}</option>{% endfor %}
+    </select>
+    <button type="submit" class="btn btn-secondary btn-small">Show periods</button>
+  </form>
+
+  <form method="post" action="{{ url_for('rules.add_override') }}" class="override-form">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="hidden" name="fy" value="{{ start_year }}">
+    <div class="form-grid cols-3">
+      <div class="field span-2">
+        <label for="target">Compliance and period (standard date)</label>
+        <select id="target" name="target" required>
+          <option value="">Choose…</option>
+          {% for rule, periods in targets %}
+            <optgroup label="{{ rule.name }}">
+              {% for p in periods %}
+                <option value="{{ rule.id }}|{{ p.key }}">{{ rule.name }} – {{ p.label }} ({{ p.due | nice_date }})</option>
+              {% endfor %}
+            </optgroup>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="field">
+        <label for="revised_date">Revised date</label>
+        <input id="revised_date" name="revised_date" type="date" required>
+      </div>
+      <div class="field span-2">
+        <label for="notification_ref">Notification / circular no. (optional)</label>
+        <input id="notification_ref" name="notification_ref" placeholder="e.g. Notification No. 12/2026 – Central Tax">
+      </div>
+      <div class="field align-end">
+        <button type="submit" class="btn btn-primary">Save revised date</button>
+      </div>
+    </div>
+  </form>
+</section>
+
+{# ---------- Extensions entered so far ---------- #}
+<section class="card">
+  <h2>Revised dates entered</h2>
+  {% if overrides %}
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>Compliance</th><th>Period</th><th>Due date</th><th>Notification</th><th>Entered by</th><th><span class="sr-only">Remove</span></th></tr></thead>
+        <tbody>
+          {% for o in overrides %}
+            <tr>
+              <td>{{ o.rule_name }}</td>
+              <td>{{ labels[o.id] }}</td>
+              <td class="nowrap">
+                <span class="original-date">Original: {{ o.original_date | nice_date }}</span><br>
+                <strong class="revised-date">Revised: {{ o.revised_date | nice_date(weekday=true) }}</strong>
+              </td>
+              <td>{{ o.notification_ref or '—' }}</td>
+              <td>{{ o.entered_by_name or '—' }}<br><span class="muted small-text">{{ o.entered_at[:10] | nice_date }}</span></td>
+              <td>
+                <form method="post" action="{{ url_for('rules.delete_override', override_id=o.id) }}">
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                  <button type="submit" class="btn btn-secondary btn-small">Remove</button>
+                </form>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <p class="muted">No extensions entered.</p>
+  {% endif %}
+</section>
+
+{# ---------- The rules ---------- #}
+<section class="card">
+  <h2>Standard rules</h2>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Box</th><th>Compliance</th><th>How often</th><th>Standard due date</th><th>Checked?</th><th>On / off</th></tr></thead>
+      <tbody>
+        {% for r in rules %}
+          <tr{% if not r.active %} class="row-inactive"{% endif %}>
+            <td><span class="box-chip small" style="background: {{ r.colour }}; color: {{ r.text_colour }};">{{ r.module_name }}</span></td>
+            <td><strong>{{ r.name }}</strong>
+              {% if r.name not in seeded %}<span class="status-pill own-rule">Your compliance</span> <a href="{{ url_for('custom_rules.rule_edit', rule_id=r.id) }}">Edit</a>{% endif %}
+              {% if hints.get(r.name) %}<span class="rule-hint">{{ hints[r.name] }}</span>{% endif %}</td>
+            <td>{{ r.frequency | capitalize }}</td>
+            <td>{{ describe(r.due_rule) }}</td>
+            <td>
+              {% if r.needs_verification %}
+                <span class="status-pill pending">Needs checking</span>
+                <form method="post" action="{{ url_for('rules.rule_checked', rule_id=r.id) }}">
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                  <button type="submit" class="btn btn-secondary btn-small">Mark as checked</button>
+                </form>
+              {% else %}
+                <span class="status-pill on">Checked</span><br><span class="muted small-text">{{ r.notes or '' }}</span>
+              {% endif %}
+            </td>
+            <td>
+              <form method="post" action="{{ url_for('rules.rule_toggle_active', rule_id=r.id) }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit" class="btn btn-secondary btn-small">{{ 'Switch off' if r.active else 'Switch on' }}</button>
+              </form>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

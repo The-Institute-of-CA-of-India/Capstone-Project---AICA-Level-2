@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Server{% endblock %}
+{% block content %}
+<header class="page-header">
+  <div>
+    <p class="breadcrumb"><a href="{{ url_for('admin.settings_home') }}">Settings</a> / Server</p>
+    <h1>Server</h1>
+    <p class="subtitle">Compliance Desk runs on this office PC without a window of its own.</p>
+  </div>
+</header>
+
+<div class="two-col">
+  <section class="card">
+    <h2>Address for other office PCs</h2>
+    {% if addresses %}
+      {% for ip in addresses %}
+        <div class="machine-id-row">
+          <code id="addr-{{ loop.index }}" class="machine-id">http://{{ ip }}:{{ port }}</code>
+          <button type="button" class="btn btn-secondary" data-copy-target="addr-{{ loop.index }}">Copy</button>
+        </div>
+      {% endfor %}
+      <span class="muted small-text" data-copy-status role="status"></span>
+    {% else %}
+      <p class="alert warning">This PC does not seem to be connected to a network.</p>
+    {% endif %}
+    <p class="muted">On this PC itself: <strong>http://127.0.0.1:{{ port }}</strong></p>
+    <dl class="details">
+      <dt>Running since</dt><dd>{{ started.strftime('%d %b %Y, %H:%M') }}</dd>
+      <dt>Data folder</dt><dd class="mono">{{ data_folder }}</dd>
+      <dt>Log files</dt><dd class="mono">{{ logs_folder }}</dd>
+    </dl>
+  </section>
+
+  <section class="card">
+    <h2>Stop Compliance Desk</h2>
+    {% if can_stop %}
+      <p class="muted">Stops the program for <strong>everyone</strong>. Everything already saved stays saved.
+        While it is stopped, nobody can use the app and reminders, backups and email-to-task do not run.
+        To start it again, double-click <strong>Compliance Desk.exe</strong> on this PC.</p>
+      <form method="post" action="{{ url_for('server.stop') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <label class="check-inline"><input type="checkbox" name="confirm" value="1"> Everyone has finished and logged out</label>
+        <button type="submit" class="btn btn-danger">Stop Compliance Desk</button>
+      </form>
+      <p class="muted small-text">On the server PC you can also double-click <strong>Stop Compliance Desk.bat</strong> in the program folder.</p>
+    {% else %}
+      <p class="muted">This copy was started from source (<code>python run.py</code>). Stop it with <strong>Ctrl + C</strong> in its terminal.</p>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/licence.js') }}"></script>{% endblock %}

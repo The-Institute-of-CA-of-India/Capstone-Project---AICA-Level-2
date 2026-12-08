@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Assign a special task{% endblock %}
+{% block content %}
+<header class="page-header">
+  <div>
+    <p class="breadcrumb"><a href="{{ url_for('pages.dashboard') }}">Dashboard</a> / Assign special task</p>
+    <h1>Assign a special task</h1>
+    <p class="subtitle">After saving, you can alert the person on WhatsApp with one click.</p>
+  </div>
+</header>
+
+<section class="card form-card">
+  {% if errors %}
+    <div class="alert error" role="alert"><ul>{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul></div>
+  {% endif %}
+  <form method="post" novalidate>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="form-grid cols-2">
+      <div class="field span-2">
+        <label for="title">What needs to be done <span class="req">*</span></label>
+        <input id="title" name="title" value="{{ data.title }}" placeholder="e.g. Bank reconciliation – Demo Alpha Traders" required>
+      </div>
+      <div class="field">
+        <label for="assigned_to">Assign to <span class="req">*</span></label>
+        <select id="assigned_to" name="assigned_to" required>
+          <option value="">Choose…</option>
+          {% for u in users %}<option value="{{ u.id }}" {% if data.assigned_to == u.id|string %}selected{% endif %}>{{ u.name }}{% if not u.whatsapp %} (no WhatsApp number){% endif %}</option>{% endfor %}
+        </select>
+      </div>
+      <div class="field">
+        <label for="due">Due date <span class="req">*</span></label>
+        <input id="due" name="due" type="date" value="{{ data.due }}" min="{{ today }}" required>
+      </div>
+      <div class="field span-2">
+        <label for="client_id">Client (optional)</label>
+        <select id="client_id" name="client_id">
+          <option value="">Internal – no client</option>
+          {% for c in clients %}<option value="{{ c.id }}" {% if data.client_id == c.id|string %}selected{% endif %}>{{ c.name }}</option>{% endfor %}
+        </select>
+      </div>
+      <div class="field span-2">
+        <label for="notes">Notes</label>
+        <textarea id="notes" name="notes" rows="3" placeholder="Anything the person should know">{{ data.notes }}</textarea>
+      </div>
+    </div>
+    <div class="form-actions">
+      <a class="btn btn-secondary" href="{{ url_for('pages.dashboard') }}">Cancel</a>
+      <button type="submit" class="btn btn-whatsapp">Save and continue</button>
+    </div>
+  </form>
+</section>
+{% endblock %}

@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+{% from "_macros.html" import status_pill with context %}
+{% block title %}{{ client.name }}{% endblock %}
+{% block content %}
+<header class="page-header">
+  <div>
+    <p class="breadcrumb"><a href="{{ url_for('clients.clients_list') }}">Clients</a> / {{ client.name }}</p>
+    <h1>{{ client.name }}</h1>
+    <p class="subtitle">
+      {{ types[client.type] }}
+      {% if not client.active %} · <span class="status-pill off">Inactive</span>{% endif %}
+    </p>
+  </div>
+  {% if can_manage %}
+    <div class="header-actions">
+      <form method="post" action="{{ url_for('clients.client_toggle_active', client_id=client.id) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button type="submit" class="btn btn-secondary">{{ 'Mark inactive' if client.active else 'Make active again' }}</button>
+      </form>
+      <a class="btn btn-primary" href="{{ url_for('clients.client_edit', client_id=client.id) }}">Edit</a>
+    </div>
+  {% endif %}
+</header>
+
+<div class="two-col">
+  <section class="card">
+    <h2>Details</h2>
+    <dl class="details">
+      <dt>PAN</dt><dd class="mono">{{ client.pan or '—' }}</dd>
+      <dt>GSTIN</dt><dd class="mono">{{ client.gstin or '—' }}</dd>
+      <dt>Email</dt><dd>{{ client.email or 'Not given' }}</dd>
+      <dt>Mobile</dt><dd>{{ ('+' ~ client.mobile) if client.mobile else '—' }}</dd>
+      <dt>Contact person</dt><dd>{{ client.contact_person or '—' }}</dd>
+      <dt>Assigned to</dt><dd>{{ client.staff_name or 'Not assigned' }}</dd>
+      <dt>Added on</dt><dd>{{ client.created_at[:10] }}</dd>
+    </dl>
+  </section>
+
+  <section class="card">
+    <h2>Applicable compliances</h2>
+    {% for module_name, colour, text_colour, rules in groups %}
+      <div class="view-group">
+        <span class="box-chip" style="background: {{ colour }}; color: {{ text_colour }};">{{ module_name }}</span>
+        <ul>{% for r in rules %}<li>{{ r.name }}</li>{% endfor %}</ul>
+      </div>
+    {% else %}
+      <p class="muted">No compliances ticked yet.{% if can_manage %} <a href="{{ url_for('clients.client_edit', client_id=client.id) }}">Edit the client</a> to choose them.{% endif %}</p>
+    {% endfor %}
+  </section>
+</div>
+
+<section class="card">
+  <h2>Open deadlines</h2>
+  {% if tasks %}
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>Compliance</th><th>Due date</th><th>Assigned to</th><th>Status</th></tr></thead>
+        <tbody>
+          {% for t in tasks %}
+            {% set overdue = t.due < today %}
+            <tr>
+              <td>
+                <span class="swatch" style="background: {{ t.colour }};" aria-hidden="true"></span>
+                {{ t.title }}
+                {% if t.remarks %}<br><span class="muted small-text">{{ t.remarks }}</span>{% endif %}
+              </td>
+              <td class="nowrap">
+                {% if t.revised_due and show_revised %}
+                  <span class="original-date">Original: {{ t.original_due | nice_date }}</span><br>
+                  <strong class="revised-date">Revised: {{ t.revised_due | nice_date(weekday=true) }}</strong>
+                {% else %}
+                  <strong{% if overdue %} class="overdue-date"{% endif %}>{{ t.due | nice_date(weekday=true) }}</strong>
+                  {% if overdue %}<br><span class="overdue-date small-text">Overdue</span>{% endif %}
+                {% endif %}
+              </td>
+              <td>{{ t.staff_name or 'Not assigned' }}</td>
+              <td>{{ status_pill(t.status, t.due) }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <p class="muted small-text">Showing open deadlines up to the end of this quarter (and any already started). <a href="{{ url_for('tasks.tasks_list', q=client.name, status='all') }}">See all of this client's tasks</a>.</p>
+  {% else %}
+    <p class="muted">No open deadlines. Tick compliances for this client, or ask an Admin to generate tasks for the year.</p>
+  {% endif %}
+</section>
+
+<section class="card">
+  <div class="card-head">
+    <h2>Notices</h2>
+    {% if can_manage %}<a class="btn btn-secondary btn-small" href="{{ url_for('notices.notice_new', client_id=client.id) }}">+ Add notice</a>{% endif %}
+  </div>
+  {% if notices %}
+    {% include "notices/_table.html" %}
+  {% else %}
+    <p class="muted">No GST or Income-tax notices recorded for this client.</p>
+  {% endif %}
+</section>
+
+<section class="card">
+  <div class="card-head">
+    <h2>Emails</h2>
+    <a class="btn btn-email btn-small" href="{{ url_for('email.compose', client_id=client.id) }}">Email client</a>
+  </div>
+  {% if emails %}
+    {% include "email/_log_table.html" %}
+  {% else %}
+    <p class="muted">No emails sent from Compliance Desk yet.</p>
+  {% endif %}
+</section>
+{% endblock %}

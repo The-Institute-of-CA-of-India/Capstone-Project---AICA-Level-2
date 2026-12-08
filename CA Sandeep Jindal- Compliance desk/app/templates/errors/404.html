@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Page not found{% endblock %}
+{% block content %}
+<header class="page-header">
+  <div>
+    <h1>Page not found</h1>
+    <p class="subtitle">The address may be mistyped, or the item may no longer exist.</p>
+  </div>
+</header>
+<section class="card placeholder">
+  <p><a class="btn btn-primary" href="{{ url_for('pages.dashboard') }}">Go to dashboard</a></p>
+</section>
+{% endblock %}

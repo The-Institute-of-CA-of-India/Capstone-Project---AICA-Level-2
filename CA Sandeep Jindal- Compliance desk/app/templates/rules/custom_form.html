@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Edit compliance' if rule else 'Add a compliance' }}{% endblock %}
+{% block content %}
+<header class="page-header">
+  <div>
+    <p class="breadcrumb"><a href="{{ url_for('admin.settings_home') }}">Settings</a> /
+      <a href="{{ url_for('rules.rules_page') }}">Rules &amp; revised dates</a> / {{ 'Edit' if rule else 'Add a compliance' }}</p>
+    <h1>{{ 'Edit ' ~ rule.name if rule else 'Add a compliance' }}</h1>
+    <p class="subtitle">Your firm's own compliance, for any box – e.g. a professional-tax return or a state filing.</p>
+  </div>
+</header>
+
+<section class="card form-card">
+  {% if errors %}
+    <div class="alert error" role="alert"><strong>Please fix the following:</strong>
+      <ul>{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul></div>
+  {% endif %}
+
+  <form method="post" novalidate>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="form-grid cols-2">
+      <div class="field">
+        <label for="name">Name <span class="req">*</span></label>
+        <input id="name" name="name" value="{{ data.name }}" placeholder="e.g. Professional tax return (Maharashtra)">
+      </div>
+      <div class="field">
+        <label for="module_id">Box <span class="req">*</span></label>
+        <select id="module_id" name="module_id">
+          <option value="">Choose…</option>
+          {% for m in modules %}<option value="{{ m.id }}" {% if data.module_id == m.id|string %}selected{% endif %}>{{ m.name }}</option>{% endfor %}
+        </select>
+      </div>
+    </div>
+
+    <fieldset class="field radio-row">
+      <legend class="field-label">Applies to these client types <span class="req">*</span></legend>
+      {% for key, label in types.items() %}
+        <label class="check-inline"><input type="checkbox" name="applies_to" value="{{ key }}" {% if key in data.applies_to %}checked{% endif %}> {{ label }}</label>
+      {% endfor %}
+    </fieldset>
+
+    <fieldset class="field pattern-choice">
+      <legend class="field-label">How often is it due? <span class="req">*</span></legend>
+      {% for key, (label, _freq, _n) in patterns.items() %}
+        <label class="rule-option"><input type="radio" name="pattern" value="{{ key }}" {% if data.pattern == key %}checked{% endif %}> <span>{{ label }}</span></label>
+      {% endfor %}
+    </fieldset>
+
+    <div class="form-grid cols-2">
+      <div class="field">
+        <label for="day">Day of the month <small class="muted">(monthly / quarterly)</small></label>
+        <input id="day" name="day" value="{{ data.day }}" inputmode="numeric" placeholder="e.g. 15">
+      </div>
+      <div class="field">
+        <label for="date1">Date(s) as DD-MM <small class="muted">(half-yearly: 2, yearly: 1, four dates: 4)</small></label>
+        <div class="date-row">
+          {% for i in range(4) %}
+            <input id="date{{ i + 1 }}" name="date{{ i + 1 }}" value="{{ data.dates[i] }}" placeholder="{{ ['31-10', '30-04', '31-01', '31-05'][i] }}" aria-label="Date {{ i + 1 }}">
+          {% endfor %}
+        </div>
+        <label class="check-inline"><input type="checkbox" name="later" value="1" {% if data.later %}checked{% endif %}>
+          Yearly: a further year later (e.g. 31 March of the year after next)</label>
+      </div>
+    </div>
+
+    {% if preview %}
+      <div class="alert info" role="status">
+        <strong>{{ describe }}.</strong> Next due dates:
+        <ul>{% for p in preview %}<li>{{ p.label }} – {{ p.due | nice_date(weekday=true) }}</li>{% endfor %}</ul>
+      </div>
+    {% endif %}
+
+    <div class="form-actions">
+      <a class="btn btn-secondary" href="{{ url_for('rules.rules_page') }}">Cancel</a>
+      <span class="header-actions">
+        <button type="submit" name="action" value="preview" class="btn btn-secondary">Show due dates</button>
+        <button type="submit" name="action" value="save" class="btn btn-primary">Save</button>
+      </span>
+    </div>
+  </form>
+</section>
+
+{% if rule %}
+  <section class="card form-card">
+    <h2>Delete</h2>
+    <p class="muted">Only possible while no tasks have been created for it. Otherwise, switch it off on the Rules page.</p>
+    <form method="post" action="{{ url_for('custom_rules.rule_delete', rule_id=rule.id) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button type="submit" class="btn btn-danger">Delete this compliance</button>
+    </form>
+  </section>
+{% endif %}
+{% endblock %}

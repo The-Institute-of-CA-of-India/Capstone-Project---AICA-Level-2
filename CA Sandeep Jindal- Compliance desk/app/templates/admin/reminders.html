@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}Reminders{% endblock %}
+{% block content %}
+<header class="page-header">
+  <div>
+    <p class="breadcrumb"><a href="{{ url_for('admin.settings_home') }}">Settings</a> / Reminders</p>
+    <h1>Daily reminders</h1>
+    <p class="subtitle">Each morning everyone with tasks gets ONE email: tasks due on the chosen days, plus anything overdue.</p>
+  </div>
+</header>
+
+{% if test[0] %}
+  <div class="alert warning" role="status"><strong>Test mode is on</strong> – reminders go to {{ test[1] or '(no test address)' }}, not to the staff.
+    <a href="{{ url_for('email_settings.gmail_page') }}">Settings → Gmail</a></div>
+{% endif %}
+{% if not gmail_ready %}
+  <div class="alert error" role="status">Gmail is not set up, so no reminders can be sent. <a href="{{ url_for('email_settings.gmail_page') }}">Set it up</a>.</div>
+{% endif %}
+{% if errors %}
+  <div class="alert error" role="alert"><ul>{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul></div>
+{% endif %}
+
+<div class="two-col">
+  <form method="post" class="card">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <h2>Settings</h2>
+    <label class="toggle-card">
+      <span class="toggle-name">Send daily reminders</span>
+      <input type="checkbox" name="enabled" value="1" class="switch" {% if on %}checked{% endif %}>
+    </label>
+    <div class="field narrow" style="margin-top: 16px;">
+      <label for="time">Time</label>
+      <input id="time" name="time" type="time" value="{{ time_text }}">
+    </div>
+    <span class="field-label">Remind when a task is due in</span>
+    <div class="chips" role="group" aria-label="Reminder days" style="margin: 8px 0 4px;">
+      {% for d in choices %}
+        <label class="chip"><input type="checkbox" name="days" value="{{ d }}" {% if d in days %}checked{% endif %}>
+          <span>{% if d == 0 %}On the due date{% elif d == 1 %}1 day{% else %}{{ d }} days{% endif %}</span></label>
+      {% endfor %}
+    </div>
+    <p class="muted small-text">Overdue tasks are always included.</p>
+    <div class="form-actions"><span></span><button type="submit" class="btn btn-primary">Save</button></div>
+  </form>
+
+  <section class="card">
+    <h2>Send now (for testing)</h2>
+    <p class="muted">Sends today's reminders immediately, even if they already went out today.</p>
+    <form method="post" action="{{ url_for('reminders.send_now') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button type="submit" class="btn btn-primary" {% if not gmail_ready %}disabled{% endif %}>Send reminders now</button>
+    </form>
+    <h3 class="section-title">Last run</h3>
+    <p>{{ last or 'Not run yet.' }}</p>
+  </section>
+</div>
+
+<section class="card">
+  <h2>Who would get a reminder today</h2>
+  {% if preview %}
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>Person</th><th>Email</th><th>Due soon</th><th>Overdue</th></tr></thead>
+        <tbody>
+          {% for p in preview %}
+            <tr data-preview-person="{{ p.user.id }}">
+              <td><strong>{{ p.user.name }}</strong></td><td>{{ p.user.email }}</td>
+              <td>{{ p.due_count }}</td><td{% if p.overdue %} class="overdue-date"{% endif %}>{{ p.overdue | length }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <p class="muted">Nobody has anything due on the reminder days or overdue today, so no emails would be sent.</p>
+  {% endif %}
+</section>
+{% endblock %}

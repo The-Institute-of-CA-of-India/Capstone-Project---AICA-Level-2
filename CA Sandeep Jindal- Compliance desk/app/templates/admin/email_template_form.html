@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}{{ template.topic }} template{% endblock %}
+{% block content %}
+<header class="page-header">
+  <div>
+    <p class="breadcrumb"><a href="{{ url_for('admin.settings_home') }}">Settings</a> /
+      <a href="{{ url_for('email_settings.templates_page') }}">Email templates</a> / {{ template.topic }}</p>
+    <h1>{{ template.topic }}</h1>
+  </div>
+  {% if has_default %}
+    <form method="post" action="{{ url_for('email_settings.template_restore', template_id=template.id) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button type="submit" class="btn btn-secondary">Restore default</button>
+    </form>
+  {% endif %}
+</header>
+
+{% if errors %}
+  <div class="alert error" role="alert"><ul>{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul></div>
+{% endif %}
+
+<div class="two-col">
+  <form method="post" class="card">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="field">
+      <label for="subject_template">Subject</label>
+      <input id="subject_template" name="subject_template" value="{{ data.subject_template }}">
+    </div>
+    {% for field, label in [('opening_first', 'Opening – First request'), ('opening_gentle', 'Opening – Gentle reminder'), ('opening_urgent', 'Opening – Urgent')] %}
+      <div class="field">
+        <label for="{{ field }}">{{ label }}</label>
+        <textarea id="{{ field }}" name="{{ field }}" rows="3">{{ data[field] }}</textarea>
+      </div>
+    {% endfor %}
+    <div class="field">
+      <label for="checklist">Documents checklist – one per line</label>
+      <textarea id="checklist" name="checklist" rows="10">{{ data.checklist }}</textarea>
+    </div>
+    <div class="form-actions">
+      <a class="btn btn-secondary" href="{{ url_for('email_settings.templates_page') }}">Cancel</a>
+      <button type="submit" class="btn btn-primary">Save template</button>
+    </div>
+  </form>
+
+  <section class="card">
+    <h2>Placeholders you can use</h2>
+    <p class="muted">Type these (with the curly brackets) in the subject or opening lines; they are filled in for each email.</p>
+    <dl class="details">
+      {% for key, meaning in placeholders.items() %}<dt><code>{{ '{' ~ key ~ '}' }}</code></dt><dd>{{ meaning }}</dd>{% endfor %}
+    </dl>
+    <h2 class="section-title">The rest of the email</h2>
+    <p class="muted">The greeting ("Dear …"), the numbered list, "Kindly send these by …", the contact line and the
+      signature (assigned staff member and firm name) are added automatically and are the same for every topic.</p>
+  </section>
+</div>
+{% endblock %}

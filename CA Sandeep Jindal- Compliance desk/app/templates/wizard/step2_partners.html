@@ -1,0 +1,38 @@
+{% extends "wizard/layout.html" %}
+{% block panel %}
+<h2 class="panel-title">Partners &amp; admins</h2>
+<p class="muted">
+  People who run the firm. Add as many as you need – at least one must be an <strong>Admin</strong>.
+</p>
+<ul class="role-help">
+  <li><strong>Admin</strong> – everything, including settings, users and licence.</li>
+  <li><strong>Manager</strong> – all clients and tasks, can assign work; no settings.</li>
+  <li><strong>Partner (view only)</strong> – dashboards and reports only.</li>
+</ul>
+
+<form method="post" class="wizard-form" novalidate>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+  <div class="table-wrap">
+    <table class="edit-table">
+      <thead>
+        <tr><th>Name *</th><th>Email (login) *</th><th>WhatsApp</th><th>Designation</th><th>Access level</th><th><span class="sr-only">Remove</span></th></tr>
+      </thead>
+      <tbody id="partners-rows">
+        {% for p in data or [{'role': 'admin'}] %}
+          {% set with_role = true %}{% include "wizard/_person_row.html" %}
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <template id="partners-template">
+    {% set p = {'role': 'admin'} %}{% set with_role = true %}{% include "wizard/_person_row.html" %}
+  </template>
+  <button type="button" class="btn btn-ghost" data-add-row="partners">+ Add person</button>
+
+  <div class="form-actions">
+    <a class="btn btn-secondary" href="{{ step_url(1) }}">Back</a>
+    <button type="submit" class="btn btn-primary">Save and continue</button>
+  </div>
+</form>
+{% endblock %}

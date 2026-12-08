@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Activate · Compliance Desk</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="auth-body">
+  <main class="auth-page licence-page">
+    <div class="auth-brand">
+      <span class="brand-logo brand-logo-lg" aria-hidden="true">CD</span>
+      <div>
+        <div class="auth-app-name">Compliance Desk</div>
+        <div class="muted">Licence activation</div>
+      </div>
+    </div>
+
+    <section class="card auth-card">
+      <h1 class="auth-title">Activate this computer</h1>
+      <div class="alert {{ 'warning' if status.reason in ('missing', 'expired') else 'error' }}" role="status">{{ status.message }}</div>
+      {% if error %}<div class="alert error" role="alert"><strong>That licence was not accepted:</strong> {{ error }}</div>{% endif %}
+
+      <h2 class="section-title">1 · Send this Machine ID to the software owner</h2>
+      {% if machine %}
+        <div class="machine-id-row">
+          <code id="machine-id" class="machine-id">{{ machine }}</code>
+          <button type="button" class="btn btn-secondary" data-copy-target="machine-id">Copy</button>
+        </div>
+        <span class="muted small-text" data-copy-status role="status"></span>
+      {% else %}
+        <p class="alert error">This PC's Machine ID could not be read.</p>
+      {% endif %}
+      {% if status.payload and status.payload.contact %}<p class="muted">Contact for licences: {{ status.payload.contact }}</p>{% endif %}
+
+      <h2 class="section-title">2 · Upload the licence.key you receive</h2>
+      <form method="post" action="{{ url_for('licensing.upload') }}" enctype="multipart/form-data">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div class="field">
+          <label for="licence">Licence file</label>
+          <input id="licence" type="file" name="licence" accept=".key,.json,.txt" required>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Activate</button>
+      </form>
+      <p class="muted small-text">Your data is never deleted when a licence is missing or expires – the app simply
+        waits here until a valid licence is uploaded.</p>
+    </section>
+
+    <footer class="footer auth-footer">
+      &copy; {{ current_year }} Compliance Desk. All rights reserved. Licensed for use only by the authorised firm.
+    </footer>
+  </main>
+  <script src="{{ url_for('static', filename='js/licence.js') }}"></script>
+</body>
+</html>

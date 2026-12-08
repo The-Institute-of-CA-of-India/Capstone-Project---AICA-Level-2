@@ -1,0 +1,55 @@
+{% extends "wizard/layout.html" %}
+{% block panel %}
+<h2 class="panel-title">Firm details</h2>
+<p class="muted">These appear on emails, reports and the dashboard header.</p>
+
+<form method="post" class="wizard-form" novalidate>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+  <div class="form-grid cols-3">
+    <div class="field">
+      <label for="name">Firm name <span class="req">*</span></label>
+      <input id="name" name="name" value="{{ data.name }}" placeholder="e.g. Sharma &amp; Associates" required>
+    </div>
+    <div class="field">
+      <label for="frn">Firm registration no. (FRN)</label>
+      <input id="frn" name="frn" value="{{ data.frn }}" placeholder="e.g. 012345C" maxlength="7">
+    </div>
+    <div class="field">
+      <label for="gstin">GSTIN</label>
+      <input id="gstin" name="gstin" value="{{ data.gstin }}" placeholder="15-character GSTIN" maxlength="15" class="upper">
+    </div>
+    <div class="field">
+      <label for="pan">PAN</label>
+      <input id="pan" name="pan" value="{{ data.pan }}" placeholder="10-character PAN" maxlength="10" class="upper">
+    </div>
+    <div class="field">
+      <label for="email">Office email <span class="req">*</span></label>
+      <input id="email" name="email" type="email" value="{{ data.email }}" placeholder="office@yourfirm.com" required>
+    </div>
+    <div class="field">
+      <label for="phone">Phone</label>
+      <input id="phone" name="phone" value="{{ data.phone }}" placeholder="+91">
+    </div>
+  </div>
+
+  <div class="field">
+    <label for="address">Office address</label>
+    <input id="address" name="address" value="{{ data.address }}" placeholder="Building, street, city, PIN">
+  </div>
+
+  <div class="field narrow">
+    <label for="start_fy">Financial year to start with</label>
+    <select id="start_fy" name="start_fy">
+      {% for fy in fy_choices %}
+        <option value="{{ fy }}" {% if fy == data.start_fy %}selected{% endif %}>FY {{ fy }}</option>
+      {% endfor %}
+    </select>
+  </div>
+
+  <div class="form-actions">
+    <span></span>
+    <button type="submit" class="btn btn-primary">Save and continue</button>
+  </div>
+</form>
+{% endblock %}

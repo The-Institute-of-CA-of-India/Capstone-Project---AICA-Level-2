@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Edit notice' if notice else 'Add notice' }}{% endblock %}
+{% block content %}
+<header class="page-header">
+  <div>
+    <p class="breadcrumb"><a href="{{ url_for('notices.notices_list') }}">Notices</a> / {{ 'Edit' if notice else 'Add' }}</p>
+    <h1>{{ 'Edit notice' if notice else 'Add notice' }}</h1>
+    <p class="subtitle">A task is created (or updated) for the next date that needs action.</p>
+  </div>
+</header>
+
+<section class="card form-card">
+  {% if errors %}
+    <div class="alert error" role="alert"><strong>Please fix the following:</strong>
+      <ul>{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul></div>
+  {% endif %}
+  <form method="post" novalidate>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="form-grid cols-2">
+      <div class="field">
+        <label for="client_id">Client <span class="req">*</span></label>
+        <select id="client_id" name="client_id" required>
+          <option value="">Choose…</option>
+          {% for c in clients %}<option value="{{ c.id }}" {% if data.client_id == c.id|string %}selected{% endif %}>{{ c.name }}</option>{% endfor %}
+          {% if notice and notice.client_id|string not in clients | map(attribute='id') | map('string') | list %}
+            <option value="{{ notice.client_id }}" selected>{{ notice.client_name }} (inactive)</option>
+          {% endif %}
+        </select>
+      </div>
+      <fieldset class="field radio-row">
+        <legend class="field-label">Type <span class="req">*</span></legend>
+        {% for key, label in types.items() %}
+          <label class="check-inline"><input type="radio" name="module" value="{{ key }}" {% if data.module == key %}checked{% endif %}> {{ label }}</label>
+        {% endfor %}
+      </fieldset>
+      <div class="field">
+        <label for="reference_no">Reference / DIN no.</label>
+        <input id="reference_no" name="reference_no" value="{{ data.reference_no }}" class="upper" placeholder="e.g. ASMT-10/2026/0123">
+      </div>
+      <div class="field">
+        <label for="section">Section / form (free text)</label>
+        <input id="section" name="section" value="{{ data.section }}" placeholder="e.g. ASMT-10 or Sec 143(2)">
+      </div>
+      <div class="field">
+        <label for="date_received">Date received</label>
+        <input id="date_received" name="date_received" type="date" value="{{ data.date_received }}">
+      </div>
+      <div class="field">
+        <label for="assigned_to">Handled by</label>
+        <select id="assigned_to" name="assigned_to">
+          <option value="">Not assigned</option>
+          {% for u in users %}<option value="{{ u.id }}" {% if data.assigned_to == u.id|string %}selected{% endif %}>{{ u.name }}</option>{% endfor %}
+        </select>
+      </div>
+      <div class="field">
+        <label for="reply_due">Reply due date</label>
+        <input id="reply_due" name="reply_due" type="date" value="{{ data.reply_due }}">
+      </div>
+      <div class="field">
+        <label for="hearing_date">Hearing date</label>
+        <input id="hearing_date" name="hearing_date" type="date" value="{{ data.hearing_date }}">
+      </div>
+      {% if notice %}
+        <div class="field">
+          <label for="status">Status</label>
+          <select id="status" name="status">
+            {% for s in statuses %}<option value="{{ s }}" {% if data.status == s %}selected{% endif %}>{{ s }}</option>{% endfor %}
+          </select>
+        </div>
+      {% else %}
+        <input type="hidden" name="status" value="Open">
+      {% endif %}
+      <div class="field span-2">
+        <label for="remarks">Remarks</label>
+        <textarea id="remarks" name="remarks" rows="3">{{ data.remarks }}</textarea>
+      </div>
+    </div>
+    <div class="form-actions">
+      <a class="btn btn-secondary" href="{{ url_for('notices.notice_view', notice_id=notice.id) if notice else url_for('notices.notices_list') }}">Cancel</a>
+      <button type="submit" class="btn btn-primary">{{ 'Save changes' if notice else 'Add notice' }}</button>
+    </div>
+  </form>
+</section>
+{% endblock %}
