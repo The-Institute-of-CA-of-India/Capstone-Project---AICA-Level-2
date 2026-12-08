@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invoice Vouching Assistant</title>
+<style>
+  :root {
+    --navy: #1f3a5f;
+    --navy-dark: #172c48;
+    --ink: #1d2939;
+    --muted: #667085;
+    --line: #e4e7ec;
+    --bg: #f5f6f8;
+    --card: #ffffff;
+    --green: #1e7b34;  --green-bg: #e6f4ea;  --green-line: #b7dfc2;
+    --amber: #9a5b00;  --amber-bg: #fff4e0;  --amber-line: #f5d39a;
+    --red: #b42318;    --red-bg: #fde8e8;    --red-line: #f4b9b4;
+    --grey-bg: #eef0f3;
+    --radius: 10px;
+    --shadow: 0 1px 2px rgba(16, 24, 40, .06), 0 1px 3px rgba(16, 24, 40, .08);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 14px; color: var(--ink); background: var(--bg);
+    display: flex; flex-direction: column; min-height: 100vh;
+  }
+  button { font: inherit; cursor: pointer; }
+  button:focus-visible, [tabindex]:focus-visible, select:focus-visible {
+    outline: 2px solid #4f7cc4; outline-offset: 2px;
+  }
+
+  /* Header */
+  header.top {
+    background: var(--navy); color: #fff;
+    padding: 14px 32px; display: flex; align-items: center; gap: 16px;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand-mark {
+    width: 36px; height: 36px; border-radius: 8px; background: #fff; color: var(--navy);
+    display: grid; place-items: center; font-weight: 700; font-size: 15px; letter-spacing: .5px;
+  }
+  .brand h1 { font-size: 17px; margin: 0; font-weight: 600; }
+  .brand p { margin: 2px 0 0; font-size: 12.5px; color: #c7d3e3; }
+  .top-actions { margin-left: auto; display: flex; gap: 10px; }
+  .btn {
+    border-radius: 8px; padding: 8px 14px; border: 1px solid transparent;
+    display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 13.5px;
+  }
+  .btn svg { width: 16px; height: 16px; }
+  .btn-light { background: #fff; color: var(--navy); }
+  .btn-light:hover { background: #e9eef5; }
+  .btn-ghost { background: transparent; color: #fff; border-color: rgba(255,255,255,.45); }
+  .btn-ghost:hover { background: rgba(255,255,255,.1); }
+  .btn[disabled] { opacity: .5; cursor: not-allowed; }
+
+  main { width: 100%; max-width: 1280px; margin: 0 auto; padding: 24px 32px 32px; flex: 1; }
+
+  .banner {
+    display: none; gap: 12px; align-items: flex-start; padding: 14px 16px; margin-bottom: 18px;
+    border-radius: var(--radius); border: 1px solid var(--red-line); background: var(--red-bg); color: #7a1a12;
+  }
+  .banner.show { display: flex; }
+  .banner.warn { border-color: var(--amber-line); background: var(--amber-bg); color: #6b4000; }
+  .banner svg { width: 20px; height: 20px; flex: none; margin-top: 1px; }
+  .banner strong { display: block; margin-bottom: 2px; }
+  .banner code { font-family: Consolas, monospace; background: rgba(255,255,255,.6); padding: 1px 5px; border-radius: 4px; }
+  .banner .btn-retry {
+    margin-left: auto; flex: none; background: #fff; border: 1px solid currentColor; color: inherit;
+    border-radius: 6px; padding: 5px 12px; font-weight: 600; font-size: 13px;
+  }
+  .file-list li.skipped { text-decoration: line-through; }
+  .progress-note { margin-top: 8px; font-size: 13px; color: var(--red); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+
+  /* Upload */
+  .upload { padding: 20px; display: grid; grid-template-columns: 1fr; gap: 14px; }
+  .dropzone {
+    border: 2px dashed #b9c4d4; border-radius: var(--radius); background: #fafbfc;
+    padding: 26px; text-align: center; cursor: pointer; transition: border-color .15s, background .15s;
+  }
+  .dropzone:hover, .dropzone.drag { border-color: var(--navy); background: #f0f4f9; }
+  .dropzone.busy { cursor: progress; opacity: .7; }
+  .dropzone svg { width: 34px; height: 34px; color: var(--navy); }
+  .dropzone h2 { font-size: 15px; margin: 8px 0 4px; }
+  .dropzone p { margin: 0; color: var(--muted); font-size: 13px; }
+  .dropzone .link { color: var(--navy); font-weight: 600; text-decoration: underline; }
+
+  .progress { display: none; }
+  .progress.show { display: block; }
+  .progress-head { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 6px; }
+  .progress-head strong { font-weight: 600; }
+  .bar { height: 8px; border-radius: 99px; background: var(--grey-bg); overflow: hidden; }
+  .bar > div { height: 100%; width: 0; background: var(--navy); transition: width .3s; }
+  .file-list { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  .file-list li {
+    font-size: 12px; padding: 3px 9px; border-radius: 99px; border: 1px solid var(--line);
+    background: #fff; color: var(--muted); display: inline-flex; align-items: center; gap: 6px;
+  }
+  .file-list li::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #c0c7d2; }
+  .file-list li.working { color: var(--ink); border-color: #b9c4d4; }
+  .file-list li.working::before { background: var(--navy); animation: pulse 1s infinite; }
+  .file-list li.Passed::before { background: var(--green); }
+  .file-list li.Review::before { background: #d68a00; }
+  .file-list li.Flagged::before, .file-list li.failed::before { background: var(--red); }
+  @keyframes pulse { 50% { opacity: .3; } }
+
+  /* Summary cards */
+  .cards { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin: 20px 0; }
+  .stat { padding: 16px 18px; text-align: left; border: 1px solid var(--line); position: relative; }
+  .stat.clickable:hover { border-color: #b9c4d4; }
+  .stat.active { outline: 2px solid var(--navy); outline-offset: -2px; }
+  .stat .label { color: var(--muted); font-size: 12.5px; font-weight: 600; text-transform: uppercase; letter-spacing: .4px; }
+  .stat .value { font-size: 26px; font-weight: 700; margin-top: 6px; font-variant-numeric: tabular-nums; }
+  .stat .accent { position: absolute; left: 0; top: 12px; bottom: 12px; width: 4px; border-radius: 0 4px 4px 0; }
+  .stat.passed .accent { background: var(--green); }
+  .stat.review .accent { background: #d68a00; }
+  .stat.flagged .accent { background: var(--red); }
+  .stat.total .accent, .stat.value-card .accent { background: var(--navy); }
+  .stat.value-card .value { font-size: 22px; }
+
+  /* Table */
+  .table-head { display: flex; align-items: center; gap: 12px; padding: 14px 18px; border-bottom: 1px solid var(--line); }
+  .table-head h2 { font-size: 15px; margin: 0; }
+  .filters { margin-left: auto; display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .filters button {
+    background: #fff; border: 0; border-right: 1px solid var(--line); padding: 7px 14px;
+    font-size: 13px; color: var(--muted); font-weight: 600;
+  }
+  .filters button:last-child { border-right: 0; }
+  .filters button.on { background: var(--navy); color: #fff; }
+  .filters .count { font-weight: 400; opacity: .85; margin-left: 4px; }
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { padding: 11px 14px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 12px; text-transform: uppercase; letter-spacing: .4px; color: var(--muted); background: #fafbfc; font-weight: 600; white-space: nowrap; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  td.nowrap { white-space: nowrap; }
+  tbody tr { cursor: pointer; }
+  tbody tr:hover { background: #f7f9fc; }
+  tbody tr:last-child td { border-bottom: 0; }
+  .vendor { font-weight: 600; }
+  .sub { color: var(--muted); font-size: 12px; margin-top: 2px; }
+  .remark { color: #344054; font-size: 13px; line-height: 1.45; max-width: 460px; }
+  .remark.none { color: #98a2b3; }
+  .empty { padding: 48px 20px; text-align: center; color: var(--muted); }
+
+  .badge {
+    display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 99px;
+    font-size: 12px; font-weight: 700; border: 1px solid; white-space: nowrap;
+  }
+  .badge::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+  .badge.Passed { color: var(--green); background: var(--green-bg); border-color: var(--green-line); }
+  .badge.Review { color: var(--amber); background: var(--amber-bg); border-color: var(--amber-line); }
+  .badge.Flagged { color: var(--red); background: var(--red-bg); border-color: var(--red-line); }
+
+  /* Drawer */
+  .scrim { position: fixed; inset: 0; background: rgba(16, 24, 40, .35); opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 10; }
+  .scrim.open { opacity: 1; pointer-events: auto; }
+  aside.drawer {
+    position: fixed; top: 0; right: 0; height: 100vh; width: min(560px, 100vw); background: #fff;
+    box-shadow: -8px 0 24px rgba(16, 24, 40, .15); transform: translateX(100%); transition: transform .22s;
+    z-index: 11; display: flex; flex-direction: column;
+  }
+  aside.drawer.open { transform: none; }
+  .drawer-head { padding: 18px 22px; border-bottom: 1px solid var(--line); display: flex; gap: 12px; align-items: flex-start; }
+  .drawer-head h2 { font-size: 17px; margin: 0 0 4px; }
+  .drawer-head .sub { font-size: 13px; }
+  .close { margin-left: auto; background: none; border: 0; padding: 4px; color: var(--muted); border-radius: 6px; }
+  .close:hover { background: var(--grey-bg); }
+  .close svg { width: 20px; height: 20px; }
+  .drawer-body { padding: 6px 22px 24px; overflow-y: auto; }
+  .drawer-body h3 { font-size: 12.5px; text-transform: uppercase; letter-spacing: .5px; color: var(--muted); margin: 20px 0 10px; }
+  dl.fields { display: grid; grid-template-columns: 150px 1fr; margin: 0; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  dl.fields dt, dl.fields dd { margin: 0; padding: 8px 12px; border-bottom: 1px solid var(--line); }
+  dl.fields dt { background: #fafbfc; color: var(--muted); font-size: 13px; }
+  dl.fields dd { font-variant-numeric: tabular-nums; word-break: break-word; }
+  dl.fields dt:nth-last-of-type(1), dl.fields dd:last-of-type { border-bottom: 0; }
+  .mono { font-family: Consolas, "SFMono-Regular", Menlo, monospace; font-size: 13px; }
+  .checks { list-style: none; padding: 0; margin: 0; border: 1px solid var(--line); border-radius: 8px; }
+  .checks li { padding: 10px 12px; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 22px 1fr auto; gap: 10px; align-items: start; }
+  .checks li:last-child { border-bottom: 0; }
+  .checks .icon { width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 700; color: #fff; margin-top: 1px; }
+  .checks .Pass .icon { background: var(--green); }
+  .checks .Warning .icon { background: #d68a00; }
+  .checks .Fail .icon { background: var(--red); }
+  .checks .NotRun .icon { background: #98a2b3; }
+  .checks .msg { color: #475467; font-size: 13px; margin-top: 3px; }
+  .checks .result { font-size: 12px; font-weight: 700; }
+  .checks .Pass .result { color: var(--green); }
+  .checks .Warning .result { color: var(--amber); }
+  .checks .Fail .result { color: var(--red); }
+  .checks .NotRun .result { color: var(--muted); }
+  .remark-box { border-left: 3px solid var(--navy); background: #f4f7fb; padding: 10px 14px; border-radius: 0 8px 8px 0; line-height: 1.5; }
+  .error-box { border-left: 3px solid var(--red); background: var(--red-bg); padding: 10px 14px; border-radius: 0 8px 8px 0; }
+  .ai-note { color: var(--muted); font-size: 12px; margin-top: 6px; }
+
+  .toast {
+    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px);
+    background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 8px; font-size: 13.5px;
+    opacity: 0; transition: all .2s; z-index: 20; pointer-events: none;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%); }
+
+  footer { text-align: center; color: var(--muted); font-size: 12.5px; padding: 18px 32px 24px; border-top: 1px solid var(--line); background: #fff; }
+
+  @media (max-width: 1000px) {
+    .cards { grid-template-columns: repeat(2, 1fr); }
+    .stat.value-card { grid-column: span 2; }
+    main { padding: 16px; }
+    header.top { padding: 12px 16px; flex-wrap: wrap; }
+  }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">
+    <div class="brand-mark" aria-hidden="true">IV</div>
+    <div>
+      <h1>Invoice Vouching Assistant</h1>
+      <p>GST purchase invoice vouching</p>
+    </div>
+  </div>
+  <div class="top-actions">
+    <button class="btn btn-light" id="downloadBtn" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>
+      Download Excel
+    </button>
+    <button class="btn btn-ghost" id="resetBtn" type="button">Reset</button>
+  </div>
+</header>
+
+<main>
+  <div class="banner" id="apiBanner" role="alert">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 9v4m0 4h.01M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg>
+    <div>
+      <strong id="apiBannerTitle">Claude API not available</strong>
+      <span id="apiBannerText"></span>
+    </div>
+    <button class="btn-retry" id="apiRecheck" type="button">Check again</button>
+  </div>
+
+  <section class="card upload" aria-label="Upload invoices">
+    <div class="dropzone" id="dropzone" role="button" tabindex="0"
+         aria-describedby="dzHint">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 16V4m0 0L7 9m5-5l5 5"/><path d="M4 15v3a2 2 0 002 2h12a2 2 0 002-2v-3"/></svg>
+      <h2>Drop invoice files here or <span class="link">browse</span></h2>
+      <p id="dzHint">PDF, JPG, PNG or WebP. Multiple files are processed one after another.</p>
+      <input type="file" id="fileInput" multiple accept=".pdf,.jpg,.jpeg,.png,.webp,.gif,application/pdf,image/*" hidden>
+    </div>
+    <div class="progress" id="progress" aria-live="polite">
+      <div class="progress-head">
+        <strong id="progressText">Processing</strong>
+        <span id="progressCount"></span>
+      </div>
+      <div class="bar"><div id="progressBar"></div></div>
+      <ul class="file-list" id="fileList"></ul>
+      <div class="progress-note" id="progressNote" hidden></div>
+    </div>
+  </section>
+
+  <section class="cards" aria-label="Summary">
+    <button class="card stat total clickable" data-filter="All" type="button"><span class="accent"></span>
+      <div class="label">Total invoices</div><div class="value" id="sTotal">0</div></button>
+    <button class="card stat passed clickable" data-filter="Passed" type="button"><span class="accent"></span>
+      <div class="label">Passed</div><div class="value" id="sPassed">0</div></button>
+    <button class="card stat review clickable" data-filter="Review" type="button"><span class="accent"></span>
+      <div class="label">Review</div><div class="value" id="sReview">0</div></button>
+    <button class="card stat flagged clickable" data-filter="Flagged" type="button"><span class="accent"></span>
+      <div class="label">Flagged</div><div class="value" id="sFlagged">0</div></button>
+    <div class="card stat value-card"><span class="accent"></span>
+      <div class="label">Total invoice value</div><div class="value" id="sValue">Rs 0.00</div></div>
+  </section>
+
+  <section class="card" aria-label="Invoices">
+    <div class="table-head">
+      <h2>Invoices</h2>
+      <div class="filters" role="group" aria-label="Filter by status" id="filters">
+        <button type="button" data-filter="All" class="on">All<span class="count" id="cAll"></span></button>
+        <button type="button" data-filter="Passed">Passed<span class="count" id="cPassed"></span></button>
+        <button type="button" data-filter="Review">Review<span class="count" id="cReview"></span></button>
+        <button type="button" data-filter="Flagged">Flagged<span class="count" id="cFlagged"></span></button>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th><th>Vendor</th><th>Invoice No.</th><th>Date</th>
+            <th class="num">Total (Rs)</th><th>Status</th><th>Audit Remark</th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <div class="empty" id="empty">No invoices yet. Upload invoice files above to begin vouching.</div>
+    </div>
+  </section>
+</main>
+
+<footer>Demo uses synthetic data only. AI output is reviewed by the auditor.</footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dTitle" aria-hidden="true">
+  <div class="drawer-head">
+    <div>
+      <h2 id="dTitle"></h2>
+      <div class="sub" id="dSub"></div>
+    </div>
+    <button class="close" id="closeBtn" type="button" aria-label="Close details">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="drawer-body" id="dBody"></div>
+</aside>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const state = { invoices: [], filter: "All", busy: false };
+
+  const inr = new Intl.NumberFormat("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const money = (v) => (v === null || v === undefined || v === "") ? "—" : inr.format(Number(v));
+  const fmtDate = (s) => {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || "");
+    return m ? `${m[3]}-${m[2]}-${m[1]}` : (s || "—");
+  };
+
+  // Build DOM nodes safely: all text goes through textContent, never innerHTML.
+  function h(tag, attrs = {}, ...children) {
+    const el = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      if (v === null || v === undefined || v === false) continue;
+      if (k === "class") el.className = v;
+      else if (k.startsWith("on")) el.addEventListener(k.slice(2), v);
+      else el.setAttribute(k, v);
+    }
+    for (const c of children.flat()) {
+      if (c === null || c === undefined || c === false) continue;
+      el.append(c instanceof Node ? c : document.createTextNode(String(c)));
+    }
+    return el;
+  }
+  const badge = (status) => h("span", { class: `badge ${status}` }, status);
+
+  let toastTimer;
+  function toast(msg) {
+    const t = $("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove("show"), 3500);
+  }
+
+  // ---------------- Data ----------------
+  async function load() {
+    const res = await fetch("/invoices");
+    if (!res.ok) throw new Error(`Could not load invoices (HTTP ${res.status})`);
+    const data = await res.json();
+    state.invoices = data.invoices;
+    renderSummary(data.summary);
+    renderTable();
+  }
+
+  function renderSummary(s) {
+    $("sTotal").textContent = s.total;
+    $("sPassed").textContent = s.Passed;
+    $("sReview").textContent = s.Review;
+    $("sFlagged").textContent = s.Flagged;
+    $("sValue").textContent = "Rs " + inr.format(s.total_value);
+    $("cAll").textContent = s.total;
+    $("cPassed").textContent = s.Passed;
+    $("cReview").textContent = s.Review;
+    $("cFlagged").textContent = s.Flagged;
+    $("downloadBtn").disabled = s.total === 0;
+    $("resetBtn").disabled = s.total === 0 || state.busy;
+  }
+
+  function renderTable() {
+    const tbody = $("rows");
+    tbody.replaceChildren();
+    const list = state.invoices.filter((i) => state.filter === "All" || i.status === state.filter);
+    for (const inv of list) {
+      const failed = inv.status_detail === "extraction_error";
+      const remark = failed
+        ? h("div", { class: "remark" }, "Extraction failed. Open for details.")
+        : inv.audit_remark
+          ? h("div", { class: "remark" }, inv.audit_remark)
+          : h("div", { class: "remark none" }, inv.flags.length ? "Remark not available" : "No exceptions");
+      const tr = h("tr", { tabindex: "0", "aria-label": `Open details for ${inv.vendor_name || inv.filename}` },
+        h("td", { class: "nowrap" }, String(inv.id)),
+        h("td", {}, h("div", { class: "vendor" }, inv.vendor_name || inv.filename),
+                    h("div", { class: "sub mono" }, inv.vendor_gstin || "")),
+        h("td", { class: "nowrap" }, inv.invoice_no || "—"),
+        h("td", { class: "nowrap" }, fmtDate(inv.invoice_date)),
+        h("td", { class: "num" }, money(inv.total)),
+        h("td", {}, badge(inv.status)),
+        h("td", {}, remark),
+      );
+      tr.addEventListener("click", () => openDrawer(inv.id));
+      tr.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openDrawer(inv.id); } });
+      tbody.append(tr);
+    }
+    const empty = $("empty");
+    if (state.invoices.length === 0) {
+      empty.textContent = "No invoices yet. Upload invoice files above to begin vouching.";
+      empty.hidden = false;
+    } else if (list.length === 0) {
+      empty.textContent = `No invoices with status "${state.filter}".`;
+      empty.hidden = false;
+    } else {
+      empty.hidden = true;
+    }
+  }
+
+  function setFilter(f) {
+    state.filter = f;
+    document.querySelectorAll("#filters button").forEach((b) => b.classList.toggle("on", b.dataset.filter === f));
+    document.querySelectorAll(".stat.clickable").forEach((b) => b.classList.toggle("active", f !== "All" && b.dataset.filter === f));
+    renderTable();
+  }
+  document.querySelectorAll("#filters button, .stat.clickable").forEach((b) =>
+    b.addEventListener("click", () => setFilter(b.dataset.filter)));
+
+  // ---------------- Drawer ----------------
+  let lastFocus = null;
+  function openDrawer(id) {
+    const inv = state.invoices.find((i) => i.id === id);
+    if (!inv) return;
+    lastFocus = document.activeElement;
+    const failed = inv.status_detail === "extraction_error";
+    $("dTitle").textContent = inv.vendor_name || inv.filename;
+    $("dSub").replaceChildren(
+      badge(inv.status), " ",
+      h("span", {}, inv.invoice_no ? `Invoice ${inv.invoice_no}` : ""),
+    );
+
+    const field = (label, value, cls) => [h("dt", {}, label), h("dd", { class: cls }, value)];
+    const body = [];
+    if (failed) {
+      body.push(h("h3", {}, "Extraction error"),
+                h("div", { class: "error-box" }, inv.extraction_error || "Unknown error"));
+    }
+    body.push(
+      h("h3", {}, "Extracted fields"),
+      h("dl", { class: "fields" },
+        field("File", inv.filename, "mono"),
+        field("Vendor name", inv.vendor_name || "—"),
+        field("Vendor GSTIN", inv.vendor_gstin || "—", "mono"),
+        field("Buyer GSTIN", inv.buyer_gstin || "—", "mono"),
+        field("Invoice no.", inv.invoice_no || "—", "mono"),
+        field("Invoice date", fmtDate(inv.invoice_date)),
+        field("Taxable value", money(inv.taxable_value)),
+        field("CGST", money(inv.cgst)),
+        field("SGST", money(inv.sgst)),
+        field("IGST", money(inv.igst)),
+        field("Total", money(inv.total)),
+        field("Description", inv.description || "—"),
+      ),
+      h("h3", {}, "Check results"),
+      h("ul", { class: "checks" }, inv.checks.map((c) => {
+        const cls = c.result === "Not run" ? "NotRun" : c.result;
+        const icon = { Pass: "✓", Warning: "!", Fail: "✕", NotRun: "–" }[cls];
+        return h("li", { class: cls },
+          h("span", { class: "icon", "aria-hidden": "true" }, icon),
+          h("div", {}, h("div", {}, c.label), c.messages.map((m) => h("div", { class: "msg" }, m))),
+          h("span", { class: "result" }, c.result + (c.severity === "warning" && c.result === "Warning" ? " (review)" : "")),
+        );
+      })),
+    );
+    if (inv.audit_remark || inv.remark_error) {
+      body.push(h("h3", {}, "Audit remark"));
+      if (inv.audit_remark) {
+        body.push(h("div", { class: "remark-box" }, inv.audit_remark),
+                  h("div", { class: "ai-note" }, "AI-drafted remark. To be reviewed by the auditor."));
+      } else {
+        body.push(h("div", { class: "error-box" }, `Remark could not be generated: ${inv.remark_error}`));
+      }
+    }
+    $("dBody").replaceChildren(...body);
+    $("dBody").scrollTop = 0;
+    $("drawer").classList.add("open");
+    $("drawer").setAttribute("aria-hidden", "false");
+    $("scrim").classList.add("open");
+    $("closeBtn").focus();
+  }
+  function closeDrawer() {
+    $("drawer").classList.remove("open");
+    $("drawer").setAttribute("aria-hidden", "true");
+    $("scrim").classList.remove("open");
+    if (lastFocus) lastFocus.focus();
+  }
+  $("closeBtn").addEventListener("click", closeDrawer);
+  $("scrim").addEventListener("click", closeDrawer);
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && $("drawer").classList.contains("open")) closeDrawer(); });
+
+  // ---------------- Claude API status ----------------
+  const API_TITLES = {
+    missing_key: "Claude API key missing",
+    invalid_key: "Claude API key invalid",
+    no_permission: "Claude API key not permitted",
+    unreachable: "Claude API unreachable",
+  };
+  function showApiProblem(kind, message) {
+    $("apiBannerTitle").textContent = API_TITLES[kind] || "Claude API not available";
+    $("apiBannerText").textContent = message;
+    $("apiBanner").classList.toggle("warn", kind === "unreachable");
+    $("apiBanner").classList.add("show");
+  }
+  // Returns true if uploads can go ahead.
+  async function checkApi() {
+    try {
+      const res = await fetch("/api-status");
+      const s = await res.json();
+      if (s.ok) { $("apiBanner").classList.remove("show"); return true; }
+      showApiProblem(s.kind, s.message);
+      return s.kind === "unreachable";  // let the upload try; the key may be fine
+    } catch {
+      showApiProblem("unreachable", "Could not reach the vouching server. Is it still running?");
+      return false;
+    }
+  }
+  $("apiRecheck").addEventListener("click", async () => {
+    if (await checkApi()) toast("Claude API key OK.");
+  });
+
+  // ---------------- Upload ----------------
+  const dz = $("dropzone");
+  const input = $("fileInput");
+  dz.addEventListener("click", () => { if (!state.busy) input.click(); });
+  dz.addEventListener("keydown", (e) => { if ((e.key === "Enter" || e.key === " ") && !state.busy) { e.preventDefault(); input.click(); } });
+  ["dragenter", "dragover"].forEach((ev) => dz.addEventListener(ev, (e) => { e.preventDefault(); if (!state.busy) dz.classList.add("drag"); }));
+  ["dragleave", "drop"].forEach((ev) => dz.addEventListener(ev, (e) => { e.preventDefault(); dz.classList.remove("drag"); }));
+  dz.addEventListener("drop", (e) => { if (!state.busy) uploadFiles([...e.dataTransfer.files]); });
+  input.addEventListener("change", () => { uploadFiles([...input.files]); input.value = ""; });
+  // Stop a file dropped outside the zone from opening in the browser tab.
+  window.addEventListener("dragover", (e) => e.preventDefault());
+  window.addEventListener("drop", (e) => e.preventDefault());
+
+  async function uploadFiles(files) {
+    if (!files.length || state.busy) return;
+    state.busy = true;
+    dz.classList.add("busy");
+    $("resetBtn").disabled = true;
+    const finish = () => { state.busy = false; dz.classList.remove("busy"); };
+
+    if (!(await checkApi())) {
+      finish();
+      await load().catch(() => {});
+      toast("Fix the Claude API key problem shown above, then upload again.");
+      return;
+    }
+
+    const n = files.length;
+    const chips = files.map((f) => h("li", {}, f.name));
+    $("fileList").replaceChildren(...chips);
+    $("progressNote").hidden = true;
+    $("progress").classList.add("show");
+    let done = 0, unreadable = 0;
+    const retryLater = [];
+    let stoppedBy = null;
+    const update = (current) => {
+      $("progressText").textContent = current ? `Processing ${current}` : "Done";
+      $("progressCount").textContent = `${done} of ${n}`;
+      $("progressBar").style.width = `${(done / n) * 100}%`;
+    };
+
+    // One file per request, in order, so progress is real and the duplicate check
+    // sees every earlier file.
+    for (let i = 0; i < n; i++) {
+      update(files[i].name);
+      chips[i].className = "working";
+      const form = new FormData();
+      form.append("files", files[i]);
+      try {
+        const res = await fetch("/upload", { method: "POST", body: form });
+        const body = await res.json().catch(() => ({}));
+        if (res.status === 503 && body.error === "api_config") {
+          // Every remaining file would fail the same way: stop and explain.
+          stoppedBy = body;
+          chips[i].className = "failed";
+          chips[i].title = body.message;
+          for (let j = i + 1; j < n; j++) chips[j].className = "skipped";
+          break;
+        }
+        if (!res.ok) throw new Error(body.detail || `HTTP ${res.status}`);
+        const r = body.results[0];
+        if (r.status === "not_processed") {
+          chips[i].className = "failed";
+          chips[i].title = r.error;
+          retryLater.push(files[i].name);
+        } else {
+          await load();
+          const saved = state.invoices.find((x) => x.id === r.id);
+          chips[i].className = saved ? saved.status : "failed";
+          if (r.status === "error") unreadable++;
+        }
+      } catch (err) {
+        chips[i].className = "failed";
+        chips[i].title = String(err);
+        retryLater.push(files[i].name);
+      }
+      done++;
+    }
+    update(null);
+
+    // `done` counts files that got an answer; a stop breaks out before counting.
+    const processed = done - retryLater.length;
+    const parts = [`${processed} of ${n} processed`];
+    if (unreadable) parts.push(`${unreadable} could not be read (shown as Flagged)`);
+    $("progressText").textContent = stoppedBy ? "Stopped. " + parts.join(", ") + "."
+                                              : "Done. " + parts.join(", ") + ".";
+    const notes = [];
+    if (stoppedBy) {
+      showApiProblem(stoppedBy.kind, stoppedBy.message);
+      notes.push(`${n - done} file(s) were not processed because of the API key problem shown above.`);
+    }
+    if (retryLater.length) {
+      notes.push(`Not processed, upload again: ${retryLater.join(", ")}. ` +
+                 "The Claude API was busy or unreachable even after retrying.");
+    }
+    $("progressNote").textContent = notes.join(" ");
+    $("progressNote").hidden = notes.length === 0;
+    finish();
+    await load().catch((e) => toast(e.message));
+  }
+
+  // ---------------- Export / reset ----------------
+  $("downloadBtn").addEventListener("click", () => { window.location.href = "/export"; });
+  $("resetBtn").addEventListener("click", async () => {
+    if (state.busy) return;
+    if (!confirm("Delete all invoices, check results and remarks? This cannot be undone.")) return;
+    const res = await fetch("/reset", { method: "POST" });
+    if (!res.ok) { toast(`Reset failed (HTTP ${res.status})`); return; }
+    $("progress").classList.remove("show");
+    closeDrawer();
+    setFilter("All");
+    await load();
+    toast("All invoices cleared.");
+  });
+
+  load().catch((e) => toast(e.message));
+  checkApi();
+})();
+</script>
+</body>
+</html>
