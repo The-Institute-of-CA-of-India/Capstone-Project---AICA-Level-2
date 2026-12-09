@@ -1,0 +1,31 @@
+Jewellery Invoice Maker App - third-party software notices
+=========================================================
+
+This application includes the following open-source components.
+
+1. Qt for Python (PySide6) and Qt libraries
+   Licence : GNU Lesser General Public License v3 (LGPL-3.0)
+   Licence text : https://www.gnu.org/licenses/lgpl-3.0.txt
+   Project / source code : https://code.qt.io/cgit/pyside/pyside-setup.git
+   Qt licensing information : https://www.qt.io/licensing/
+
+   The Qt libraries are shipped as separate, unmodified shared libraries
+   (DLL files) inside this application's folder. You may replace them with
+   a modified or newer compatible version of the same libraries, as permitted
+   by the LGPL. This application is not affiliated with or endorsed by
+   The Qt Company.
+
+2. ReportLab (PDF generation)
+   Licence : BSD 3-Clause
+   https://www.reportlab.com/opensource/
+
+3. openpyxl (Excel report export)
+   Licence : MIT
+   https://openpyxl.readthedocs.io/
+
+3b. Python
+   Licence : Python Software Foundation License
+   https://docs.python.org/3/license.html
+
+4. SQLite (database engine, via Python's sqlite3 module)
+   Public domain. https://www.sqlite.org/copyright.html

@@ -1,0 +1,79 @@
+COMPLETE PROMPT - "JEWELLERY INVOICE MAKER APP" (v3.0)
+=======================================================
+Paste this whole prompt into Claude to regenerate the application.
+
+ROLE
+You are a senior Python desktop-application engineer. Build a complete, professional, OFFLINE billing application for an Indian jewellery / imitation-jewellery trader, delivered as ONE Python file that I can run, package as a Windows program, and share with my customers.
+
+NAME AND TECHNOLOGY
+- Application name: "Jewellery Invoice Maker App".
+- Python 3.9+, PySide6 (LGPL - safe to share with a paying customer), SQLite via the standard sqlite3 module, ReportLab for PDF, openpyxl for Excel. No internet needed for normal use.
+- Layered architecture inside the single file: UI -> BillingService (business rules) -> Database (all SQL). No SQL in the UI.
+- Money uses Decimal with ROUND_HALF_UP; Indian digit grouping (1,23,456.00); amount in words in rupees.
+
+FOLDERS (auto-created next to the .py / .exe; fall back to %LOCALAPPDATA%\JewelleryInvoiceMaker if not writable)
+database/ (billing.db, users.db), invoices_pdf/, backup/, exports/, error.log.
+
+TABS (Invoice, Invoices, Customers, Payments, Items, Reports, E-Invoice, E-Way Bill, Backup & Restore, Settings, plus Admin for administrators only)
+
+1. INVOICE
+- GST tax-invoice format: seller block with GSTIN, bill-to block, place of supply, invoice no/date, item table (SI, description, HSN, Qty, Rate, Disc, Taxable value, GST %, GST amt, Total), HSN-wise tax summary, totals box, amount in words, bank details, declaration, terms, authorised signatory.
+- Invoice number: PREFIX/2026-27/0001 (prefix up to 3 characters, financial year April-March, auto-increment).
+- Item drop-down list with about 360 jewellery items embedded, each with an automatic item code (IT0001...) and default HSN 7117; items can be picked by name or typed code.
+- Rate list per item (drop-down of rates) plus free typing of rate.
+- Per-row discount % and a "discount for all rows" box.
+- Shipping charges line with its own GST %.
+- CGST+SGST for the same state; IGST automatically when place of supply / customer state differs from seller state.
+- Customer fields: name (auto-fill from saved customers), mobile, e-mail, GSTIN (validated incl. check character; state auto-picked from GSTIN), address, city, PIN, state.
+- Notes / terms. Live totals and a live invoice preview that is identical to the PDF and print.
+- Buttons: New, Save, Print, Export PDF, WhatsApp, E-mail, Duplicate, Record Payment.
+
+2. INVOICES - searchable list with paid / partly paid / unpaid status, date and status filters, open, edit, delete, duplicate, re-print. An invoice with a recorded IRN cannot be edited or deleted.
+
+3. CUSTOMERS - saved customer list with billed amount and outstanding balance. "Add Customer" always adds a new customer and clears the form; "Update Selected" changes the selected one; duplicates (same name + GSTIN + mobile) are refused; two customers with the same name but different mobile numbers are allowed. "Create invoice for this customer".
+
+4. PAYMENTS - record part / full payments with date, mode (cash, UPI, bank, cheque), reference; status updates automatically; list what each customer still owes.
+
+5. ITEMS - item code (automatic), description, HSN (default 7117), default rate and GST %, rate list; add / edit / delete; search.
+
+6. REPORTS (dashboard)
+- Period: today, this month, last month, this financial year, all time, custom dates.
+- KPI cards: total sales, invoices, GST collected, received, outstanding, average invoice, discount given, customers billed.
+- Charts drawn in the app: sales trend (daily or monthly), top items, top customers, GST by rate, payment status, B2B vs B2C.
+- "Detailed report" tab: daily, monthly, GST rate-wise, HSN-wise, B2B/B2C, customer-wise, item-wise, outstanding.
+- "Download Excel": workbook with a Dashboard sheet (KPI cards + native Excel charts), the selected report as a real table with numeric cells, and a chart-data sheet.
+- "Download PDF": printable report with KPI cards, charts and the detailed table. Also CSV export.
+
+7. E-INVOICE - validate readiness, export the IRP JSON (schema 1.1) for one or many invoices, and record IRN (64 hex characters), Ack No, Ack Date and signed QR returned by the portal; print IRN and QR on the invoice PDF. The app does NOT connect to the government portal.
+
+8. E-WAY BILL - transport details (mode, distance, vehicle no format check, vehicle type, transporter name/ID, transport doc no/date); warn when value is above the threshold (default Rs. 50,000, configurable); export e-way bill JSON (version 1.0.0621); record the 12-digit e-way bill number, generated date and validity.
+
+9. SENDING - WhatsApp: open wa.me chat with the customer's number and message template, copy the PDF to the clipboard so it can be pasted (links cannot attach files) and open the PDF folder. E-mail: send through the user's own SMTP account (Gmail/Outlook app password) with the PDF attached, or "open in my mail app" (mailto) with the PDF copied to the clipboard. Message templates are editable in Settings.
+
+10. BACKUP & RESTORE - one-click backup of the database to the backup folder (also offered when exiting), restore from a backup file with validation and an automatic safety backup first.
+
+11. SETTINGS - trade name, address, city, PIN, state, GSTIN, phone, e-mail, bank details, invoice prefix, default GST %, round-off, terms, e-mail (SMTP) settings, WhatsApp/e-mail templates, e-way bill threshold.
+
+12. LOGIN AND ADMIN
+- First start: create the administrator account. Afterwards every start shows a login screen.
+- Admin tab (administrators only): create users (customers) with Login ID, name, password, START DATE and END DATE; role user/administrator; enable/disable; +30 days / +90 days / +1 year renewal; reset password; delete (never the last administrator); recent login history.
+- A user can log in only from start date to end date inclusive; administrators are not date-limited.
+- Passwords stored only as salted PBKDF2-HMAC-SHA256 hashes in a separate database/users.db (not touched by Restore).
+- 5 wrong passwords lock that login for 5 minutes; clock set back is detected; session ends automatically when the end date passes; remaining days shown in the status bar with a warning in the last 7 days; Change password and Log out at the bottom right.
+
+QUALITY RULES
+- Migrations: opening a database from an older version must upgrade it without losing data (PRAGMA user_version, add-column-if-missing).
+- Validation messages in plain English; never crash - show a message and log to error.log.
+- Same layout for preview, print and PDF.
+- Built-in --selftest switch that runs database, invoice, PDF, report, Excel and login checks without opening a window.
+- Provide automated tests (offscreen Qt) for each feature, run them, and fix failures before delivering.
+
+PACKAGING DELIVERABLES
+- build_windows.bat (installs PySide6 reportlab openpyxl pyinstaller, runs --selftest, runs PyInstaller --onedir --windowed).
+- Inno Setup script (.iss) with a fixed AppId so new versions upgrade in place and keep data folders writable (users-modify).
+- THIRD_PARTY_NOTICES.txt (Qt/PySide6 LGPL, ReportLab BSD, openpyxl MIT, Python PSF, SQLite public domain) and a short USER_GUIDE.txt.
+
+HONEST LIMITS TO STATE IN THE FINAL MESSAGE
+- Login/expiry is a convenience for the shop, not tamper-proof licensing; there is no admin password recovery.
+- E-invoice and e-way bill are JSON export plus record-keeping only; the user uploads to the government portals and copies the numbers back.
+- Confirm GST rates, HSN codes, e-invoice and e-way bill applicability with a CA.

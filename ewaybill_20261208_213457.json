@@ -1,0 +1,60 @@
+{
+  "version": "1.0.0621",
+  "billLists": [
+    {
+      "userGstin": "07ABEEE1234F1Z2",
+      "supplyType": "O",
+      "subSupplyType": 1,
+      "subSupplyDesc": "",
+      "docType": "INV",
+      "docNo": "INV/2026-27/0004",
+      "docDate": "08/12/2026",
+      "transType": 1,
+      "fromGstin": "07ABEEE1234F1Z2",
+      "fromTrdName": "Abhilasha Saraf",
+      "fromAddr1": "1922 Ranibagh",
+      "fromAddr2": "",
+      "fromPlace": "Delhi",
+      "fromPincode": 110034,
+      "fromStateCode": 7,
+      "actFromStateCode": 7,
+      "toGstin": "07ABCDE1234F1Z2",
+      "toTrdName": "CVA",
+      "toAddr1": "J 405 Corona Sector-37",
+      "toAddr2": "",
+      "toPlace": "DElhi",
+      "toPincode": 110034,
+      "toStateCode": 7,
+      "actToStateCode": 7,
+      "totalValue": 280000.0,
+      "cgstValue": 4200.0,
+      "sgstValue": 4200.0,
+      "igstValue": 0.0,
+      "cessValue": 0,
+      "OthValue": 0.0,
+      "totInvValue": 288400.0,
+      "transMode": 1,
+      "transDistance": 25,
+      "transporterName": "Sharma Roadlines",
+      "transporterId": "07ABCDE1234F1Z2",
+      "transDocNo": "LR-45821",
+      "transDocDate": "08/12/2026",
+      "vehicleNo": "DL01AB1234",
+      "vehicleType": "R",
+      "itemList": [
+        {
+          "productName": "3 stone earring",
+          "productDesc": "3 stone earring",
+          "hsnCode": 7117,
+          "quantity": 1000.0,
+          "qtyUnit": "NOS",
+          "taxableAmount": 280000.0,
+          "cgstRate": 1.5,
+          "sgstRate": 1.5,
+          "igstRate": 0,
+          "cessRate": 0
+        }
+      ]
+    }
+  ]
+}

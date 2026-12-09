@@ -1,0 +1,67 @@
+JEWELLERY INVOICE MAKER APP  -  version 3.0  -  QUICK GUIDE
+=============================================================
+
+FIRST TIME
+  Open the Settings tab and fill in: trade name, address, city, PIN code, state, GSTIN, phone,
+  bank details. Click "Save Settings". (State is picked automatically from your GSTIN.)
+
+LOGIN AND ADMIN (new in 3.0)
+  * On the very first start the app asks you to create the ADMINISTRATOR (login ID + password).
+    Write the password down - it cannot be recovered.
+  * Every start after that shows a login screen. Administrators can always log in.
+  * Admin tab (administrator only): add users (your customers) with a Login ID, password, START DATE and
+    END DATE. A user can log in only from the start date to the end date (inclusive). Use "+30 days /
+    +90 days / +1 year" to renew, untick "Account enabled" to block, tick again to allow.
+  * Logged-in users see their remaining days at the bottom right; a warning appears in the last 7 days.
+    If the end date passes while the app is open, the app closes within a minute.
+  * "Change password" and "Log out" are at the bottom right of the window.
+  * 5 wrong passwords lock that login for 5 minutes. The Admin tab shows recent login activity.
+  * Users are stored in database\users.db (separate from your invoices; Restore Data does not touch it).
+
+TABS
+  Invoice        Make an invoice. Pick the customer (saved customers appear as you type), choose the
+                 Place of supply (IGST is ticked automatically when it is another state), pick items
+                 by name or by typing an item code (e.g. IT0104), enter Qty / Rate / Disc % per row.
+                 "Discount % for all rows" applies one discount to every row.
+                 Buttons: Save, Print, Export PDF, WhatsApp, E-mail, Duplicate, Record Payment.
+  Invoices       All invoices with paid / partly paid / unpaid status, search, filters, actions.
+  Customers      Saved customer list with outstanding balance. Fill the form and press "Add Customer" - the
+                 form clears so you can add the next one. To change one, click it in the list, edit,
+                 press "Update Selected". "Create invoice for this customer".
+  Payments       Record payments received; see what each customer still owes.
+  Items          Item code (automatic), description, HSN (default 7117), default rate/GST, rate list.
+  Reports        Dashboard for the chosen period: sales, GST, received, outstanding, charts (trend, top
+                 items, top customers, GST, payment status, B2B/B2C). "Download Excel" gives a workbook with
+                 the charts and the data; "Download PDF" gives a printable report with the charts.
+                 The "Detailed report" tab has Daily / monthly / GST / HSN / customer / item / outstanding.
+  E-Invoice      Export JSON for the GST e-invoice portal; record the IRN / Ack / QR it gives back.
+  E-Way Bill     Enter transport details, export JSON for the e-way bill portal, record the number.
+  Backup & Restore  One-click backup of everything, restore from a backup file.
+  Admin          (administrator only) users and their start / end dates.
+  Settings       Business details, defaults, e-mail account, message templates.
+
+E-INVOICE AND E-WAY BILL - PLEASE READ
+  * This app does NOT connect to the GST portals. It prepares the JSON file; you upload it on the
+    portal (IRP / e-way bill portal), then copy the IRN, Ack No, Ack Date, signed QR (or the e-way
+    bill number) back into the app so they print on your invoice.
+  * E-invoicing is compulsory only above a turnover limit set by the government, and an e-way bill
+    only when the value of goods moved crosses a limit (Rs. 50,000 by default; change it in Settings).
+    Please confirm applicability, GST rates and HSN / SAC codes with your CA. HSN 7117 (imitation
+    jewellery) is the default; the GST rate is whatever you enter per item (3% is typical).
+  * An invoice with a recorded IRN cannot be edited or deleted in the app (the same rule the portal
+    applies). Cancel the IRN on the portal first, then use "Clear IRN record".
+  * Invoice numbers look like INV/2026-27/0001 and must stay within 16 characters, so the prefix is
+    limited to 3 letters/digits.
+
+SENDING INVOICES
+  WhatsApp  Opens WhatsApp (app or web) with the customer's number and your message typed in, and opens
+            the folder containing the invoice PDF. WhatsApp does not allow any program to attach a file
+            automatically - drag the PDF into the chat and press Send.
+  E-mail    "Send now" uses your own mail account (Settings > E-mail & WhatsApp). Gmail / Outlook need
+            an "app password". Or use "Open in my mail app" and attach the PDF (its folder opens).
+            The password is asked each time unless you tick "Remember" (then it is stored un-encrypted
+            in the database and in backups - only do this on a computer only you use).
+
+YOUR DATA
+  Everything is stored next to the program: database, invoices_pdf, backup, exports.
+  Take a backup regularly (the app offers one every time you exit).

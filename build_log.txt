@@ -1,0 +1,105 @@
+410 INFO: PyInstaller: 6.22.3, contrib hooks: 2026.10
+411 INFO: Python: 3.15.2
+584 INFO: Platform: Windows-11-10.0.26200-SP0
+584 INFO: Python environment: C:\Users\Abhilasha Saraf\AppData\Local\Programs\Python\Python315
+586 INFO: wrote C:\Users\Abhilasha Saraf\Downloads\Jewellery invoice maker\JewelleryInvoiceMaker.spec
+590 INFO: Removing temporary files and cleaning cache in C:\Users\Abhilasha Saraf\AppData\Local\pyinstaller
+646 INFO: Module search paths (PYTHONPATH):
+['C:\\Users\\Abhilasha Saraf\\Downloads\\Jewellery invoice maker',
+ 'C:\\Users\\Abhilasha '
+ 'Saraf\\AppData\\Local\\Programs\\Python\\Python315\\python315.zip',
+ 'C:\\Users\\Abhilasha '
+ 'Saraf\\AppData\\Local\\Programs\\Python\\Python315\\DLLs',
+ 'C:\\Users\\Abhilasha Saraf\\AppData\\Local\\Programs\\Python\\Python315\\Lib',
+ 'C:\\Users\\Abhilasha Saraf\\AppData\\Local\\Programs\\Python\\Python315',
+ 'C:\\Users\\Abhilasha '
+ 'Saraf\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\site-packages',
+ 'C:\\Users\\Abhilasha Saraf\\Downloads\\Jewellery invoice maker']
+1385 INFO: checking Analysis
+1385 INFO: Building Analysis because Analysis-00.toc is non existent
+1385 INFO: Looking for Python shared library...
+1385 INFO: Using Python shared library: C:\Users\Abhilasha Saraf\AppData\Local\Programs\Python\Python315\python315.dll
+1385 INFO: Running Analysis Analysis-00.toc
+1385 INFO: Target bytecode optimization level: 0
+1385 INFO: Initializing module dependency graph...
+1387 INFO: Initializing module graph hook caches...
+1410 INFO: Analyzing modules for base_library.zip ...
+3569 INFO: Processing standard module hook 'hook-encodings.py' from 'C:\\Users\\Abhilasha Saraf\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\site-packages\\PyInstaller\\hooks'
+4895 INFO: Processing standard module hook 'hook-math.py' from 'C:\\Users\\Abhilasha Saraf\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\site-packages\\PyInstaller\\hooks'
+7303 INFO: Processing standard module hook 'hook-difflib.py' from 'C:\\Users\\Abhilasha Saraf\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\site-packages\\PyInstaller\\hooks'
+7317 INFO: Processing standard module hook 'hook-heapq.py' from 'C:\\Users\\Abhilasha Saraf\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\site-packages\\PyInstaller\\hooks'
+7511 INFO: Processing standard module hook 'hook-pickle.py' from 'C:\\Users\\Abhilasha Saraf\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\site-packages\\PyInstaller\\hooks'
+9005 INFO: Caching module dependency graph...
+9064 INFO: Analyzing C:\Users\Abhilasha Saraf\Downloads\Jewellery invoice maker\jewellery_invoice_maker.py
+9806 INFO: Processing standard module hook 'hook-sqlite3.py' from 'C:\\Users\\Abhilasha Saraf\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\site-packages\\PyInstaller\\hooks'
+10271 INFO: Processing standard module hook 'hook-xml.py' from 'C:\\Users\\Abhilasha Saraf\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\site-packages\\PyInstaller\\hooks'
+10375 INFO: Processing standard module hook 'hook-xml.etree.cElementTree.py' from 'C:\\Users\\Abhilasha Saraf\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\site-packages\\PyInstaller\\hooks'
+10832 INFO: Processing standard module hook 'hook-reportlab.lib.utils.py' from 'C:\\Users\\Abhilasha Saraf\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+10918 INFO: Processing standard module hook 'hook-PIL.py' from 'C:\\Users\\Abhilasha Saraf\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\site-packages\\PyInstaller\\hooks'
+11074 INFO: Processing standard module hook 'hook-PIL.Image.py' from 'C:\\Users\\Abhilasha Saraf\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\site-packages\\PyInstaller\\hooks'
+11598 INFO: Processing standard module hook 'hook-numpy.py' from 'C:\\Users\\Abhilasha Saraf\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\site-packages\\PyInstaller\\hooks'
+12163 INFO: Processing pre-safe-import-module hook 'hook-typing_extensions.py' from 'C:\\Users\\Abhilasha Saraf\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+12164 INFO: SetuptoolsInfo: initializing cached setuptools info...
+13649 INFO: Processing standard module hook 'hook-multiprocessing.util.py' from 'C:\\Users\\Abhilasha Saraf\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\site-packages\\PyInstaller\\hooks'
+14190 INFO: Processing standard module hook 'hook-sysconfig.py' from 'C:\\Users\\Abhilasha Saraf\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\site-packages\\PyInstaller\\hooks'
+14199 INFO: Processing standard module hook 'hook-_ctypes.py' from 'C:\\Users\\Abhilasha Saraf\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\site-packages\\PyInstaller\\hooks'
+15192 INFO: Processing standard module hook 'hook-platform.py' from 'C:\\Users\\Abhilasha Saraf\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\site-packages\\PyInstaller\\hooks'
+15477 INFO: Processing standard module hook 'hook-webbrowser.py' from 'C:\\Users\\Abhilasha Saraf\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\site-packages\\PyInstaller\\hooks'
+18170 INFO: Processing standard module hook 'hook-psutil.py' from 'C:\\Users\\Abhilasha Saraf\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+18687 INFO: Processing standard module hook 'hook-charset_normalizer.py' from 'C:\\Users\\Abhilasha Saraf\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+19523 INFO: Processing standard module hook 'hook-PIL.ImageFilter.py' from 'C:\\Users\\Abhilasha Saraf\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\site-packages\\PyInstaller\\hooks'
+19979 INFO: Processing standard module hook 'hook-reportlab.pdfbase._fontdata.py' from 'C:\\Users\\Abhilasha Saraf\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+23014 INFO: Processing standard module hook 'hook-xml.dom.domreg.py' from 'C:\\Users\\Abhilasha Saraf\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\site-packages\\PyInstaller\\hooks'
+23239 INFO: Processing standard module hook 'hook-openpyxl.py' from 'C:\\Users\\Abhilasha Saraf\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+23487 INFO: Processing standard module hook 'hook-lxml.py' from 'C:\\Users\\Abhilasha Saraf\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+24057 INFO: Processing standard module hook 'hook-lxml.etree.py' from 'C:\\Users\\Abhilasha Saraf\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+25896 INFO: Processing standard module hook 'hook-PySide6.py' from 'C:\\Users\\Abhilasha Saraf\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\site-packages\\PyInstaller\\hooks'
+26266 INFO: Processing standard module hook 'hook-shiboken6.py' from 'C:\\Users\\Abhilasha Saraf\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\site-packages\\PyInstaller\\hooks'
+26683 INFO: Processing standard module hook 'hook-PySide6.QtNetwork.py' from 'C:\\Users\\Abhilasha Saraf\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\site-packages\\PyInstaller\\hooks'
+37256 INFO: Processing standard module hook 'hook-PySide6.QtCore.py' from 'C:\\Users\\Abhilasha Saraf\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\site-packages\\PyInstaller\\hooks'
+47134 INFO: Processing standard module hook 'hook-PySide6.QtGui.py' from 'C:\\Users\\Abhilasha Saraf\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\site-packages\\PyInstaller\\hooks'
+94955 INFO: Processing standard module hook 'hook-PySide6.QtWidgets.py' from 'C:\\Users\\Abhilasha Saraf\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\site-packages\\PyInstaller\\hooks'
+104461 INFO: Processing module hooks (post-graph stage)...
+105509 INFO: Processing standard module hook 'hook-lxml.isoschematron.py' from 'C:\\Users\\Abhilasha Saraf\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+106026 INFO: Processing standard module hook 'hook-PIL.SpiderImagePlugin.py' from 'C:\\Users\\Abhilasha Saraf\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\site-packages\\PyInstaller\\hooks'
+106314 INFO: Processing standard module hook 'hook-lxml.objectify.py' from 'C:\\Users\\Abhilasha Saraf\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+106328 INFO: Performing binary vs. data reclassification (134 entries)
+106434 INFO: Looking for ctypes DLLs
+106508 INFO: Analyzing run-time hooks ...
+106513 INFO: Including run-time hook 'pyi_rth_inspect.py' from 'C:\\Users\\Abhilasha Saraf\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+106518 INFO: Including run-time hook 'pyi_rth_pyside6.py' from 'C:\\Users\\Abhilasha Saraf\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+106522 INFO: Processing pre-find-module-path hook 'hook-_pyi_rth_utils.py' from 'C:\\Users\\Abhilasha Saraf\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\site-packages\\PyInstaller\\hooks\\pre_find_module_path'
+106526 INFO: Processing standard module hook 'hook-_pyi_rth_utils.py' from 'C:\\Users\\Abhilasha Saraf\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\site-packages\\PyInstaller\\hooks'
+106532 INFO: Including run-time hook 'pyi_rth_pkgutil.py' from 'C:\\Users\\Abhilasha Saraf\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+106537 INFO: Including run-time hook 'pyi_rth_multiprocessing.py' from 'C:\\Users\\Abhilasha Saraf\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+106560 INFO: Creating base_library.zip...
+106600 INFO: Looking for dynamic libraries
+109476 INFO: Extra DLL search directories (AddDllDirectory): ['C:\\Users\\Abhilasha Saraf\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\site-packages\\shiboken6', 'C:\\Users\\Abhilasha Saraf\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\site-packages\\numpy.libs']
+109476 INFO: Extra DLL search directories (PATH): ['C:\\Users\\Abhilasha Saraf\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\site-packages\\PySide6']
+111606 INFO: Warnings written to C:\Users\Abhilasha Saraf\Downloads\Jewellery invoice maker\build\JewelleryInvoiceMaker\warn-JewelleryInvoiceMaker.txt
+111700 INFO: Graph cross-reference written to C:\Users\Abhilasha Saraf\Downloads\Jewellery invoice maker\build\JewelleryInvoiceMaker\xref-JewelleryInvoiceMaker.html
+111767 INFO: checking PYZ
+111768 INFO: Building PYZ because PYZ-00.toc is non existent
+111768 INFO: Building PYZ (ZlibArchive) C:\Users\Abhilasha Saraf\Downloads\Jewellery invoice maker\build\JewelleryInvoiceMaker\PYZ-00.pyz
+112508 INFO: Building PYZ (ZlibArchive) C:\Users\Abhilasha Saraf\Downloads\Jewellery invoice maker\build\JewelleryInvoiceMaker\PYZ-00.pyz completed successfully.
+112538 INFO: checking PKG
+112538 INFO: Building PKG because PKG-00.toc is non existent
+112539 INFO: Building PKG (CArchive) JewelleryInvoiceMaker.pkg
+112739 INFO: Building PKG (CArchive) JewelleryInvoiceMaker.pkg completed successfully.
+112742 INFO: Bootloader C:\Users\Abhilasha Saraf\AppData\Local\Programs\Python\Python315\Lib\site-packages\PyInstaller\bootloader\Windows-64bit-intel\runw.exe
+112742 INFO: checking EXE
+112742 INFO: Building EXE because EXE-00.toc is non existent
+112742 INFO: Building EXE from EXE-00.toc
+112742 INFO: Copying bootloader EXE to C:\Users\Abhilasha Saraf\Downloads\Jewellery invoice maker\build\JewelleryInvoiceMaker\JewelleryInvoiceMaker.exe
+112754 INFO: Copying icon to EXE
+112763 INFO: Copying 0 resources to EXE
+112763 INFO: Embedding manifest in EXE
+112773 INFO: Appending PKG archive to EXE
+112794 INFO: Fixing EXE headers
+112990 INFO: Building EXE from EXE-00.toc completed successfully.
+112995 INFO: checking COLLECT
+112995 INFO: Building COLLECT because COLLECT-00.toc is non existent
+112996 INFO: Building COLLECT COLLECT-00.toc
+114262 INFO: Building COLLECT COLLECT-00.toc completed successfully.
+114270 INFO: Build complete! The results are available in: C:\Users\Abhilasha Saraf\Downloads\Jewellery invoice maker\dist\v3
+FINISHED exit=0 

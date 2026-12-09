@@ -1,0 +1,23 @@
+PASS  data folder writable: C:\Users\Abhilasha Saraf\Downloads\Jewellery invoice maker\dist\v3\JewelleryInvoiceMaker 
+PASS  database created 
+PASS  item master seeded (360 items)
+PASS  invoice saved & reloaded 
+PASS  shipping saved 
+PASS  rate list loaded 
+PASS  backup created C:\Users\Abhilasha Saraf\Downloads\Jewellery invoice maker\dist\v3\JewelleryInvoiceMaker\backup\selftest_backup_20261208_211025.db
+PASS  invoice deleted 
+PASS  restore brought invoice back 
+PASS  PDF exported C:\Users\Abhilasha Saraf\Downloads\Jewellery invoice maker\dist\v3\JewelleryInvoiceMaker\invoices_pdf\selftest_invoice.pdf
+PASS  item codes assigned 
+PASS  discount and HSN saved 
+PASS  payment recorded 
+PASS  e-invoice JSON written 
+PASS  report works 
+PASS  Excel dashboard report written 
+PASS  PDF dashboard report written 
+PASS  GST invoice PDF exported 
+PASS  login accepts valid user 
+PASS  login refuses wrong password 
+PASS  login refuses expired user 
+SELF-TEST PASSED
+exit=0 

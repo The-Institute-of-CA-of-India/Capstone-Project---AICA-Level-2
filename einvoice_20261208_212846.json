@@ -1,0 +1,68 @@
+[
+  {
+    "Version": "1.1",
+    "TranDtls": {
+      "TaxSch": "GST",
+      "SupTyp": "B2B",
+      "RegRev": "N",
+      "IgstOnIntra": "N"
+    },
+    "DocDtls": {
+      "Typ": "INV",
+      "No": "INV/2026-27/0004",
+      "Dt": "08/12/2026"
+    },
+    "SellerDtls": {
+      "Gstin": "07ABEEE1234F1Z2",
+      "LglNm": "Abhilasha Saraf",
+      "TrdNm": "Abhilasha Saraf",
+      "Addr1": "1922 Ranibagh",
+      "Loc": "Delhi",
+      "Pin": 110034,
+      "Stcd": "07",
+      "Ph": 9891675636
+    },
+    "BuyerDtls": {
+      "Gstin": "07ABCDE1234F1Z2",
+      "LglNm": "CVA",
+      "Pos": "07",
+      "Addr1": "J 405 Corona Sector-37",
+      "Loc": "DElhi",
+      "Pin": 110034,
+      "Stcd": "07",
+      "Ph": 9891675636
+    },
+    "ItemList": [
+      {
+        "SlNo": "1",
+        "PrdDesc": "3 stone earring",
+        "IsServc": "N",
+        "HsnCd": "7117",
+        "Qty": 1000.0,
+        "Unit": "NOS",
+        "UnitPrice": 280.0,
+        "TotAmt": 280000.0,
+        "Discount": 0.0,
+        "AssAmt": 280000.0,
+        "GstRt": 3.0,
+        "IgstAmt": 0.0,
+        "CgstAmt": 4200.0,
+        "SgstAmt": 4200.0,
+        "CesRt": 0,
+        "CesAmt": 0,
+        "TotItemVal": 288400.0
+      }
+    ],
+    "ValDtls": {
+      "AssVal": 280000.0,
+      "CgstVal": 4200.0,
+      "SgstVal": 4200.0,
+      "IgstVal": 0.0,
+      "CesVal": 0,
+      "Disc": 0,
+      "OthChrg": 0,
+      "RndOffAmt": 0.0,
+      "TotInvVal": 288400.0
+    }
+  }
+]
