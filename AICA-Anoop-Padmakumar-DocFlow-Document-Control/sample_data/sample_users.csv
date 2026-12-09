@@ -1,0 +1,22 @@
+username,name,division,roles,password
+admin,System Administrator,IT,admin,Welcome#2026x
+fin_head,Finance Head,finance,finance_head,Welcome#2026x
+gm_office,General Manager,management,management,Welcome#2026x
+dc1,Document Controller 1,finance,document_controller,Welcome#2026x
+dc2,Document Controller 2,finance,document_controller,Welcome#2026x
+civil_mgr,Civil Manager,civil,division_manager; division_approver,Welcome#2026x
+elec_mgr,Electrical Manager,electrical,division_manager; division_approver,Welcome#2026x
+mech_mgr,Mechanical Manager,mechanical,division_manager; division_approver,Welcome#2026x
+admin_mgr,Admin Manager,admin,division_manager; division_approver,Welcome#2026x
+hr_mgr,HR Manager,HR,division_manager; division_approver,Welcome#2026x
+scm_mgr,SCM Manager,SCM,division_manager; division_approver,Welcome#2026x
+sip_mgr,SIP Manager,SIP,division_manager; division_approver,Welcome#2026x
+stores1,Stores Officer,stores,stores,Welcome#2026x
+procure1,Procurement Officer,procurement,procurement,Welcome#2026x
+civil_coord,Civil Coordinator,civil,division_approver,Welcome#2026x
+elec_coord,Electrical Coordinator,electrical,division_approver,Welcome#2026x
+mech_coord,Mechanical Coordinator,mechanical,division_approver,Welcome#2026x
+sip_coord,SIP Coordinator,SIP,division_approver,Welcome#2026x
+admin_coord,Admin Coordinator,admin,division_approver,Welcome#2026x
+accounts1,Accountant 1,finance,accounts,Welcome#2026x
+accounts2,Accountant 2,finance,accounts,Welcome#2026x
