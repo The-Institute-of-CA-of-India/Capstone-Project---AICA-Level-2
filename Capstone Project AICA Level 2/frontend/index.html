@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bharat TaxPlanner | Full-Stack Family Tax Studio | AY 2027-28</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233b82f6'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='38' font-family='Arial' font-weight='bold' fill='white'%3E%E2%82%B9%3C/text%3E%3C/svg%3E">
+  <meta name="description" content="Full-stack multi-assessee Indian Income Tax comparison web application for AY 2027-28 (FY 2026-27). Developed by CA Vineeta Mantri.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
+</head>
+<body>
+
+  <!-- App Header -->
+  <header class="app-header">
+    <div class="header-container">
+      <div class="brand-section">
+        <div class="brand-icon">₹</div>
+        <div class="brand-text">
+          <h1>Bharat TaxPlanner (AY 2027-28)</h1>
+          <div class="brand-text-row">
+            <span class="developer-badge">⭐ Developed by CA Vineeta Mantri</span>
+            <span style="font-size:0.74rem; color:var(--text-secondary);">| Full-Stack Family Tax Planning Studio</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Financial Year & Assessment Year Auto-Sync Selector -->
+      <div class="fy-ay-selector-group">
+        <div class="selector-field">
+          <label for="select-fy">FY</label>
+          <select id="select-fy" aria-label="Select Financial Year">
+            <option value="2026-27" selected>2026-27 (AY 2027-28)</option>
+            <option value="2025-26">2025-26 (AY 2026-27)</option>
+            <option value="2024-25">2024-25 (AY 2025-26)</option>
+            <option value="2023-24">2023-24 (AY 2024-25)</option>
+          </select>
+        </div>
+        <span class="sync-arrow">⇄</span>
+        <div class="selector-field">
+          <label for="select-ay">AY</label>
+          <select id="select-ay" aria-label="Select Assessment Year">
+            <option value="2027-28" selected>2027-28 (Latest)</option>
+            <option value="2026-27">2026-27</option>
+            <option value="2025-26">2025-26</option>
+            <option value="2024-25">2024-25</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Header Action Buttons -->
+      <div class="header-actions">
+        <button id="btn-optimize-all" class="btn btn-success" type="button" title="Auto-select lowest tax regime for each family member">
+          ⚡ Optimize All
+        </button>
+        <button id="btn-scroll-comparison" class="btn btn-secondary" type="button" title="View Full Comparison Matrix Table">
+          📊 Matrix Table
+        </button>
+        <button id="btn-export-csv" class="btn btn-secondary" type="button" title="Download Excel-ready CSV comparison matrix">
+          📥 CSV
+        </button>
+        <button id="btn-print" class="btn btn-secondary" type="button" title="Print or save PDF report">
+          🖨️ Print / PDF
+        </button>
+        <button id="btn-clear-all" class="btn btn-danger btn-sm" type="button" title="Clear all sample data to zero for fresh entry">
+          🧹 Clear Data
+        </button>
+        <button id="btn-reset-demo" class="btn btn-secondary btn-sm" type="button" title="Reload sample family profile">
+          🔄 Sample Family
+        </button>
+        <button id="btn-theme-toggle" class="btn btn-icon" type="button" title="Toggle Dark/Light Mode" aria-label="Toggle Theme">
+          🌓
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Full-Stack Workspace & Cloud Persistence Bar -->
+  <section class="workspace-bar" aria-label="Client Workspace and Persistence Controls">
+    <div class="workspace-bar-inner">
+      <div class="workspace-left">
+        <span class="sync-pill" id="sync-status-pill" data-status="guest">● Guest Sandbox</span>
+
+        <div class="plan-switcher-group" id="plan-switcher-group" style="display:none;">
+          <label for="select-plan" class="workspace-label">Client Plan:</label>
+          <select id="select-plan" class="workspace-select" aria-label="Select Saved Family Plan"></select>
+          <button id="btn-new-plan" class="btn btn-primary btn-sm" type="button">+ New Plan</button>
+          <button id="btn-edit-plan" class="btn btn-secondary btn-sm" type="button" title="Edit Plan Details">✏️ Plan Info</button>
+          <button id="btn-snapshots" class="btn btn-secondary btn-sm" type="button" title="Save or restore scenario snapshots">📸 Snapshots</button>
+          <button id="btn-export-json" class="btn btn-secondary btn-sm" type="button" title="Download JSON backup">📦 JSON</button>
+          <button id="btn-import-json" class="btn btn-secondary btn-sm" type="button" title="Import JSON plan">📤 Import</button>
+          <input type="file" id="input-import-file" accept=".json,application/json" style="display:none;" />
+        </div>
+
+        <div class="guest-cta-group" id="guest-cta-group">
+          <span class="workspace-hint">Sign in to save multiple family/client plans &amp; snapshots in the database.</span>
+        </div>
+      </div>
+
+      <div class="workspace-right" id="auth-controls">
+        <!-- Rendered by app.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Prominent Author Ribbon -->
+  <aside class="author-ribbon" aria-label="Author Attribution">
+    <span>⭐ <strong>Developed by CA Vineeta Mantri</strong> &bull; Simultaneous Multi-Assessee Tax Calculator &amp; Family Planning Studio (AY 2027-28)</span>
+  </aside>
+
+  <main>
+    <!-- Family Grand Total Dashboard Banner -->
+    <section class="family-dashboard-banner" aria-label="Family Tax Overview">
+      <div class="family-summary-card">
+        <div class="family-summary-grid">
+
+          <!-- Optimal Family Tax -->
+          <div class="summary-stat-box highlight">
+            <span class="stat-label">🛡️ Optimal Family Tax (Best Regime Mix)</span>
+            <span class="stat-value success" id="family-total-optimal">₹0</span>
+            <span class="stat-subtext" id="family-savings-highlight">Potential family tax saving: ₹0</span>
+          </div>
+
+          <!-- All New Regime Total -->
+          <div class="summary-stat-box">
+            <span class="stat-label">⚡ If All Choose New Regime</span>
+            <span class="stat-value regime-new" id="family-total-new">₹0</span>
+            <span class="stat-subtext" id="family-new-diff">Difference vs optimal</span>
+          </div>
+
+          <!-- All Old Regime Total -->
+          <div class="summary-stat-box">
+            <span class="stat-label">📜 If All Choose Old Regime</span>
+            <span class="stat-value regime-old" id="family-total-old">₹0</span>
+            <span class="stat-subtext" id="family-old-diff">Difference vs optimal</span>
+          </div>
+
+          <!-- Aggregate Income & Deductions -->
+          <div class="summary-stat-box">
+            <span class="stat-label">💼 Total Family Gross Income</span>
+            <span class="stat-value" id="family-total-gross">₹0</span>
+            <span class="stat-subtext" id="family-total-deductions">Total Deductions Claimed: ₹0</span>
+          </div>
+
+          <!-- Quick Action -->
+          <div class="family-quick-actions">
+            <button id="btn-add-member-top" class="btn btn-primary btn-sm" type="button">
+              + Add Assessee
+            </button>
+            <span class="stat-subtext" id="family-count-indicator">4 Assessees Active</span>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Global Head Navigation Tabs -->
+    <div class="head-tabs-bar-wrapper">
+      <div class="head-tabs-bar" id="head-tabs-bar">
+        <button class="head-tab-btn active" type="button" data-tab="all" onclick="window.switchTab(this, 'all')">📑 All Heads (Full Studio)</button>
+        <button class="head-tab-btn" type="button" data-tab="salary" onclick="window.switchTab(this, 'salary')">💼 Salary</button>
+        <button class="head-tab-btn tab-presumptive" type="button" data-tab="business" onclick="window.switchTab(this, 'business')">🏢 Business &amp; 44AD / 44ADA Presumptive</button>
+        <button class="head-tab-btn" type="button" data-tab="houseProperty" onclick="window.switchTab(this, 'houseProperty')">🏠 House Property</button>
+        <button class="head-tab-btn" type="button" data-tab="capitalGains" onclick="window.switchTab(this, 'capitalGains')">📈 Capital Gains</button>
+        <button class="head-tab-btn" type="button" data-tab="otherSources" onclick="window.switchTab(this, 'otherSources')">🪙 Other Sources</button>
+        <button class="head-tab-btn" type="button" data-tab="deductions" onclick="window.switchTab(this, 'deductions')">🧾 Deductions (Old Regime)</button>
+      </div>
+    </div>
+
+    <!-- Quick Navigation / Member Filter Bar -->
+    <div class="view-controls-bar">
+      <div class="member-pills-list" id="member-quick-pills"></div>
+      <div style="font-size:0.75rem; color:var(--text-muted); display:flex; align-items:center; gap:0.4rem;">
+        <span>💡 <em>Server-verified calculations &amp; automatic database sync when signed in.</em></span>
+      </div>
+    </div>
+
+    <!-- Side-by-Side Assessee Calculators Studio -->
+    <section class="assessees-container" aria-label="Side-by-Side Assessee Tax Calculators">
+      <div class="assessees-grid" id="assessees-grid"></div>
+    </section>
+
+    <!-- Family Analytics Section: Full Matrix Table & Visual Charts -->
+    <section class="family-analytics-section" id="comparison-matrix-section">
+      <div class="analytics-card">
+        <div class="section-title-row">
+          <h2>📋 Comprehensive Side-by-Side Family Tax Comparison Matrix (AY <span id="matrix-ay-label">2027-28</span>)</h2>
+          <span class="developer-badge">Architected by CA Vineeta Mantri</span>
+        </div>
+        <div class="comparison-table-wrapper">
+          <table class="comparison-table" id="full-comparison-table"></table>
+        </div>
+      </div>
+
+      <div class="charts-grid">
+        <div class="chart-card">
+          <h4>📊 Member Tax Comparison: Old vs New Regime</h4>
+          <div class="chart-canvas-container">
+            <canvas id="chart-tax-comparison"></canvas>
+          </div>
+        </div>
+        <div class="chart-card">
+          <h4>🥧 Total Family Income Distribution by Head</h4>
+          <div class="chart-canvas-container">
+            <canvas id="chart-income-distribution"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- App Footer -->
+  <footer class="app-footer">
+    <div style="margin-bottom:0.6rem;">
+      <span class="developer-badge" style="font-size:0.85rem; padding:0.3rem 0.95rem;">⭐ Developed by CA Vineeta Mantri</span>
+    </div>
+    <p><strong>Bharat TaxPlanner (AY 2027-28)</strong> • Developed by <strong>CA Vineeta Mantri</strong> (Fellow Chartered Accountant)</p>
+    <p style="font-size:0.76rem; color:var(--text-muted);">Full-stack multi-assessee tax computation &amp; family tax optimization platform under the Income Tax Act, 1961.</p>
+  </footer>
+
+  <!-- Detailed Tax Breakdown Modal -->
+  <div class="modal-overlay" id="breakdown-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="modal-title">Tax Computation Details</h3>
+        <button class="modal-close-btn" id="btn-close-modal" aria-label="Close dialog">✕</button>
+      </div>
+      <div class="modal-body" id="modal-body-content"></div>
+    </div>
+  </div>
+
+  <!-- Auth Modal (Sign In / Register) -->
+  <div class="modal-overlay" id="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+    <div class="modal-box modal-box-sm">
+      <div class="modal-header">
+        <h3 id="auth-modal-title">Sign In to Bharat TaxPlanner</h3>
+        <button class="modal-close-btn" id="btn-close-auth-modal" aria-label="Close dialog">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="auth-tabs">
+          <button type="button" class="auth-tab active" id="tab-login" data-mode="login">Sign In</button>
+          <button type="button" class="auth-tab" id="tab-register" data-mode="register">Create Account</button>
+        </div>
+
+        <form id="auth-form" class="modal-form">
+          <div id="register-fields" style="display:none;">
+            <div class="form-field">
+              <label for="auth-fullname">Full Name / CA Practice Name</label>
+              <input type="text" id="auth-fullname" class="form-control" placeholder="e.g. CA Rohan Mehta" />
+            </div>
+            <div class="form-field">
+              <label for="auth-role">Account Type</label>
+              <select id="auth-role" class="form-control">
+                <option value="family">Family / Individual</option>
+                <option value="ca">Chartered Accountant / Tax Advisor</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="auth-email">Email Address</label>
+            <input type="email" id="auth-email" class="form-control" required placeholder="name@example.com" />
+          </div>
+
+          <div class="form-field">
+            <label for="auth-password">Password</label>
+            <input type="password" id="auth-password" class="form-control" required minlength="6" placeholder="Minimum 6 characters" />
+          </div>
+
+          <div id="auth-error" class="form-error" style="display:none;"></div>
+
+          <button type="submit" class="btn btn-primary" id="btn-auth-submit" style="width:100%; justify-content:center;">
+            Sign In
+          </button>
+        </form>
+
+        <div class="demo-callout">
+          <div>
+            <strong>Demo CA Account:</strong> <code>demo@bharattaxplanner.in</code> / <code>Demo@1234</code>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-demo-fill-login">⚡ One-Click Demo Login</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Create / Edit Plan Modal -->
+  <div class="modal-overlay" id="plan-modal" role="dialog" aria-modal="true" aria-labelledby="plan-modal-title">
+    <div class="modal-box modal-box-sm">
+      <div class="modal-header">
+        <h3 id="plan-modal-title">New Family Tax Plan</h3>
+        <button class="modal-close-btn" id="btn-close-plan-modal" aria-label="Close dialog">✕</button>
+      </div>
+      <div class="modal-body">
+        <form id="plan-form" class="modal-form">
+          <input type="hidden" id="plan-edit-id" value="" />
+          <div class="form-field">
+            <label for="plan-title">Plan / Family Name</label>
+            <input type="text" id="plan-title" class="form-control" required placeholder="e.g. Kapoor Family — FY 2026-27" />
+          </div>
+          <div class="form-row-2">
+            <div class="form-field">
+              <label for="plan-client-code">Client Code (Optional)</label>
+              <input type="text" id="plan-client-code" class="form-control" placeholder="e.g. CL-KAPOOR-03" />
+            </div>
+            <div class="form-field">
+              <label for="plan-fy">Financial Year</label>
+              <select id="plan-fy" class="form-control">
+                <option value="2026-27">2026-27 (AY 2027-28)</option>
+                <option value="2025-26">2025-26 (AY 2026-27)</option>
+                <option value="2024-25">2024-25 (AY 2025-26)</option>
+                <option value="2023-24">2023-24 (AY 2024-25)</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-field" id="plan-template-field">
+            <label for="plan-template">Starting Template</label>
+            <select id="plan-template" class="form-control">
+              <option value="sample">Sample 4-Member Family (Salaried + 44AD + 44ADA + HUF)</option>
+              <option value="blank">Blank 4-Member Family (All Zeros)</option>
+              <option value="custom">Clone Current Open Workspace</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="plan-notes">Advisor / Family Notes</label>
+            <textarea id="plan-notes" class="form-control" rows="3" placeholder="Tax planning assumptions, NPS options, HUF notes..."></textarea>
+          </div>
+          <div id="plan-error" class="form-error" style="display:none;"></div>
+          <div style="display:flex; gap:0.65rem; justify-content:space-between; align-items:center;">
+            <button type="button" class="btn btn-danger btn-sm" id="btn-delete-plan" style="display:none;">🗑️ Delete Plan</button>
+            <button type="submit" class="btn btn-primary" id="btn-plan-submit" style="margin-left:auto;">Create Plan</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Snapshots History Modal -->
+  <div class="modal-overlay" id="snapshots-modal" role="dialog" aria-modal="true" aria-labelledby="snapshots-modal-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="snapshots-modal-title">📸 Scenario Snapshots</h3>
+        <button class="modal-close-btn" id="btn-close-snapshots-modal" aria-label="Close dialog">✕</button>
+      </div>
+      <div class="modal-body">
+        <form id="snapshot-form" style="display:flex; gap:0.65rem; align-items:center;">
+          <input type="text" id="snapshot-label" class="form-control" required placeholder="Snapshot name (e.g. Before 80CCD(2) Employer NPS)" style="flex:1;" />
+          <button type="submit" class="btn btn-primary">Save Snapshot</button>
+        </form>
+        <div id="snapshots-list" class="snapshots-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <script src="/static/taxCalculator.js"></script>
+  <script src="/static/api.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>

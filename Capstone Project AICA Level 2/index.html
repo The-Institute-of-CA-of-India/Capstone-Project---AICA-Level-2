@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bharat TaxPlanner | Developed by CA Vineeta Mantri | AY 2027-28 Tax Calculator</title>
+  <meta name="description" content="Side-by-side tax calculation for at least 4 family members simultaneously for AY 2027-28 (FY 2026-27). Developed by CA Vineeta Mantri. Compares Old vs New Regime, Presumptive Taxation (44AD, 44ADA), Salaried, and HUF.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <!-- Chart.js CDN for visual analytics -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
+</head>
+<body>
+
+  <!-- App Header -->
+  <header class="app-header">
+    <div class="header-container">
+      <div class="brand-section">
+        <div class="brand-icon">₹</div>
+        <div class="brand-text">
+          <h1>Bharat TaxPlanner (AY 2027-28)</h1>
+          <div class="brand-text-row">
+            <span class="developer-badge">⭐ Developed by CA Vineeta Mantri</span>
+            <span style="font-size:0.74rem; color:var(--text-secondary);">| Family Tax Planning & Optimization Studio</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Financial Year & Assessment Year Auto-Sync Selector (Latest AY 2027-28 Default) -->
+      <div class="fy-ay-selector-group">
+        <div class="selector-field">
+          <label for="select-fy">FY</label>
+          <select id="select-fy" aria-label="Select Financial Year">
+            <option value="2026-27" selected>2026-27 (AY 2027-28)</option>
+            <option value="2025-26">2025-26 (AY 2026-27)</option>
+            <option value="2024-25">2024-25 (AY 2025-26)</option>
+            <option value="2023-24">2023-24 (AY 2024-25)</option>
+          </select>
+        </div>
+        <span class="sync-arrow">⇄</span>
+        <div class="selector-field">
+          <label for="select-ay">AY</label>
+          <select id="select-ay" aria-label="Select Assessment Year">
+            <option value="2027-28" selected>2027-28 (Latest)</option>
+            <option value="2026-27">2026-27</option>
+            <option value="2025-26">2025-26</option>
+            <option value="2024-25">2024-25</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Header Action Buttons -->
+      <div class="header-actions">
+        <button id="btn-optimize-all" class="btn btn-success" type="button" title="Auto-select lowest tax regime for each family member">
+          ⚡ Optimize All
+        </button>
+        <button id="btn-scroll-comparison" class="btn btn-secondary" type="button" title="View Full Comparison Matrix Table">
+          📊 Matrix Table
+        </button>
+        <button id="btn-print" class="btn btn-secondary" type="button" title="Print or save PDF report">
+          🖨️ Print / PDF
+        </button>
+        <button id="btn-clear-all" class="btn btn-danger btn-sm" type="button" title="Clear all sample data to zero for fresh entry">
+          🧹 Clear Data
+        </button>
+        <button id="btn-reset-demo" class="btn btn-secondary btn-sm" type="button" title="Reload sample family profile">
+          🔄 Sample Family
+        </button>
+        <button id="btn-theme-toggle" class="btn btn-icon" type="button" title="Toggle Dark/Light Mode" aria-label="Toggle Theme">
+          🌓
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Prominent Author Ribbon -->
+  <aside class="author-ribbon" aria-label="Author Attribution">
+    <span>⭐ <strong>Developed by CA Vineeta Mantri</strong> &bull; Simultaneous Multi-Assessee Tax Calculator & Family Planning Studio (AY 2027-28)</span>
+  </aside>
+
+  <main>
+    <!-- Family Grand Total Dashboard Banner -->
+    <section class="family-dashboard-banner" aria-label="Family Tax Overview">
+      <div class="family-summary-card">
+        <div class="family-summary-grid">
+          
+          <!-- Optimal Family Tax -->
+          <div class="summary-stat-box highlight">
+            <span class="stat-label">🛡️ Optimal Family Tax (Best Regime Mix)</span>
+            <span class="stat-value success" id="family-total-optimal">₹0</span>
+            <span class="stat-subtext" id="family-savings-highlight">Potential family tax saving: ₹0</span>
+          </div>
+
+          <!-- All New Regime Total -->
+          <div class="summary-stat-box">
+            <span class="stat-label">⚡ If All Choose New Regime</span>
+            <span class="stat-value regime-new" id="family-total-new">₹0</span>
+            <span class="stat-subtext" id="family-new-diff">Difference vs optimal</span>
+          </div>
+
+          <!-- All Old Regime Total -->
+          <div class="summary-stat-box">
+            <span class="stat-label">📜 If All Choose Old Regime</span>
+            <span class="stat-value regime-old" id="family-total-old">₹0</span>
+            <span class="stat-subtext" id="family-old-diff">Difference vs optimal</span>
+          </div>
+
+          <!-- Aggregate Income & Deductions -->
+          <div class="summary-stat-box">
+            <span class="stat-label">💼 Total Family Gross Income</span>
+            <span class="stat-value" id="family-total-gross">₹0</span>
+            <span class="stat-subtext" id="family-total-deductions">Total Deductions Claimed: ₹0</span>
+          </div>
+
+          <!-- Quick Action -->
+          <div class="family-quick-actions">
+            <button id="btn-add-member-top" class="btn btn-primary btn-sm" type="button">
+              + Add Assessee
+            </button>
+            <span class="stat-subtext" id="family-count-indicator">4 Assessees Active</span>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Global Head Navigation Tabs (Click to expand any head across all 4 calculators) -->
+    <div class="head-tabs-bar-wrapper">
+      <div class="head-tabs-bar" id="head-tabs-bar">
+        <button class="head-tab-btn active" type="button" data-tab="all" onclick="window.switchTab(this, 'all')">📑 All Heads (Full Studio)</button>
+        <button class="head-tab-btn" type="button" data-tab="salary" onclick="window.switchTab(this, 'salary')">💼 Salary</button>
+        <button class="head-tab-btn tab-presumptive" type="button" data-tab="business" onclick="window.switchTab(this, 'business')">🏢 Business & 44AD / 44ADA Presumptive</button>
+        <button class="head-tab-btn" type="button" data-tab="houseProperty" onclick="window.switchTab(this, 'houseProperty')">🏠 House Property</button>
+        <button class="head-tab-btn" type="button" data-tab="capitalGains" onclick="window.switchTab(this, 'capitalGains')">📈 Capital Gains</button>
+        <button class="head-tab-btn" type="button" data-tab="otherSources" onclick="window.switchTab(this, 'otherSources')">🪙 Other Sources</button>
+        <button class="head-tab-btn" type="button" data-tab="deductions" onclick="window.switchTab(this, 'deductions')">🧾 Deductions (Old Regime)</button>
+      </div>
+    </div>
+
+    <!-- Quick Navigation / Member Filter Bar -->
+    <div class="view-controls-bar">
+      <div class="member-pills-list" id="member-quick-pills">
+        <!-- Dynamically rendered pills for quick jumping -->
+      </div>
+      <div style="font-size:0.75rem; color:var(--text-muted); display:flex; align-items:center; gap:0.4rem;">
+        <span>💡 <em>Click any section below to expand or collapse. All inputs are open and ready for typing!</em></span>
+      </div>
+    </div>
+
+    <!-- Side-by-Side 4-Assessee Calculators Studio -->
+    <section class="assessees-container" aria-label="Side-by-Side Assessee Tax Calculators">
+      <div class="assessees-grid" id="assessees-grid">
+        <!-- 4 Assessee Cards rendered by app.js -->
+      </div>
+    </section>
+
+    <!-- Family Analytics Section: Full Matrix Table & Visual Charts -->
+    <section class="family-analytics-section" id="comparison-matrix-section">
+      
+      <!-- Detailed Side-by-Side Comparison Table -->
+      <div class="analytics-card">
+        <div class="section-title-row">
+          <h2>📋 Comprehensive Side-by-Side Family Tax Comparison Matrix (AY 2027-28)</h2>
+          <span class="developer-badge">Architected by CA Vineeta Mantri</span>
+        </div>
+        <div class="comparison-table-wrapper">
+          <table class="comparison-table" id="full-comparison-table">
+            <!-- Rendered dynamically -->
+          </table>
+        </div>
+      </div>
+
+      <!-- Charts Row -->
+      <div class="charts-grid">
+        <div class="chart-card">
+          <h4>📊 Member Tax Comparison: Old vs New Regime</h4>
+          <div class="chart-canvas-container">
+            <canvas id="chart-tax-comparison"></canvas>
+          </div>
+        </div>
+        <div class="chart-card">
+          <h4>🥧 Total Family Income Distribution by Head</h4>
+          <div class="chart-canvas-container">
+            <canvas id="chart-income-distribution"></canvas>
+          </div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- App Footer with CA Vineeta Mantri Signature -->
+  <footer class="app-footer">
+    <div style="margin-bottom:0.6rem;">
+      <span class="developer-badge" style="font-size:0.85rem; padding:0.3rem 0.95rem;">⭐ Developed by CA Vineeta Mantri</span>
+    </div>
+    <p><strong>Bharat TaxPlanner (AY 2027-28)</strong> • Developed by <strong>CA Vineeta Mantri</strong> (Fellow Chartered Accountant)</p>
+    <p style="font-size:0.76rem; color:var(--text-muted);">Simultaneous multi-assessee tax calculation and family tax optimization engine under the Income Tax Act, 1961.</p>
+  </footer>
+
+  <!-- Detailed Tax Breakdown Modal -->
+  <div class="modal-overlay" id="breakdown-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="modal-title">Tax Computation Details</h3>
+        <button class="modal-close-btn" id="btn-close-modal" aria-label="Close dialog">✕</button>
+      </div>
+      <div class="modal-body" id="modal-body-content">
+        <!-- Injected dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <script src="taxCalculator.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
