@@ -7,7 +7,7 @@
 > A Windows desktop app that turns a client's raw sales registers, purchase/ITC registers, e-invoices and trial balance into a reviewed, CA-ready **GSTR-3B working** (plus GSTR-1 support) – for a client with many GSTINs across many states.
 > It prepares a **working for CA review**. It does **not** file returns.
 
-📹 **Demo video:** https://docs.google.com/videos/d/13kUyScJOzUQq5y5dFSJZ6spiXpih2f-34OAutZDj8Z4/edit?usp=drive_link
+📹 **Demo video:** https://docs.google.com/videos/d/1kbrw_x-jOpntUDJWoPLFHwm6cV8LmY8mXZg1g9Bl1KQ/play?usp=sharing
 
 ---
 
