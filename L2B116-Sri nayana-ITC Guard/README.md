@@ -4,7 +4,7 @@
 **AICA Level 2 – Individual Capstone Project**
 **Submitted by:** CA Sri Nayana · Membership no. 250085 · AICA Level 2 Batch 116, [Centre]
 
-**Video presentation:** (https://github.com/The-Institute-of-CA-of-India/Capstone-Project---AICA-Level-2)
+**Video presentation:** (https://drive.google.com/file/d/1WCrWnZeY3HuxIZ5c5dfxxEtqhZkEkskE/view?usp=sharing)
 
 ---
 
