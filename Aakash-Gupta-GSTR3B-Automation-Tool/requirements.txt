@@ -1,0 +1,12 @@
+PySide6
+pandas
+numpy
+openpyxl
+xlrd
+SQLAlchemy
+reportlab
+pdfplumber
+RapidFuzz
+qt-material
+keyring
+selenium
