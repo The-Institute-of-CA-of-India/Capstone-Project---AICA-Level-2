@@ -6,7 +6,7 @@ Created by **Kavitha Rao D B (Mys)**.
 
 ## Demo video
 
-▶ **Video:** _coming soon (link will be added after recording)_
+▶ **Video:** [Watch the FinTote demo (Google Drive)](https://drive.google.com/file/d/1V1ay9rFrbU0TASF4zLvL_ZJTp2B6ziFi/view?usp=sharing)
 
 A simple everyday money tracker for your phone.
 It's small (about 150 KB), works offline, and keeps your data only on your phone.
