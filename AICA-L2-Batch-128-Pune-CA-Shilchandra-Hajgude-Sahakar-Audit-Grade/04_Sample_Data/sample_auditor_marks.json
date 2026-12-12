@@ -1,0 +1,632 @@
+{
+  "C3A": {
+    "final": 1.5,
+    "rationale": "Share-linking norm (2.5% of loan up to Rs 25 lakh) applied in 46 of 50 sampled accounts; four gold-loan accounts below norm.",
+    "evidence_ref": "Loan sample WP-A3; share ledger",
+    "choice_index": null
+  },
+  "A3A1": {
+    "final": 2,
+    "rationale": "Loan Policy v7 approved by the Board on 20-05-2025 after annual review; covers delegation, WC assessment, rating and pricing.",
+    "evidence_ref": "Board minutes 20-05-2025, item 6",
+    "choice_index": null
+  },
+  "A3A2": {
+    "final": 1.5,
+    "rationale": "Excess-over-limit report generated monthly; branch remarks not always obtained within the month.",
+    "evidence_ref": "EOL register, Oct-Dec 2025",
+    "choice_index": null
+  },
+  "A3A3": {
+    "final": 1,
+    "rationale": "No separate appraisal format for real-estate / capital-market exposure, though exposure is within caps.",
+    "evidence_ref": "Loan policy clause 9",
+    "choice_index": null
+  },
+  "A3A4": {
+    "final": 1.5,
+    "rationale": "Top-20 borrower exposure reviewed half-yearly by the Board; sector-wise concentration not reported.",
+    "evidence_ref": "Board note 21-10-2025",
+    "choice_index": null
+  },
+  "A3A5": {
+    "final": 2,
+    "rationale": "Policy clauses compared with RBI Master Direction on exposure norms, gold-loan LTV and priority sector; no conflict found.",
+    "evidence_ref": "WP-A5 comparison sheet",
+    "choice_index": null
+  },
+  "A3B1": {
+    "final": 1,
+    "rationale": "Portfolio review note placed quarterly but limited to NPA movement; no analysis of SMA-1/2 migration.",
+    "evidence_ref": "Board notes Q1-Q4",
+    "choice_index": null
+  },
+  "A3B2": {
+    "final": 1,
+    "rationale": "Appraisal notes complete for term loans; post-sanction inspection reports missing in 6 of 40 sampled CC accounts.",
+    "evidence_ref": "Loan sample WP-A3",
+    "choice_index": null
+  },
+  "A3B3": {
+    "final": 2,
+    "rationale": "No advances to directors or relatives other than against own deposits; declarations obtained from all 15 directors.",
+    "evidence_ref": "Directors' declarations; loan ledger search",
+    "choice_index": null
+  },
+  "A3B4": {
+    "final": 2,
+    "rationale": "Largest single exposure 9.8% and group exposure 17.2% of Tier-I capital, within 15%/25% limits.",
+    "evidence_ref": "Exposure statement 31-03-2026",
+    "choice_index": null
+  },
+  "A3B5": {
+    "final": 1,
+    "rationale": "SMA tagging done in CBS but no documented process restricting fresh limits to SMA-2 borrowers.",
+    "evidence_ref": "CBS SMA report; interview with Credit Head",
+    "choice_index": null
+  },
+  "A4A1": {
+    "final": 2,
+    "rationale": "Investment Policy approved 20-05-2025; covers HTM/AFS/HFT limits, counterparty limits and dealing authority.",
+    "evidence_ref": "Board minutes 20-05-2025, item 7",
+    "choice_index": null
+  },
+  "A4A2": {
+    "final": 3,
+    "rationale": "Policy consistent with RBI Master Direction - Investments by UCBs; non-SLR cap of 10% of deposits respected.",
+    "evidence_ref": "WP-A6",
+    "choice_index": null
+  },
+  "A4B1": {
+    "final": 0.5,
+    "rationale": "Investment Committee met 11 times; review confined to deal approval, no portfolio-level review.",
+    "evidence_ref": "IC minutes",
+    "choice_index": null
+  },
+  "A4B3": {
+    "final": 1.5,
+    "rationale": "Two deals in debt mutual funds exceeded the single-scheme sub-limit; ratified later.",
+    "evidence_ref": "IC minutes 13-01-2026",
+    "choice_index": null
+  },
+  "A4B4": {
+    "final": 1.5,
+    "rationale": "Front-office/back-office segregation exists; deal slips not time-stamped.",
+    "evidence_ref": "Treasury walk-through",
+    "choice_index": null
+  },
+  "A4B5": {
+    "final": 2,
+    "rationale": "Concurrent auditor covers treasury monthly; compliance submitted within 15 days.",
+    "evidence_ref": "Concurrent audit reports Apr-Mar",
+    "choice_index": null
+  },
+  "A4B6": {
+    "final": 1,
+    "rationale": "HTM/AFS classification and IDR adequate; one AFS security marked at book value instead of FIMMDA price (immaterial).",
+    "evidence_ref": "Investment valuation WP",
+    "choice_index": null
+  },
+  "A5A": {
+    "final": 2,
+    "rationale": "IRAC norms applied correctly in the NPA statement; interest on two restructured accounts recognised on accrual and reversed on our pointing out.",
+    "evidence_ref": "NPA statement; audit observation 4",
+    "choice_index": null
+  },
+  "A5C": {
+    "final": 2,
+    "rationale": "Interest accrued on deposits and OIR fully provided; no unrecorded liabilities found.",
+    "evidence_ref": "WP-L2",
+    "choice_index": 0
+  },
+  "M1A1": {
+    "final": 3.5,
+    "rationale": "Four directors are graduates in commerce / law, one is a chartered accountant, two have banking experience; remaining eight have no finance background.",
+    "evidence_ref": "Directors' profiles",
+    "choice_index": null
+  },
+  "M1A2": {
+    "final": 4,
+    "rationale": "Decisions largely unanimous; two dissents recorded during the year, both on staff matters.",
+    "evidence_ref": "Board minutes",
+    "choice_index": null
+  },
+  "M1A3": {
+    "final": 4,
+    "rationale": "No adverse finding; interested director recused himself on 22-07-2025.",
+    "evidence_ref": "Board minutes 22-07-2025, item 9",
+    "choice_index": null
+  },
+  "M1B1": {
+    "final": 3.5,
+    "rationale": "13 meetings held; November 2025 skipped; agenda circulated in time except once.",
+    "evidence_ref": "Minute book",
+    "choice_index": null
+  },
+  "M1B2": {
+    "final": 7,
+    "rationale": "Dos and Don'ts broadly followed; one instance of a director approaching a branch for a customer's loan noted and advised against.",
+    "evidence_ref": "Interview; branch visit note",
+    "choice_index": null
+  },
+  "M1C1": {
+    "final": 3,
+    "rationale": "UPI and IMPS launched in the year; no new deposit product; customer-service committee not constituted.",
+    "evidence_ref": "Board note 19-08-2025",
+    "choice_index": null
+  },
+  "M1C2": {
+    "final": 4,
+    "rationale": "Recruitment of four clerks through external agency with prior departmental permission.",
+    "evidence_ref": "DJR permission 03-12-2025",
+    "choice_index": 0
+  },
+  "M1C3": {
+    "final": 3,
+    "rationale": "One-time settlement scheme approved for NPAs above five years; recovery camps held twice; recovery 23.8% of opening NPA.",
+    "evidence_ref": "Board minutes 23-09-2025",
+    "choice_index": null
+  },
+  "M2A": {
+    "final": 2,
+    "rationale": "CEO is a commerce graduate with CAIIB and 26 years' banking experience; meets RBI fit-and-proper norms.",
+    "evidence_ref": "CEO appointment file",
+    "choice_index": null
+  },
+  "M2B": {
+    "final": 1.5,
+    "rationale": "Six of nine branch managers hold JAIIB/CAIIB; three are long-serving clerks promoted without banking qualification.",
+    "evidence_ref": "HR records",
+    "choice_index": null
+  },
+  "M2C": {
+    "final": 2.5,
+    "rationale": "Timely decisions on recovery and treasury; IT project decisions slow.",
+    "evidence_ref": "Observation",
+    "choice_index": null
+  },
+  "M2D": {
+    "final": 4,
+    "rationale": "No integrity concern; senior officers' declarations on record.",
+    "evidence_ref": "Declarations",
+    "choice_index": null
+  },
+  "M2E": {
+    "final": 4,
+    "rationale": "Board queries answered in the following meeting; two items pending beyond one quarter.",
+    "evidence_ref": "Action-taken reports",
+    "choice_index": null
+  },
+  "M2F": {
+    "final": 3.5,
+    "rationale": "Calendar of reviews followed for NPA, investments and frauds; ALM and customer-service reviews missed in two quarters.",
+    "evidence_ref": "Board agenda index",
+    "choice_index": null
+  },
+  "M2G": {
+    "final": 2.5,
+    "rationale": "Policies in place and reviewed annually except ALM policy (last reviewed June 2024).",
+    "evidence_ref": "Policy register",
+    "choice_index": null
+  },
+  "M2H": {
+    "final": 2,
+    "rationale": "Sanction powers delegated to branch managers up to Rs 2 lakh; most proposals still routed to HO.",
+    "evidence_ref": "Delegation chart",
+    "choice_index": null
+  },
+  "M2I": {
+    "final": 2,
+    "rationale": "Monthly branch MIS and quarterly inspection; follow-up of inspection observations slow (see S3D).",
+    "evidence_ref": "Inspection reports",
+    "choice_index": null
+  },
+  "M2J": {
+    "final": 3,
+    "rationale": "Delegated authority exercised for 61% of sanctions in value; remaining escalated to Loan Committee.",
+    "evidence_ref": "Sanction register",
+    "choice_index": null
+  },
+  "M2K": {
+    "final": 2,
+    "rationale": "CBS, ALM software and e-mail in use; no data-analytics or dashboard tools.",
+    "evidence_ref": "IT inventory",
+    "choice_index": null
+  },
+  "M2L": {
+    "final": 2,
+    "rationale": "No industrial dispute; union agreement renewed in 2024; no disciplinary case pending.",
+    "evidence_ref": "HR records",
+    "choice_index": null
+  },
+  "M3A": {
+    "final": 4,
+    "rationale": "Loan Committee met 24 times; minutes adequate; two sanctions ratified post-facto.",
+    "evidence_ref": "LC minutes",
+    "choice_index": null
+  },
+  "M3B": {
+    "final": 3.5,
+    "rationale": "Investment Committee met 11 times; no review of yield versus benchmark.",
+    "evidence_ref": "IC minutes",
+    "choice_index": null
+  },
+  "M3C": {
+    "final": 3,
+    "rationale": "Audit Committee met quarterly; ALCO met 10 times; no IT or customer-service committee.",
+    "evidence_ref": "Committee minutes",
+    "choice_index": null
+  },
+  "L2A": {
+    "final": 13,
+    "rationale": "Negative cumulative mismatch in the 15-28 day bucket at 24% of outflows on 31-12-2025 against the 20% tolerance; within limit on other dates.",
+    "evidence_ref": "Structural liquidity statements (12 months)",
+    "choice_index": null
+  },
+  "L2B": {
+    "final": 7,
+    "rationale": "Liquid SLR holdings and unused refinance lines would cover a run-off of 10% of deposits.",
+    "evidence_ref": "ALCO note 17-02-2026",
+    "choice_index": null
+  },
+  "L3A": {
+    "final": 2,
+    "rationale": "ALCO constituted with CEO, GM and three HoDs; met 10 times; no meeting in May and November 2025.",
+    "evidence_ref": "ALCO minutes",
+    "choice_index": null
+  },
+  "L3B": {
+    "final": 2,
+    "rationale": "Liquidity managed mainly through investment maturities; deposit-pricing used occasionally.",
+    "evidence_ref": "ALCO minutes",
+    "choice_index": null
+  },
+  "L3C": {
+    "final": 2,
+    "rationale": "CBS across all branches; ALM reports generated from CBS; no automated bucketing of behavioural maturities.",
+    "evidence_ref": "IT inventory",
+    "choice_index": null
+  },
+  "L3D": {
+    "final": 3,
+    "rationale": "No call-money borrowing during the year.",
+    "evidence_ref": "Borrowing ledger",
+    "choice_index": null
+  },
+  "L3E": {
+    "final": 1.5,
+    "rationale": "Average outflow ratios computed only at year end for the ALM return.",
+    "evidence_ref": "ALM return",
+    "choice_index": null
+  },
+  "L4A": {
+    "final": 10,
+    "rationale": "No CRR / SLR default in any fortnight; no penalty.",
+    "evidence_ref": "Fortnightly returns Apr-Mar",
+    "choice_index": 0
+  },
+  "L4B": {
+    "final": 5,
+    "rationale": "Government securities 71% of SLR holdings; within RBI prescription.",
+    "evidence_ref": "Investment statement 31-03-2026",
+    "choice_index": 0
+  },
+  "L5A": {
+    "final": 1.5,
+    "rationale": "Liquidity policy limits followed; targeted liquidity ratio breached once (Dec 2025).",
+    "evidence_ref": "ALCO note",
+    "choice_index": null
+  },
+  "L5B": {
+    "final": 2,
+    "rationale": "Liquid assets are cash, bank balances and G-Secs / T-bills; readily realisable.",
+    "evidence_ref": "Investment statement",
+    "choice_index": null
+  },
+  "L5C": {
+    "final": 1.5,
+    "rationale": "Heavy reliance on term deposits (71%) and 15-28 day gap in December.",
+    "evidence_ref": "Structural liquidity",
+    "choice_index": null
+  },
+  "L5D": {
+    "final": 1.5,
+    "rationale": "Interest-rate sensitivity statement prepared quarterly; no limits on EaR set by the Board.",
+    "evidence_ref": "IRS statements",
+    "choice_index": null
+  },
+  "L5E": {
+    "final": 2,
+    "rationale": "No borrowings; no bulk or brokered deposits.",
+    "evidence_ref": "Deposit ledger",
+    "choice_index": null
+  },
+  "S1A": {
+    "final": 4,
+    "rationale": "Audit Committee reviewed inspection and concurrent audit reports quarterly; directions followed up with a lag of one quarter.",
+    "evidence_ref": "AC minutes",
+    "choice_index": null
+  },
+  "S1B": {
+    "final": 3,
+    "rationale": "Committee recommended maker-checker in loan disbursement, implemented in January 2026.",
+    "evidence_ref": "AC minutes 16-12-2025",
+    "choice_index": null
+  },
+  "S2A": {
+    "final": 3,
+    "rationale": "RBI inspection compliance submitted in time; Sec. 82 rectification report for FY 2024-25 filed 21 days late with 5 of 28 items pending.",
+    "evidence_ref": "Rectification report 19-12-2025",
+    "choice_index": null
+  },
+  "S2B": {
+    "final": 3,
+    "rationale": "ALM returns filed; ALM policy not reviewed in the year; one tolerance breach.",
+    "evidence_ref": "ALM returns",
+    "choice_index": null
+  },
+  "S3A": {
+    "final": 3,
+    "rationale": "Internal inspection covers all branches annually; scope checklist last updated 2023.",
+    "evidence_ref": "Inspection manual",
+    "choice_index": null
+  },
+  "S3B": {
+    "final": 2,
+    "rationale": "All nine branches inspected within the year as per calendar.",
+    "evidence_ref": "Inspection calendar",
+    "choice_index": null
+  },
+  "S3C": {
+    "final": 3,
+    "rationale": "Reports cover credit and housekeeping well; KYC and IT controls covered superficially.",
+    "evidence_ref": "Inspection reports",
+    "choice_index": null
+  },
+  "S3D": {
+    "final": 3,
+    "rationale": "Compliance received within 30 days for 6 of 9 branches; 14 observations older than six months open.",
+    "evidence_ref": "Compliance tracker",
+    "choice_index": null
+  },
+  "S3E": {
+    "final": 4,
+    "rationale": "Concurrent audit covers HO and three large branches monthly; IS audit done in 2024-25 by CISA auditor.",
+    "evidence_ref": "Concurrent audit reports; IS audit report",
+    "choice_index": null
+  },
+  "S4A": {
+    "final": 4,
+    "rationale": "CBS-generated MIS reliable; manual reconciliation needed for NPA ageing.",
+    "evidence_ref": "MIS samples",
+    "choice_index": null
+  },
+  "S4B": {
+    "final": 3.5,
+    "rationale": "Monthly MIS pack to the Board covering deposits, advances, NPA, investments and profitability.",
+    "evidence_ref": "Board MIS packs",
+    "choice_index": null
+  },
+  "S4C": {
+    "final": 3.5,
+    "rationale": "Branch returns submitted monthly; three instances of delay beyond 10 days.",
+    "evidence_ref": "Return register",
+    "choice_index": null
+  },
+  "S4D": {
+    "final": 4,
+    "rationale": "OSS / XBRL returns filed within due dates; one revision of the Form IX return.",
+    "evidence_ref": "RBI filing acknowledgements",
+    "choice_index": null
+  },
+  "S5A": {
+    "final": 4,
+    "rationale": "Books balanced daily in CBS; GL-subsidiary differences nil at year end.",
+    "evidence_ref": "Balancing certificates",
+    "choice_index": null
+  },
+  "S5B": {
+    "final": 4,
+    "rationale": "Pending reconciliation items reduced from 61 to 18 since previous inspection.",
+    "evidence_ref": "Reconciliation statement",
+    "choice_index": null
+  },
+  "S5C": {
+    "final": 3.5,
+    "rationale": "Inter-branch reconciled daily through CBS; inter-bank reconciliation monthly with 4 items above 30 days.",
+    "evidence_ref": "BRS 31-03-2026",
+    "choice_index": null
+  },
+  "S5D": {
+    "final": 4,
+    "rationale": "Clearing differences reduced to Rs 23,500 from Rs 2.1 lakh.",
+    "evidence_ref": "Clearing difference account",
+    "choice_index": null
+  },
+  "S5E": {
+    "final": 4,
+    "rationale": "Suspense entries over 90 days: 6 items aggregating Rs 1.8 lakh; nominal account reviewed quarterly.",
+    "evidence_ref": "Suspense ageing",
+    "choice_index": null
+  },
+  "S6A": {
+    "final": 3.5,
+    "rationale": "No fraud reported during the year; maker-checker and dual custody in place; CCTV at all branches.",
+    "evidence_ref": "Fraud register; branch visits",
+    "choice_index": null
+  },
+  "S6B": {
+    "final": 3.5,
+    "rationale": "Staff accountability policy exists; one enquiry (cash shortage 2024) concluded in 11 months.",
+    "evidence_ref": "Enquiry file",
+    "choice_index": null
+  },
+  "S6C": {
+    "final": 4,
+    "rationale": "Complaint register at branches and HO; 37 complaints, all closed within 30 days; no Ombudsman reference.",
+    "evidence_ref": "Complaint register",
+    "choice_index": null
+  },
+  "O1A": {
+    "final": 5,
+    "rationale": "Board elected 14-08-2023 under SCEA supervision; reserved seats filled; term current.",
+    "evidence_ref": "Election certificate 21-08-2023",
+    "choice_index": 0
+  },
+  "O1E": {
+    "final": 2,
+    "rationale": "Minutes confirmed and signed at the following meeting; book written up to 24-03-2026.",
+    "evidence_ref": "Minute book",
+    "choice_index": 0
+  },
+  "O1F": {
+    "final": 2,
+    "rationale": "Discussions, dissents and leave of absence recorded.",
+    "evidence_ref": "Minute book",
+    "choice_index": 0
+  },
+  "O1H": {
+    "final": 2,
+    "rationale": "Agenda circulated seven days in advance; one urgent meeting on two days' notice recorded with permission.",
+    "evidence_ref": "Agenda dispatch register",
+    "choice_index": 0
+  },
+  "O1I": {
+    "final": 2,
+    "rationale": "Items discussed as per agenda; non-agenda items taken with Chairman's permission and minuted.",
+    "evidence_ref": "Minute book",
+    "choice_index": 0
+  },
+  "O1J": {
+    "final": 3,
+    "rationale": "Interested director recused on 22-07-2025 (item 9); no other instance found.",
+    "evidence_ref": "Board minutes 22-07-2025",
+    "choice_index": 0
+  },
+  "O1K": {
+    "final": 3,
+    "rationale": "Contribution to State Co-op Banks' Association and UCB Federation paid 11-11-2025.",
+    "evidence_ref": "Receipts on file",
+    "choice_index": 0
+  },
+  "O2A": {
+    "final": 3,
+    "rationale": "Admissions approved by the Board; eligibility per bye-law 8 verified for 40 sampled members.",
+    "evidence_ref": "Membership register sample",
+    "choice_index": 0
+  },
+  "O2B": {
+    "final": 1,
+    "rationale": "Certificates issued to 9,620 of 10,114 members; 494 pending for members admitted Feb-Mar 2026.",
+    "evidence_ref": "Share certificate register",
+    "choice_index": 1
+  },
+  "O2C": {
+    "final": 3,
+    "rationale": "Share suspense of Rs 1.32 lakh (44 applicants admitted 24-03-2026) allotted on 18-04-2026; no long-outstanding entries.",
+    "evidence_ref": "Share suspense ledger",
+    "choice_index": 0
+  },
+  "O2D": {
+    "final": 3,
+    "rationale": "Form 'I' register maintained in CBS and printed annually.",
+    "evidence_ref": "Members' register",
+    "choice_index": 0
+  },
+  "O2E": {
+    "final": 1,
+    "rationale": "Nominations on record for 77% of members.",
+    "evidence_ref": "Nomination register",
+    "choice_index": 1
+  },
+  "O2F": {
+    "final": 3,
+    "rationale": "Form 'J' list generated as on 31-03-2026.",
+    "evidence_ref": "J-list printout 02-04-2026",
+    "choice_index": 0
+  },
+  "O3A": {
+    "final": 3,
+    "rationale": "38th AGM held 27-09-2025, within the period under Sec. 75.",
+    "evidence_ref": "AGM notice and minutes",
+    "choice_index": 0
+  },
+  "O3B": {
+    "final": 2,
+    "rationale": "Notice with agenda dispatched 10-09-2025 (17 days).",
+    "evidence_ref": "Dispatch register",
+    "choice_index": 0
+  },
+  "O3C": {
+    "final": 2,
+    "rationale": "412 members present against quorum of 200.",
+    "evidence_ref": "Attendance register",
+    "choice_index": 0
+  },
+  "O3D": {
+    "final": 2,
+    "rationale": "All statutory items transacted and minuted.",
+    "evidence_ref": "AGM minutes",
+    "choice_index": 0
+  },
+  "O4A": {
+    "final": 2,
+    "rationale": "Four clerks recruited through external agency with DJR permission dated 03-12-2025.",
+    "evidence_ref": "Recruitment file",
+    "choice_index": 0
+  },
+  "O4B": {
+    "final": 2,
+    "rationale": "Backlog Cell certificate dated 28-02-2026: no backlog outstanding.",
+    "evidence_ref": "Backlog certificate",
+    "choice_index": 0
+  },
+  "O5": {
+    "final": 3.5,
+    "rationale": "Compliance generally satisfactory; late filing of Sec. 82 rectification report and pending share certificates noted.",
+    "evidence_ref": "Audit observations 7 and 9",
+    "choice_index": null
+  },
+  "O7A1": {
+    "final": 4,
+    "rationale": "BDDR, standard-asset provision, gratuity and leave encashment provided per actuarial valuation; IFR not topped up to 2% of AFS.",
+    "evidence_ref": "Provision schedule",
+    "choice_index": null
+  },
+  "O7A2": {
+    "final": 5,
+    "rationale": "25% to statutory reserve, 1% to education fund, dividend 10% within ceiling; AGM approval on record.",
+    "evidence_ref": "AGM resolution 27-09-2025",
+    "choice_index": null
+  },
+  "O8A": {
+    "final": 1,
+    "rationale": "No own cash van; hired secure transport used for remittances.",
+    "evidence_ref": "Remittance contracts",
+    "choice_index": 1
+  },
+  "O8B": {
+    "final": 2,
+    "rationale": "Alarm systems installed at all 9 branches.",
+    "evidence_ref": "AMC records",
+    "choice_index": 0
+  },
+  "O8C": {
+    "final": 1,
+    "rationale": "Armed guards at 6 of 9 branches.",
+    "evidence_ref": "Security agency contract",
+    "choice_index": 1
+  },
+  "O8D": {
+    "final": 2,
+    "rationale": "Joint custody of cash and keys at all branches.",
+    "evidence_ref": "Key register",
+    "choice_index": 0
+  },
+  "O8E": {
+    "final": 2,
+    "rationale": "Surprise verification at every branch at least twice in the year by HO officers.",
+    "evidence_ref": "Surprise-check reports",
+    "choice_index": 0
+  }
+}
