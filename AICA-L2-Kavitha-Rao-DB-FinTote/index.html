@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<!-- FinTote. Copyright (c) 2026 Kavitha Rao D B (Mys). MIT License, see LICENSE. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FinTote</title>
+<meta name="description" content="Simple everyday money tracker">
+<meta name="author" content="Kavitha Rao D B (Mys)">
+<meta name="theme-color" content="#faf6f5">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="FinTote">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <!-- ADD: landing page -->
+  <section id="view-add" class="view active">
+    <div class="hero">
+      <div class="brand"><img src="icons/logo.png" alt="" width="40" height="40"><span>FinTote</span></div>
+      <button type="button" id="bkBanner" class="banner" hidden></button>
+      <form id="box" autocomplete="off">
+        <label class="box datebox"><span class="lbl">Date</span><span id="dateTxt" class="datetxt"></span><input id="date" type="date" aria-label="Date"></label>
+        <label class="box"><span class="lbl">Item</span><input id="what" type="text" placeholder="e.g. food" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next" aria-label="Item"></label>
+        <ul id="sugg" class="sugg" hidden></ul>
+        <label class="box"><span class="lbl">Money</span><span id="cur" class="cur"></span><input id="amount" type="number" inputmode="decimal" step="0.01" min="0" placeholder="0" enterkeyhint="done" aria-label="Money"></label>
+        <div class="seg" id="kind" role="group" aria-label="Expense or earning">
+          <button type="button" data-k="expense" class="on">Expense</button><button type="button" data-k="earning">Earning</button>
+        </div>
+        <div class="seg pay" id="mode" role="group" aria-label="Paid by"><button type="button" data-m="UPI" class="on">UPI</button><button type="button" data-m="Net Banking">Net Bank</button><button type="button" data-m="Debit Card">Debit</button><button type="button" data-m="Credit Card">Credit</button><button type="button" data-m="Cash">Cash</button></div>
+        <div class="seg" id="tagSel" role="group" aria-label="Essential, optional or luxury">
+          <button type="button" data-t="E" class="on">Essential</button><button type="button" data-t="O">Optional</button><button type="button" data-t="L">Luxury</button>
+        </div>
+        <button type="submit" id="go" class="primary">Save</button>
+      </form>
+      <div id="flash" class="flash"></div>
+    </div>
+  </section>
+
+  <!-- RECURRING -->
+  <section id="view-rec" class="view">
+    <h2 class="sec">Add a recurring entry</h2>
+    <form id="rbox" autocomplete="off">
+      <label class="box"><span class="lbl">Item</span><input id="rWhat" type="text" placeholder="e.g. rent, salary, SIP" autocapitalize="none" autocorrect="off" spellcheck="false" aria-label="Item"></label>
+      <label class="box"><span class="lbl">Money</span><span class="cur" id="rCur"></span><input id="rAmt" type="number" inputmode="decimal" step="0.01" min="0" placeholder="0" aria-label="Money"></label>
+      <label class="box datebox"><span class="lbl">Starts</span><span id="rDateTxt" class="datetxt"></span><input id="rDate" type="date" aria-label="Start date"></label>
+      <label class="box"><span class="lbl">Repeats</span>
+        <select id="rFreq" aria-label="Frequency"><option value="W">Weekly</option><option value="M" selected>Monthly</option><option value="Q">Quarterly</option><option value="Y">Yearly</option></select>
+      </label>
+      <div class="seg pay" id="rMode" role="group" aria-label="Paid by"><button type="button" data-m="UPI" class="on">UPI</button><button type="button" data-m="Net Banking">Net Bank</button><button type="button" data-m="Debit Card">Debit</button><button type="button" data-m="Credit Card">Credit</button><button type="button" data-m="Cash">Cash</button></div>
+      <div class="seg" id="rKind" role="group" aria-label="Expense or earning">
+        <button type="button" data-k="expense" class="on">Expense</button><button type="button" data-k="earning">Earning</button>
+      </div>
+      <button type="submit" class="primary">Save recurring</button>
+      <p id="rMsg" class="small center" style="min-height:18px;margin:0"></p>
+    </form>
+    <h2 class="sec">Your recurring entries</h2>
+    <ul class="list" id="recList"></ul>
+    <p class="muted small" id="recNone">None yet. The app adds each one automatically on its date.</p>
+  </section>
+
+  <!-- SUMMARY / REPORT -->
+  <section id="view-sum" class="view">
+    <div class="tabs" id="sumTabs">
+      <button data-p="day">Daily</button><button data-p="month" class="on">Monthly</button><button data-p="year">Yearly</button><button data-p="mid">Mid Term</button><button data-p="long">Long Term</button>
+    </div>
+    <div class="pick" id="sumPick"></div>
+    <div class="stats" id="stats"></div>
+    <button class="primary" id="shareBtn" type="button">Share report</button>
+    <div class="row2"><button class="ghost" id="csvBtn" type="button">Download CSV</button><button class="ghost" id="xlsxBtn" type="button">Download Excel</button></div>
+    <p id="shareMsg" class="small muted center"></p>
+    <h2 class="sec" id="rowsTitle"></h2>
+    <ul class="list" id="sumRows"></ul>
+    <h2 class="sec" id="entTitle"></h2>
+    <ul class="list" id="entries"></ul>
+  </section>
+
+  <!-- SETTINGS -->
+  <section id="view-set" class="view">
+    <h2 class="sec">Settings</h2>
+    <div class="card">
+      <label class="field"><span>Currency</span><select id="curSel"></select></label>
+    </div>
+    <div class="card">
+      <div class="field"><span>Backup</span></div>
+      <p class="small">Your data is saved <b>only on this phone</b>. If you clear browser data, uninstall the app or lose your phone, it is gone. Back up once a week and keep the file safe (Google Drive, email to yourself, etc.).</p>
+      <p class="small muted" id="bkLast"></p>
+      <button class="primary" id="backupBtn" type="button">Back up now</button>
+      <button class="ghost" id="dlBtn" type="button">Download backup file</button>
+      <label class="ghost filebtn">Restore from backup<input id="importFile" type="file" accept=".csv,text/csv,text/comma-separated-values,application/vnd.ms-excel,text/plain" hidden></label>
+    </div>
+    <div class="card">
+      <div class="field"><span>PIN lock</span></div>
+      <p class="small muted" id="pinState"></p>
+      <button class="ghost" id="pinBtn" type="button"></button>
+      <button class="ghost" id="pinOff" type="button" hidden>Remove PIN</button>
+    </div>
+    <div class="card">
+      <button class="danger" id="clearBtn" type="button">Delete all data</button>
+    </div>
+    <div class="card center credit"><img src="icons/logo.png" alt="" width="40" height="40"><div><b>FinTote</b></div><div>Created by <b>Kavitha Rao D B (Mys)</b></div><div class="muted small">© 2026 Kavitha Rao D B (Mys) · MIT License</div></div>
+  </section>
+</main>
+
+<nav class="bottom">
+  <button data-v="add" class="on">Add</button>
+  <button data-v="rec">Recurring</button>
+  <button data-v="sum">Report</button>
+  <button data-v="set">Settings</button>
+</nav>
+
+<div id="lock" class="lock" hidden>
+  <img src="icons/logo.png" alt="" width="64" height="64">
+  <h2>Enter PIN</h2>
+  <input id="pinIn" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" aria-label="PIN">
+  <p id="pinMsg" class="small"></p>
+  <button type="button" id="forgot" class="link">Forgot PIN?</button>
+</div>
+<div id="sheet" class="sheet" hidden><div class="sheet-box" id="sheetBox"></div></div>
+
+<script src="dict.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
