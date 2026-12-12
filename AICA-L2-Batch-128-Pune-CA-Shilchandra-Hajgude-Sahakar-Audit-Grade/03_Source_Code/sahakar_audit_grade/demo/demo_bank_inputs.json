@@ -1,0 +1,212 @@
+{
+  "bank": {
+    "name": "Shree Sahyadri Urban Co-operative Bank Ltd., Pune",
+    "short_name": "Sahyadri UCB",
+    "fy": "2025-26",
+    "as_on": "31-03-2026",
+    "registration_no": "PNA/BNK/(O)/0000/0000 (fictional)",
+    "rbi_licence": "UBD.MH.0000P (fictional)",
+    "branches": 9,
+    "tier": "Tier 2 UCB (deposits Rs 100-1,000 crore)",
+    "auditor": "S R Hajgude & Co., Chartered Accountants (demo)",
+    "note": "FICTIONAL BANK. All figures are synthetic and generated for demonstration; no real bank is identifiable."
+  },
+  "inputs": {
+    "crar_pct": {
+      "CY": 12.86
+    },
+    "tier1_capital": {
+      "CY": 141200000,
+      "PY": 134100000
+    },
+    "tier2_capital": {
+      "CY": 9600000,
+      "PY": 8800000
+    },
+    "risk_weighted_assets": {
+      "CY": 1172500000,
+      "PY": 1064000000
+    },
+    "general_provision_standard_assets": {
+      "CY": 5200000
+    },
+    "owned_funds": {
+      "CY": 158600000,
+      "PY": 149800000
+    },
+    "now_erosion": {
+      "CY": 0
+    },
+    "net_profit": {
+      "CY": 12840000.0,
+      "PY": 14100000.0
+    },
+    "statutory_reserve_transfer": {
+      "CY": 3210000.0
+    },
+    "other_reserve_transfers": {
+      "CY": 4150000.0
+    },
+    "dividend_proposed": {
+      "CY": 4020000.0000000005
+    },
+    "total_assets": {
+      "CY": 2184000000,
+      "PY": 2041000000
+    },
+    "gross_advances": {
+      "CY": 1248000000,
+      "PY": 1126000000
+    },
+    "investments_total": {
+      "CY": 621000000,
+      "PY": 648500000
+    },
+    "balances_with_banks": {
+      "CY": 168000000,
+      "PY": 152000000
+    },
+    "cash_in_hand": {
+      "CY": 31200000
+    },
+    "bank_current_balances": {
+      "CY": 46800000
+    },
+    "money_at_call": {
+      "CY": 0
+    },
+    "interbank_placements_30d": {
+      "CY": 54000000
+    },
+    "liquid_securities": {
+      "CY": 90500000
+    },
+    "investments_maturing_30d": {
+      "CY": 15000000
+    },
+    "total_deposits": {
+      "CY": 1912000000
+    },
+    "non_primary_deposits": {
+      "CY": 398000000
+    },
+    "current_deposits": {
+      "CY": 161000000
+    },
+    "savings_deposits": {
+      "CY": 392000000
+    },
+    "time_deposits": {
+      "CY": 1359000000
+    },
+    "deposits_maturing_30d": {
+      "CY": 112000000
+    },
+    "borrowings": {
+      "CY": 0
+    },
+    "borrowings_maturing_30d": {
+      "CY": 0
+    },
+    "money_market_liabilities": {
+      "CY": 0
+    },
+    "gross_npa": {
+      "CY": 61200000,
+      "PY": 68800000
+    },
+    "npa_provision_held": {
+      "CY": 39800000
+    },
+    "npa_provision_required": {
+      "CY": 37100000
+    },
+    "npa_recovered_during_year": {
+      "CY": 16400000
+    },
+    "non_slr_investments": {
+      "CY": 134000000
+    },
+    "non_performing_investments": {
+      "CY": 0
+    },
+    "interest_income": {
+      "CY": 164200000
+    },
+    "interest_expense": {
+      "CY": 112800000
+    },
+    "non_interest_income": {
+      "CY": 6100000
+    },
+    "operating_expenses": {
+      "CY": 35200000
+    },
+    "depreciation": {
+      "CY": 4400000
+    },
+    "provisions_and_contingencies": {
+      "CY": 3800000
+    },
+    "tax_expense": {
+      "CY": 1260000.0
+    },
+    "directors_total": {
+      "CY": 15
+    },
+    "directors_trained": {
+      "CY": 9
+    },
+    "expert_directors": {
+      "CY": 2
+    },
+    "board_meetings_by_month": {
+      "CY": "1,1,2,1,1,1,1,0,1,2,1,1"
+    },
+    "board_attendance_pct": {
+      "CY": 81
+    },
+    "branches_total": {
+      "CY": 9
+    },
+    "branches_computerised": {
+      "CY": 9
+    },
+    "staff_total": {
+      "CY": 96
+    },
+    "staff_trained": {
+      "CY": 41
+    },
+    "ucb_tier": {
+      "CY": 2
+    },
+    "deposits_prev_fy": {
+      "CY": 1786000000
+    },
+    "mrl_override_pct": {
+      "CY": null
+    },
+    "interest_suspense_oir": {
+      "CY": 0
+    },
+    "dicgc_claims_pending": {
+      "CY": 0
+    },
+    "part_payments_suspense": {
+      "CY": 0
+    },
+    "unit_or_salary_ucb": {
+      "CY": 0
+    },
+    "under_aid": {
+      "CY": 0
+    },
+    "mrl_override_reason": {
+      "CY": ""
+    },
+    "mrl_override_reference": {
+      "CY": ""
+    }
+  }
+}

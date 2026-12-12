@@ -1,0 +1,9 @@
+Sahakar Audit Grade v1.0.2 - pytest run
+Date: 2026-12-12 (UTC)  |  Python 3.13.18  |  Streamlit 1.68.0  |  platform: Linux (development environment)
+Command: python -m pytest tests -q
+Suite: 66 original + 10 v1.0 regression + 6 v1.0.1 regression (tests/test_engine.py) + 3 Streamlit smoke (tests/test_app_smoke.py)
+Note: live calls to the Anthropic API were NOT exercised - no API key was available in the development environment; AI tests use mocked / malformed model output.
+
+........................................................................ [ 84%]
+.............                                                            [100%]
+85 passed in 8.90s

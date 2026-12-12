@@ -1,0 +1,27 @@
+{
+  "_comment": "Keyword rules used by the trial-balance mapper. First matching rule wins (top to bottom). Keywords are matched case-insensitively against the ledger / group name. 'side' restricts to Liabilities (L) or Assets (A) when the TB carries that information. Edit freely - no code change needed.",
+  "rules": [
+    {"field": "cash_in_hand", "side": "A", "keywords": ["CASH IN HAND", "CASH ON HAND", "ATM CASH", "CASH BALANCE"]},
+    {"field": "bank_current_balances", "side": "A", "keywords": ["CRR", "C/A WITH", "CURRENT A/C WITH", " CA ", " C/A", "CURRENT ACCOUNT", "BANK C/A", "BANK CA"]},
+    {"field": "interbank_placements_30d", "side": "A", "keywords": ["FIXED DEPOSITS WITH BANKS", "FIXED DEPOSIT WITH", "FD WITH", "INTER BANK DEPOSIT", "INTERBANK DEPOSIT", "BANK-FIXED", "SMALL FINANCE BANK"]},
+    {"field": "liquid_securities", "side": "A", "keywords": ["TREASURY BILL", "T-BILL", "GOVT. SECURITIES", "GOVT SECURITIES", "GOVERNMENT SECURITIES", "G-SEC", "SLR INVESTMENT"]},
+    {"field": "non_slr_investments", "side": "A", "keywords": ["NON SLR", "NON-SLR", "MUTUAL FUND", "DEBENTURE", "BOND", "SIDBI DEPOSIT", "NABARD DEPOSIT"]},
+    {"field": "investments_total", "side": "A", "keywords": ["INVESTMENT", "SHARE WITH CO-OP", "SHARE CAPITAL OF", "SHARES IN"]},
+    {"field": "gross_advances", "side": "A", "keywords": ["LOAN", "ADVANCE", "CASH CREDIT", "OVERDRAFT", "OVER DRAFT", "(CCR)", "HYPOTHECATION", "MORTGAGE", "GOLD"]},
+    {"field": "current_deposits", "side": "L", "keywords": ["CURRENT DEPOSIT", "(CA)", "CURRENT A/C", "CURRENT ACCOUNT"]},
+    {"field": "savings_deposits", "side": "L", "keywords": ["SAVING", "(SB)"]},
+    {"field": "time_deposits", "side": "L", "keywords": ["FIXED DEPOSIT", "TERM DEPOSIT", "REINVEST", "RECURRING", "PIGMY", "DAILY DEPOSIT", "MONTHLY INCOME", "SHORT TERM DEPOSIT", "MTD", "DAM DUPPAT", "AUTOMATIC RENEWAL", "CASH CERTIFICATE"]},
+    {"field": "total_deposits", "side": "L", "keywords": ["DEPOSIT"]},
+    {"field": "borrowings", "side": "L", "keywords": ["BORROWING", "REFINANCE", "LOAN FROM"]},
+    {"field": "owned_funds", "side": "L", "keywords": ["SHARE CAPITAL", "RESERVE", "FUND"]},
+    {"field": "npa_provision_held", "side": "L", "keywords": ["BAD AND DOUBTFUL", "BAD & DOUBTFUL", "BDDR", "PROVISION FOR NPA", "NPA PROVISION"]},
+    {"field": "general_provision_standard_assets", "side": "L", "keywords": ["STANDARD ASSET", "STANDRED ASSET", "CONTINGENT PROVISION"]},
+    {"field": "interest_income", "side": "I", "keywords": ["INTEREST RECD", "INTEREST RECEIVED", "INT RECD", "INT. RECD", "INT RECEIVED", "INTEREST ON", "INT.RECD", "PENAL INT", "INTEREST EARNED"]},
+    {"field": "interest_expense", "side": "E", "keywords": ["INTEREST PAID", "INT PAID", "INT. PAID", "INTEREST ON DEPOSIT", "INTEREST ON BORROWING"]},
+    {"field": "depreciation", "side": "E", "keywords": ["DEPRECIATION", "AMORTIS", "AMORTIZ"]},
+    {"field": "provisions_and_contingencies", "side": "E", "keywords": ["PROVISION", "BAD DEBT", "WRITTEN OFF", "WRITE OFF"]},
+    {"field": "tax_expense", "side": "E", "keywords": ["INCOME TAX", "DEFERRED TAX", "TAX EXPENSE"]},
+    {"field": "non_interest_income", "side": "I", "keywords": ["COMMISSION", "EXCHANGE", "LOCKER", "PROCESSING", "FEE", "MISC", "OTHER INCOME", "PROFIT ON SALE", "DIVIDEND", "SALE OF FORMS", "CHARGES RECEIVED", "RENT RECEIVED"]},
+    {"field": "operating_expenses", "side": "E", "keywords": ["SALAR", "WAGES", "RENT", "PRINTING", "STATIONERY", "STATIONARY", "POSTAGE", "TELEPHONE", "INSURANCE", "DICGC", "AUDIT FEE", "LEGAL", "ELECTRICITY", "MSEB", "REPAIR", "MEETING", "TRAVEL", "CONVEYANCE", "ADVERTISEMENT", "AMC", "SECURITY", "GRATUITY", "PROVIDENT", "BONUS", "DIRECTOR", "SITTING FEE", "EXPENSE", "COMMISSION PAID", "BANK CHARGES", "GST", "SUBSCRIPTION", "CONTRIBUTION"]}
+  ]
+}

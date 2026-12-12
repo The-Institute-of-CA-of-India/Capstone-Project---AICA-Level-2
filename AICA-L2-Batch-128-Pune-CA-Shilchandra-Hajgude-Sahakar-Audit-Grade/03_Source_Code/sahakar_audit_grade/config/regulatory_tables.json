@@ -1,0 +1,184 @@
+{
+  "_comment": "Regulatory reference tables used by the engine. Each entry carries its source so the auditor can verify currency. Amounts in rupees crore where stated.",
+  "ucb_tiers": {
+    "source": "RBI revised regulatory framework for UCBs (four-tier categorisation, December 2022) as carried into the RBI (UCBs - Prudential Norms on Capital Adequacy) Directions, 2025 dated 28-11-2025, Explanation to para on Tiers.",
+    "basis": "Deposits as at the end of the previous financial year; unit UCBs and salary earners' UCBs are Tier 1 irrespective of deposit size.",
+    "tiers": [
+      {
+        "tier": 1,
+        "label": "Tier 1 - unit UCBs, salary earners' UCBs, and other UCBs with deposits up to Rs 100 crore",
+        "deposit_max_crore": 100
+      },
+      {
+        "tier": 2,
+        "label": "Tier 2 - deposits above Rs 100 crore and up to Rs 1,000 crore",
+        "deposit_max_crore": 1000
+      },
+      {
+        "tier": 3,
+        "label": "Tier 3 - deposits above Rs 1,000 crore and up to Rs 10,000 crore",
+        "deposit_max_crore": 10000
+      },
+      {
+        "tier": 4,
+        "label": "Tier 4 - deposits above Rs 10,000 crore",
+        "deposit_max_crore": null
+      }
+    ]
+  },
+  "minimum_crar": {
+    "source": "RBI (UCBs - Prudential Norms on Capital Adequacy) Directions, 2025 (RBI/DOR/2025-26/275, 28-11-2025), Chapter II para C: Tier 1 UCBs 9%; Tier 2, 3 and 4 UCBs 12%, achieved in phases - 10% by 31-03-2024, 11% by 31-03-2025, 12% by 31-03-2026.",
+    "schedule": [
+      {
+        "tier": 1,
+        "effective_from": "2004-04-01",
+        "mrl_pct": 9.0
+      },
+      {
+        "tier": 2,
+        "effective_from": "2004-04-01",
+        "mrl_pct": 9.0
+      },
+      {
+        "tier": 2,
+        "effective_from": "2024-03-31",
+        "mrl_pct": 10.0
+      },
+      {
+        "tier": 2,
+        "effective_from": "2025-03-31",
+        "mrl_pct": 11.0
+      },
+      {
+        "tier": 2,
+        "effective_from": "2026-03-31",
+        "mrl_pct": 12.0
+      },
+      {
+        "tier": 3,
+        "effective_from": "2004-04-01",
+        "mrl_pct": 9.0
+      },
+      {
+        "tier": 3,
+        "effective_from": "2024-03-31",
+        "mrl_pct": 10.0
+      },
+      {
+        "tier": 3,
+        "effective_from": "2025-03-31",
+        "mrl_pct": 11.0
+      },
+      {
+        "tier": 3,
+        "effective_from": "2026-03-31",
+        "mrl_pct": 12.0
+      },
+      {
+        "tier": 4,
+        "effective_from": "2004-04-01",
+        "mrl_pct": 9.0
+      },
+      {
+        "tier": 4,
+        "effective_from": "2024-03-31",
+        "mrl_pct": 10.0
+      },
+      {
+        "tier": 4,
+        "effective_from": "2025-03-31",
+        "mrl_pct": 11.0
+      },
+      {
+        "tier": 4,
+        "effective_from": "2026-03-31",
+        "mrl_pct": 12.0
+      }
+    ],
+    "marksheet_note": "The marksheet scores CRAR relative to the 'Minimum Required Level' without defining it; the tool reads MRL as the RBI minimum applicable to the bank's tier on the balance-sheet date. This interpretation is listed in the validation master."
+  },
+  "pca_indicators": {
+    "source": "RBI Prompt Corrective Action (PCA) Framework for Primary (Urban) Co-operative Banks, circular DOS.CO.PPG.SEC.No.8/11.01.005/2024-25 dated 26-07-2024, Annex (risk thresholds). Effective 01-04-2025. Applicable to Tier 2, 3 and 4 UCBs; UCBs under All Inclusive Directions excepted; Tier 1 UCBs not covered.",
+    "effective_from": "2025-04-01",
+    "applies_to_tiers": [
+      2,
+      3,
+      4
+    ],
+    "disclaimer": "The tool only flags whether a numerical risk-threshold condition is met on the figures entered. Applicability of the framework and invocation of PCA are RBI's supervisory decisions; this is not a PCA determination.",
+    "thresholds": [
+      {
+        "indicator": "CRAR",
+        "threshold": 1,
+        "rule": "Up to 250 bps below the minimum regulatory requirement",
+        "key": "crar_shortfall_bps",
+        "min": 0,
+        "min_incl": false,
+        "max": 250,
+        "max_incl": true
+      },
+      {
+        "indicator": "CRAR",
+        "threshold": 2,
+        "rule": "More than 250 bps but not exceeding 400 bps below the minimum",
+        "key": "crar_shortfall_bps",
+        "min": 250,
+        "min_incl": false,
+        "max": 400,
+        "max_incl": true
+      },
+      {
+        "indicator": "CRAR",
+        "threshold": 3,
+        "rule": "In excess of 400 bps below the minimum",
+        "key": "crar_shortfall_bps",
+        "min": 400,
+        "min_incl": false,
+        "max": null,
+        "max_incl": false
+      },
+      {
+        "indicator": "Net NPA",
+        "threshold": 1,
+        "rule": "Net NPA ratio >= 6.0% but < 9.0%",
+        "key": "net_npa_pct",
+        "min": 6.0,
+        "min_incl": true,
+        "max": 9.0,
+        "max_incl": false
+      },
+      {
+        "indicator": "Net NPA",
+        "threshold": 2,
+        "rule": "Net NPA ratio >= 9.0% but < 12.0%",
+        "key": "net_npa_pct",
+        "min": 9.0,
+        "min_incl": true,
+        "max": 12.0,
+        "max_incl": false
+      },
+      {
+        "indicator": "Net NPA",
+        "threshold": 3,
+        "rule": "Net NPA ratio >= 12.0%",
+        "key": "net_npa_pct",
+        "min": 12.0,
+        "min_incl": true,
+        "max": null,
+        "max_incl": false
+      },
+      {
+        "indicator": "Profitability",
+        "threshold": 1,
+        "rule": "Incurred losses during two consecutive years",
+        "key": "consecutive_loss_years",
+        "min": 2,
+        "min_incl": true,
+        "max": null,
+        "max_incl": false
+      }
+    ],
+    "verify_note": "Threshold wording transcribed from the circular's annex; the CRAR indicator is the minimum regulatory requirement applicable to the bank (statutory MRL, never an override)."
+  },
+  "version": "2025-11-28/PCA-2024-07-26"
+}

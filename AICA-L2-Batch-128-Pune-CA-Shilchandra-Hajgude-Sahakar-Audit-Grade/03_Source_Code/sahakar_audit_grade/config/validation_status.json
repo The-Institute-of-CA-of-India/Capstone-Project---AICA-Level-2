@@ -1,0 +1,11 @@
+{
+  "_comment": "Professional-use mode is unlocked only when a Chartered Accountant records here that every row of config/validation_master.xlsx has been verified against the original Commissioner for Co-operation circulars / marksheet and the RBI directions. Until then the application runs in DEMONSTRATION mode and every report says so.",
+  "framework_id": "camelsc_ucb_mh_2005",
+  "parameters_in_master": 140,
+  "parameters_verified": 0,
+  "validated_by": "",
+  "membership_no": "",
+  "validation_date": "",
+  "sources_verified": [],
+  "notes": "Verification against the original circulars pending."
+}

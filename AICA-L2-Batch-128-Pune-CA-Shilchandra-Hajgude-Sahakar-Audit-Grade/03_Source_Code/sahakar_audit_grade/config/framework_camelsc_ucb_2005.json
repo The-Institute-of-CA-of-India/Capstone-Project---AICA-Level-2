@@ -1,0 +1,3153 @@
+{
+  "framework_id": "camelsc_ucb_mh_2005",
+  "name": "CAMELSC Audit Classification Marksheet - Urban Co-operative Banks (Maharashtra)",
+  "legal_basis": "Audit classification awarded by the statutory auditor under Rule 69(9) of the Maharashtra Co-operative Societies Rules, 1961, read with Sec. 81 of the MCS Act, 1960; marksheet norms applicable from FY 2004-05 (Commissioner for Co-operation circulars of 29-07-1992 and 07-01-2005).",
+  "version": "1.0",
+  "units_note": "All ratio metrics are percentages unless stated. MRL (minimum required CRAR) is derived from the bank's RBI tier and the balance-sheet date (config/regulatory_tables.json) and may be overridden with a reason.",
+  "composite": {
+    "method": "Weighted average of component marks (each component out of 100). Component weighted averages are not rounded; the final weighted average is rounded to the nearest whole number before grading.",
+    "grade_bands": [
+      {
+        "grade": "A",
+        "min": 75,
+        "label": "75 and above"
+      },
+      {
+        "grade": "B",
+        "min": 61,
+        "label": "Above 61 and upto 74"
+      },
+      {
+        "grade": "C",
+        "min": 51,
+        "label": "Above 50 and upto 60"
+      },
+      {
+        "grade": "D",
+        "min": 0,
+        "label": "Upto 50"
+      }
+    ],
+    "grade_note": "Applied to the ROUNDED weighted average. The printed text leaves 60-61 and 74-75 undefined; rounding closes the gaps. A rounded 61 is treated as class B (prevailing practice) - listed in the validation master for CA confirmation."
+  },
+  "weight_presets": {
+    "camelsc_7": {
+      "label": "CAMELSC - 7 components (2005 circular)",
+      "weights": {
+        "C": 0.12,
+        "A": 0.2,
+        "M": 0.12,
+        "E": 0.16,
+        "L": 0.12,
+        "S": 0.08,
+        "O": 0.2
+      }
+    }
+  },
+  "components": [
+    {
+      "code": "C",
+      "name": "Capital Adequacy",
+      "weight": 0.12,
+      "max": 100,
+      "groups": [
+        {
+          "title": "(i) CRAR",
+          "parameters": [
+            {
+              "id": "C1",
+              "title": "CRAR vs Minimum Required Level (MRL)",
+              "max": 60,
+              "tier": "computed",
+              "kind": "band",
+              "metric": "crar_pct",
+              "metric_label": "CRAR %",
+              "better": "higher",
+              "relative_to": "mrl_pct",
+              "bands": [
+                {
+                  "label": "(a) More than 3% above MRL",
+                  "min": "mrl+3",
+                  "max": null,
+                  "marks": [
+                    60,
+                    60
+                  ],
+                  "min_incl": false,
+                  "max_incl": true
+                },
+                {
+                  "label": "(b) MRL and upto 3% above MRL",
+                  "min": "mrl",
+                  "max": "mrl+3",
+                  "marks": [
+                    41,
+                    59
+                  ],
+                  "min_incl": true,
+                  "max_incl": true
+                },
+                {
+                  "label": "(c) 75% of MRL and upto less than MRL",
+                  "min": "mrl*0.75",
+                  "max": "mrl",
+                  "marks": [
+                    26,
+                    40
+                  ],
+                  "min_incl": true,
+                  "max_incl": false
+                },
+                {
+                  "label": "(d) Less than 75% of MRL and upto 50%",
+                  "min": "mrl*0.5",
+                  "max": "mrl*0.75",
+                  "marks": [
+                    11,
+                    25
+                  ],
+                  "min_incl": true,
+                  "max_incl": false
+                },
+                {
+                  "label": "(e) Below 50% of MRL",
+                  "min": 0,
+                  "max": "mrl*0.5",
+                  "marks": [
+                    0,
+                    10
+                  ],
+                  "min_incl": true,
+                  "max_incl": false
+                },
+                {
+                  "label": "Negative CRAR",
+                  "min": null,
+                  "max": 0,
+                  "marks": [
+                    0,
+                    0
+                  ],
+                  "min_incl": false,
+                  "max_incl": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "(ii) Quality of Capital",
+          "parameters": [
+            {
+              "id": "C2A",
+              "title": "(A) Ratio of Tier I to Tier II capital",
+              "max": 4,
+              "tier": "computed",
+              "kind": "band",
+              "metric": "tier1_to_tier2",
+              "metric_label": "Tier I : Tier II (x)",
+              "better": "higher",
+              "bands": [
+                {
+                  "label": "i) Above 1.5:1",
+                  "min": 1.5,
+                  "max": null,
+                  "marks": [
+                    4,
+                    4
+                  ],
+                  "min_incl": false,
+                  "max_incl": true
+                },
+                {
+                  "label": "ii) Above 1.25:1 and upto 1.5:1",
+                  "min": 1.25,
+                  "max": 1.5,
+                  "marks": [
+                    2,
+                    2
+                  ],
+                  "min_incl": false,
+                  "max_incl": true
+                },
+                {
+                  "label": "iii) Less than 1.25:1",
+                  "min": null,
+                  "max": 1.25,
+                  "marks": [
+                    1,
+                    1
+                  ],
+                  "min_incl": false,
+                  "max_incl": true
+                }
+              ]
+            },
+            {
+              "id": "C2B",
+              "title": "(B) General provision in excess of 1.25% of risk weighted assets",
+              "max": 6,
+              "tier": "computed",
+              "kind": "band",
+              "metric": "general_provision_pct_rwa",
+              "metric_label": "General provision as % of RWA",
+              "better": "higher",
+              "bands": [
+                {
+                  "label": "(b) Above 3% of RWAs",
+                  "min": 3.0,
+                  "max": null,
+                  "marks": [
+                    6,
+                    6
+                  ],
+                  "min_incl": false,
+                  "max_incl": true
+                },
+                {
+                  "label": "(a) Excess provision above 1.25% and upto 3% of RWAs",
+                  "min": 1.25,
+                  "max": 3.0,
+                  "marks": [
+                    3,
+                    3
+                  ],
+                  "min_incl": false,
+                  "max_incl": true
+                },
+                {
+                  "label": "No excess provision (upto 1.25% of RWAs)",
+                  "min": null,
+                  "max": 1.25,
+                  "marks": [
+                    0,
+                    0
+                  ],
+                  "min_incl": false,
+                  "max_incl": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "(iii) Ability to augment capital funds",
+          "parameters": [
+            {
+              "id": "C3A",
+              "title": "(A) Bank's track record in adherence to share linking to borrowing",
+              "max": 2,
+              "tier": "evidence",
+              "kind": "scale",
+              "evidence_hint": "Loan policy / bye-law share-linking norm (e.g. 2.5%/5% of borrowing); sample of loan accounts vs share ledger."
+            },
+            {
+              "id": "C3B",
+              "title": "(B) Ability to plough back profit to reserves over and above statutory limit",
+              "max": 8,
+              "tier": "computed",
+              "kind": "band",
+              "metric": "plough_back_pct",
+              "metric_label": "% of balance net profit ploughed back to reserves",
+              "better": "higher",
+              "bands": [
+                {
+                  "label": "i) Over 80% of the balance net profit",
+                  "min": 80,
+                  "max": null,
+                  "marks": [
+                    8,
+                    8
+                  ],
+                  "min_incl": false,
+                  "max_incl": true
+                },
+                {
+                  "label": "ii) Between 60% and 80%",
+                  "min": 60,
+                  "max": 80,
+                  "marks": [
+                    6.1,
+                    7.9
+                  ],
+                  "min_incl": false,
+                  "max_incl": true
+                },
+                {
+                  "label": "iii) Between 41% and 60%",
+                  "min": 40,
+                  "max": 60,
+                  "marks": [
+                    4.1,
+                    6
+                  ],
+                  "min_incl": false,
+                  "max_incl": true
+                },
+                {
+                  "label": "iv) Upto 40% of the balance net profit",
+                  "min": null,
+                  "max": 40,
+                  "marks": [
+                    4,
+                    4
+                  ],
+                  "min_incl": false,
+                  "max_incl": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "(iv) Asset growth and its risk profile",
+          "parameters": [
+            {
+              "id": "C4A",
+              "title": "(A) Growth in risk weighted assets vis-a-vis capital funds",
+              "max": 10,
+              "tier": "computed",
+              "kind": "band",
+              "metric": "capital_growth_minus_rwa_growth_pp",
+              "metric_label": "Capital-funds growth minus RWA growth (percentage points)",
+              "better": "higher",
+              "bands": [
+                {
+                  "label": "(a) Growth in capital funds is greater than that in risk weighted assets",
+                  "min": 1.0,
+                  "max": null,
+                  "marks": [
+                    10,
+                    10
+                  ],
+                  "min_incl": true,
+                  "max_incl": true
+                },
+                {
+                  "label": "(b) Growth in capital funds and RWA are more or less equal (within +/-1 pp)",
+                  "min": -1.0,
+                  "max": 1.0,
+                  "marks": [
+                    6,
+                    6
+                  ],
+                  "min_incl": true,
+                  "max_incl": false
+                },
+                {
+                  "label": "(c) Growth in capital funds is less than in RWA (difference upto 6 pp)",
+                  "min": -6.0,
+                  "max": -1.0,
+                  "marks": [
+                    2,
+                    2
+                  ],
+                  "min_incl": true,
+                  "max_incl": false
+                },
+                {
+                  "label": "(c) Difference in growth rates more than 6% - no marks",
+                  "min": null,
+                  "max": -6.0,
+                  "marks": [
+                    0,
+                    0
+                  ],
+                  "min_incl": false,
+                  "max_incl": false
+                }
+              ],
+              "note": "The marksheet gives no numeric tolerance for 'more or less equal'; the tool uses +/-1 percentage point (configurable, flagged for CA verification)."
+            },
+            {
+              "id": "C4B",
+              "title": "(B) Networth - impairment in net owned funds",
+              "max": 10,
+              "tier": "computed",
+              "kind": "band",
+              "metric": "now_impairment_pct",
+              "metric_label": "Impairment in net owned funds %",
+              "better": "lower",
+              "bands": [
+                {
+                  "label": "i) No impairment in net owned funds",
+                  "min": null,
+                  "max": 0,
+                  "marks": [
+                    10,
+                    10
+                  ],
+                  "min_incl": false,
+                  "max_incl": true
+                },
+                {
+                  "label": "ii) Impairment upto 10%",
+                  "min": 0,
+                  "max": 10,
+                  "marks": [
+                    6,
+                    9
+                  ],
+                  "min_incl": false,
+                  "max_incl": true
+                },
+                {
+                  "label": "iii) Impairment between 11% to 20%",
+                  "min": 10,
+                  "max": 20,
+                  "marks": [
+                    3,
+                    5
+                  ],
+                  "min_incl": false,
+                  "max_incl": true
+                },
+                {
+                  "label": "iv) Impairment 21% to 24%",
+                  "min": 20,
+                  "max": 25,
+                  "marks": [
+                    1,
+                    2
+                  ],
+                  "min_incl": false,
+                  "max_incl": false
+                },
+                {
+                  "label": "v) Impairment 25% and above",
+                  "min": 25,
+                  "max": null,
+                  "marks": [
+                    0,
+                    0
+                  ],
+                  "min_incl": true,
+                  "max_incl": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "A",
+      "name": "Asset Quality",
+      "weight": 0.2,
+      "max": 100,
+      "groups": [
+        {
+          "title": "(i) % of Net NPAs to Net Advances",
+          "parameters": [
+            {
+              "id": "A1",
+              "title": "% of Net NPAs to Net Advances",
+              "max": 40,
+              "tier": "computed",
+              "kind": "band",
+              "metric": "net_npa_pct",
+              "metric_label": "Net NPA / Net Advances %",
+              "better": "lower",
+              "bands": [
+                {
+                  "label": "Net NPA nil or negative (fully provided)",
+                  "min": null,
+                  "max": 0.0,
+                  "marks": [
+                    40,
+                    40
+                  ],
+                  "min_incl": false,
+                  "max_incl": false
+                },
+                {
+                  "label": "(a) 0% to 4%",
+                  "min": 0.0,
+                  "max": 4.0,
+                  "marks": [
+                    25,
+                    40
+                  ],
+                  "min_incl": true,
+                  "max_incl": true
+                },
+                {
+                  "label": "(b) 4.1% to 6%",
+                  "min": 4.0,
+                  "max": 6.0,
+                  "marks": [
+                    17,
+                    24
+                  ],
+                  "min_incl": false,
+                  "max_incl": true
+                },
+                {
+                  "label": "(c) 6.1% to 8%",
+                  "min": 6.0,
+                  "max": 8.0,
+                  "marks": [
+                    9,
+                    16
+                  ],
+                  "min_incl": false,
+                  "max_incl": true
+                },
+                {
+                  "label": "(d) 8.1% to 10%",
+                  "min": 8.0,
+                  "max": 10.0,
+                  "marks": [
+                    1,
+                    8
+                  ],
+                  "min_incl": false,
+                  "max_incl": true
+                },
+                {
+                  "label": "(f) Above 10%",
+                  "min": 10.0,
+                  "max": null,
+                  "marks": [
+                    0,
+                    0
+                  ],
+                  "min_incl": false,
+                  "max_incl": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "(ii) Demonstrated ability to administer and collect NPAs",
+          "parameters": [
+            {
+              "id": "A2",
+              "title": "Recovery / up-gradation of NPAs during the year as % of NPAs at the beginning of the year (incl. interest)",
+              "max": 15,
+              "tier": "computed",
+              "kind": "band",
+              "metric": "npa_recovery_pct",
+              "metric_label": "NPA recovery % of opening NPA",
+              "better": "higher",
+              "bands": [
+                {
+                  "label": "(a) Above 30%",
+                  "min": 30,
+                  "max": null,
+                  "marks": [
+                    15,
+                    15
+                  ],
+                  "min_incl": false,
+                  "max_incl": true
+                },
+                {
+                  "label": "(b) Above 20% but upto 30%",
+                  "min": 20,
+                  "max": 30,
+                  "marks": [
+                    9,
+                    14
+                  ],
+                  "min_incl": false,
+                  "max_incl": true
+                },
+                {
+                  "label": "(c) Above 10% but upto 20%",
+                  "min": 10,
+                  "max": 20,
+                  "marks": [
+                    3,
+                    8
+                  ],
+                  "min_incl": false,
+                  "max_incl": true
+                },
+                {
+                  "label": "(d) Upto 10%",
+                  "min": null,
+                  "max": 10,
+                  "marks": [
+                    2,
+                    2
+                  ],
+                  "min_incl": false,
+                  "max_incl": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "(iii) Advances portfolio - (A) Adequacy of loan policy",
+          "parameters": [
+            {
+              "id": "A3A1",
+              "title": "(a) Written loan policy duly approved by the Board; date of last review; coverage of delegation, working-capital assessment, borrower rating, pricing",
+              "max": 2,
+              "tier": "evidence",
+              "kind": "scale",
+              "evidence_hint": "Board-approved loan policy; board minutes recording annual review."
+            },
+            {
+              "id": "A3A2",
+              "title": "(b) Reporting structure for transgression over sanctioned limits and remedial measures",
+              "max": 2,
+              "tier": "judgement",
+              "kind": "scale"
+            },
+            {
+              "id": "A3A3",
+              "title": "(c) Special appraisal and review mechanism for exposure to sensitive sectors",
+              "max": 2,
+              "tier": "judgement",
+              "kind": "scale"
+            },
+            {
+              "id": "A3A4",
+              "title": "(d) Procedures for monitoring unduly large exposure to a sector / region / individual / group",
+              "max": 2,
+              "tier": "judgement",
+              "kind": "scale"
+            },
+            {
+              "id": "A3A5",
+              "title": "(e) Policy contains no feature not in agreement with RBI guidelines / directives",
+              "max": 2,
+              "tier": "evidence",
+              "kind": "scale",
+              "evidence_hint": "Compare policy clauses with RBI Master Directions for UCBs (exposure, priority sector, gold loan LTV)."
+            }
+          ]
+        },
+        {
+          "title": "(iii) Advances portfolio - (B) Management of credit portfolio",
+          "parameters": [
+            {
+              "id": "A3B1",
+              "title": "(a) Quality of credit portfolio and its review mechanism",
+              "max": 2,
+              "tier": "judgement",
+              "kind": "scale"
+            },
+            {
+              "id": "A3B2",
+              "title": "(b) Quality of appraisal, supervision and control",
+              "max": 2,
+              "tier": "judgement",
+              "kind": "scale"
+            },
+            {
+              "id": "A3B3",
+              "title": "(c) Adherence to RBI directive on advances to directors and their relatives",
+              "max": 2,
+              "tier": "evidence",
+              "kind": "scale",
+              "evidence_hint": "Directors' declaration of relatives; loan ledger search; RBI prohibition on director loans (other than against own deposits/LIC)."
+            },
+            {
+              "id": "A3B4",
+              "title": "(d) Adherence to exposure norms (single / group borrower limit, sensitive sectors)",
+              "max": 2,
+              "tier": "evidence",
+              "kind": "scale",
+              "evidence_hint": "Top-20 borrower list vs 15% / 25% of Tier-I capital; real-estate & capital-market exposure caps."
+            },
+            {
+              "id": "A3B5",
+              "title": "(e) Early warning system to prevent fresh loans / TODs to potential NPAs; effectiveness",
+              "max": 2,
+              "tier": "judgement",
+              "kind": "scale"
+            }
+          ]
+        },
+        {
+          "title": "(iv) Investment portfolio",
+          "parameters": [
+            {
+              "id": "A4A1",
+              "title": "(A)(a) Written investment policy; quality; date of last review",
+              "max": 2,
+              "tier": "evidence",
+              "kind": "scale",
+              "evidence_hint": "Board-approved investment policy; review minute."
+            },
+            {
+              "id": "A4A2",
+              "title": "(A)(b) Policy is in compliance with RBI guidelines",
+              "max": 3,
+              "tier": "evidence",
+              "kind": "scale",
+              "evidence_hint": "Compare with RBI Master Direction - Investments by UCBs."
+            },
+            {
+              "id": "A4B1",
+              "title": "(B)(a) Quality and review mechanism",
+              "max": 1,
+              "tier": "judgement",
+              "kind": "scale"
+            },
+            {
+              "id": "A4B2",
+              "title": "(B)(b) Ratio of non-performing investments to non-SLR investments",
+              "max": 1,
+              "tier": "computed",
+              "kind": "band",
+              "metric": "npi_pct_non_slr",
+              "metric_label": "NPI as % of non-SLR investments",
+              "better": "lower",
+              "bands": [
+                {
+                  "label": "Nil non-performing investments",
+                  "min": null,
+                  "max": 0,
+                  "marks": [
+                    1,
+                    1
+                  ],
+                  "min_incl": false,
+                  "max_incl": true
+                },
+                {
+                  "label": "NPI upto 5% of non-SLR",
+                  "min": 0,
+                  "max": 5,
+                  "marks": [
+                    0.5,
+                    0.5
+                  ],
+                  "min_incl": false,
+                  "max_incl": true
+                },
+                {
+                  "label": "NPI above 5% of non-SLR",
+                  "min": 5,
+                  "max": null,
+                  "marks": [
+                    0,
+                    0
+                  ],
+                  "min_incl": false,
+                  "max_incl": true
+                }
+              ],
+              "note": "Marksheet gives 1 mark; sub-bands are a tool default and may be overridden."
+            },
+            {
+              "id": "A4B3",
+              "title": "(B)(c) Laid-down policy is followed in managing investments",
+              "max": 2,
+              "tier": "judgement",
+              "kind": "scale"
+            },
+            {
+              "id": "A4B4",
+              "title": "(B)(d) Compliance with internal-control guidelines",
+              "max": 2,
+              "tier": "judgement",
+              "kind": "scale"
+            },
+            {
+              "id": "A4B5",
+              "title": "(B)(e) Compliance with concurrent audit",
+              "max": 2,
+              "tier": "evidence",
+              "kind": "scale",
+              "evidence_hint": "Concurrent audit reports covering treasury; compliance submitted."
+            },
+            {
+              "id": "A4B6",
+              "title": "(B)(f) Adherence to classification / accounting / valuation standards (HTM/AFS/HFT, IDR)",
+              "max": 2,
+              "tier": "judgement",
+              "kind": "scale"
+            }
+          ]
+        },
+        {
+          "title": "(v) Adequacy of provision",
+          "parameters": [
+            {
+              "id": "A5A",
+              "title": "(a) RBI instructions on income recognition, asset classification & provisioning followed properly",
+              "max": 3,
+              "tier": "evidence",
+              "kind": "scale",
+              "evidence_hint": "IRAC working; NPA statement; sample of accounts; interest de-recognition on NPAs."
+            },
+            {
+              "id": "A5B",
+              "title": "(b) Provisions adequate for NPAs, value impairment in investments and other assets",
+              "max": 5,
+              "tier": "computed",
+              "kind": "band",
+              "metric": "provision_adequacy_pct",
+              "metric_label": "Provision Adequacy Ratio (provision held as % of provision required under IRAC)",
+              "better": "higher",
+              "bands": [
+                {
+                  "label": "Full adequacy (100% or more)",
+                  "min": 100,
+                  "max": null,
+                  "marks": [
+                    5,
+                    5
+                  ],
+                  "min_incl": true,
+                  "max_incl": true
+                },
+                {
+                  "label": "90% to <100%",
+                  "min": 90,
+                  "max": 100,
+                  "marks": [
+                    4,
+                    4
+                  ],
+                  "min_incl": true,
+                  "max_incl": false
+                },
+                {
+                  "label": "75% to <90%",
+                  "min": 75,
+                  "max": 90,
+                  "marks": [
+                    3,
+                    3
+                  ],
+                  "min_incl": true,
+                  "max_incl": false
+                },
+                {
+                  "label": "50% to <75%",
+                  "min": 50,
+                  "max": 75,
+                  "marks": [
+                    2,
+                    2
+                  ],
+                  "min_incl": true,
+                  "max_incl": false
+                },
+                {
+                  "label": "Below 50%",
+                  "min": null,
+                  "max": 50,
+                  "marks": [
+                    0,
+                    0
+                  ],
+                  "min_incl": false,
+                  "max_incl": false
+                }
+              ],
+              "note": "Sub-bands are a tool default; the marksheet gives 5 marks for adequacy. 'Provision Adequacy Ratio' is distinct from the conventional Provision Coverage Ratio (provisions / gross NPA)."
+            },
+            {
+              "id": "A5C",
+              "title": "(c) Under-statement of liabilities (if yes, no marks)",
+              "max": 2,
+              "tier": "evidence",
+              "kind": "choice",
+              "options": [
+                {
+                  "label": "No under-statement of liabilities found",
+                  "marks": 2
+                },
+                {
+                  "label": "Under-statement of liabilities found",
+                  "marks": 0
+                }
+              ],
+              "evidence_hint": "Interest accrued on deposits, OIR vs interest receivable on NPAs, unreconciled suspense, contingent liabilities."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "M",
+      "name": "Management",
+      "weight": 0.12,
+      "max": 100,
+      "groups": [
+        {
+          "title": "(i) Board of Directors - (a) Quality and composition of the Board",
+          "parameters": [
+            {
+              "id": "M1A1",
+              "title": "(i) Academic / professional qualifications of Board members in finance, accountancy, banking",
+              "max": 5,
+              "tier": "judgement",
+              "kind": "scale"
+            },
+            {
+              "id": "M1A2",
+              "title": "(ii) Degree of cohesiveness in the Board",
+              "max": 5,
+              "tier": "judgement",
+              "kind": "scale"
+            },
+            {
+              "id": "M1A3",
+              "title": "(iii) Integrity of members of the Board",
+              "max": 5,
+              "tier": "judgement",
+              "kind": "scale"
+            }
+          ]
+        },
+        {
+          "title": "(i) Board of Directors - (b) Quality of corporate governance",
+          "parameters": [
+            {
+              "id": "M1B1",
+              "title": "(i) Conduct of the Board",
+              "max": 5,
+              "tier": "judgement",
+              "kind": "scale"
+            },
+            {
+              "id": "M1B2",
+              "title": "(ii) Adherence to Dos and Don'ts prescribed to the Board by RBI",
+              "max": 10,
+              "tier": "judgement",
+              "kind": "scale"
+            }
+          ]
+        },
+        {
+          "title": "(i) Board of Directors - (c) Initiatives taken by the Board",
+          "parameters": [
+            {
+              "id": "M1C1",
+              "title": "(i) Improving customer service, introduction of new products",
+              "max": 5,
+              "tier": "judgement",
+              "kind": "scale"
+            },
+            {
+              "id": "M1C2",
+              "title": "(ii) Transparent recruitment policy",
+              "max": 5,
+              "tier": "evidence",
+              "kind": "scale",
+              "evidence_hint": "Recruitment policy approved; departmental permission for recruitment."
+            },
+            {
+              "id": "M1C3",
+              "title": "(iii) Special initiative taken to recover core NPAs",
+              "max": 5,
+              "tier": "judgement",
+              "kind": "scale"
+            }
+          ]
+        },
+        {
+          "title": "(ii) Chief Executive Officer and senior functionaries",
+          "parameters": [
+            {
+              "id": "M2A",
+              "title": "(a) Qualifications, experience and technical competence of CEO",
+              "max": 2,
+              "tier": "evidence",
+              "kind": "scale",
+              "evidence_hint": "CEO fit-and-proper criteria per RBI (graduate + CAIIB/CA/MBA etc.)."
+            },
+            {
+              "id": "M2B",
+              "title": "(b) Qualifications, experience and technical competence of senior officers / branch managers",
+              "max": 2,
+              "tier": "judgement",
+              "kind": "scale"
+            },
+            {
+              "id": "M2C",
+              "title": "(c) Leadership, administrative and timely decision-making ability, integrity, innovativeness",
+              "max": 3,
+              "tier": "judgement",
+              "kind": "scale"
+            },
+            {
+              "id": "M2D",
+              "title": "(d) Degree of integrity / commitment of CEO and senior officers to the institution",
+              "max": 5,
+              "tier": "judgement",
+              "kind": "scale"
+            },
+            {
+              "id": "M2E",
+              "title": "(e) Ability of senior management to solve problems quickly; promptness in responses to the Board",
+              "max": 5,
+              "tier": "judgement",
+              "kind": "scale"
+            },
+            {
+              "id": "M2F",
+              "title": "(f) Quality, depth and timeliness of review notes to the Board as per the prescribed calendar of reviews",
+              "max": 5,
+              "tier": "evidence",
+              "kind": "scale",
+              "evidence_hint": "Board agenda vs RBI calendar of reviews (NPA, investments, ALM, frauds, customer service, housekeeping)."
+            },
+            {
+              "id": "M2G",
+              "title": "(g) Effectiveness in laying down policies and overseeing regulatory / internal compliance",
+              "max": 3,
+              "tier": "judgement",
+              "kind": "scale"
+            },
+            {
+              "id": "M2H",
+              "title": "(h) Delegation of powers to lower-level functionaries",
+              "max": 3,
+              "tier": "judgement",
+              "kind": "scale"
+            },
+            {
+              "id": "M2I",
+              "title": "(i) Quality and effectiveness of control exercised by HO / CEO over branches",
+              "max": 3,
+              "tier": "judgement",
+              "kind": "scale"
+            },
+            {
+              "id": "M2J",
+              "title": "(j) Degree of exercise of delegated authority",
+              "max": 4,
+              "tier": "judgement",
+              "kind": "scale"
+            },
+            {
+              "id": "M2K",
+              "title": "(k) Training and effective use of modern management tools",
+              "max": 3,
+              "tier": "judgement",
+              "kind": "scale"
+            },
+            {
+              "id": "M2L",
+              "title": "(l) Quality of industrial relations and discipline",
+              "max": 2,
+              "tier": "judgement",
+              "kind": "scale"
+            }
+          ]
+        },
+        {
+          "title": "(iii) Functioning of various committees at HO",
+          "parameters": [
+            {
+              "id": "M3A",
+              "title": "(a) Credit Committee",
+              "max": 5,
+              "tier": "evidence",
+              "kind": "scale",
+              "evidence_hint": "Committee constitution, minutes, frequency, matters placed."
+            },
+            {
+              "id": "M3B",
+              "title": "(b) Investment Committee",
+              "max": 5,
+              "tier": "evidence",
+              "kind": "scale",
+              "evidence_hint": "Committee constitution, minutes, frequency."
+            },
+            {
+              "id": "M3C",
+              "title": "(c) Other committees (Audit, ALCO, Recovery, IT, Customer service)",
+              "max": 5,
+              "tier": "evidence",
+              "kind": "scale",
+              "evidence_hint": "Constitution and minutes of other committees."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "E",
+      "name": "Earning Appraisal",
+      "weight": 0.16,
+      "max": 100,
+      "groups": [
+        {
+          "title": "(i) Return on average total assets / earning assets",
+          "parameters": [
+            {
+              "id": "E1A",
+              "title": "(a) Return on average total assets (Net profit / average total assets)",
+              "max": 10,
+              "tier": "computed",
+              "kind": "band",
+              "metric": "roa_pct",
+              "metric_label": "Return on average total assets %",
+              "better": "higher",
+              "bands": [
+                {
+                  "label": "i) Above 1%",
+                  "min": 1.0,
+                  "max": null,
+                  "marks": [
+                    10,
+                    10
+                  ],
+                  "min_incl": false,
+                  "max_incl": true
+                },
+                {
+                  "label": "ii) Above 0.80% and upto 1%",
+                  "min": 0.8,
+                  "max": 1.0,
+                  "marks": [
+                    7,
+                    8
+                  ],
+                  "min_incl": false,
+                  "max_incl": true
+                },
+                {
+                  "label": "iii) Above 0.20% and upto 0.80%",
+                  "min": 0.2,
+                  "max": 0.8,
+                  "marks": [
+                    3,
+                    6
+                  ],
+                  "min_incl": false,
+                  "max_incl": true
+                },
+                {
+                  "label": "iv) Upto 0.20%",
+                  "min": null,
+                  "max": 0.2,
+                  "marks": [
+                    2,
+                    2
+                  ],
+                  "min_incl": false,
+                  "max_incl": true
+                }
+              ]
+            },
+            {
+              "id": "E1B",
+              "title": "(b) Return on average earning assets",
+              "max": 5,
+              "tier": "computed",
+              "kind": "band",
+              "metric": "roea_pct",
+              "metric_label": "Return on average earning assets %",
+              "better": "higher",
+              "bands": [
+                {
+                  "label": "(a) Above 1.25%",
+                  "min": 1.25,
+                  "max": null,
+                  "marks": [
+                    5,
+                    5
+                  ],
+                  "min_incl": false,
+                  "max_incl": true
+                },
+                {
+                  "label": "(b) Above 0.90% and upto 1.25%",
+                  "min": 0.9,
+                  "max": 1.25,
+                  "marks": [
+                    1.4,
+                    3
+                  ],
+                  "min_incl": false,
+                  "max_incl": true
+                },
+                {
+                  "label": "(c) Above 0.25% and upto 0.90%",
+                  "min": 0.25,
+                  "max": 0.9,
+                  "marks": [
+                    2,
+                    3
+                  ],
+                  "min_incl": false,
+                  "max_incl": true
+                },
+                {
+                  "label": "(d) Upto 0.25%",
+                  "min": null,
+                  "max": 0.25,
+                  "marks": [
+                    1,
+                    1
+                  ],
+                  "min_incl": false,
+                  "max_incl": true
+                }
+              ],
+              "note": "Band marks reproduced as printed in the marksheet (3-1.4 / 2-3); auditor may override."
+            }
+          ]
+        },
+        {
+          "title": "(ii) Return on average owned funds",
+          "parameters": [
+            {
+              "id": "E2",
+              "title": "Return on average owned funds",
+              "max": 40,
+              "tier": "computed",
+              "kind": "band",
+              "metric": "roof_pct",
+              "metric_label": "Net profit / average owned funds %",
+              "better": "higher",
+              "bands": [
+                {
+                  "label": "i) Above 20%",
+                  "min": 20,
+                  "max": null,
+                  "marks": [
+                    40,
+                    40
+                  ],
+                  "min_incl": false,
+                  "max_incl": true
+                },
+                {
+                  "label": "ii) Above 15% and upto 20%",
+                  "min": 15,
+                  "max": 20,
+                  "marks": [
+                    26,
+                    39
+                  ],
+                  "min_incl": false,
+                  "max_incl": true
+                },
+                {
+                  "label": "iii) Above 5% and upto 15%",
+                  "min": 5,
+                  "max": 15,
+                  "marks": [
+                    6,
+                    25
+                  ],
+                  "min_incl": false,
+                  "max_incl": true
+                },
+                {
+                  "label": "iv) Upto 5%",
+                  "min": null,
+                  "max": 5,
+                  "marks": [
+                    5,
+                    5
+                  ],
+                  "min_incl": false,
+                  "max_incl": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "(iii) Net interest margin",
+          "parameters": [
+            {
+              "id": "E3",
+              "title": "Net interest margin (NII / average earning assets)",
+              "max": 10,
+              "tier": "computed",
+              "kind": "band",
+              "metric": "nim_pct",
+              "metric_label": "NIM %",
+              "better": "higher",
+              "bands": [
+                {
+                  "label": "(a) Above 3.5%",
+                  "min": 3.5,
+                  "max": null,
+                  "marks": [
+                    10,
+                    10
+                  ],
+                  "min_incl": false,
+                  "max_incl": true
+                },
+                {
+                  "label": "(b) Above 3% and upto 3.5%",
+                  "min": 3.0,
+                  "max": 3.5,
+                  "marks": [
+                    7,
+                    8
+                  ],
+                  "min_incl": false,
+                  "max_incl": true
+                },
+                {
+                  "label": "(c) Above 2.5% and upto 3%",
+                  "min": 2.5,
+                  "max": 3.0,
+                  "marks": [
+                    3,
+                    6
+                  ],
+                  "min_incl": false,
+                  "max_incl": true
+                },
+                {
+                  "label": "(d) Upto 2.5%",
+                  "min": null,
+                  "max": 2.5,
+                  "marks": [
+                    2,
+                    2
+                  ],
+                  "min_incl": false,
+                  "max_incl": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "(iv) Ratio of non-interest income to non-interest expenses",
+          "parameters": [
+            {
+              "id": "E4",
+              "title": "Non-interest income / non-interest expenses",
+              "max": 5,
+              "tier": "computed",
+              "kind": "band",
+              "metric": "non_int_income_to_non_int_exp_pct",
+              "metric_label": "Non-interest income as % of non-interest expenses",
+              "better": "higher",
+              "bands": [
+                {
+                  "label": "i) Above 60%",
+                  "min": 60,
+                  "max": null,
+                  "marks": [
+                    5,
+                    5
+                  ],
+                  "min_incl": false,
+                  "max_incl": true
+                },
+                {
+                  "label": "ii) Above 40% and upto 60%",
+                  "min": 40,
+                  "max": 60,
+                  "marks": [
+                    3,
+                    4
+                  ],
+                  "min_incl": false,
+                  "max_incl": true
+                },
+                {
+                  "label": "iii) Above 20% and upto 40%",
+                  "min": 20,
+                  "max": 40,
+                  "marks": [
+                    1,
+                    1.2
+                  ],
+                  "min_incl": false,
+                  "max_incl": true
+                },
+                {
+                  "label": "iv) Upto 20%",
+                  "min": null,
+                  "max": 20,
+                  "marks": [
+                    1,
+                    1
+                  ],
+                  "min_incl": false,
+                  "max_incl": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "(v) Ratio of retained earnings to net profit",
+          "parameters": [
+            {
+              "id": "E5",
+              "title": "Retained earnings / net profit",
+              "max": 10,
+              "tier": "computed",
+              "kind": "band",
+              "metric": "retained_earnings_pct",
+              "metric_label": "Retained earnings as % of net profit",
+              "better": "higher",
+              "bands": [
+                {
+                  "label": "(a) Above 75%",
+                  "min": 75,
+                  "max": null,
+                  "marks": [
+                    10,
+                    10
+                  ],
+                  "min_incl": false,
+                  "max_incl": true
+                },
+                {
+                  "label": "(b) Above 50% and upto 75%",
+                  "min": 50,
+                  "max": 75,
+                  "marks": [
+                    6,
+                    8
+                  ],
+                  "min_incl": false,
+                  "max_incl": true
+                },
+                {
+                  "label": "(c) Above 25% and upto 50%",
+                  "min": 25,
+                  "max": 50,
+                  "marks": [
+                    4,
+                    6
+                  ],
+                  "min_incl": false,
+                  "max_incl": true
+                },
+                {
+                  "label": "(d) Upto 25%",
+                  "min": null,
+                  "max": 25,
+                  "marks": [
+                    2,
+                    2
+                  ],
+                  "min_incl": false,
+                  "max_incl": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "(vi) Operating profit as % of average total assets",
+          "parameters": [
+            {
+              "id": "E6",
+              "title": "Operating profit (before provisions and tax) / average total assets",
+              "max": 5,
+              "tier": "computed",
+              "kind": "band",
+              "metric": "op_profit_pct_avg_assets",
+              "metric_label": "Operating profit % of average total assets",
+              "better": "higher",
+              "bands": [
+                {
+                  "label": "(a) Above 2%",
+                  "min": 2.0,
+                  "max": null,
+                  "marks": [
+                    5,
+                    5
+                  ],
+                  "min_incl": false,
+                  "max_incl": true
+                },
+                {
+                  "label": "(b) Above 1.5% and upto 2%",
+                  "min": 1.5,
+                  "max": 2.0,
+                  "marks": [
+                    3,
+                    4
+                  ],
+                  "min_incl": false,
+                  "max_incl": true
+                },
+                {
+                  "label": "(c) Above 0.5% and upto 1.5%",
+                  "min": 0.5,
+                  "max": 1.5,
+                  "marks": [
+                    1,
+                    1.2
+                  ],
+                  "min_incl": false,
+                  "max_incl": true
+                },
+                {
+                  "label": "(d) Upto 0.5%",
+                  "min": null,
+                  "max": 0.5,
+                  "marks": [
+                    1,
+                    1
+                  ],
+                  "min_incl": false,
+                  "max_incl": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "(vii) Cost-income ratio",
+          "parameters": [
+            {
+              "id": "E7",
+              "title": "Cost-income ratio (operating expenses / (NII + non-interest income))",
+              "max": 15,
+              "tier": "computed",
+              "kind": "band",
+              "metric": "cost_income_pct",
+              "metric_label": "Cost-income ratio %",
+              "better": "lower",
+              "bands": [
+                {
+                  "label": "i) Upto 50%",
+                  "min": null,
+                  "max": 50,
+                  "marks": [
+                    15,
+                    15
+                  ],
+                  "min_incl": false,
+                  "max_incl": true
+                },
+                {
+                  "label": "ii) Above 50% and upto 70%",
+                  "min": 50,
+                  "max": 70,
+                  "marks": [
+                    9,
+                    12
+                  ],
+                  "min_incl": false,
+                  "max_incl": true
+                },
+                {
+                  "label": "iii) Above 70% and upto 75%",
+                  "min": 70,
+                  "max": 75,
+                  "marks": [
+                    4,
+                    8
+                  ],
+                  "min_incl": false,
+                  "max_incl": true
+                },
+                {
+                  "label": "iv) Above 75%",
+                  "min": 75,
+                  "max": null,
+                  "marks": [
+                    2,
+                    2
+                  ],
+                  "min_incl": false,
+                  "max_incl": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "L",
+      "name": "Liquidity Appraisal",
+      "weight": 0.12,
+      "max": 100,
+      "groups": [
+        {
+          "title": "(i) Stock approach",
+          "parameters": [
+            {
+              "id": "L1A",
+              "title": "(A) Ratio of customer (primary) deposits to total deposits",
+              "max": 4,
+              "tier": "computed",
+              "kind": "band",
+              "metric": "primary_deposit_pct",
+              "metric_label": "Primary deposits % of total deposits",
+              "better": "higher",
+              "bands": [
+                {
+                  "label": "(a) Above 80%",
+                  "min": 80,
+                  "max": null,
+                  "marks": [
+                    4,
+                    4
+                  ],
+                  "min_incl": false,
+                  "max_incl": true
+                },
+                {
+                  "label": "(b) Above 70% but upto 80%",
+                  "min": 70,
+                  "max": 80,
+                  "marks": [
+                    1.3,
+                    2
+                  ],
+                  "min_incl": false,
+                  "max_incl": true
+                },
+                {
+                  "label": "(c) Above 50% but upto 70%",
+                  "min": 50,
+                  "max": 70,
+                  "marks": [
+                    1,
+                    1.2
+                  ],
+                  "min_incl": false,
+                  "max_incl": true
+                },
+                {
+                  "label": "(d) Upto 50%",
+                  "min": null,
+                  "max": 50,
+                  "marks": [
+                    1,
+                    1
+                  ],
+                  "min_incl": false,
+                  "max_incl": true
+                }
+              ]
+            },
+            {
+              "id": "L1B",
+              "title": "(B) Ratio of net loans to customer (primary) deposits",
+              "max": 4,
+              "tier": "computed",
+              "kind": "band",
+              "metric": "net_loans_to_primary_deposits_pct",
+              "metric_label": "Net loans % of primary deposits",
+              "better": "higher",
+              "bands": [
+                {
+                  "label": "(a) Above 50%",
+                  "min": 50,
+                  "max": null,
+                  "marks": [
+                    4,
+                    4
+                  ],
+                  "min_incl": false,
+                  "max_incl": true
+                },
+                {
+                  "label": "(b) Above 40% but upto 50%",
+                  "min": 40,
+                  "max": 50,
+                  "marks": [
+                    1.3,
+                    2
+                  ],
+                  "min_incl": false,
+                  "max_incl": true
+                },
+                {
+                  "label": "(c) Upto 40%",
+                  "min": null,
+                  "max": 40,
+                  "marks": [
+                    2,
+                    2
+                  ],
+                  "min_incl": false,
+                  "max_incl": true
+                }
+              ],
+              "note": "Marks reproduced as printed in the marksheet."
+            },
+            {
+              "id": "L1C",
+              "title": "(C) Ratio of time deposits to total deposits",
+              "max": 4,
+              "tier": "computed",
+              "kind": "band",
+              "metric": "time_deposit_pct",
+              "metric_label": "Time deposits % of total deposits",
+              "better": "lower",
+              "bands": [
+                {
+                  "label": "(a) Upto 40%",
+                  "min": null,
+                  "max": 40,
+                  "marks": [
+                    4,
+                    4
+                  ],
+                  "min_incl": false,
+                  "max_incl": true
+                },
+                {
+                  "label": "(b) Above 40% but upto 50%",
+                  "min": 40,
+                  "max": 50,
+                  "marks": [
+                    1.3,
+                    2
+                  ],
+                  "min_incl": false,
+                  "max_incl": true
+                },
+                {
+                  "label": "(c) Above 50%",
+                  "min": 50,
+                  "max": null,
+                  "marks": [
+                    2,
+                    2
+                  ],
+                  "min_incl": false,
+                  "max_incl": true
+                }
+              ]
+            },
+            {
+              "id": "L1D",
+              "title": "(D) Ratio of volatile liabilities (borrowings) to total assets",
+              "max": 4,
+              "tier": "computed",
+              "kind": "band",
+              "metric": "volatile_liab_pct",
+              "metric_label": "Borrowings % of total assets",
+              "better": "lower",
+              "bands": [
+                {
+                  "label": "(a) Below 1%",
+                  "min": null,
+                  "max": 1.0,
+                  "marks": [
+                    4,
+                    4
+                  ],
+                  "min_incl": false,
+                  "max_incl": false
+                },
+                {
+                  "label": "(b) 1% but upto 1.5%",
+                  "min": 1.0,
+                  "max": 1.5,
+                  "marks": [
+                    1.3,
+                    2
+                  ],
+                  "min_incl": true,
+                  "max_incl": true
+                },
+                {
+                  "label": "(c) Above 1.5% but upto 2%",
+                  "min": 1.5,
+                  "max": 2.0,
+                  "marks": [
+                    1,
+                    1.2
+                  ],
+                  "min_incl": false,
+                  "max_incl": true
+                },
+                {
+                  "label": "(d) Above 2%",
+                  "min": 2.0,
+                  "max": null,
+                  "marks": [
+                    1,
+                    1
+                  ],
+                  "min_incl": false,
+                  "max_incl": true
+                }
+              ]
+            },
+            {
+              "id": "L1E",
+              "title": "(E) Ratio of liquid assets to short-term liabilities",
+              "max": 4,
+              "tier": "computed",
+              "kind": "band",
+              "metric": "liquid_assets_to_stl_pct",
+              "metric_label": "Liquid assets % of short-term liabilities",
+              "better": "higher",
+              "bands": [
+                {
+                  "label": "(a) Above 200%",
+                  "min": 200,
+                  "max": null,
+                  "marks": [
+                    4,
+                    4
+                  ],
+                  "min_incl": false,
+                  "max_incl": true
+                },
+                {
+                  "label": "(b) 100% and upto 200%",
+                  "min": 100,
+                  "max": 200,
+                  "marks": [
+                    2,
+                    3
+                  ],
+                  "min_incl": true,
+                  "max_incl": true
+                },
+                {
+                  "label": "(c) Below 100%",
+                  "min": null,
+                  "max": 100,
+                  "marks": [
+                    1,
+                    1
+                  ],
+                  "min_incl": false,
+                  "max_incl": false
+                }
+              ]
+            },
+            {
+              "id": "L1F",
+              "title": "(F) Prime assets ratio (cash, inter-bank placements due within 30 days, liquid securities / total assets)",
+              "max": 5,
+              "tier": "computed",
+              "kind": "band",
+              "metric": "prime_assets_pct",
+              "metric_label": "Prime assets % of total assets",
+              "better": "higher",
+              "bands": [
+                {
+                  "label": "(a) Above 35%",
+                  "min": 35,
+                  "max": null,
+                  "marks": [
+                    5,
+                    5
+                  ],
+                  "min_incl": false,
+                  "max_incl": true
+                },
+                {
+                  "label": "(b) Above 30% and upto 35%",
+                  "min": 30,
+                  "max": 35,
+                  "marks": [
+                    1.4,
+                    3
+                  ],
+                  "min_incl": false,
+                  "max_incl": true
+                },
+                {
+                  "label": "(c) Above 20% and upto 30%",
+                  "min": 20,
+                  "max": 30,
+                  "marks": [
+                    1.3,
+                    2
+                  ],
+                  "min_incl": false,
+                  "max_incl": true
+                },
+                {
+                  "label": "(d) Upto 20%",
+                  "min": null,
+                  "max": 20,
+                  "marks": [
+                    2,
+                    2
+                  ],
+                  "min_incl": false,
+                  "max_incl": true
+                }
+              ]
+            },
+            {
+              "id": "L1G",
+              "title": "(G) Market liabilities ratio (money-market deposit liabilities / total assets)",
+              "max": 5,
+              "tier": "computed",
+              "kind": "band",
+              "metric": "market_liab_pct",
+              "metric_label": "Market liabilities % of total assets",
+              "better": "lower",
+              "bands": [
+                {
+                  "label": "(a) Below 20%",
+                  "min": null,
+                  "max": 20,
+                  "marks": [
+                    5,
+                    5
+                  ],
+                  "min_incl": false,
+                  "max_incl": false
+                },
+                {
+                  "label": "(b) 20% and upto 30%",
+                  "min": 20,
+                  "max": 30,
+                  "marks": [
+                    1.4,
+                    3
+                  ],
+                  "min_incl": true,
+                  "max_incl": true
+                },
+                {
+                  "label": "(c) Above 30% and upto 40%",
+                  "min": 30,
+                  "max": 40,
+                  "marks": [
+                    1.3,
+                    2
+                  ],
+                  "min_incl": false,
+                  "max_incl": true
+                },
+                {
+                  "label": "(d) Above 40%",
+                  "min": 40,
+                  "max": null,
+                  "marks": [
+                    2,
+                    2
+                  ],
+                  "min_incl": false,
+                  "max_incl": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "(ii) Flow approach",
+          "parameters": [
+            {
+              "id": "L2A",
+              "title": "(a) Maturity mismatches in time bands vis-a-vis tolerance limits set by management; funding sources available",
+              "max": 20,
+              "tier": "evidence",
+              "kind": "scale",
+              "evidence_hint": "Structural liquidity statement: negative cumulative mismatch in 1-14 day and 15-28 day buckets within 20% of outflows (RBI ALM guidelines)."
+            },
+            {
+              "id": "L2B",
+              "title": "(b) Ability to meet a liquidity crisis with the present maturity structure",
+              "max": 10,
+              "tier": "judgement",
+              "kind": "scale"
+            }
+          ]
+        },
+        {
+          "title": "(iii) Effectiveness of asset-liability management",
+          "parameters": [
+            {
+              "id": "L3A",
+              "title": "(a) Asset Liability Committee - constitution and effectiveness",
+              "max": 3,
+              "tier": "evidence",
+              "kind": "scale",
+              "evidence_hint": "ALCO constitution resolution; ALCO minutes and frequency."
+            },
+            {
+              "id": "L3B",
+              "title": "(b) Whether the bank relies on asset management only to meet liquidity needs",
+              "max": 3,
+              "tier": "judgement",
+              "kind": "scale"
+            },
+            {
+              "id": "L3C",
+              "title": "(c) Use and spread of IT",
+              "max": 3,
+              "tier": "judgement",
+              "kind": "scale"
+            },
+            {
+              "id": "L3D",
+              "title": "(d) Over-dependence on call-money borrowings to maintain liquidity",
+              "max": 3,
+              "tier": "judgement",
+              "kind": "scale"
+            },
+            {
+              "id": "L3E",
+              "title": "(e) Periodic measurement of average deposit outflows and their variance",
+              "max": 3,
+              "tier": "judgement",
+              "kind": "scale"
+            }
+          ]
+        },
+        {
+          "title": "(iv) Compliance with CRR / SLR and investment in Government / approved securities",
+          "parameters": [
+            {
+              "id": "L4A",
+              "title": "(a) CRR / SLR maintenance",
+              "max": 10,
+              "tier": "evidence",
+              "kind": "choice",
+              "options": [
+                {
+                  "label": "(i) No defaults",
+                  "marks": 10
+                },
+                {
+                  "label": "(ii) Technical defaults where no penalty has been imposed",
+                  "marks": 7
+                },
+                {
+                  "label": "(iii) Defaults with penalty irrespective of number of occasions",
+                  "marks": 0
+                }
+              ],
+              "evidence_hint": "Fortnightly CRR/SLR returns; RBI penalty correspondence."
+            },
+            {
+              "id": "L4B",
+              "title": "(b) RBI prescription on investment in Government and other trustee securities",
+              "max": 5,
+              "tier": "evidence",
+              "kind": "choice",
+              "options": [
+                {
+                  "label": "(i) Norms complied",
+                  "marks": 5
+                },
+                {
+                  "label": "(ii) Default irrespective of quantum",
+                  "marks": 0
+                }
+              ],
+              "evidence_hint": "SLR composition: minimum share of Government securities as prescribed by RBI."
+            }
+          ]
+        },
+        {
+          "title": "(v) Others",
+          "parameters": [
+            {
+              "id": "L5A",
+              "title": "(a) Compliance with liquidity and borrowing policies and targeted liquidity level",
+              "max": 2,
+              "tier": "judgement",
+              "kind": "scale"
+            },
+            {
+              "id": "L5B",
+              "title": "(b) Quality of liquid assets and their ready realisability",
+              "max": 2,
+              "tier": "judgement",
+              "kind": "scale"
+            },
+            {
+              "id": "L5C",
+              "title": "(c) Asset-liability structure and quality of its management",
+              "max": 2,
+              "tier": "judgement",
+              "kind": "scale"
+            },
+            {
+              "id": "L5D",
+              "title": "(d) Adequacy of interest-rate risk (and currency risk, if authorised dealer) management",
+              "max": 2,
+              "tier": "judgement",
+              "kind": "scale"
+            },
+            {
+              "id": "L5E",
+              "title": "(e) Degree of reliance on costly short-term volatile sources of funds",
+              "max": 2,
+              "tier": "judgement",
+              "kind": "scale"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "S",
+      "name": "Systems and Control",
+      "weight": 0.08,
+      "max": 100,
+      "groups": [
+        {
+          "title": "(i) Effectiveness of Audit Committee / system",
+          "parameters": [
+            {
+              "id": "S1A",
+              "title": "(a) Quality of decisions, implementation of directions, timeliness of follow-up and feedback",
+              "max": 6,
+              "tier": "judgement",
+              "kind": "scale"
+            },
+            {
+              "id": "S1B",
+              "title": "(b) Effectiveness in improving the internal control mechanism",
+              "max": 4,
+              "tier": "judgement",
+              "kind": "scale"
+            }
+          ]
+        },
+        {
+          "title": "(ii) Degree of compliance",
+          "parameters": [
+            {
+              "id": "S2A",
+              "title": "(a) Effectiveness and timeliness of compliance to RBI inspection, statutory audit, concurrent audit and internal inspection reports",
+              "max": 5,
+              "tier": "evidence",
+              "kind": "scale",
+              "evidence_hint": "Compliance reports submitted to RBI / auditors; pending observations list; Sec. 82 rectification report."
+            },
+            {
+              "id": "S2B",
+              "title": "(b) Compliance with ALM guidelines",
+              "max": 5,
+              "tier": "judgement",
+              "kind": "scale"
+            }
+          ]
+        },
+        {
+          "title": "(iii) Scope and coverage of internal inspection / audit",
+          "parameters": [
+            {
+              "id": "S3A",
+              "title": "(a) Scope, coverage and review mechanism",
+              "max": 4,
+              "tier": "judgement",
+              "kind": "scale"
+            },
+            {
+              "id": "S3B",
+              "title": "(b) Adherence to the prescribed periodicity",
+              "max": 2,
+              "tier": "evidence",
+              "kind": "scale",
+              "evidence_hint": "Internal audit calendar vs reports actually issued."
+            },
+            {
+              "id": "S3C",
+              "title": "(c) Quality of coverage",
+              "max": 4,
+              "tier": "judgement",
+              "kind": "scale"
+            },
+            {
+              "id": "S3D",
+              "title": "(d) Timeliness and quality of compliance including closure of audit / inspection observations",
+              "max": 5,
+              "tier": "judgement",
+              "kind": "scale"
+            },
+            {
+              "id": "S3E",
+              "title": "(e) Effectiveness of concurrent audit and EDP / IS audit",
+              "max": 5,
+              "tier": "judgement",
+              "kind": "scale"
+            }
+          ]
+        },
+        {
+          "title": "(iv) Quality of MIS",
+          "parameters": [
+            {
+              "id": "S4A",
+              "title": "(a) Adequacy, accuracy, timeliness, integrity and reliability of MIS / EDP system",
+              "max": 5,
+              "tier": "judgement",
+              "kind": "scale"
+            },
+            {
+              "id": "S4B",
+              "title": "(b) Flow of information to management for decision making",
+              "max": 5,
+              "tier": "judgement",
+              "kind": "scale"
+            },
+            {
+              "id": "S4C",
+              "title": "(c) Promptness, quality and accuracy of internal returns; their scrutiny and follow-up",
+              "max": 5,
+              "tier": "judgement",
+              "kind": "scale"
+            },
+            {
+              "id": "S4D",
+              "title": "(d) Integrity, reliability and promptness of statutory and off-site returns to RBI",
+              "max": 5,
+              "tier": "evidence",
+              "kind": "scale",
+              "evidence_hint": "OSS / XBRL return filing dates vs due dates; RBI reminders."
+            }
+          ]
+        },
+        {
+          "title": "(v) House-keeping",
+          "parameters": [
+            {
+              "id": "S5A",
+              "title": "(a) Balancing of books and accuracy of system",
+              "max": 5,
+              "tier": "judgement",
+              "kind": "scale"
+            },
+            {
+              "id": "S5B",
+              "title": "(b) Position of balancing of books vs previous inspection; overall pendency",
+              "max": 5,
+              "tier": "judgement",
+              "kind": "scale"
+            },
+            {
+              "id": "S5C",
+              "title": "(c) Adequacy of systems for reconciliation of inter-bank and inter-branch accounts",
+              "max": 5,
+              "tier": "judgement",
+              "kind": "scale"
+            },
+            {
+              "id": "S5D",
+              "title": "(d) Improvement in inter-branch / inter-bank / clearing differences vs previous inspection",
+              "max": 5,
+              "tier": "judgement",
+              "kind": "scale"
+            },
+            {
+              "id": "S5E",
+              "title": "(e) Adjustment of entries in nominal / suspense accounts - progress vs previous inspection",
+              "max": 5,
+              "tier": "judgement",
+              "kind": "scale"
+            }
+          ]
+        },
+        {
+          "title": "(vi) Fraud, vigilance, complaints, accountability",
+          "parameters": [
+            {
+              "id": "S6A",
+              "title": "(a) Quality of internal control and vigilance; measures to safeguard assets and prevent frauds",
+              "max": 5,
+              "tier": "judgement",
+              "kind": "scale"
+            },
+            {
+              "id": "S6B",
+              "title": "(b) System for corrective action including staff accountability and time taken for enquiries / penalties",
+              "max": 5,
+              "tier": "judgement",
+              "kind": "scale"
+            },
+            {
+              "id": "S6C",
+              "title": "(c) System to handle complaints and grievances of customers / members",
+              "max": 5,
+              "tier": "judgement",
+              "kind": "scale"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "O",
+      "name": "Co-operation",
+      "weight": 0.2,
+      "max": 100,
+      "deductions": [
+        {
+          "id": "O_DED_TRAINING",
+          "title": "Less: 1/3rd of directors, employees and officers not trained during the year (as per I-B note)",
+          "marks": 15,
+          "metric": "staff_training_shortfall",
+          "tier": "evidence"
+        }
+      ],
+      "groups": [
+        {
+          "title": "I. Management - (A) Constitution of Board of Directors",
+          "parameters": [
+            {
+              "id": "O1A",
+              "title": "Board of Directors constituted as per the Maharashtra Co-operative Societies Act, 1960",
+              "max": 5,
+              "tier": "evidence",
+              "kind": "choice",
+              "options": [
+                {
+                  "label": "i) Constituted as per MCS Act (incl. reserved seats, expert/functional directors, elections in time)",
+                  "marks": 5
+                },
+                {
+                  "label": "ii) Otherwise",
+                  "marks": 0
+                }
+              ],
+              "evidence_hint": "Election certificate from SCEA; bye-laws; Sec. 73AAA / 73CB compliance."
+            }
+          ]
+        },
+        {
+          "title": "I. Management - (B) Training of Board of Directors",
+          "parameters": [
+            {
+              "id": "O1B",
+              "title": "Proportion of directors properly trained (CAB, VAMNICOM, Vaikunth Mehta, YASHADA, federation programmes)",
+              "max": 6,
+              "tier": "computed",
+              "kind": "band",
+              "metric": "directors_trained_pct",
+              "metric_label": "% of directors trained",
+              "better": "higher",
+              "bands": [
+                {
+                  "label": "i) All members trained",
+                  "min": 100,
+                  "max": null,
+                  "marks": [
+                    6,
+                    6
+                  ],
+                  "min_incl": true,
+                  "max_incl": true
+                },
+                {
+                  "label": "ii) One half or more trained",
+                  "min": 50,
+                  "max": 100,
+                  "marks": [
+                    4,
+                    4
+                  ],
+                  "min_incl": true,
+                  "max_incl": false
+                },
+                {
+                  "label": "iii) Less than half trained",
+                  "min": 0,
+                  "max": 50,
+                  "marks": [
+                    2,
+                    2
+                  ],
+                  "min_incl": false,
+                  "max_incl": false
+                },
+                {
+                  "label": "iv) No member trained",
+                  "min": null,
+                  "max": 0,
+                  "marks": [
+                    0,
+                    0
+                  ],
+                  "min_incl": false,
+                  "max_incl": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "I. Management - (C) Expert directors",
+          "parameters": [
+            {
+              "id": "O1C",
+              "title": "Expert directors on the Board as per RBI directives",
+              "max": 4,
+              "tier": "computed",
+              "kind": "band",
+              "metric": "expert_directors_count",
+              "metric_label": "Number of expert directors",
+              "better": "higher",
+              "bands": [
+                {
+                  "label": "i) Two expert directors",
+                  "min": 2,
+                  "max": null,
+                  "marks": [
+                    4,
+                    4
+                  ],
+                  "min_incl": true,
+                  "max_incl": true
+                },
+                {
+                  "label": "ii) One expert director",
+                  "min": 1,
+                  "max": 2,
+                  "marks": [
+                    2,
+                    2
+                  ],
+                  "min_incl": true,
+                  "max_incl": false
+                },
+                {
+                  "label": "iii) No expert director",
+                  "min": null,
+                  "max": 1,
+                  "marks": [
+                    0,
+                    0
+                  ],
+                  "min_incl": false,
+                  "max_incl": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "I. Management - (D) Meetings of Board of Directors",
+          "parameters": [
+            {
+              "id": "O1D",
+              "title": "Frequency of Board meetings (at least one every month as per bye-laws)",
+              "max": 4,
+              "tier": "computed",
+              "kind": "band",
+              "metric": "max_gap_months_without_board_meeting",
+              "metric_label": "Longest run of months without a Board meeting",
+              "better": "lower",
+              "bands": [
+                {
+                  "label": "i) At least one meeting every month",
+                  "min": null,
+                  "max": 0,
+                  "marks": [
+                    4,
+                    4
+                  ],
+                  "min_incl": false,
+                  "max_incl": true
+                },
+                {
+                  "label": "ii) No meeting for one or two continuous months",
+                  "min": 0,
+                  "max": 2,
+                  "marks": [
+                    3,
+                    3
+                  ],
+                  "min_incl": false,
+                  "max_incl": true
+                },
+                {
+                  "label": "iii) No meeting for three continuous months",
+                  "min": 2,
+                  "max": 3,
+                  "marks": [
+                    2,
+                    2
+                  ],
+                  "min_incl": false,
+                  "max_incl": true
+                },
+                {
+                  "label": "iv) No meeting for more than three months",
+                  "min": 3,
+                  "max": null,
+                  "marks": [
+                    0,
+                    0
+                  ],
+                  "min_incl": false,
+                  "max_incl": true
+                }
+              ],
+              "note": "A single month without a meeting is placed in band (ii) (the marksheet names only the two-month case); flagged for CA verification."
+            }
+          ]
+        },
+        {
+          "title": "I. Management - (E) to (K)",
+          "parameters": [
+            {
+              "id": "O1E",
+              "title": "(E) Minutes of Board meetings written up-to-date",
+              "max": 2,
+              "tier": "evidence",
+              "kind": "choice",
+              "options": [
+                {
+                  "label": "i) Up-to-date",
+                  "marks": 2
+                },
+                {
+                  "label": "ii) Otherwise",
+                  "marks": 0
+                }
+              ],
+              "evidence_hint": "Minute book signed within the next meeting; no blank pages / back-dating."
+            },
+            {
+              "id": "O1F",
+              "title": "(F) Members' participation in transactions of meetings; observations and objections recorded",
+              "max": 2,
+              "tier": "evidence",
+              "kind": "choice",
+              "options": [
+                {
+                  "label": "i) Recorded properly",
+                  "marks": 2
+                },
+                {
+                  "label": "ii) Otherwise",
+                  "marks": 0
+                }
+              ]
+            },
+            {
+              "id": "O1G",
+              "title": "(G) Presence of directors (attendance at least one meeting every month)",
+              "max": 3,
+              "tier": "computed",
+              "kind": "band",
+              "metric": "board_attendance_pct",
+              "metric_label": "Average attendance % at Board meetings",
+              "better": "higher",
+              "bands": [
+                {
+                  "label": "i) All members present",
+                  "min": 100,
+                  "max": null,
+                  "marks": [
+                    3,
+                    3
+                  ],
+                  "min_incl": true,
+                  "max_incl": true
+                },
+                {
+                  "label": "ii) 3/4th of members present",
+                  "min": 75,
+                  "max": 100,
+                  "marks": [
+                    2,
+                    2
+                  ],
+                  "min_incl": true,
+                  "max_incl": false
+                },
+                {
+                  "label": "iii) 1/2 of members present",
+                  "min": 50,
+                  "max": 75,
+                  "marks": [
+                    1,
+                    1
+                  ],
+                  "min_incl": true,
+                  "max_incl": false
+                },
+                {
+                  "label": "iv) More than 1/2 not present",
+                  "min": null,
+                  "max": 50,
+                  "marks": [
+                    0,
+                    0
+                  ],
+                  "min_incl": false,
+                  "max_incl": false
+                }
+              ]
+            },
+            {
+              "id": "O1H",
+              "title": "(H) Agenda of meetings sent to all members in time",
+              "max": 2,
+              "tier": "evidence",
+              "kind": "choice",
+              "options": [
+                {
+                  "label": "i) Sent in time",
+                  "marks": 2
+                },
+                {
+                  "label": "ii) Otherwise",
+                  "marks": 0
+                }
+              ]
+            },
+            {
+              "id": "O1I",
+              "title": "(I) Subjects discussed as per agenda; non-agenda items only with permission of Chair",
+              "max": 2,
+              "tier": "evidence",
+              "kind": "choice",
+              "options": [
+                {
+                  "label": "i) Yes",
+                  "marks": 2
+                },
+                {
+                  "label": "ii) Otherwise",
+                  "marks": 0
+                }
+              ]
+            },
+            {
+              "id": "O1J",
+              "title": "(J) Director participating in a subject of own interest",
+              "max": 3,
+              "tier": "evidence",
+              "kind": "choice",
+              "options": [
+                {
+                  "label": "i) No such participation",
+                  "marks": 3
+                },
+                {
+                  "label": "ii) Interested director participated",
+                  "marks": 0
+                }
+              ],
+              "evidence_hint": "Minutes of items on loans / contracts involving directors or relatives."
+            },
+            {
+              "id": "O1K",
+              "title": "(K) Contribution to Maharashtra State Co-operative Banks' Association and Urban Banks' Federation paid in time",
+              "max": 3,
+              "tier": "evidence",
+              "kind": "choice",
+              "options": [
+                {
+                  "label": "i) Paid in time",
+                  "marks": 3
+                },
+                {
+                  "label": "ii) Not paid / delayed",
+                  "marks": 0
+                }
+              ],
+              "evidence_hint": "Receipts; ledger of subscription / contribution."
+            }
+          ]
+        },
+        {
+          "title": "II. Members",
+          "parameters": [
+            {
+              "id": "O2A",
+              "title": "(A) Admission of members as per MCS Act, Rules and bye-laws",
+              "max": 3,
+              "tier": "evidence",
+              "kind": "choice",
+              "options": [
+                {
+                  "label": "i) As per Act / Rules / bye-laws",
+                  "marks": 3
+                },
+                {
+                  "label": "ii) Otherwise",
+                  "marks": 0
+                }
+              ]
+            },
+            {
+              "id": "O2B",
+              "title": "(B) Share certificates issued to members",
+              "max": 2,
+              "tier": "evidence",
+              "kind": "choice",
+              "options": [
+                {
+                  "label": "i) Issued to all members",
+                  "marks": 2
+                },
+                {
+                  "label": "ii) Issued partly",
+                  "marks": 1
+                },
+                {
+                  "label": "iii) Not issued",
+                  "marks": 0
+                }
+              ]
+            },
+            {
+              "id": "O2C",
+              "title": "(C) Share anamat (share suspense) - no long outstanding entries; applicants informed",
+              "max": 3,
+              "tier": "evidence",
+              "kind": "choice",
+              "options": [
+                {
+                  "label": "i) Yes",
+                  "marks": 3
+                },
+                {
+                  "label": "ii) Otherwise",
+                  "marks": 0
+                }
+              ]
+            },
+            {
+              "id": "O2D",
+              "title": "(D) Members' register maintained in Form 'I' and written properly",
+              "max": 3,
+              "tier": "evidence",
+              "kind": "choice",
+              "options": [
+                {
+                  "label": "i) Yes",
+                  "marks": 3
+                },
+                {
+                  "label": "ii) Otherwise",
+                  "marks": 0
+                }
+              ]
+            },
+            {
+              "id": "O2E",
+              "title": "(E) Nominations obtained from members",
+              "max": 2,
+              "tier": "evidence",
+              "kind": "choice",
+              "options": [
+                {
+                  "label": "i) From all members",
+                  "marks": 2
+                },
+                {
+                  "label": "ii) Partly",
+                  "marks": 1
+                },
+                {
+                  "label": "iii) None",
+                  "marks": 0
+                }
+              ]
+            },
+            {
+              "id": "O2F",
+              "title": "(F) List of members prepared in Form 'J'",
+              "max": 3,
+              "tier": "evidence",
+              "kind": "choice",
+              "options": [
+                {
+                  "label": "i) Yes",
+                  "marks": 3
+                },
+                {
+                  "label": "ii) Otherwise",
+                  "marks": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "III. Annual General Meeting",
+          "parameters": [
+            {
+              "id": "O3A",
+              "title": "(A) Holding of AGM within the period prescribed by the MCS Act (Sec. 75)",
+              "max": 3,
+              "tier": "evidence",
+              "kind": "choice",
+              "options": [
+                {
+                  "label": "i) Held within the stipulated period",
+                  "marks": 3
+                },
+                {
+                  "label": "ii) Held within extended period with prior permission of Registrar",
+                  "marks": 2
+                },
+                {
+                  "label": "iii) Otherwise",
+                  "marks": 0
+                }
+              ],
+              "evidence_hint": "AGM notice and minutes; Registrar's extension order if any."
+            },
+            {
+              "id": "O3B",
+              "title": "(B) Agenda of AGM sent at the right time",
+              "max": 2,
+              "tier": "evidence",
+              "kind": "choice",
+              "options": [
+                {
+                  "label": "i) Yes",
+                  "marks": 2
+                },
+                {
+                  "label": "ii) Otherwise",
+                  "marks": 0
+                }
+              ]
+            },
+            {
+              "id": "O3C",
+              "title": "(C) Quorum fulfilled",
+              "max": 2,
+              "tier": "evidence",
+              "kind": "choice",
+              "options": [
+                {
+                  "label": "i) Yes",
+                  "marks": 2
+                },
+                {
+                  "label": "ii) Otherwise",
+                  "marks": 0
+                }
+              ]
+            },
+            {
+              "id": "O3D",
+              "title": "(D) All subjects transacted as per MCS Act; minutes written",
+              "max": 2,
+              "tier": "evidence",
+              "kind": "choice",
+              "options": [
+                {
+                  "label": "i) Yes",
+                  "marks": 2
+                },
+                {
+                  "label": "ii) Otherwise",
+                  "marks": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "IV. Recruitment, establishment and backlog",
+          "parameters": [
+            {
+              "id": "O4A",
+              "title": "(A) Recruitment during the year as per departmental procedure with prior permission",
+              "max": 2,
+              "tier": "evidence",
+              "kind": "choice",
+              "options": [
+                {
+                  "label": "i) Procedure followed / no recruitment",
+                  "marks": 2
+                },
+                {
+                  "label": "ii) Otherwise",
+                  "marks": 0
+                }
+              ]
+            },
+            {
+              "id": "O4B",
+              "title": "(B) SC / ST / NT / OBC backlog filled (if backlog exists - no marks)",
+              "max": 2,
+              "tier": "evidence",
+              "kind": "choice",
+              "options": [
+                {
+                  "label": "i) No backlog / backlog filled",
+                  "marks": 2
+                },
+                {
+                  "label": "ii) Backlog exists",
+                  "marks": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "V. Provisions of MCS Act, Rules and bye-laws",
+          "parameters": [
+            {
+              "id": "O5",
+              "title": "Observations on compliance with provisions of MCS Act, Rules and bye-laws",
+              "max": 5,
+              "tier": "judgement",
+              "kind": "scale"
+            }
+          ]
+        },
+        {
+          "title": "VI. Cost of management to working capital",
+          "parameters": [
+            {
+              "id": "O6",
+              "title": "Cost of management as % of working capital",
+              "max": 5,
+              "tier": "computed",
+              "kind": "band",
+              "metric": "cost_of_mgmt_pct_wc",
+              "metric_label": "Cost of management % of working capital",
+              "better": "lower",
+              "bands": [
+                {
+                  "label": "i) Upto 1%",
+                  "min": null,
+                  "max": 1.0,
+                  "marks": [
+                    5,
+                    5
+                  ],
+                  "min_incl": false,
+                  "max_incl": true
+                },
+                {
+                  "label": "ii) Above 1% to 1.5%",
+                  "min": 1.0,
+                  "max": 1.5,
+                  "marks": [
+                    3,
+                    3
+                  ],
+                  "min_incl": false,
+                  "max_incl": true
+                },
+                {
+                  "label": "iii) Above 1.5% to 2.5%",
+                  "min": 1.5,
+                  "max": 2.5,
+                  "marks": [
+                    2,
+                    2
+                  ],
+                  "min_incl": false,
+                  "max_incl": true
+                },
+                {
+                  "label": "iv) Above 2.5%",
+                  "min": 2.5,
+                  "max": null,
+                  "marks": [
+                    0,
+                    0
+                  ],
+                  "min_incl": false,
+                  "max_incl": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "VII. Calculation and distribution of net profit; computerisation",
+          "parameters": [
+            {
+              "id": "O7A1",
+              "title": "(A)(i) All provisions made as per Sec. 65 before arriving at net profit",
+              "max": 5,
+              "tier": "evidence",
+              "kind": "scale",
+              "evidence_hint": "Provision schedule: BDDR, standard assets, IDR, depreciation, gratuity, leave, OIR."
+            },
+            {
+              "id": "O7A2",
+              "title": "(A)(ii) Net profit distributed as per MCS Act (Sec. 66 reserve fund 25%, Sec. 68 education fund, dividend ceiling, Sec. 69)",
+              "max": 5,
+              "tier": "evidence",
+              "kind": "scale",
+              "evidence_hint": "AGM resolution on appropriation; reserve fund transfer entries."
+            },
+            {
+              "id": "O7B",
+              "title": "(B) Computerisation of Head Office and branches",
+              "max": 5,
+              "tier": "computed",
+              "kind": "band",
+              "metric": "branches_computerised_pct",
+              "metric_label": "% of branches computerised (HO assumed computerised)",
+              "better": "higher",
+              "bands": [
+                {
+                  "label": "i) HO and 100% branches",
+                  "min": 100,
+                  "max": null,
+                  "marks": [
+                    5,
+                    5
+                  ],
+                  "min_incl": true,
+                  "max_incl": true
+                },
+                {
+                  "label": "ii) HO and more than 75% branches",
+                  "min": 75,
+                  "max": 100,
+                  "marks": [
+                    4,
+                    4
+                  ],
+                  "min_incl": false,
+                  "max_incl": false
+                },
+                {
+                  "label": "iii) HO and more than 50% branches",
+                  "min": 50,
+                  "max": 75,
+                  "marks": [
+                    3,
+                    3
+                  ],
+                  "min_incl": false,
+                  "max_incl": true
+                },
+                {
+                  "label": "iv) HO and less than 50% branches",
+                  "min": 0,
+                  "max": 50,
+                  "marks": [
+                    2,
+                    2
+                  ],
+                  "min_incl": false,
+                  "max_incl": true
+                },
+                {
+                  "label": "v) No computerisation",
+                  "min": null,
+                  "max": 0,
+                  "marks": [
+                    0,
+                    0
+                  ],
+                  "min_incl": false,
+                  "max_incl": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "VIII. Security arrangements",
+          "parameters": [
+            {
+              "id": "O8A",
+              "title": "1) Cash van",
+              "max": 2,
+              "tier": "evidence",
+              "kind": "choice",
+              "options": [
+                {
+                  "label": "Available",
+                  "marks": 2
+                },
+                {
+                  "label": "Partly / hired as needed",
+                  "marks": 1
+                },
+                {
+                  "label": "Not available",
+                  "marks": 0
+                }
+              ]
+            },
+            {
+              "id": "O8B",
+              "title": "2) Alarm system",
+              "max": 2,
+              "tier": "evidence",
+              "kind": "choice",
+              "options": [
+                {
+                  "label": "All branches",
+                  "marks": 2
+                },
+                {
+                  "label": "Some branches",
+                  "marks": 1
+                },
+                {
+                  "label": "None",
+                  "marks": 0
+                }
+              ]
+            },
+            {
+              "id": "O8C",
+              "title": "3) Security guard",
+              "max": 2,
+              "tier": "evidence",
+              "kind": "choice",
+              "options": [
+                {
+                  "label": "All branches",
+                  "marks": 2
+                },
+                {
+                  "label": "Some branches",
+                  "marks": 1
+                },
+                {
+                  "label": "None",
+                  "marks": 0
+                }
+              ]
+            },
+            {
+              "id": "O8D",
+              "title": "4) Joint custody of cash and valuables",
+              "max": 2,
+              "tier": "evidence",
+              "kind": "choice",
+              "options": [
+                {
+                  "label": "Followed",
+                  "marks": 2
+                },
+                {
+                  "label": "Partly",
+                  "marks": 1
+                },
+                {
+                  "label": "Not followed",
+                  "marks": 0
+                }
+              ]
+            },
+            {
+              "id": "O8E",
+              "title": "5) Surprise checking of cash and valuables",
+              "max": 2,
+              "tier": "evidence",
+              "kind": "choice",
+              "options": [
+                {
+                  "label": "Regular",
+                  "marks": 2
+                },
+                {
+                  "label": "Irregular",
+                  "marks": 1
+                },
+                {
+                  "label": "None",
+                  "marks": 0
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

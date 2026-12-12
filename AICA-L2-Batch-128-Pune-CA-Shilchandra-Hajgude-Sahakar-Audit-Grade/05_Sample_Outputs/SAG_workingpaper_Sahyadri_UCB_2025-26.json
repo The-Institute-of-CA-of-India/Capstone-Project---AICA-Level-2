@@ -1,0 +1,2138 @@
+{
+  "schema_version": 2,
+  "created_at": "2026-12-13T01:15:32",
+  "framework_id": "camelsc_ucb_mh_2005",
+  "bank": {
+    "name": "Shree Sahyadri Urban Co-operative Bank Ltd., Pune",
+    "short_name": "Sahyadri UCB",
+    "fy": "2025-26",
+    "as_on": "31-03-2026",
+    "registration_no": "PNA/BNK/(O)/0000/0000 (fictional)",
+    "rbi_licence": "UBD.MH.0000P (fictional)",
+    "branches": 9,
+    "tier": "Tier 2 UCB (deposits Rs 100-1,000 crore)",
+    "auditor": "S R Hajgude & Co., Chartered Accountants (demo)",
+    "note": "FICTIONAL BANK. All figures are synthetic and generated for demonstration; no real bank is identifiable."
+  },
+  "inputs": {
+    "crar_pct": {
+      "CY": 12.86
+    },
+    "tier1_capital": {
+      "CY": 141200000,
+      "PY": 134100000
+    },
+    "tier2_capital": {
+      "CY": 9600000,
+      "PY": 8800000
+    },
+    "risk_weighted_assets": {
+      "CY": 1172500000,
+      "PY": 1064000000
+    },
+    "general_provision_standard_assets": {
+      "CY": 5200000
+    },
+    "owned_funds": {
+      "CY": 158600000,
+      "PY": 149800000
+    },
+    "now_erosion": {
+      "CY": 0
+    },
+    "net_profit": {
+      "CY": 12840000.0,
+      "PY": 14100000.0
+    },
+    "statutory_reserve_transfer": {
+      "CY": 3210000.0
+    },
+    "other_reserve_transfers": {
+      "CY": 4150000.0
+    },
+    "dividend_proposed": {
+      "CY": 4020000.0000000005
+    },
+    "total_assets": {
+      "CY": 2184000000,
+      "PY": 2041000000
+    },
+    "gross_advances": {
+      "CY": 1248000000,
+      "PY": 1126000000
+    },
+    "investments_total": {
+      "CY": 621000000,
+      "PY": 648500000
+    },
+    "balances_with_banks": {
+      "CY": 168000000,
+      "PY": 152000000
+    },
+    "cash_in_hand": {
+      "CY": 31200000
+    },
+    "bank_current_balances": {
+      "CY": 46800000
+    },
+    "money_at_call": {
+      "CY": 0
+    },
+    "interbank_placements_30d": {
+      "CY": 54000000
+    },
+    "liquid_securities": {
+      "CY": 90500000
+    },
+    "investments_maturing_30d": {
+      "CY": 15000000
+    },
+    "total_deposits": {
+      "CY": 1912000000
+    },
+    "non_primary_deposits": {
+      "CY": 398000000
+    },
+    "current_deposits": {
+      "CY": 161000000
+    },
+    "savings_deposits": {
+      "CY": 392000000
+    },
+    "time_deposits": {
+      "CY": 1359000000
+    },
+    "deposits_maturing_30d": {
+      "CY": 112000000
+    },
+    "borrowings": {
+      "CY": 0
+    },
+    "borrowings_maturing_30d": {
+      "CY": 0
+    },
+    "money_market_liabilities": {
+      "CY": 0
+    },
+    "gross_npa": {
+      "CY": 61200000,
+      "PY": 68800000
+    },
+    "npa_provision_held": {
+      "CY": 39800000
+    },
+    "npa_provision_required": {
+      "CY": 37100000
+    },
+    "npa_recovered_during_year": {
+      "CY": 16400000
+    },
+    "non_slr_investments": {
+      "CY": 134000000
+    },
+    "non_performing_investments": {
+      "CY": 0
+    },
+    "interest_income": {
+      "CY": 164200000
+    },
+    "interest_expense": {
+      "CY": 112800000
+    },
+    "non_interest_income": {
+      "CY": 6100000
+    },
+    "operating_expenses": {
+      "CY": 35200000
+    },
+    "depreciation": {
+      "CY": 4400000
+    },
+    "provisions_and_contingencies": {
+      "CY": 3800000
+    },
+    "tax_expense": {
+      "CY": 1260000.0
+    },
+    "directors_total": {
+      "CY": 15
+    },
+    "directors_trained": {
+      "CY": 9
+    },
+    "expert_directors": {
+      "CY": 2
+    },
+    "board_meetings_by_month": {
+      "CY": "1,1,2,1,1,1,1,0,1,2,1,1"
+    },
+    "board_attendance_pct": {
+      "CY": 81
+    },
+    "branches_total": {
+      "CY": 9
+    },
+    "branches_computerised": {
+      "CY": 9
+    },
+    "staff_total": {
+      "CY": 96
+    },
+    "staff_trained": {
+      "CY": 41
+    },
+    "ucb_tier": {
+      "CY": 2
+    },
+    "deposits_prev_fy": {
+      "CY": 1786000000
+    },
+    "mrl_override_pct": {
+      "CY": null
+    },
+    "interest_suspense_oir": {
+      "CY": 0
+    },
+    "dicgc_claims_pending": {
+      "CY": 0
+    },
+    "part_payments_suspense": {
+      "CY": 0
+    },
+    "unit_or_salary_ucb": {
+      "CY": 0
+    },
+    "under_aid": {
+      "CY": 0
+    },
+    "mrl_override_reason": {
+      "CY": ""
+    },
+    "mrl_override_reference": {
+      "CY": ""
+    }
+  },
+  "decisions": {
+    "C3A": {
+      "proposed": null,
+      "proposed_band": null,
+      "proposed_by": "none",
+      "final": 1.5,
+      "choice_index": null,
+      "rationale": "Share-linking norm (2.5% of loan up to Rs 25 lakh) applied in 46 of 50 sampled accounts; four gold-loan accounts below norm.",
+      "evidence_ref": "Loan sample WP-A3; share ledger",
+      "status": "entered",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "decided_by": "auditor"
+    },
+    "A3A1": {
+      "proposed": null,
+      "proposed_band": null,
+      "proposed_by": "none",
+      "final": 2.0,
+      "choice_index": null,
+      "rationale": "Loan Policy v7 approved by the Board on 20-05-2025 after annual review; covers delegation, WC assessment, rating and pricing.",
+      "evidence_ref": "Board minutes 20-05-2025, item 6",
+      "status": "entered",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "decided_by": "auditor"
+    },
+    "A3A2": {
+      "proposed": null,
+      "proposed_band": null,
+      "proposed_by": "none",
+      "final": 1.5,
+      "choice_index": null,
+      "rationale": "Excess-over-limit report generated monthly; branch remarks not always obtained within the month.",
+      "evidence_ref": "EOL register, Oct-Dec 2025",
+      "status": "entered",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "decided_by": "auditor"
+    },
+    "A3A3": {
+      "proposed": null,
+      "proposed_band": null,
+      "proposed_by": "none",
+      "final": 1.0,
+      "choice_index": null,
+      "rationale": "No separate appraisal format for real-estate / capital-market exposure, though exposure is within caps.",
+      "evidence_ref": "Loan policy clause 9",
+      "status": "entered",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "decided_by": "auditor"
+    },
+    "A3A4": {
+      "proposed": null,
+      "proposed_band": null,
+      "proposed_by": "none",
+      "final": 1.5,
+      "choice_index": null,
+      "rationale": "Top-20 borrower exposure reviewed half-yearly by the Board; sector-wise concentration not reported.",
+      "evidence_ref": "Board note 21-10-2025",
+      "status": "entered",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "decided_by": "auditor"
+    },
+    "A3A5": {
+      "proposed": null,
+      "proposed_band": null,
+      "proposed_by": "none",
+      "final": 2.0,
+      "choice_index": null,
+      "rationale": "Policy clauses compared with RBI Master Direction on exposure norms, gold-loan LTV and priority sector; no conflict found.",
+      "evidence_ref": "WP-A5 comparison sheet",
+      "status": "entered",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "decided_by": "auditor"
+    },
+    "A3B1": {
+      "proposed": null,
+      "proposed_band": null,
+      "proposed_by": "none",
+      "final": 1.0,
+      "choice_index": null,
+      "rationale": "Portfolio review note placed quarterly but limited to NPA movement; no analysis of SMA-1/2 migration.",
+      "evidence_ref": "Board notes Q1-Q4",
+      "status": "entered",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "decided_by": "auditor"
+    },
+    "A3B2": {
+      "proposed": null,
+      "proposed_band": null,
+      "proposed_by": "none",
+      "final": 1.0,
+      "choice_index": null,
+      "rationale": "Appraisal notes complete for term loans; post-sanction inspection reports missing in 6 of 40 sampled CC accounts.",
+      "evidence_ref": "Loan sample WP-A3",
+      "status": "entered",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "decided_by": "auditor"
+    },
+    "A3B3": {
+      "proposed": null,
+      "proposed_band": null,
+      "proposed_by": "none",
+      "final": 2.0,
+      "choice_index": null,
+      "rationale": "No advances to directors or relatives other than against own deposits; declarations obtained from all 15 directors.",
+      "evidence_ref": "Directors' declarations; loan ledger search",
+      "status": "entered",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "decided_by": "auditor"
+    },
+    "A3B4": {
+      "proposed": null,
+      "proposed_band": null,
+      "proposed_by": "none",
+      "final": 2.0,
+      "choice_index": null,
+      "rationale": "Largest single exposure 9.8% and group exposure 17.2% of Tier-I capital, within 15%/25% limits.",
+      "evidence_ref": "Exposure statement 31-03-2026",
+      "status": "entered",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "decided_by": "auditor"
+    },
+    "A3B5": {
+      "proposed": null,
+      "proposed_band": null,
+      "proposed_by": "none",
+      "final": 1.0,
+      "choice_index": null,
+      "rationale": "SMA tagging done in CBS but no documented process restricting fresh limits to SMA-2 borrowers.",
+      "evidence_ref": "CBS SMA report; interview with Credit Head",
+      "status": "entered",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "decided_by": "auditor"
+    },
+    "A4A1": {
+      "proposed": null,
+      "proposed_band": null,
+      "proposed_by": "none",
+      "final": 2.0,
+      "choice_index": null,
+      "rationale": "Investment Policy approved 20-05-2025; covers HTM/AFS/HFT limits, counterparty limits and dealing authority.",
+      "evidence_ref": "Board minutes 20-05-2025, item 7",
+      "status": "entered",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "decided_by": "auditor"
+    },
+    "A4A2": {
+      "proposed": null,
+      "proposed_band": null,
+      "proposed_by": "none",
+      "final": 3.0,
+      "choice_index": null,
+      "rationale": "Policy consistent with RBI Master Direction - Investments by UCBs; non-SLR cap of 10% of deposits respected.",
+      "evidence_ref": "WP-A6",
+      "status": "entered",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "decided_by": "auditor"
+    },
+    "A4B1": {
+      "proposed": null,
+      "proposed_band": null,
+      "proposed_by": "none",
+      "final": 0.5,
+      "choice_index": null,
+      "rationale": "Investment Committee met 11 times; review confined to deal approval, no portfolio-level review.",
+      "evidence_ref": "IC minutes",
+      "status": "entered",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "decided_by": "auditor"
+    },
+    "A4B3": {
+      "proposed": null,
+      "proposed_band": null,
+      "proposed_by": "none",
+      "final": 1.5,
+      "choice_index": null,
+      "rationale": "Two deals in debt mutual funds exceeded the single-scheme sub-limit; ratified later.",
+      "evidence_ref": "IC minutes 13-01-2026",
+      "status": "entered",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "decided_by": "auditor"
+    },
+    "A4B4": {
+      "proposed": null,
+      "proposed_band": null,
+      "proposed_by": "none",
+      "final": 1.5,
+      "choice_index": null,
+      "rationale": "Front-office/back-office segregation exists; deal slips not time-stamped.",
+      "evidence_ref": "Treasury walk-through",
+      "status": "entered",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "decided_by": "auditor"
+    },
+    "A4B5": {
+      "proposed": null,
+      "proposed_band": null,
+      "proposed_by": "none",
+      "final": 2.0,
+      "choice_index": null,
+      "rationale": "Concurrent auditor covers treasury monthly; compliance submitted within 15 days.",
+      "evidence_ref": "Concurrent audit reports Apr-Mar",
+      "status": "entered",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "decided_by": "auditor"
+    },
+    "A4B6": {
+      "proposed": null,
+      "proposed_band": null,
+      "proposed_by": "none",
+      "final": 1.0,
+      "choice_index": null,
+      "rationale": "HTM/AFS classification and IDR adequate; one AFS security marked at book value instead of FIMMDA price (immaterial).",
+      "evidence_ref": "Investment valuation WP",
+      "status": "entered",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "decided_by": "auditor"
+    },
+    "A5A": {
+      "proposed": null,
+      "proposed_band": null,
+      "proposed_by": "none",
+      "final": 2.0,
+      "choice_index": null,
+      "rationale": "IRAC norms applied correctly in the NPA statement; interest on two restructured accounts recognised on accrual and reversed on our pointing out.",
+      "evidence_ref": "NPA statement; audit observation 4",
+      "status": "entered",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "decided_by": "auditor"
+    },
+    "A5C": {
+      "proposed": null,
+      "proposed_band": null,
+      "proposed_by": "none",
+      "final": 2.0,
+      "choice_index": 0,
+      "rationale": "Interest accrued on deposits and OIR fully provided; no unrecorded liabilities found.",
+      "evidence_ref": "WP-L2",
+      "status": "entered",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "decided_by": "auditor"
+    },
+    "M1A1": {
+      "proposed": null,
+      "proposed_band": null,
+      "proposed_by": "none",
+      "final": 3.5,
+      "choice_index": null,
+      "rationale": "Four directors are graduates in commerce / law, one is a chartered accountant, two have banking experience; remaining eight have no finance background.",
+      "evidence_ref": "Directors' profiles",
+      "status": "entered",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "decided_by": "auditor"
+    },
+    "M1A2": {
+      "proposed": null,
+      "proposed_band": null,
+      "proposed_by": "none",
+      "final": 4.0,
+      "choice_index": null,
+      "rationale": "Decisions largely unanimous; two dissents recorded during the year, both on staff matters.",
+      "evidence_ref": "Board minutes",
+      "status": "entered",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "decided_by": "auditor"
+    },
+    "M1A3": {
+      "proposed": null,
+      "proposed_band": null,
+      "proposed_by": "none",
+      "final": 4.0,
+      "choice_index": null,
+      "rationale": "No adverse finding; interested director recused himself on 22-07-2025.",
+      "evidence_ref": "Board minutes 22-07-2025, item 9",
+      "status": "entered",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "decided_by": "auditor"
+    },
+    "M1B1": {
+      "proposed": null,
+      "proposed_band": null,
+      "proposed_by": "none",
+      "final": 3.5,
+      "choice_index": null,
+      "rationale": "13 meetings held; November 2025 skipped; agenda circulated in time except once.",
+      "evidence_ref": "Minute book",
+      "status": "entered",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "decided_by": "auditor"
+    },
+    "M1B2": {
+      "proposed": null,
+      "proposed_band": null,
+      "proposed_by": "none",
+      "final": 7.0,
+      "choice_index": null,
+      "rationale": "Dos and Don'ts broadly followed; one instance of a director approaching a branch for a customer's loan noted and advised against.",
+      "evidence_ref": "Interview; branch visit note",
+      "status": "entered",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "decided_by": "auditor"
+    },
+    "M1C1": {
+      "proposed": null,
+      "proposed_band": null,
+      "proposed_by": "none",
+      "final": 3.0,
+      "choice_index": null,
+      "rationale": "UPI and IMPS launched in the year; no new deposit product; customer-service committee not constituted.",
+      "evidence_ref": "Board note 19-08-2025",
+      "status": "entered",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "decided_by": "auditor"
+    },
+    "M1C2": {
+      "proposed": null,
+      "proposed_band": null,
+      "proposed_by": "none",
+      "final": 4.0,
+      "choice_index": 0,
+      "rationale": "Recruitment of four clerks through external agency with prior departmental permission.",
+      "evidence_ref": "DJR permission 03-12-2025",
+      "status": "entered",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "decided_by": "auditor"
+    },
+    "M1C3": {
+      "proposed": null,
+      "proposed_band": null,
+      "proposed_by": "none",
+      "final": 3.0,
+      "choice_index": null,
+      "rationale": "One-time settlement scheme approved for NPAs above five years; recovery camps held twice; recovery 23.8% of opening NPA.",
+      "evidence_ref": "Board minutes 23-09-2025",
+      "status": "entered",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "decided_by": "auditor"
+    },
+    "M2A": {
+      "proposed": null,
+      "proposed_band": null,
+      "proposed_by": "none",
+      "final": 2.0,
+      "choice_index": null,
+      "rationale": "CEO is a commerce graduate with CAIIB and 26 years' banking experience; meets RBI fit-and-proper norms.",
+      "evidence_ref": "CEO appointment file",
+      "status": "entered",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "decided_by": "auditor"
+    },
+    "M2B": {
+      "proposed": null,
+      "proposed_band": null,
+      "proposed_by": "none",
+      "final": 1.5,
+      "choice_index": null,
+      "rationale": "Six of nine branch managers hold JAIIB/CAIIB; three are long-serving clerks promoted without banking qualification.",
+      "evidence_ref": "HR records",
+      "status": "entered",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "decided_by": "auditor"
+    },
+    "M2C": {
+      "proposed": null,
+      "proposed_band": null,
+      "proposed_by": "none",
+      "final": 2.5,
+      "choice_index": null,
+      "rationale": "Timely decisions on recovery and treasury; IT project decisions slow.",
+      "evidence_ref": "Observation",
+      "status": "entered",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "decided_by": "auditor"
+    },
+    "M2D": {
+      "proposed": null,
+      "proposed_band": null,
+      "proposed_by": "none",
+      "final": 4.0,
+      "choice_index": null,
+      "rationale": "No integrity concern; senior officers' declarations on record.",
+      "evidence_ref": "Declarations",
+      "status": "entered",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "decided_by": "auditor"
+    },
+    "M2E": {
+      "proposed": null,
+      "proposed_band": null,
+      "proposed_by": "none",
+      "final": 4.0,
+      "choice_index": null,
+      "rationale": "Board queries answered in the following meeting; two items pending beyond one quarter.",
+      "evidence_ref": "Action-taken reports",
+      "status": "entered",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "decided_by": "auditor"
+    },
+    "M2F": {
+      "proposed": null,
+      "proposed_band": null,
+      "proposed_by": "none",
+      "final": 3.5,
+      "choice_index": null,
+      "rationale": "Calendar of reviews followed for NPA, investments and frauds; ALM and customer-service reviews missed in two quarters.",
+      "evidence_ref": "Board agenda index",
+      "status": "entered",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "decided_by": "auditor"
+    },
+    "M2G": {
+      "proposed": null,
+      "proposed_band": null,
+      "proposed_by": "none",
+      "final": 2.5,
+      "choice_index": null,
+      "rationale": "Policies in place and reviewed annually except ALM policy (last reviewed June 2024).",
+      "evidence_ref": "Policy register",
+      "status": "entered",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "decided_by": "auditor"
+    },
+    "M2H": {
+      "proposed": null,
+      "proposed_band": null,
+      "proposed_by": "none",
+      "final": 2.0,
+      "choice_index": null,
+      "rationale": "Sanction powers delegated to branch managers up to Rs 2 lakh; most proposals still routed to HO.",
+      "evidence_ref": "Delegation chart",
+      "status": "entered",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "decided_by": "auditor"
+    },
+    "M2I": {
+      "proposed": null,
+      "proposed_band": null,
+      "proposed_by": "none",
+      "final": 2.0,
+      "choice_index": null,
+      "rationale": "Monthly branch MIS and quarterly inspection; follow-up of inspection observations slow (see S3D).",
+      "evidence_ref": "Inspection reports",
+      "status": "entered",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "decided_by": "auditor"
+    },
+    "M2J": {
+      "proposed": null,
+      "proposed_band": null,
+      "proposed_by": "none",
+      "final": 3.0,
+      "choice_index": null,
+      "rationale": "Delegated authority exercised for 61% of sanctions in value; remaining escalated to Loan Committee.",
+      "evidence_ref": "Sanction register",
+      "status": "entered",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "decided_by": "auditor"
+    },
+    "M2K": {
+      "proposed": null,
+      "proposed_band": null,
+      "proposed_by": "none",
+      "final": 2.0,
+      "choice_index": null,
+      "rationale": "CBS, ALM software and e-mail in use; no data-analytics or dashboard tools.",
+      "evidence_ref": "IT inventory",
+      "status": "entered",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "decided_by": "auditor"
+    },
+    "M2L": {
+      "proposed": null,
+      "proposed_band": null,
+      "proposed_by": "none",
+      "final": 2.0,
+      "choice_index": null,
+      "rationale": "No industrial dispute; union agreement renewed in 2024; no disciplinary case pending.",
+      "evidence_ref": "HR records",
+      "status": "entered",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "decided_by": "auditor"
+    },
+    "M3A": {
+      "proposed": null,
+      "proposed_band": null,
+      "proposed_by": "none",
+      "final": 4.0,
+      "choice_index": null,
+      "rationale": "Loan Committee met 24 times; minutes adequate; two sanctions ratified post-facto.",
+      "evidence_ref": "LC minutes",
+      "status": "entered",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "decided_by": "auditor"
+    },
+    "M3B": {
+      "proposed": null,
+      "proposed_band": null,
+      "proposed_by": "none",
+      "final": 3.5,
+      "choice_index": null,
+      "rationale": "Investment Committee met 11 times; no review of yield versus benchmark.",
+      "evidence_ref": "IC minutes",
+      "status": "entered",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "decided_by": "auditor"
+    },
+    "M3C": {
+      "proposed": null,
+      "proposed_band": null,
+      "proposed_by": "none",
+      "final": 3.0,
+      "choice_index": null,
+      "rationale": "Audit Committee met quarterly; ALCO met 10 times; no IT or customer-service committee.",
+      "evidence_ref": "Committee minutes",
+      "status": "entered",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "decided_by": "auditor"
+    },
+    "L2A": {
+      "proposed": null,
+      "proposed_band": null,
+      "proposed_by": "none",
+      "final": 13.0,
+      "choice_index": null,
+      "rationale": "Negative cumulative mismatch in the 15-28 day bucket at 24% of outflows on 31-12-2025 against the 20% tolerance; within limit on other dates.",
+      "evidence_ref": "Structural liquidity statements (12 months)",
+      "status": "entered",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "decided_by": "auditor"
+    },
+    "L2B": {
+      "proposed": null,
+      "proposed_band": null,
+      "proposed_by": "none",
+      "final": 7.0,
+      "choice_index": null,
+      "rationale": "Liquid SLR holdings and unused refinance lines would cover a run-off of 10% of deposits.",
+      "evidence_ref": "ALCO note 17-02-2026",
+      "status": "entered",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "decided_by": "auditor"
+    },
+    "L3A": {
+      "proposed": null,
+      "proposed_band": null,
+      "proposed_by": "none",
+      "final": 2.0,
+      "choice_index": null,
+      "rationale": "ALCO constituted with CEO, GM and three HoDs; met 10 times; no meeting in May and November 2025.",
+      "evidence_ref": "ALCO minutes",
+      "status": "entered",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "decided_by": "auditor"
+    },
+    "L3B": {
+      "proposed": null,
+      "proposed_band": null,
+      "proposed_by": "none",
+      "final": 2.0,
+      "choice_index": null,
+      "rationale": "Liquidity managed mainly through investment maturities; deposit-pricing used occasionally.",
+      "evidence_ref": "ALCO minutes",
+      "status": "entered",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "decided_by": "auditor"
+    },
+    "L3C": {
+      "proposed": null,
+      "proposed_band": null,
+      "proposed_by": "none",
+      "final": 2.0,
+      "choice_index": null,
+      "rationale": "CBS across all branches; ALM reports generated from CBS; no automated bucketing of behavioural maturities.",
+      "evidence_ref": "IT inventory",
+      "status": "entered",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "decided_by": "auditor"
+    },
+    "L3D": {
+      "proposed": null,
+      "proposed_band": null,
+      "proposed_by": "none",
+      "final": 3.0,
+      "choice_index": null,
+      "rationale": "No call-money borrowing during the year.",
+      "evidence_ref": "Borrowing ledger",
+      "status": "entered",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "decided_by": "auditor"
+    },
+    "L3E": {
+      "proposed": null,
+      "proposed_band": null,
+      "proposed_by": "none",
+      "final": 1.5,
+      "choice_index": null,
+      "rationale": "Average outflow ratios computed only at year end for the ALM return.",
+      "evidence_ref": "ALM return",
+      "status": "entered",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "decided_by": "auditor"
+    },
+    "L4A": {
+      "proposed": null,
+      "proposed_band": null,
+      "proposed_by": "none",
+      "final": 10.0,
+      "choice_index": 0,
+      "rationale": "No CRR / SLR default in any fortnight; no penalty.",
+      "evidence_ref": "Fortnightly returns Apr-Mar",
+      "status": "entered",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "decided_by": "auditor"
+    },
+    "L4B": {
+      "proposed": null,
+      "proposed_band": null,
+      "proposed_by": "none",
+      "final": 5.0,
+      "choice_index": 0,
+      "rationale": "Government securities 71% of SLR holdings; within RBI prescription.",
+      "evidence_ref": "Investment statement 31-03-2026",
+      "status": "entered",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "decided_by": "auditor"
+    },
+    "L5A": {
+      "proposed": null,
+      "proposed_band": null,
+      "proposed_by": "none",
+      "final": 1.5,
+      "choice_index": null,
+      "rationale": "Liquidity policy limits followed; targeted liquidity ratio breached once (Dec 2025).",
+      "evidence_ref": "ALCO note",
+      "status": "entered",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "decided_by": "auditor"
+    },
+    "L5B": {
+      "proposed": null,
+      "proposed_band": null,
+      "proposed_by": "none",
+      "final": 2.0,
+      "choice_index": null,
+      "rationale": "Liquid assets are cash, bank balances and G-Secs / T-bills; readily realisable.",
+      "evidence_ref": "Investment statement",
+      "status": "entered",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "decided_by": "auditor"
+    },
+    "L5C": {
+      "proposed": null,
+      "proposed_band": null,
+      "proposed_by": "none",
+      "final": 1.5,
+      "choice_index": null,
+      "rationale": "Heavy reliance on term deposits (71%) and 15-28 day gap in December.",
+      "evidence_ref": "Structural liquidity",
+      "status": "entered",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "decided_by": "auditor"
+    },
+    "L5D": {
+      "proposed": null,
+      "proposed_band": null,
+      "proposed_by": "none",
+      "final": 1.5,
+      "choice_index": null,
+      "rationale": "Interest-rate sensitivity statement prepared quarterly; no limits on EaR set by the Board.",
+      "evidence_ref": "IRS statements",
+      "status": "entered",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "decided_by": "auditor"
+    },
+    "L5E": {
+      "proposed": null,
+      "proposed_band": null,
+      "proposed_by": "none",
+      "final": 2.0,
+      "choice_index": null,
+      "rationale": "No borrowings; no bulk or brokered deposits.",
+      "evidence_ref": "Deposit ledger",
+      "status": "entered",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "decided_by": "auditor"
+    },
+    "S1A": {
+      "proposed": null,
+      "proposed_band": null,
+      "proposed_by": "none",
+      "final": 4.0,
+      "choice_index": null,
+      "rationale": "Audit Committee reviewed inspection and concurrent audit reports quarterly; directions followed up with a lag of one quarter.",
+      "evidence_ref": "AC minutes",
+      "status": "entered",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "decided_by": "auditor"
+    },
+    "S1B": {
+      "proposed": null,
+      "proposed_band": null,
+      "proposed_by": "none",
+      "final": 3.0,
+      "choice_index": null,
+      "rationale": "Committee recommended maker-checker in loan disbursement, implemented in January 2026.",
+      "evidence_ref": "AC minutes 16-12-2025",
+      "status": "entered",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "decided_by": "auditor"
+    },
+    "S2A": {
+      "proposed": null,
+      "proposed_band": null,
+      "proposed_by": "none",
+      "final": 3.0,
+      "choice_index": null,
+      "rationale": "RBI inspection compliance submitted in time; Sec. 82 rectification report for FY 2024-25 filed 21 days late with 5 of 28 items pending.",
+      "evidence_ref": "Rectification report 19-12-2025",
+      "status": "entered",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "decided_by": "auditor"
+    },
+    "S2B": {
+      "proposed": null,
+      "proposed_band": null,
+      "proposed_by": "none",
+      "final": 3.0,
+      "choice_index": null,
+      "rationale": "ALM returns filed; ALM policy not reviewed in the year; one tolerance breach.",
+      "evidence_ref": "ALM returns",
+      "status": "entered",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "decided_by": "auditor"
+    },
+    "S3A": {
+      "proposed": null,
+      "proposed_band": null,
+      "proposed_by": "none",
+      "final": 3.0,
+      "choice_index": null,
+      "rationale": "Internal inspection covers all branches annually; scope checklist last updated 2023.",
+      "evidence_ref": "Inspection manual",
+      "status": "entered",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "decided_by": "auditor"
+    },
+    "S3B": {
+      "proposed": null,
+      "proposed_band": null,
+      "proposed_by": "none",
+      "final": 2.0,
+      "choice_index": null,
+      "rationale": "All nine branches inspected within the year as per calendar.",
+      "evidence_ref": "Inspection calendar",
+      "status": "entered",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "decided_by": "auditor"
+    },
+    "S3C": {
+      "proposed": null,
+      "proposed_band": null,
+      "proposed_by": "none",
+      "final": 3.0,
+      "choice_index": null,
+      "rationale": "Reports cover credit and housekeeping well; KYC and IT controls covered superficially.",
+      "evidence_ref": "Inspection reports",
+      "status": "entered",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "decided_by": "auditor"
+    },
+    "S3D": {
+      "proposed": null,
+      "proposed_band": null,
+      "proposed_by": "none",
+      "final": 3.0,
+      "choice_index": null,
+      "rationale": "Compliance received within 30 days for 6 of 9 branches; 14 observations older than six months open.",
+      "evidence_ref": "Compliance tracker",
+      "status": "entered",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "decided_by": "auditor"
+    },
+    "S3E": {
+      "proposed": null,
+      "proposed_band": null,
+      "proposed_by": "none",
+      "final": 4.0,
+      "choice_index": null,
+      "rationale": "Concurrent audit covers HO and three large branches monthly; IS audit done in 2024-25 by CISA auditor.",
+      "evidence_ref": "Concurrent audit reports; IS audit report",
+      "status": "entered",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "decided_by": "auditor"
+    },
+    "S4A": {
+      "proposed": null,
+      "proposed_band": null,
+      "proposed_by": "none",
+      "final": 4.0,
+      "choice_index": null,
+      "rationale": "CBS-generated MIS reliable; manual reconciliation needed for NPA ageing.",
+      "evidence_ref": "MIS samples",
+      "status": "entered",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "decided_by": "auditor"
+    },
+    "S4B": {
+      "proposed": null,
+      "proposed_band": null,
+      "proposed_by": "none",
+      "final": 3.5,
+      "choice_index": null,
+      "rationale": "Monthly MIS pack to the Board covering deposits, advances, NPA, investments and profitability.",
+      "evidence_ref": "Board MIS packs",
+      "status": "entered",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "decided_by": "auditor"
+    },
+    "S4C": {
+      "proposed": null,
+      "proposed_band": null,
+      "proposed_by": "none",
+      "final": 3.5,
+      "choice_index": null,
+      "rationale": "Branch returns submitted monthly; three instances of delay beyond 10 days.",
+      "evidence_ref": "Return register",
+      "status": "entered",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "decided_by": "auditor"
+    },
+    "S4D": {
+      "proposed": null,
+      "proposed_band": null,
+      "proposed_by": "none",
+      "final": 4.0,
+      "choice_index": null,
+      "rationale": "OSS / XBRL returns filed within due dates; one revision of the Form IX return.",
+      "evidence_ref": "RBI filing acknowledgements",
+      "status": "entered",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "decided_by": "auditor"
+    },
+    "S5A": {
+      "proposed": null,
+      "proposed_band": null,
+      "proposed_by": "none",
+      "final": 4.0,
+      "choice_index": null,
+      "rationale": "Books balanced daily in CBS; GL-subsidiary differences nil at year end.",
+      "evidence_ref": "Balancing certificates",
+      "status": "entered",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "decided_by": "auditor"
+    },
+    "S5B": {
+      "proposed": null,
+      "proposed_band": null,
+      "proposed_by": "none",
+      "final": 4.0,
+      "choice_index": null,
+      "rationale": "Pending reconciliation items reduced from 61 to 18 since previous inspection.",
+      "evidence_ref": "Reconciliation statement",
+      "status": "entered",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "decided_by": "auditor"
+    },
+    "S5C": {
+      "proposed": null,
+      "proposed_band": null,
+      "proposed_by": "none",
+      "final": 3.5,
+      "choice_index": null,
+      "rationale": "Inter-branch reconciled daily through CBS; inter-bank reconciliation monthly with 4 items above 30 days.",
+      "evidence_ref": "BRS 31-03-2026",
+      "status": "entered",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "decided_by": "auditor"
+    },
+    "S5D": {
+      "proposed": null,
+      "proposed_band": null,
+      "proposed_by": "none",
+      "final": 4.0,
+      "choice_index": null,
+      "rationale": "Clearing differences reduced to Rs 23,500 from Rs 2.1 lakh.",
+      "evidence_ref": "Clearing difference account",
+      "status": "entered",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "decided_by": "auditor"
+    },
+    "S5E": {
+      "proposed": null,
+      "proposed_band": null,
+      "proposed_by": "none",
+      "final": 4.0,
+      "choice_index": null,
+      "rationale": "Suspense entries over 90 days: 6 items aggregating Rs 1.8 lakh; nominal account reviewed quarterly.",
+      "evidence_ref": "Suspense ageing",
+      "status": "entered",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "decided_by": "auditor"
+    },
+    "S6A": {
+      "proposed": null,
+      "proposed_band": null,
+      "proposed_by": "none",
+      "final": 3.5,
+      "choice_index": null,
+      "rationale": "No fraud reported during the year; maker-checker and dual custody in place; CCTV at all branches.",
+      "evidence_ref": "Fraud register; branch visits",
+      "status": "entered",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "decided_by": "auditor"
+    },
+    "S6B": {
+      "proposed": null,
+      "proposed_band": null,
+      "proposed_by": "none",
+      "final": 3.5,
+      "choice_index": null,
+      "rationale": "Staff accountability policy exists; one enquiry (cash shortage 2024) concluded in 11 months.",
+      "evidence_ref": "Enquiry file",
+      "status": "entered",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "decided_by": "auditor"
+    },
+    "S6C": {
+      "proposed": null,
+      "proposed_band": null,
+      "proposed_by": "none",
+      "final": 4.0,
+      "choice_index": null,
+      "rationale": "Complaint register at branches and HO; 37 complaints, all closed within 30 days; no Ombudsman reference.",
+      "evidence_ref": "Complaint register",
+      "status": "entered",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "decided_by": "auditor"
+    },
+    "O1A": {
+      "proposed": null,
+      "proposed_band": null,
+      "proposed_by": "none",
+      "final": 5.0,
+      "choice_index": 0,
+      "rationale": "Board elected 14-08-2023 under SCEA supervision; reserved seats filled; term current.",
+      "evidence_ref": "Election certificate 21-08-2023",
+      "status": "entered",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "decided_by": "auditor"
+    },
+    "O1E": {
+      "proposed": null,
+      "proposed_band": null,
+      "proposed_by": "none",
+      "final": 2.0,
+      "choice_index": 0,
+      "rationale": "Minutes confirmed and signed at the following meeting; book written up to 24-03-2026.",
+      "evidence_ref": "Minute book",
+      "status": "entered",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "decided_by": "auditor"
+    },
+    "O1F": {
+      "proposed": null,
+      "proposed_band": null,
+      "proposed_by": "none",
+      "final": 2.0,
+      "choice_index": 0,
+      "rationale": "Discussions, dissents and leave of absence recorded.",
+      "evidence_ref": "Minute book",
+      "status": "entered",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "decided_by": "auditor"
+    },
+    "O1H": {
+      "proposed": null,
+      "proposed_band": null,
+      "proposed_by": "none",
+      "final": 2.0,
+      "choice_index": 0,
+      "rationale": "Agenda circulated seven days in advance; one urgent meeting on two days' notice recorded with permission.",
+      "evidence_ref": "Agenda dispatch register",
+      "status": "entered",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "decided_by": "auditor"
+    },
+    "O1I": {
+      "proposed": null,
+      "proposed_band": null,
+      "proposed_by": "none",
+      "final": 2.0,
+      "choice_index": 0,
+      "rationale": "Items discussed as per agenda; non-agenda items taken with Chairman's permission and minuted.",
+      "evidence_ref": "Minute book",
+      "status": "entered",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "decided_by": "auditor"
+    },
+    "O1J": {
+      "proposed": null,
+      "proposed_band": null,
+      "proposed_by": "none",
+      "final": 3.0,
+      "choice_index": 0,
+      "rationale": "Interested director recused on 22-07-2025 (item 9); no other instance found.",
+      "evidence_ref": "Board minutes 22-07-2025",
+      "status": "entered",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "decided_by": "auditor"
+    },
+    "O1K": {
+      "proposed": null,
+      "proposed_band": null,
+      "proposed_by": "none",
+      "final": 3.0,
+      "choice_index": 0,
+      "rationale": "Contribution to State Co-op Banks' Association and UCB Federation paid 11-11-2025.",
+      "evidence_ref": "Receipts on file",
+      "status": "entered",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "decided_by": "auditor"
+    },
+    "O2A": {
+      "proposed": null,
+      "proposed_band": null,
+      "proposed_by": "none",
+      "final": 3.0,
+      "choice_index": 0,
+      "rationale": "Admissions approved by the Board; eligibility per bye-law 8 verified for 40 sampled members.",
+      "evidence_ref": "Membership register sample",
+      "status": "entered",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "decided_by": "auditor"
+    },
+    "O2B": {
+      "proposed": null,
+      "proposed_band": null,
+      "proposed_by": "none",
+      "final": 1.0,
+      "choice_index": 1,
+      "rationale": "Certificates issued to 9,620 of 10,114 members; 494 pending for members admitted Feb-Mar 2026.",
+      "evidence_ref": "Share certificate register",
+      "status": "entered",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "decided_by": "auditor"
+    },
+    "O2C": {
+      "proposed": null,
+      "proposed_band": null,
+      "proposed_by": "none",
+      "final": 3.0,
+      "choice_index": 0,
+      "rationale": "Share suspense of Rs 1.32 lakh (44 applicants admitted 24-03-2026) allotted on 18-04-2026; no long-outstanding entries.",
+      "evidence_ref": "Share suspense ledger",
+      "status": "entered",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "decided_by": "auditor"
+    },
+    "O2D": {
+      "proposed": null,
+      "proposed_band": null,
+      "proposed_by": "none",
+      "final": 3.0,
+      "choice_index": 0,
+      "rationale": "Form 'I' register maintained in CBS and printed annually.",
+      "evidence_ref": "Members' register",
+      "status": "entered",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "decided_by": "auditor"
+    },
+    "O2E": {
+      "proposed": null,
+      "proposed_band": null,
+      "proposed_by": "none",
+      "final": 1.0,
+      "choice_index": 1,
+      "rationale": "Nominations on record for 77% of members.",
+      "evidence_ref": "Nomination register",
+      "status": "entered",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "decided_by": "auditor"
+    },
+    "O2F": {
+      "proposed": null,
+      "proposed_band": null,
+      "proposed_by": "none",
+      "final": 3.0,
+      "choice_index": 0,
+      "rationale": "Form 'J' list generated as on 31-03-2026.",
+      "evidence_ref": "J-list printout 02-04-2026",
+      "status": "entered",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "decided_by": "auditor"
+    },
+    "O3A": {
+      "proposed": null,
+      "proposed_band": null,
+      "proposed_by": "none",
+      "final": 3.0,
+      "choice_index": 0,
+      "rationale": "38th AGM held 27-09-2025, within the period under Sec. 75.",
+      "evidence_ref": "AGM notice and minutes",
+      "status": "entered",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "decided_by": "auditor"
+    },
+    "O3B": {
+      "proposed": null,
+      "proposed_band": null,
+      "proposed_by": "none",
+      "final": 2.0,
+      "choice_index": 0,
+      "rationale": "Notice with agenda dispatched 10-09-2025 (17 days).",
+      "evidence_ref": "Dispatch register",
+      "status": "entered",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "decided_by": "auditor"
+    },
+    "O3C": {
+      "proposed": null,
+      "proposed_band": null,
+      "proposed_by": "none",
+      "final": 2.0,
+      "choice_index": 0,
+      "rationale": "412 members present against quorum of 200.",
+      "evidence_ref": "Attendance register",
+      "status": "entered",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "decided_by": "auditor"
+    },
+    "O3D": {
+      "proposed": null,
+      "proposed_band": null,
+      "proposed_by": "none",
+      "final": 2.0,
+      "choice_index": 0,
+      "rationale": "All statutory items transacted and minuted.",
+      "evidence_ref": "AGM minutes",
+      "status": "entered",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "decided_by": "auditor"
+    },
+    "O4A": {
+      "proposed": null,
+      "proposed_band": null,
+      "proposed_by": "none",
+      "final": 2.0,
+      "choice_index": 0,
+      "rationale": "Four clerks recruited through external agency with DJR permission dated 03-12-2025.",
+      "evidence_ref": "Recruitment file",
+      "status": "entered",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "decided_by": "auditor"
+    },
+    "O4B": {
+      "proposed": null,
+      "proposed_band": null,
+      "proposed_by": "none",
+      "final": 2.0,
+      "choice_index": 0,
+      "rationale": "Backlog Cell certificate dated 28-02-2026: no backlog outstanding.",
+      "evidence_ref": "Backlog certificate",
+      "status": "entered",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "decided_by": "auditor"
+    },
+    "O5": {
+      "proposed": null,
+      "proposed_band": null,
+      "proposed_by": "none",
+      "final": 3.5,
+      "choice_index": null,
+      "rationale": "Compliance generally satisfactory; late filing of Sec. 82 rectification report and pending share certificates noted.",
+      "evidence_ref": "Audit observations 7 and 9",
+      "status": "entered",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "decided_by": "auditor"
+    },
+    "O7A1": {
+      "proposed": null,
+      "proposed_band": null,
+      "proposed_by": "none",
+      "final": 4.0,
+      "choice_index": null,
+      "rationale": "BDDR, standard-asset provision, gratuity and leave encashment provided per actuarial valuation; IFR not topped up to 2% of AFS.",
+      "evidence_ref": "Provision schedule",
+      "status": "entered",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "decided_by": "auditor"
+    },
+    "O7A2": {
+      "proposed": null,
+      "proposed_band": null,
+      "proposed_by": "none",
+      "final": 5.0,
+      "choice_index": null,
+      "rationale": "25% to statutory reserve, 1% to education fund, dividend 10% within ceiling; AGM approval on record.",
+      "evidence_ref": "AGM resolution 27-09-2025",
+      "status": "entered",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "decided_by": "auditor"
+    },
+    "O8A": {
+      "proposed": null,
+      "proposed_band": null,
+      "proposed_by": "none",
+      "final": 1.0,
+      "choice_index": 1,
+      "rationale": "No own cash van; hired secure transport used for remittances.",
+      "evidence_ref": "Remittance contracts",
+      "status": "entered",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "decided_by": "auditor"
+    },
+    "O8B": {
+      "proposed": null,
+      "proposed_band": null,
+      "proposed_by": "none",
+      "final": 2.0,
+      "choice_index": 0,
+      "rationale": "Alarm systems installed at all 9 branches.",
+      "evidence_ref": "AMC records",
+      "status": "entered",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "decided_by": "auditor"
+    },
+    "O8C": {
+      "proposed": null,
+      "proposed_band": null,
+      "proposed_by": "none",
+      "final": 1.0,
+      "choice_index": 1,
+      "rationale": "Armed guards at 6 of 9 branches.",
+      "evidence_ref": "Security agency contract",
+      "status": "entered",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "decided_by": "auditor"
+    },
+    "O8D": {
+      "proposed": null,
+      "proposed_band": null,
+      "proposed_by": "none",
+      "final": 2.0,
+      "choice_index": 0,
+      "rationale": "Joint custody of cash and keys at all branches.",
+      "evidence_ref": "Key register",
+      "status": "entered",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "decided_by": "auditor"
+    },
+    "O8E": {
+      "proposed": null,
+      "proposed_band": null,
+      "proposed_by": "none",
+      "final": 2.0,
+      "choice_index": 0,
+      "rationale": "Surprise verification at every branch at least twice in the year by HO officers.",
+      "evidence_ref": "Surprise-check reports",
+      "status": "entered",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "decided_by": "auditor"
+    },
+    "C1": {
+      "proposed": 46.16,
+      "proposed_band": "(b) MRL and upto 3% above MRL",
+      "proposed_by": "computed",
+      "final": 46.16,
+      "choice_index": null,
+      "rationale": "",
+      "evidence_ref": "",
+      "status": "accepted",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "explanation": "CRAR % = 12.86 -> band '(b) MRL and upto 3% above MRL' (marks 41-59); position 29% inside band -> 46.16 marks (linear interpolation; auditor may fix any mark inside the band)",
+      "metric_value": 12.86,
+      "decided_by": "auditor"
+    },
+    "C2A": {
+      "proposed": 4.0,
+      "proposed_band": "i) Above 1.5:1",
+      "proposed_by": "computed",
+      "final": 4.0,
+      "choice_index": null,
+      "rationale": "",
+      "evidence_ref": "",
+      "status": "accepted",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "explanation": "Tier I : Tier II (x) = 14.71 -> band 'i) Above 1.5:1' -> 4 marks",
+      "metric_value": 14.7083,
+      "decided_by": "auditor"
+    },
+    "C2B": {
+      "proposed": 0.0,
+      "proposed_band": "No excess provision (upto 1.25% of RWAs)",
+      "proposed_by": "computed",
+      "final": 0.0,
+      "choice_index": null,
+      "rationale": "",
+      "evidence_ref": "",
+      "status": "accepted",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "explanation": "General provision as % of RWA = 0.44 -> band 'No excess provision (upto 1.25% of RWAs)' -> 0 marks",
+      "metric_value": 0.4435,
+      "decided_by": "auditor"
+    },
+    "C3B": {
+      "proposed": 4.39,
+      "proposed_band": "iii) Between 41% and 60%",
+      "proposed_by": "computed",
+      "final": 4.39,
+      "choice_index": null,
+      "rationale": "",
+      "evidence_ref": "",
+      "status": "accepted",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "explanation": "% of balance net profit ploughed back to reserves = 43.09 -> band 'iii) Between 41% and 60%' (marks 4.1-6); position 15% inside band -> 4.39 marks (linear interpolation; auditor may fix any mark inside the band)",
+      "metric_value": 43.0945,
+      "decided_by": "auditor"
+    },
+    "C4A": {
+      "proposed": 2.0,
+      "proposed_band": "(c) Growth in capital funds is less than in RWA (difference upto 6 pp)",
+      "proposed_by": "computed",
+      "final": 2.0,
+      "choice_index": null,
+      "rationale": "",
+      "evidence_ref": "",
+      "status": "accepted",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "explanation": "Capital-funds growth minus RWA growth (percentage points) = -4.67 -> band '(c) Growth in capital funds is less than in RWA (difference upto 6 pp)' -> 2 marks",
+      "metric_value": -4.6691,
+      "decided_by": "auditor"
+    },
+    "C4B": {
+      "proposed": 10.0,
+      "proposed_band": "i) No impairment in net owned funds",
+      "proposed_by": "computed",
+      "final": 10.0,
+      "choice_index": null,
+      "rationale": "",
+      "evidence_ref": "",
+      "status": "accepted",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "explanation": "Impairment in net owned funds % = 0.00 -> band 'i) No impairment in net owned funds' -> 10 marks",
+      "metric_value": 0.0,
+      "decided_by": "auditor"
+    },
+    "A1": {
+      "proposed": 33.36,
+      "proposed_band": "(a) 0% to 4%",
+      "proposed_by": "computed",
+      "final": 33.36,
+      "choice_index": null,
+      "rationale": "",
+      "evidence_ref": "",
+      "status": "accepted",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "explanation": "Net NPA / Net Advances % = 1.77 -> band '(a) 0% to 4%' (marks 25-40); position 56% inside band -> 33.36 marks (linear interpolation; auditor may fix any mark inside the band)",
+      "metric_value": 1.7712,
+      "decided_by": "auditor"
+    },
+    "A2": {
+      "proposed": 10.92,
+      "proposed_band": "(b) Above 20% but upto 30%",
+      "proposed_by": "computed",
+      "final": 10.92,
+      "choice_index": null,
+      "rationale": "",
+      "evidence_ref": "",
+      "status": "accepted",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "explanation": "NPA recovery % of opening NPA = 23.84 -> band '(b) Above 20% but upto 30%' (marks 9-14); position 38% inside band -> 10.92 marks (linear interpolation; auditor may fix any mark inside the band)",
+      "metric_value": 23.8372,
+      "decided_by": "auditor"
+    },
+    "A4B2": {
+      "proposed": 1.0,
+      "proposed_band": "Nil non-performing investments",
+      "proposed_by": "computed",
+      "final": 1.0,
+      "choice_index": null,
+      "rationale": "",
+      "evidence_ref": "",
+      "status": "accepted",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "explanation": "NPI as % of non-SLR investments = 0.00 -> band 'Nil non-performing investments' -> 1 marks",
+      "metric_value": 0.0,
+      "decided_by": "auditor"
+    },
+    "A5B": {
+      "proposed": 5.0,
+      "proposed_band": "Full adequacy (100% or more)",
+      "proposed_by": "computed",
+      "final": 5.0,
+      "choice_index": null,
+      "rationale": "",
+      "evidence_ref": "",
+      "status": "accepted",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "explanation": "Provision Adequacy Ratio (provision held as % of provision required under IRAC) = 107.28 -> band 'Full adequacy (100% or more)' -> 5 marks",
+      "metric_value": 107.2776,
+      "decided_by": "auditor"
+    },
+    "E1A": {
+      "proposed": 5.04,
+      "proposed_band": "iii) Above 0.20% and upto 0.80%",
+      "proposed_by": "computed",
+      "final": 5.04,
+      "choice_index": null,
+      "rationale": "",
+      "evidence_ref": "",
+      "status": "accepted",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "explanation": "Return on average total assets % = 0.61 -> band 'iii) Above 0.20% and upto 0.80%' (marks 3-6); position 68% inside band -> 5.04 marks (linear interpolation; auditor may fix any mark inside the band)",
+      "metric_value": 0.6078,
+      "decided_by": "auditor"
+    },
+    "E1B": {
+      "proposed": 2.61,
+      "proposed_band": "(c) Above 0.25% and upto 0.90%",
+      "proposed_by": "computed",
+      "final": 2.61,
+      "choice_index": null,
+      "rationale": "",
+      "evidence_ref": "",
+      "status": "accepted",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "explanation": "Return on average earning assets % = 0.65 -> band '(c) Above 0.25% and upto 0.90%' (marks 2-3); position 61% inside band -> 2.61 marks (linear interpolation; auditor may fix any mark inside the band)",
+      "metric_value": 0.6479,
+      "decided_by": "auditor"
+    },
+    "E2": {
+      "proposed": 12.32,
+      "proposed_band": "iii) Above 5% and upto 15%",
+      "proposed_by": "computed",
+      "final": 12.32,
+      "choice_index": null,
+      "rationale": "",
+      "evidence_ref": "",
+      "status": "accepted",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "explanation": "Net profit / average owned funds % = 8.33 -> band 'iii) Above 5% and upto 15%' (marks 6-25); position 33% inside band -> 12.32 marks (linear interpolation; auditor may fix any mark inside the band)",
+      "metric_value": 8.3268,
+      "decided_by": "auditor"
+    },
+    "E3": {
+      "proposed": 3.56,
+      "proposed_band": "(c) Above 2.5% and upto 3%",
+      "proposed_by": "computed",
+      "final": 3.56,
+      "choice_index": null,
+      "rationale": "",
+      "evidence_ref": "",
+      "status": "accepted",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "explanation": "NIM % = 2.59 -> band '(c) Above 2.5% and upto 3%' (marks 3-6); position 19% inside band -> 3.56 marks (linear interpolation; auditor may fix any mark inside the band)",
+      "metric_value": 2.5937,
+      "decided_by": "auditor"
+    },
+    "E4": {
+      "proposed": 1.0,
+      "proposed_band": "iv) Upto 20%",
+      "proposed_by": "computed",
+      "final": 1.0,
+      "choice_index": null,
+      "rationale": "",
+      "evidence_ref": "",
+      "status": "accepted",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "explanation": "Non-interest income as % of non-interest expenses = 15.40 -> band 'iv) Upto 20%' -> 1 marks",
+      "metric_value": 15.404,
+      "decided_by": "auditor"
+    },
+    "E5": {
+      "proposed": 7.5,
+      "proposed_band": "(b) Above 50% and upto 75%",
+      "proposed_by": "computed",
+      "final": 7.5,
+      "choice_index": null,
+      "rationale": "",
+      "evidence_ref": "",
+      "status": "accepted",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "explanation": "Retained earnings as % of net profit = 68.69 -> band '(b) Above 50% and upto 75%' (marks 6-8); position 75% inside band -> 7.50 marks (linear interpolation; auditor may fix any mark inside the band)",
+      "metric_value": 68.6916,
+      "decided_by": "auditor"
+    },
+    "E6": {
+      "proposed": 1.07,
+      "proposed_band": "(c) Above 0.5% and upto 1.5%",
+      "proposed_by": "computed",
+      "final": 1.07,
+      "choice_index": null,
+      "rationale": "",
+      "evidence_ref": "",
+      "status": "accepted",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "explanation": "Operating profit % of average total assets = 0.85 -> band '(c) Above 0.5% and upto 1.5%' (marks 1-1.2); position 35% inside band -> 1.07 marks (linear interpolation; auditor may fix any mark inside the band)",
+      "metric_value": 0.8473,
+      "decided_by": "auditor"
+    },
+    "E7": {
+      "proposed": 9.17,
+      "proposed_band": "ii) Above 50% and upto 70%",
+      "proposed_by": "computed",
+      "final": 9.17,
+      "choice_index": null,
+      "rationale": "",
+      "evidence_ref": "",
+      "status": "accepted",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "explanation": "Cost-income ratio % = 68.87 -> band 'ii) Above 50% and upto 70%' (marks 9-12); position 6% inside band -> 9.17 marks (linear interpolation; auditor may fix any mark inside the band)",
+      "metric_value": 68.8696,
+      "decided_by": "auditor"
+    },
+    "L1A": {
+      "proposed": 1.94,
+      "proposed_band": "(b) Above 70% but upto 80%",
+      "proposed_by": "computed",
+      "final": 1.94,
+      "choice_index": null,
+      "rationale": "",
+      "evidence_ref": "",
+      "status": "accepted",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "explanation": "Primary deposits % of total deposits = 79.18 -> band '(b) Above 70% but upto 80%' (marks 1.3-2); position 92% inside band -> 1.94 marks (linear interpolation; auditor may fix any mark inside the band)",
+      "metric_value": 79.1841,
+      "decided_by": "auditor"
+    },
+    "L1B": {
+      "proposed": 4.0,
+      "proposed_band": "(a) Above 50%",
+      "proposed_by": "computed",
+      "final": 4.0,
+      "choice_index": null,
+      "rationale": "",
+      "evidence_ref": "",
+      "status": "accepted",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "explanation": "Net loans % of primary deposits = 79.80 -> band '(a) Above 50%' -> 4 marks",
+      "metric_value": 79.8018,
+      "decided_by": "auditor"
+    },
+    "L1C": {
+      "proposed": 2.0,
+      "proposed_band": "(c) Above 50%",
+      "proposed_by": "computed",
+      "final": 2.0,
+      "choice_index": null,
+      "rationale": "",
+      "evidence_ref": "",
+      "status": "accepted",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "explanation": "Time deposits % of total deposits = 71.08 -> band '(c) Above 50%' -> 2 marks",
+      "metric_value": 71.0774,
+      "decided_by": "auditor"
+    },
+    "L1D": {
+      "proposed": 4.0,
+      "proposed_band": "(a) Below 1%",
+      "proposed_by": "computed",
+      "final": 4.0,
+      "choice_index": null,
+      "rationale": "",
+      "evidence_ref": "",
+      "status": "accepted",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "explanation": "Borrowings % of total assets = 0.00 -> band '(a) Below 1%' -> 4 marks",
+      "metric_value": 0.0,
+      "decided_by": "auditor"
+    },
+    "L1E": {
+      "proposed": 1.0,
+      "proposed_band": "(c) Below 100%",
+      "proposed_by": "computed",
+      "final": 1.0,
+      "choice_index": null,
+      "rationale": "",
+      "evidence_ref": "",
+      "status": "accepted",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "explanation": "Liquid assets % of short-term liabilities = 64.02 -> band '(c) Below 100%' -> 1 marks",
+      "metric_value": 64.0162,
+      "decided_by": "auditor"
+    },
+    "L1F": {
+      "proposed": 2.0,
+      "proposed_band": "(d) Upto 20%",
+      "proposed_by": "computed",
+      "final": 2.0,
+      "choice_index": null,
+      "rationale": "",
+      "evidence_ref": "",
+      "status": "accepted",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "explanation": "Prime assets % of total assets = 10.19 -> band '(d) Upto 20%' -> 2 marks",
+      "metric_value": 10.1877,
+      "decided_by": "auditor"
+    },
+    "L1G": {
+      "proposed": 5.0,
+      "proposed_band": "(a) Below 20%",
+      "proposed_by": "computed",
+      "final": 5.0,
+      "choice_index": null,
+      "rationale": "",
+      "evidence_ref": "",
+      "status": "accepted",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "explanation": "Market liabilities % of total assets = 0.00 -> band '(a) Below 20%' -> 5 marks",
+      "metric_value": 0.0,
+      "decided_by": "auditor"
+    },
+    "O1B": {
+      "proposed": 4.0,
+      "proposed_band": "ii) One half or more trained",
+      "proposed_by": "computed",
+      "final": 4.0,
+      "choice_index": null,
+      "rationale": "",
+      "evidence_ref": "",
+      "status": "accepted",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "explanation": "% of directors trained = 60.00 -> band 'ii) One half or more trained' -> 4 marks",
+      "metric_value": 60.0,
+      "decided_by": "auditor"
+    },
+    "O1C": {
+      "proposed": 4.0,
+      "proposed_band": "i) Two expert directors",
+      "proposed_by": "computed",
+      "final": 4.0,
+      "choice_index": null,
+      "rationale": "",
+      "evidence_ref": "",
+      "status": "accepted",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "explanation": "Number of expert directors = 2.00 -> band 'i) Two expert directors' -> 4 marks",
+      "metric_value": 2,
+      "decided_by": "auditor"
+    },
+    "O1D": {
+      "proposed": 3.0,
+      "proposed_band": "ii) No meeting for one or two continuous months",
+      "proposed_by": "computed",
+      "final": 3.0,
+      "choice_index": null,
+      "rationale": "",
+      "evidence_ref": "",
+      "status": "accepted",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "explanation": "Longest run of months without a Board meeting = 1.00 -> band 'ii) No meeting for one or two continuous months' -> 3 marks",
+      "metric_value": 1,
+      "decided_by": "auditor"
+    },
+    "O1G": {
+      "proposed": 2.0,
+      "proposed_band": "ii) 3/4th of members present",
+      "proposed_by": "computed",
+      "final": 2.0,
+      "choice_index": null,
+      "rationale": "",
+      "evidence_ref": "",
+      "status": "accepted",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "explanation": "Average attendance % at Board meetings = 81.00 -> band 'ii) 3/4th of members present' -> 2 marks",
+      "metric_value": 81.0,
+      "decided_by": "auditor"
+    },
+    "O6": {
+      "proposed": 2.0,
+      "proposed_band": "iii) Above 1.5% to 2.5%",
+      "proposed_by": "computed",
+      "final": 2.0,
+      "choice_index": null,
+      "rationale": "",
+      "evidence_ref": "",
+      "status": "accepted",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "explanation": "Cost of management % of working capital = 1.61 -> band 'iii) Above 1.5% to 2.5%' -> 2 marks",
+      "metric_value": 1.6117,
+      "decided_by": "auditor"
+    },
+    "O7B": {
+      "proposed": 5.0,
+      "proposed_band": "i) HO and 100% branches",
+      "proposed_by": "computed",
+      "final": 5.0,
+      "choice_index": null,
+      "rationale": "",
+      "evidence_ref": "",
+      "status": "accepted",
+      "updated_at": "2026-12-13T01:15:32",
+      "adequacy_confirmed": false,
+      "explanation": "% of branches computerised (HO assumed computerised) = 100.00 -> band 'i) HO and 100% branches' -> 5 marks",
+      "metric_value": 100.0,
+      "decided_by": "auditor"
+    }
+  },
+  "ai_suggestions": {},
+  "documents": [],
+  "flag_resolutions": {
+    "chk_management_scored_70_while_earning_appraisal_is_below_50": {
+      "status": "explained",
+      "fingerprint": "7a811457e10c0b3d",
+      "note": "Reviewed with the engagement partner: NIM compression is structural (deposit repricing in FY 2025-26, WP E-2); management marks rest on documented board conduct and committee functioning (WP M-1 to M-6).",
+      "by": "CA Demo Partner"
+    }
+  },
+  "stage": "approved",
+  "approval": {
+    "by": "CA Demo Partner",
+    "designation": "Partner, M.No. 000000 (fictional)",
+    "at": "2026-12-13T01:15:33",
+    "checklist": {
+      "structure": true,
+      "identity": true,
+      "inputs": true,
+      "relationships": true,
+      "warnings": true,
+      "zeros": true,
+      "pending": true,
+      "proposed": true,
+      "rationale": true,
+      "flags": true,
+      "ai": true,
+      "narrative": true,
+      "computed_fresh": true,
+      "ai_linkage": true
+    },
+    "result": {
+      "weighted_average": 68.96,
+      "rounded": 69,
+      "grade": "B"
+    },
+    "framework_hash": "09ae7df0b9d97da2c78b6f52c299ee0c83792c080f00986b0881cb43d9b2400d",
+    "regulatory_hash": "955ec3633b89488a4c57dc19bdfc7b14dd8482dd77643899adf59cfab1ea99aa",
+    "mode": "demonstration",
+    "snapshot_hash": "c17e529bb951e818f6d1014f40b41931af505df02ce7320b934052ba46382c28"
+  },
+  "narrative": {
+    "text": "Capital Adequacy. The bank's CRAR as on 31-03-2026 was 12.86% against the minimum required level of 12.00%. Tier I capital stood at 14.71 times Tier II capital; general provisions amounted to 0.44% of risk-weighted assets. Capital funds grew slower than risk-weighted assets by 4.67 percentage points, and impairment in net owned funds was 0.00%. Marks awarded: 68.05 out of 100.\n\nAsset Quality. Gross NPAs were 4.90% and net NPAs 1.77% of net advances. Recovery and up-gradation during the year amounted to 23.84% of NPAs at the beginning of the year, and provisions held were 107.28% of the provision required under the IRAC norms (Provision Adequacy Ratio). The adequacy of the loan and investment policies and the management of the credit and investment portfolios were assessed on the records examined, as detailed in the parameter-wise schedule. Marks awarded: 80.78 out of 100.\n\nManagement. The Board, the chief executive and the committees were evaluated on composition, governance conduct, review mechanisms and delegation, on the basis of minutes, review notes and discussions with management; the reasons for each mark are recorded in the schedule. Marks awarded: 73.50 out of 100.\n\nEarning Appraisal. Return on average total assets was 0.61%, return on average owned funds 8.33%, net interest margin 2.59%, cost-income ratio 68.87% and operating profit 0.85% of average total assets. Non-interest income covered 15.40% of non-interest expenses and 68.69% of net profit was retained. Marks awarded: 42.27 out of 100.\n\nLiquidity Appraisal. Primary deposits formed 79.18% of total deposits and time deposits 71.08%; net loans were 79.80% of primary deposits. Liquid assets covered 64.02% of short-term liabilities and prime assets were 10.19% of total assets; borrowings were 0.00% of total assets. Maturity mismatches, ALM practices and CRR/SLR compliance were examined as recorded in the schedule. Marks awarded: 73.94 out of 100.\n\nSystems and Control. The functioning of the audit committee, compliance with inspection and audit reports, internal inspection coverage, MIS, house-keeping and fraud-vigilance systems were assessed from reports, compliance submissions and test checks. Marks awarded: 73.50 out of 100.\n\nCo-operation. 60% of directors were trained, 2 expert directors were on the Board, the longest interval without a Board meeting was 1 month(s) and average attendance was 81%. Cost of management was 1.61% of working capital and 100% of branches were computerised. Compliance with the MCS Act, Rules and bye-laws in respect of membership, AGM, recruitment, appropriation of profit and security arrangements is recorded parameter-wise. A deduction of 15 marks has been applied because one-third or more of the directors, officers and employees were not trained during the year. Marks awarded: 71.50 out of 100.\n\nComposite rating. On the weighted average of the seven components the bank secured 68.96 marks (rounded 69), and is accordingly classified in Audit Class 'B' (Above 61 and upto 74) for the year 2025-26.",
+    "source": "template",
+    "sig": "68.96|0|e6c7b0d0ff2b53ee",
+    "user_edited": false,
+    "confirmed_sig": "68.96|0|e6c7b0d0ff2b53ee"
+  },
+  "log": [
+    {
+      "seq": 1,
+      "at": "2026-12-13T01:15:32",
+      "kind": "session",
+      "param": null,
+      "old": null,
+      "new": null,
+      "by": "auditor",
+      "detail": "Demonstration engagement loaded (fictional bank)",
+      "prev_hash": "GENESIS",
+      "hash": "2f2639de2fc0ef71dfb64bd6f7697d77ebe6381007ae39b1bf92a14795bdc297"
+    },
+    {
+      "seq": 2,
+      "at": "2026-12-13T01:15:32",
+      "kind": "report",
+      "param": null,
+      "old": null,
+      "new": null,
+      "by": "auditor",
+      "detail": "Basis narrative drafted (template) and confirmed",
+      "prev_hash": "2f2639de2fc0ef71dfb64bd6f7697d77ebe6381007ae39b1bf92a14795bdc297",
+      "hash": "c52e6017fe684c855b21cbbe3e5f2c37be8a6c785d2ea1a9c97f4ebb9302ea88"
+    },
+    {
+      "seq": 3,
+      "at": "2026-12-13T01:15:33",
+      "kind": "stage",
+      "param": null,
+      "old": "draft",
+      "new": "approved",
+      "by": "CA Demo Partner",
+      "detail": "Classification approved and locked by CA Demo Partner (Partner, M.No. 000000 (fictional)) [demonstration mode]",
+      "prev_hash": "c52e6017fe684c855b21cbbe3e5f2c37be8a6c785d2ea1a9c97f4ebb9302ea88",
+      "hash": "f0057021e07ce4b1c5bcad83187afba49498d6f0b05180a07d6ec9b73b18ca39"
+    }
+  ],
+  "settings": {
+    "weight_preset": "camelsc_7",
+    "interpolate": true,
+    "zeros_confirmed_sig": "Balance in interest suspense / overdue interest reserve (OIR) on NPAs|Borrowings (volatile liabilities)|Borrowings and dues to banks maturing within 30 days|DICGC / ECGC claims received and held pending adjustment|Erosion in net owned funds (accumulated losses, unprovided deficits, intangible assets)|Money at call and short notice|Money-market deposit liabilities (CDs, inter-bank deposits taken, call borrowings)|Non-performing investments|Part payments received on NPAs and kept in suspense"
+  }
+}
