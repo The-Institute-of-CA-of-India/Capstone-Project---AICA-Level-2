@@ -1,0 +1,15 @@
+streamlit>=1.50.0
+pandas
+numpy
+plotly
+pymupdf
+pdfplumber
+scikit-learn
+rapidfuzz
+openpyxl
+jinja2
+pillow
+# Optional OCR backends (run.py auto-selects the right one, or falls back to Windows Native OCR):
+# rapidocr
+# onnxruntime  # Python <= 3.14
+# openvino     # Python 3.11 - 3.15
