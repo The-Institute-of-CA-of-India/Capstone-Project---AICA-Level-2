@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>GST Practice Helper</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <div class="brand">GST Practice Helper</div>
+    <nav>
+      <button class="tab active" data-tab="links">Links</button>
+      <button class="tab" data-tab="gstin">GSTIN Check</button>
+      <button class="tab" data-tab="extract">Extract</button>
+      <button class="tab" data-tab="tracker">Tracker</button>
+    </nav>
+  </header>
+
+  <!-- QUICK LINKS -->
+  <section id="tab-links" class="panel active">
+    <div id="linkGrid" class="link-grid"></div>
+    <div id="linkEditor" class="hidden">
+      <div id="linkRows"></div>
+      <div class="row gap">
+        <button id="addLink" class="btn ghost">+ Add link</button>
+        <button id="resetLinks" class="btn ghost">Reset defaults</button>
+        <span class="spacer"></span>
+        <button id="saveLinks" class="btn">Save</button>
+      </div>
+    </div>
+    <div class="row foot">
+      <button id="editLinks" class="btn ghost small">Edit links</button>
+    </div>
+  </section>
+
+  <!-- GSTIN CHECK -->
+  <section id="tab-gstin" class="panel">
+    <label class="lbl" for="gstinInput">Paste one GSTIN or a list (any separator)</label>
+    <textarea id="gstinInput" rows="4" placeholder="07AAAAA0000A1Z5&#10;27AAPFU0939F1ZV ..."></textarea>
+    <div class="row gap">
+      <button id="checkGstin" class="btn">Check</button>
+      <button id="searchPortal" class="btn ghost" title="Copies the first GSTIN and opens the portal's Search Taxpayer page">Search on GST portal</button>
+      <span class="spacer"></span>
+      <button id="clearGstin" class="btn ghost small">Clear</button>
+    </div>
+    <div id="gstinSummary" class="summary"></div>
+    <div id="gstinResult" class="result"></div>
+    <div class="row gap exports hidden" id="gstinExports">
+      <button class="btn ghost small" data-copy="gstin">Copy for Excel</button>
+      <button class="btn ghost small" data-csv="gstin">Download CSV</button>
+    </div>
+  </section>
+
+  <!-- EXTRACT FROM PAGE -->
+  <section id="tab-extract" class="panel">
+    <p class="hint">Open the page first (e.g. Search Taxpayer result, or click <em>Show Filing Table</em>), then:</p>
+    <div class="row gap">
+      <button class="btn" data-mode="details">GSTIN details</button>
+      <button class="btn" data-mode="tables">Tables on page</button>
+      <button class="btn" data-mode="gstins">Find GSTINs</button>
+    </div>
+    <div id="extractMeta" class="summary"></div>
+    <select id="tablePicker" class="hidden"></select>
+    <div id="extractResult" class="result"></div>
+    <div class="row gap exports hidden" id="extractExports">
+      <button class="btn ghost small" data-copy="extract">Copy for Excel</button>
+      <button class="btn ghost small" data-csv="extract">Download CSV</button>
+    </div>
+  </section>
+
+  <!-- RETURN FILING TRACKER -->
+  <section id="tab-tracker" class="panel">
+    <div class="tcounts">
+      <div class="tc red"><b id="tOverdue">0</b>Overdue</div>
+      <div class="tc amber"><b id="tSoon">0</b>Due soon</div>
+      <div class="tc orange"><b id="tUnver">0</b>Not checked</div>
+      <div class="tc grey"><b id="tNofreq">0</b>Freq not set</div>
+    </div>
+    <div class="row gap">
+      <button class="btn" id="openTracker">Open full tracker</button>
+      <button class="btn" id="updateFromPage" title="Reads the filing-status table on the open GST portal page">Update from this page</button>
+      <button class="btn ghost" id="addTaxpayer" title="On a Search Taxpayer result: adds this GSTIN and name to the tracker">Add this taxpayer</button>
+    </div>
+    <div id="importBox" class="summary"></div>
+    <div class="lbl" style="margin-top:10px">Most urgent</div>
+    <div id="urgentList" class="result"></div>
+  </section>
+
+  <div id="toast" class="toast"></div>
+  <script src="gstin.js"></script>
+  <script src="tracker-core.js"></script>
+  <script src="extract.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

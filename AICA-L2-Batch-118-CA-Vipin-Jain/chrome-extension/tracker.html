@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>GST Return Filing Tracker</title>
+  <link rel="stylesheet" href="tracker.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <div class="title">GST Return Filing Tracker</div>
+      <div class="sub" id="todayLine"></div>
+    </div>
+    <div class="actions">
+      <label class="fy">FY <select id="fySel"></select></label>
+      <button class="btn gold" id="btnCheck">Check on GST portal</button>
+      <button class="btn gold" id="btnAdd">+ Add clients</button>
+      <button class="btn" id="btnDue">Due-date extensions</button>
+      <button class="btn" id="btnSettings">Settings</button>
+      <button class="btn" id="btnCsv">Export view (CSV)</button>
+      <button class="btn" id="btnBackup">Backup</button>
+      <button class="btn" id="btnRestore">Restore</button>
+      <input type="file" id="restoreFile" accept=".json" hidden>
+    </div>
+  </header>
+
+  <main>
+    <!-- Summary cards -->
+    <section class="cards">
+      <div class="card red" data-filter="overdue"><div class="n" id="cOverdue">0</div><div>Overdue — not filed (checked on portal)</div></div>
+      <div class="card orange" data-filter="unverified"><div class="n" id="cUnver">0</div><div>Past due — not yet checked on portal</div></div>
+      <div class="card amber" data-filter="soon"><div class="n" id="cSoon">0</div><div id="cSoonLbl">Due within 5 days</div></div>
+      <div class="card blue" data-filter="pending"><div class="n" id="cPending">0</div><div>Pending (not yet near due)</div></div>
+      <div class="card grey" data-filter="nofreq"><div class="n" id="cNofreq">0</div><div>Frequency not set</div></div>
+      <div class="card plain"><div class="n" id="cClients">0</div><div id="cSplit">clients</div></div>
+    </section>
+
+    <!-- Action list -->
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Action list <span class="muted" id="alertTitle">— overdue and due soon</span></h2>
+        <div>
+          <button class="btn small ghost" id="alertAll">Show overdue + due soon</button>
+          <button class="btn small ghost" id="alertCsv">Export list</button>
+        </div>
+      </div>
+      <div id="alertBox" class="alert-box"></div>
+    </section>
+
+    <!-- Grid -->
+    <section class="panel">
+      <div class="filters">
+        <div class="seg" id="viewSeg">
+          <button data-view="all" class="on">All</button>
+          <button data-view="M">Monthly filers</button>
+          <button data-view="Q">Quarterly (QRMP)</button>
+          <button data-view="none">Not classified</button>
+        </div>
+        <select id="retSel">
+          <option value="both">GSTR-1 + GSTR-3B</option>
+          <option value="GSTR1">GSTR-1 only</option>
+          <option value="GSTR3B">GSTR-3B only</option>
+        </select>
+        <select id="staffSel"><option value="">All staff</option></select>
+        <input id="search" placeholder="Search name / GSTIN">
+        <label class="chk"><input type="checkbox" id="onlyOpen"> Only clients with open items</label>
+      </div>
+      <div class="legend">
+        <span class="pill filed">10/11</span> Filed on (date)
+        <span class="pill late">25/11</span> Filed late
+        <span class="pill unverified">?</span> Past due, not checked
+        <span class="pill soon">3d</span> Due soon
+        <span class="pill overdue">!</span> Overdue
+        <span class="pill pending">•</span> Pending
+        <span class="pill future">&nbsp;</span> Period not over
+        <span class="muted">· Click a client to edit, a cell to mark filed. To fetch filing dates, click <b>Check on GST portal</b>.</span>
+      </div>
+      <div class="grid-wrap"><table id="grid"></table></div>
+    </section>
+  </main>
+
+  <!-- Add clients -->
+  <dialog id="dlgAdd">
+    <h3>Add clients</h3>
+    <p class="muted">Paste from Excel — one client per row, columns in this order:<br>
+      <b>GSTIN</b> | Name | Frequency (Monthly / Quarterly) | Staff. Only GSTIN is required. Existing GSTINs are updated.</p>
+    <textarea id="addText" rows="10" placeholder="07AABCD1234E1ZA	ABC Traders Pvt Ltd	Monthly	Staff A&#10;27AAACX5678K1ZO	XYZ Enterprises	Quarterly	Staff B"></textarea>
+    <div id="addPreview" class="muted"></div>
+    <div class="dlg-btns"><button class="btn ghost" data-close>Cancel</button><button class="btn gold" id="addSave">Add / update</button></div>
+  </dialog>
+
+  <!-- Edit client -->
+  <dialog id="dlgClient">
+    <h3 id="clTitle">Client</h3>
+    <div class="form">
+      <label>GSTIN <input id="clGstin" readonly></label>
+      <label>Name <input id="clName"></label>
+      <label>Filing frequency
+        <select id="clFreq"><option value="M">Monthly</option><option value="Q">Quarterly (QRMP)</option><option value="">Not set</option></select>
+      </label>
+      <label>QRMP GSTR-3B due day
+        <select id="clGroup"><option value="">Auto from state code</option><option value="A">22nd</option><option value="B">24th</option></select>
+      </label>
+      <label>Staff <input id="clStaff" list="staffList"></label>
+      <label>Track from (month) <input id="clFrom" type="month"></label>
+      <label class="chk"><input type="checkbox" id="clInactive"> Inactive / cancelled (hide from alerts)</label>
+    </div>
+    <div id="clPortal" class="portalbox"></div>
+    <h4>Frequency by quarter — <span id="clFyLbl"></span></h4>
+    <p class="muted">Only if the client switched between monthly and QRMP during the year.</p>
+    <div class="qgrid" id="clQ"></div>
+    <div class="dlg-btns">
+      <button class="btn danger" id="clDelete">Delete client</button>
+      <span class="spacer"></span>
+      <button class="btn ghost" data-close>Cancel</button><button class="btn gold" id="clSave">Save</button>
+    </div>
+  </dialog>
+  <datalist id="staffList"></datalist>
+
+  <!-- Cell -->
+  <dialog id="dlgCell">
+    <h3 id="ceTitle"></h3>
+    <p id="ceInfo" class="muted"></p>
+    <div class="form">
+      <label class="chk"><input type="checkbox" id="ceFiled"> Filed</label>
+      <label>Date of filing <input type="date" id="ceDate"></label>
+      <label>ARN <input id="ceArn"></label>
+      <label>Note <input id="ceNote"></label>
+    </div>
+    <div class="dlg-btns">
+      <button class="btn ghost" id="ceToday">Filed today</button>
+      <span class="spacer"></span>
+      <button class="btn ghost" data-close>Cancel</button><button class="btn gold" id="ceSave">Save</button>
+    </div>
+  </dialog>
+
+  <!-- Due-date overrides -->
+  <dialog id="dlgDue" class="wide">
+    <h3>Due-date extensions</h3>
+    <p class="muted">Standard due dates are built in: GSTR-1 — 11th (monthly) / 13th after the quarter (QRMP); GSTR-3B — 20th (monthly) / 22nd or 24th after the quarter (QRMP, by state). Add notified extensions here.</p>
+    <table class="ov"><thead><tr><th>Return</th><th>Tax period (month; quarter-end for QRMP)</th><th>Applies to</th><th>Extended due date</th><th>Notification / note</th><th></th></tr></thead><tbody id="ovBody"></tbody></table>
+    <div class="dlg-btns"><button class="btn ghost" id="ovAdd">+ Add extension</button><span class="spacer"></span><button class="btn ghost" data-close>Cancel</button><button class="btn gold" id="ovSave">Save</button></div>
+  </dialog>
+
+  <!-- Portal check -->
+  <dialog id="dlgCheck">
+    <h3>Check clients on the GST portal</h3>
+    <ol class="muted steps">
+      <li><b>Log in to the GST portal</b> in Chrome (any login of your firm). After login, Search Taxpayer needs no captcha, so the whole list runs by itself.</li>
+      <li>Choose the clients below and click <b>Start</b>.</li>
+      <li>In the logged-in portal tab, open <b>Search Taxpayer → Search by GSTIN/UIN</b>. The extension takes over: for each client it reads name, location, GSTIN status, return filing frequency and GSTR-1 / GSTR-3B filing dates for every tracked year, pausing a few seconds between clients.</li>
+    </ol>
+    <p class="muted">Not logged in? It still works on the public page, but you type the captcha for each client.</p>
+    <div class="form">
+      <label class="chk"><input type="radio" name="ckWhich" value="open" checked> Clients with past-due / unchecked returns (<span id="ckOpenN">0</span>)</label>
+      <label class="chk"><input type="radio" name="ckWhich" value="view"> All clients in the current view (<span id="ckViewN">0</span>)</label>
+      <label class="chk"><input type="radio" name="ckWhich" value="nodata"> Clients never checked on the portal (<span id="ckNewN">0</span>)</label>
+    </div>
+    <div class="dlg-btns"><button class="btn ghost" data-close>Cancel</button><button class="btn ghost" id="ckOpenPublic" title="Opens the public Search Taxpayer page (captcha)">Start on public page</button><button class="btn gold" id="ckStart">Start</button></div>
+  </dialog>
+
+  <!-- Settings -->
+  <dialog id="dlgSet">
+    <h3>Settings</h3>
+    <div class="form">
+      <label>Highlight as "due soon" within (days) <input type="number" id="stWarn" min="1" max="30"></label>
+      <label>Track from (earlier periods are ignored) <input type="month" id="stFrom"></label>
+    </div>
+    <div class="dlg-btns"><button class="btn ghost" data-close>Cancel</button><button class="btn gold" id="stSave">Save</button></div>
+  </dialog>
+
+  <div id="toast" class="toast"></div>
+  <script src="gstin.js"></script>
+  <script src="tracker-core.js"></script>
+  <script src="tracker.js"></script>
+</body>
+</html>
