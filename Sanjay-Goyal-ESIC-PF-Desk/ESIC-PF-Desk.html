@@ -1,0 +1,1160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ESIC &amp; PF Desk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Carlito:wght@400;700&display=swap">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>
+<style>
+/* Navy ledger look. */
+:root{
+  --bg:#f1f3f8; --surface:#ffffff; --sunk:#eef1f7; --zebra:#f7f9fc; --ink:#18202f; --muted:#5b667a; --line:#d9dee8;
+  --navy:#1f3864; --navy-2:#2f5597; --accent:#2f5597; --accent-soft:#e2e9f5; --total:#d9e1f2;
+  --warn:#8a5300; --warn-bg:#fdf1dc; --bad:#a8261c; --bad-bg:#fbe5e2; --good:#17683a; --good-bg:#e0f2e6;
+  --f-body:Calibri, Carlito, "Segoe UI", system-ui, -apple-system, sans-serif; --r:8px; color-scheme:light;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0e1320; --surface:#151c2b; --sunk:#111827; --zebra:#172031; --ink:#e3e8f2; --muted:#98a3b8; --line:#28324a;
+  --navy:#1f3864; --navy-2:#3d67b3; --accent:#86a9e8; --accent-soft:#1b2944; --total:#1d2a47;
+  --warn:#e9b65e; --warn-bg:#30250f; --bad:#f1928a; --bad-bg:#3a1a17; --good:#80d39c; --good-bg:#132b1d; color-scheme:dark; } }
+:root[data-theme="dark"]{
+  --bg:#0e1320; --surface:#151c2b; --sunk:#111827; --zebra:#172031; --ink:#e3e8f2; --muted:#98a3b8; --line:#28324a;
+  --navy:#1f3864; --navy-2:#3d67b3; --accent:#86a9e8; --accent-soft:#1b2944; --total:#1d2a47;
+  --warn:#e9b65e; --warn-bg:#30250f; --bad:#f1928a; --bad-bg:#3a1a17; --good:#80d39c; --good-bg:#132b1d; color-scheme:dark; }
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.45}
+button,input,select{font:inherit;color:inherit}
+[hidden]{display:none!important}
+.top{background:var(--navy);color:#fff;padding:12px 20px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px}
+.top h1{font-size:18px;margin:0;font-weight:700;letter-spacing:.2px}
+.top .est{color:#c9d4ea;font-size:13.5px}
+.tabs{display:flex;gap:2px;overflow-x:auto;background:var(--surface);border-bottom:1px solid var(--line);padding:0 14px}
+.tabs button{border:0;background:none;padding:11px 14px;cursor:pointer;font-weight:700;color:var(--muted);border-bottom:3px solid transparent;white-space:nowrap}
+.tabs button[aria-selected="true"]{color:var(--ink);border-color:var(--navy-2)}
+main{max-width:1280px;margin:0 auto;padding:18px 16px 60px;display:grid;gap:14px}
+h2{font-size:19px;margin:0}
+h3{font-size:14px;margin:0;text-transform:uppercase;letter-spacing:.5px;color:var(--muted)}
+p{margin:4px 0 0}
+.sec-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 16px}
+.sec-head p{color:var(--muted);max-width:760px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;min-width:0;display:grid;gap:12px;align-content:start}
+.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:14px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{border:1px solid var(--line);background:var(--surface);padding:7px 13px;border-radius:6px;cursor:pointer;font-weight:700;white-space:nowrap;display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--ink)}
+.btn:hover{border-color:var(--navy-2)}
+.btn.pri{background:var(--navy);border-color:var(--navy);color:#fff}
+.btn.sm{padding:3px 9px;font-size:13px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.ext{font-size:11px;font-weight:700;opacity:.75;border:1px solid currentColor;border-radius:3px;padding:0 3px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px}
+.tile .k{font-size:12.5px;color:var(--muted);font-weight:700}
+.tile .v{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
+.tile .s{font-size:12.5px;color:var(--muted)}
+.tbl-wrap{overflow:auto;border:1px solid var(--line);border-radius:6px;max-height:70vh}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:13.5px}
+th{font-size:12.5px;color:#fff;font-weight:700;background:var(--navy);position:sticky;top:0;z-index:2;padding:7px 9px;text-align:left;vertical-align:bottom}
+td{padding:6px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+tbody tr:nth-child(even) td{background:var(--zebra)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tfoot td{background:var(--total);font-weight:700;position:sticky;bottom:0}
+.mono{font-family:ui-monospace,Consolas,monospace;font-size:12.5px}
+.chip{display:inline-block;font-size:11.5px;padding:1px 8px;border-radius:99px;margin:1px 3px 1px 0;white-space:nowrap;font-weight:700;background:var(--sunk);color:var(--muted)}
+.c-warn{background:var(--warn-bg);color:var(--warn)} .c-bad{background:var(--bad-bg);color:var(--bad)} .c-good{background:var(--good-bg);color:var(--good)} .c-info{background:var(--accent-soft);color:var(--accent)}
+.note{font-size:13.5px;padding:10px 12px;border-radius:6px;background:var(--sunk);color:var(--muted);border:1px solid var(--line)}
+.note.warn{background:var(--warn-bg);color:var(--warn);border-color:transparent}
+.muted{color:var(--muted)} .small{font-size:13px} .bad{color:var(--bad)} .good{color:var(--good)}
+ol.steps{margin:0;padding-left:20px;display:grid;gap:6px}
+ol.steps li::marker{font-weight:700;color:var(--navy-2)}
+.path{font-weight:700}
+.fld{display:grid;gap:3px;min-width:0}
+.fld label{font-size:12.5px;font-weight:700;color:var(--muted)}
+.fld input,.fld select{border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:6px 8px;min-width:0;width:100%}
+.grid-form{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px 12px}
+.drop{border:2px dashed var(--line);border-radius:var(--r);padding:26px;text-align:center;background:var(--surface);cursor:pointer}
+.drop.over{border-color:var(--navy-2);background:var(--accent-soft)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:14px;align-content:start}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:8px;font-weight:700;max-width:90vw;z-index:50;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+input[type="month"].inline{border:1px solid var(--line);border-radius:5px;padding:2px 6px;background:var(--surface)}
+@media (max-width:640px){ .top{padding:10px 16px} main{padding:14px 16px 50px} .panel{padding:14px} }
+</style>
+</head>
+<body>
+<header class="top"><h1>ESIC &amp; PF Desk</h1><span class="est" id="estLine"></span></header>
+<nav class="tabs" role="tablist" id="tabs"></nav>
+<main id="main"></main>
+<div id="toast" hidden></div>
+<input type="file" id="filePick" multiple accept=".pdf,.xlsx,.xls,.csv,.txt" hidden>
+<input type="file" id="regPick" accept=".xlsx,.xls,.csv" hidden>
+<input type="file" id="booksPick" multiple accept=".xlsx,.xls,.csv" hidden>
+<input type="file" id="backupPick" accept=".json" hidden>
+<script>
+/* StatParse — reads ESIC / EPFO portal downloads into plain records.
+   Works in the browser (inlined into the module page) and in Node (tests). */
+(function(root){
+const MON = {JAN:1,FEB:2,MAR:3,APR:4,MAY:5,JUN:6,JUL:7,AUG:8,SEP:9,SEPT:9,OCT:10,NOV:11,DEC:12};
+const num = s => { if(s == null) return 0; const v = parseFloat(String(s).replace(/[#*,\s₹]|Rs\.?/g,'')); return isFinite(v) ? v : 0; };
+const isNum = s => /^[#*]?-?[\d,]+(\.\d+)?$/.test(String(s).trim());
+// "Apr2025", "APR-2025", "Sept 2025", "04/2025", "2025-04" → "2025-04"
+function ym(s){
+  s = String(s || '').trim(); let m;
+  const mon = w => { w = w.toUpperCase(); return MON[w.slice(0,4)] || MON[w.slice(0,3)] || 0; };
+  for(m of s.matchAll(/([A-Za-z]{3,9})[\s\-\/,'_]*((?:19|20)\d\d)\b/g)) if(mon(m[1])) return m[2] + '-' + String(mon(m[1])).padStart(2,'0');
+  m = s.match(/\b((?:19|20)\d\d)[\-\/](\d{1,2})\b/); if(m) return m[1] + '-' + m[2].padStart(2,'0');
+  m = s.match(/\b(\d{1,2})[\-\/]((?:19|20)\d\d)\b/); if(m) return m[2] + '-' + m[1].padStart(2,'0');
+  for(m of s.matchAll(/(?:^|[^A-Za-z])([A-Za-z]{3,9})[\s\-'_]*(\d{2})(?!\d)/g)) if(mon(m[1])) return '20' + m[2] + '-' + String(mon(m[1])).padStart(2,'0');
+  return '';
+}
+// "15-OCT-2025 14:45:34" / "08-MAY-2025" / "15/10/2025" → "2025-10-15"
+function isoDate(s){
+  if(s instanceof Date && !isNaN(s)) return s.getFullYear() + '-' + String(s.getMonth()+1).padStart(2,'0') + '-' + String(s.getDate()).padStart(2,'0');
+  s = String(s || '').trim();
+  const mon = w => { w = w.toUpperCase(); return MON[w.slice(0,4)] || MON[w.slice(0,3)] || 0; };
+  let m = s.match(/(\d{1,2})[\-\/ ]([A-Za-z]{3,9})[\-\/ ,]*((?:19|20)\d\d|\d{2})(?!\d)/);
+  if(m && mon(m[2])) return (m[3].length === 2 ? '20' + m[3] : m[3]) + '-' + String(mon(m[2])).padStart(2,'0') + '-' + m[1].padStart(2,'0');
+  m = s.match(/((?:19|20)\d\d)-(\d{2})-(\d{2})/); if(m) return m[0];
+  m = s.match(/(\d{1,2})[\-\/.](\d{1,2})[\-\/.]((?:19|20)\d\d)/); if(m) return m[3] + '-' + m[2].padStart(2,'0') + '-' + m[1].padStart(2,'0');
+  if(/^\d{5}(\.\d+)?$/.test(s)){ const d = new Date(Math.round((+s - 25569) * 864e5)); return d.toISOString().slice(0, 10); }
+  return '';
+}
+
+/* ---------- PDF → positioned text items ---------- */
+async function pdfItems(pdfjs, data){
+  const doc = await pdfjs.getDocument({data, isEvalSupported:false}).promise;
+  const pages = [];
+  for(let p = 1; p <= doc.numPages; p++){
+    const pg = await doc.getPage(p); const vp = pg.getViewport({scale:1}); const tc = await pg.getTextContent();
+    const items = [];
+    for(const it of tc.items){
+      const s = String(it.str || '').replace(/\s+/g,' ').trim(); if(!s) continue;
+      const t = pdfjs.Util.transform(vp.transform, it.transform);
+      items.push({s, x:t[4], y:t[5], w:it.width || 0, p});
+    }
+    pages.push(items);
+  }
+  return pages;
+}
+// Group items into visual lines (top to bottom, left to right)
+function lines(items, tol = 3){
+  const its = items.slice().sort((a,b) => a.y - b.y || a.x - b.x); const out = [];
+  for(const it of its){ const L = out[out.length-1]; if(L && Math.abs(L.y - it.y) <= tol){ L.items.push(it); } else out.push({y:it.y, items:[it]}); }
+  out.forEach(L => { L.items.sort((a,b) => a.x - b.x); L.text = L.items.map(i => i.s).join(' '); });
+  return out;
+}
+const flatText = pages => pages.map(it => lines(it).map(l => l.text).join('\n')).join('\n');
+
+/* ---------- Table helpers: stacked header words → columns; cells go to the nearest column ---------- */
+const ctr = i => i.x + i.w / 2;
+function headerGroups(items){
+  const gs = [];
+  for(const it of items.slice().sort((a, b) => a.y - b.y || a.x - b.x)){
+    const g = gs.find(g => g.items.some(o => Math.abs(o.x - it.x) <= 12 || Math.abs(ctr(o) - ctr(it)) <= 25));
+    if(g) g.items.push(it); else gs.push({items:[it]});
+  }
+  gs.forEach(g => { g.items.sort((a, b) => a.y - b.y || a.x - b.x); g.text = g.items.map(i => i.s).join(' '); const wide = g.items.reduce((a, b) => b.w > a.w ? b : a); g.c = ctr(wide); g.x = Math.min(...g.items.map(i => i.x)); });
+  return gs.sort((a, b) => a.c - b.c);
+}
+function nearestCol(cols, it, maxD = 60){ let best = null, d = maxD; for(const c of cols){ const dd = Math.abs(c.c - ctr(it)); if(dd <= d){ d = dd; best = c; } } return best; }
+// Row bands: from each anchor to the next; the last row stops at a "Total" line or one row-height down
+function bands(items, anchors){
+  const gaps = anchors.slice(1).map((a, k) => a.y - anchors[k].y); const h = gaps.length ? Math.min(...gaps) : 18;
+  return anchors.map((a, k) => {
+    const top = k ? (anchors[k-1].y + a.y) / 2 : a.y - Math.min(12, h / 2);
+    let bot = k + 1 < anchors.length ? (a.y + anchors[k+1].y) / 2 : a.y + Math.max(10, h * 0.75);
+    const stop = items.filter(i => i.y > a.y + 2 && /^total|end of report|^note/i.test(i.s)).map(i => i.y); if(stop.length) bot = Math.min(bot, Math.min(...stop) - 2);
+    return items.filter(i => i !== a && i.y >= top && i.y < bot);
+  });
+}
+// Summary totals: label with its amount just below (same column) or to its right on the same line
+function totalFor(items, re){
+  for(const l of items.filter(i => re.test(i.s.replace(/\s+/g, '')))){
+    const below = items.filter(i => isNum(i.s) && i.y > l.y + 2 && i.y < l.y + 45 && Math.abs(ctr(i) - ctr(l)) < 70).sort((a, b) => Math.abs(ctr(a) - ctr(l)) - Math.abs(ctr(b) - ctr(l)))[0];
+    if(below) return num(below.s);
+    const right = items.filter(i => isNum(i.s) && Math.abs(i.y - l.y) <= 4 && i.x > l.x + l.w - 2).sort((a, b) => a.x - b.x)[0];
+    if(right) return num(right.s);
+  }
+  return null;
+}
+
+/* ---------- ESIC: Contribution History / Monthly Contribution Details PDF ---------- */
+function parseEsicHistoryPdf(pages){
+  const text = flatText(pages);
+  const hm = text.match(/Contribution History Of\s+(\d{10,17})\s+for\s+([A-Za-z]+\s*-?\s*\d{4})/i);
+  const doc = {kind:'esic', source: /Monthly Contribution Details/i.test(text) ? 'ESIC monthly contribution details (PDF)' : 'ESIC contribution history (PDF)',
+    estCode: hm ? hm[1] : (text.match(/Employer Code\s*:?\s*(\d{10,17})/i) || [, ''])[1],
+    estName: (text.match(/Employer Name\s*:?\s*([^\n]+)/i) || [, ''])[1].trim(),
+    month: hm ? ym(hm[2]) : ym((text.match(/for the month of\s+([A-Za-z]+\s*-?\s*\d{4})/i) || [, ''])[1]), totals:{}, rows:[]};
+  for(const items of pages){
+    // IP numbers are 10 digits; the column with most of them is the IP column
+    const tens = items.filter(i => /^\d{10}$/.test(i.s)); if(!tens.length) continue;
+    const byX = {}; tens.forEach(i => { const k = Math.round(i.x / 15); (byX[k] = byX[k] || []).push(i); });
+    const anchors = Object.values(byX).sort((a, b) => b.length - a.length)[0].sort((a, b) => a.y - b.y);
+    const hdr = headerGroups(items.filter(i => i.y < anchors[0].y - 3 && i.y > anchors[0].y - 60 && !isNum(i.s) && !/:/.test(i.s)));
+    const key = g => /reason/i.test(g.text) ? 'reason' : /disab/i.test(g.text) ? 'disabled' : /name/i.test(g.text) ? 'name' : /contribution/i.test(g.text) ? 'ee' : /days|no\.? ?of/i.test(g.text) ? 'days' : /wage|total/i.test(g.text) ? 'wages' : /number|ip/i.test(g.text) ? 'ip' : /s\.? ?no/i.test(g.text) ? 'sno' : '';
+    hdr.forEach(g => g.key = key(g)); const cols = hdr.filter(g => g.key);
+    bands(items, anchors).forEach((band, k) => {
+      const v = {}; band.forEach(i => { const c = nearestCol(cols, i); if(c) (v[c.key] = v[c.key] || []).push(i); });
+      const t = k2 => (v[k2] || []).sort((a, b) => a.y - b.y || a.x - b.x).map(i => i.s).join(' ').trim();
+      const reason = t('reason'), dis = t('disabled');
+      doc.rows.push({ipNo: anchors[k].s, name: t('name'), days: num(t('days')), wages: num(t('wages')), ee: num(t('ee')), reason: /^-*$/.test(reason) ? '' : reason, disabled: /^(-|n|no)?$/i.test(dis) ? '' : dis});
+    });
+    const all = items, T = re => totalFor(all, re);
+    [['ee', /^TotalIPCont/i], ['er', /^TotalEmployer/i], ['total', /^TotalContribution:?$/i], ['gov', /^TotalGovernment/i], ['wages', /^TotalMonthlyWages/i]].forEach(([k2, re]) => { const x = T(re); if(x != null && doc.totals[k2] == null) doc.totals[k2] = x; });
+  }
+  if(!doc.totals.wages) doc.totals.wages = sum(doc.rows, 'wages');
+  if(!doc.totals.ee) doc.totals.ee = sum(doc.rows, 'ee');
+  return doc;
+}
+
+/* ---------- EPFO: ECR statement / Return statement PDF ---------- */
+function field(text, label, stop){
+  const re = new RegExp(label + '\\s*:?\\s*(.*?)\\s*(?:' + (stop || '\\n') + ')', 'i'); const m = text.match(re); return m ? m[1].trim() : '';
+}
+function parseEcrPdf(pages){
+  const text = flatText(pages); const isReturn = /RETURN STATEMENT/i.test(text);
+  const doc = {kind:'pf', source: isReturn ? 'EPFO return statement (PDF)' : 'EPFO ECR statement (PDF)', rows:[], totals:{},
+    estName: field(text, 'Name of Establishment'), estId: field(text, 'Establishment Id', 'LIN|\\n'), lin: field(text, 'LIN'),
+    month: ym(field(text, 'Wage Month', 'Return Month|\\n')) || ym((text.match(/RETURN STATEMENT[^:\n]*:\s*([A-Za-z]{3,9}\s*-?\s*\d{4})/i) || [, ''])[1]),
+    returnMonth: ym(field(text, 'Return Month')), returnType: (text.match(/RETURN STATEMENT\s*\(\s*([^)]+?)\s*\)/i) || [, ''])[1],
+    rate: num(field(text, 'Contribution Rate \\(%\\)', 'ECR Type|Return File Id|\\n')), ecrType: field(text, 'ECR Type'),
+    disbursed: isoDate(field(text, 'Salary Disbursement Date', 'Uploaded|\\n')), uploaded: field(text, 'Uploaded Date Time', 'Total Members|\\n'),
+    trrn: (field(text, 'TRRN Number').match(/\d{10,}/) || [''])[0], ecrId: field(text, 'ECR Id') || field(text, 'Return File Id'), members: num(field(text, 'Total Members')),
+    exemption: field(text, 'Exemption Status', 'TRRN|\\n'), remarks: field(text, 'Remarks', 'ECR Id|\\n')};
+  const t = (re) => { const m = text.match(re); return m ? num(m[1]) : 0; };
+  doc.totals = {ee: t(/Total EPF Contribution\s+([\d,]+)/i), eps: t(/Total EPS Contribution\s+([\d,]+)/i), er: t(/Total EPF-EPS Contribution\s+([\d,]+)/i), refund: t(/Total Refund (?:of )?Advances?\s+([\d,]+)/i)};
+  for(const items of pages){
+    const hGross = items.find(i => /^Gross$/i.test(i.s)); if(!hGross) continue;
+    const near = re => items.find(i => re.test(i.s) && Math.abs(i.y - hGross.y) <= 12);
+    const hUAN = items.filter(i => /^UAN$/i.test(i.s)).sort((a, b) => a.x - b.x)[0];
+    const hECR = near(/^(ECR|Return)$/i), hRepo = near(/Repository/i);
+    // Wage and contribution columns: header words in the band above the member rows, right of "Gross"
+    const hdr = headerGroups(items.filter(i => i.x >= hGross.x - 15 && i.y >= hGross.y - 26 && i.y <= hGross.y + 10 && !isNum(i.s) && !/wages|contribution|benefit|pmrpy|abry/i.test(i.s)));
+    let eps = 0; hdr.forEach(g => { const s = g.text;
+      g.key = /share|posting|location|n\.a/i.test(s) ? '' : /gross/i.test(s) ? 'gross' : /edli/i.test(s) ? 'edliWage' : /^eps$/i.test(s) ? (eps++ ? 'eps' : 'epsWage') : /^epf$/i.test(s) ? 'epfWage' : /^ee$/i.test(s) ? 'ee' : /^er$/i.test(s) ? 'er' : /ncp|days/i.test(s) ? 'ncp' : /refund/i.test(s) ? 'refund' : ''; });
+    const cols = hdr.filter(g => g.key);
+    const anchors = items.filter(i => /^(\*|##?)?\d{12}$/.test(i.s) && hUAN && Math.abs(i.x - hUAN.x) < 60 && i.y > hGross.y).sort((a, b) => a.y - b.y);
+    const split = hECR && hRepo ? (ctr(hECR) + ctr(hRepo)) / 2 : (hRepo ? hRepo.x - 6 : hGross.x - 80);
+    bands(items, anchors).forEach((band, k) => {
+      const a = anchors[k], v = {}, names = {ecr:[], repo:[]};
+      const numsR = [];
+      band.forEach(i => {
+        if(ctr(i) < hGross.x - 8){ if(!isNum(i.s) && i.x > a.x + a.w - 2) names[ctr(i) < split ? 'ecr' : 'repo'].push(i); return; }
+        if(isNum(i.s)) numsR.push(i);
+      });
+      // One amount per column: when the counts agree, take them left to right; otherwise the nearest column wins
+      numsR.sort((p, q) => p.x - q.x);
+      if(numsR.length === cols.length) cols.forEach((c, j) => { v[c.key] = numsR[j].s; });
+      else { const best = {}; numsR.forEach(i => { const c = nearestCol(cols, i, 45); if(!c) return; const d = Math.abs(c.c - ctr(i)); if(!best[c.key] || d < best[c.key]){ best[c.key] = d; v[c.key] = i.s; } }); }
+      const nm = arr => arr.sort((p, q) => p.y - q.y || p.x - q.x).map(i => i.s).join(' ');
+      doc.rows.push({uan: a.s.replace(/^[*#]+/, ''), flag: (a.s.match(/^[*#]+/) || [''])[0], name: nm(names.ecr), uanName: nm(names.repo),
+        gross:num(v.gross), epfWage:num(v.epfWage), epsWage:num(v.epsWage), edliWage:num(v.edliWage), ee:num(v.ee), eps:num(v.eps), er:num(v.er), ncp:num(v.ncp), refund:num(v.refund), deferred: /^#/.test(v.eps || '')});
+    });
+  }
+  if(!doc.totals.ee) doc.totals.ee = sum(doc.rows, 'ee');
+  if(!doc.totals.eps) doc.totals.eps = sum(doc.rows, 'eps');
+  if(!doc.totals.er) doc.totals.er = sum(doc.rows, 'er');
+  return doc;
+}
+
+/* ---------- EPFO: Payment confirmation receipt PDF ---------- */
+function parsePfPaymentPdf(pages){
+  const text = flatText(pages);
+  const between = (a, b) => { const m = text.match(new RegExp(a + '([\\s\\S]*?)' + b, 'i')); return m ? m[1].replace(/[:\n]/g,' ').replace(/\s+/g,' ').trim() : ''; };
+  const doc = {kind:'pfpay', source:'EPFO payment confirmation (PDF)', trrn: field(text, 'TRRN'), status: field(text, 'Challan Status'),
+    generated: field(text, 'Challan Generated On'), estId: field(text, 'Establishment ID'), estName: field(text, 'Establishment Name'),
+    type: field(text, 'Challan Type'), month: ym(field(text, 'Wage Month')), total: num(field(text, 'Total Amount \\(Rs\\)')),
+    bank: between('Payment Confirmation Bank', 'CRN'), crn: field(text, 'CRN'), paidOn: isoDate(between('Payment Confirmation Date', 'Payment type')),
+    payType: field(text, 'Payment type'), accounts:{}};
+  for(const m of text.matchAll(/Account-(\d+)\s*Amount\s*\(Rs\)\s*:?\s*([\d,]+)\s+([\d,]+)\s+([\d,]+)/gi))
+    doc.accounts['ac' + m[1]] = {amount: num(m[2]), q7: num(m[3]), b14: num(m[4])};
+  return doc;
+}
+
+/* ---------- ESIC: Challan PDF (single challan, totals only) ---------- */
+function parseEsicChallanPdf(pages){
+  const text = flatText(pages);
+  const g = re => { const m = text.match(re); return m ? m[1].trim() : ''; };
+  return {kind:'esicpay', source:'ESIC challan (PDF)', estCode: g(/(\d{17})/), challanNo: g(/Challan\s*(?:Number|No\.?)\s*:?\s*(\S+)/i),
+    month: ym(g(/Contribution\s*Period\s*:?\s*([A-Za-z]+[\s\-]*\d{4})/i) || g(/for\s+the\s+month\s+of\s+([A-Za-z]+[\s\-]*\d{4})/i)),
+    total: num(g(/(?:Amount Paid|Total Amount|Amount)\s*(?:\(Rs\.?\))?\s*:?\s*(?:Rs\.?)?\s*([\d,]+(?:\.\d+)?)/i)),
+    paidOn: isoDate(g(/(?:Challan|Payment|Transaction)\s*(?:Submitted|Paid)?\s*Date\s*:?\s*([^\n]+)/i)), txn: g(/Transaction\s*(?:Number|No\.?|ID)\s*:?\s*(\S+)/i)};
+}
+
+/* ---------- ECR text file (#~# separated) ---------- */
+function parseEcrText(str){
+  const rows = String(str).split(/\r?\n/).map(l => l.trim()).filter(l => l.includes('#~#')).map(l => l.split('#~#')).map(c => ({
+    uan: c[0].replace(/\D/g,''), name: c[1] || '', gross: num(c[2]), epfWage: num(c[3]), epsWage: num(c[4]), edliWage: num(c[5]),
+    ee: num(c[6]), eps: num(c[7]), er: num(c[8]), ncp: num(c[9]), refund: num(c[10])}));
+  return {kind:'pf', source:'ECR text file', rows, totals:{ee: sum(rows,'ee'), eps: sum(rows,'eps'), er: sum(rows,'er')}};
+}
+
+/* ---------- Spreadsheet rows (array of arrays) → ESIC or PF ---------- */
+function parseSheet(aoa, fileName){
+  const norm = s => String(s == null ? '' : s).toLowerCase().replace(/\s+/g,' ').trim();
+  for(let h = 0; h < Math.min(aoa.length, 25); h++){
+    const H = (aoa[h] || []).map(norm); const idx = re => H.findIndex(c => re.test(c));
+    const iIP = idx(/ip ?(number|no)|insurance no/), iUAN = idx(/^uan|uan no|uan number/);
+    if(iIP >= 0){
+      const iName = idx(/ip ?name|^name/), iDays = idx(/days/), iW = idx(/wages|salary/), iC = idx(/ip contribution|employee contribution|ee contribution|^contribution/), iER = idx(/employer/), iR = idx(/reason/);
+      const rows = aoa.slice(h+1).filter(r => r && /\d{10}/.test(String(r[iIP] || ''))).map(r => ({ipNo:String(r[iIP]).replace(/\D/g,''), name:String(r[iName] ?? '').trim(),
+        days:num(r[iDays]), wages:num(r[iW]), ee: iC >= 0 ? num(r[iC]) : null, er: iER >= 0 ? num(r[iER]) : null, reason: iR >= 0 ? String(r[iR] ?? '').replace(/^-$/,'') : ''}));
+      const all = aoa.slice(0, h).flat().join(' ');
+      return {kind:'esic', source:'ESIC sheet (' + (iC >= 0 ? 'contribution history' : 'monthly contribution file') + ')', month: ym(all) || ym(fileName), rows,
+        computedEE: iC < 0, totals:{wages: sum(rows,'wages'), ee: iC >= 0 ? sum(rows,'ee') : 0}};
+    }
+    if(iUAN >= 0){
+      const g = re => idx(re);
+      const c = {name:g(/name/), gross:g(/gross/), epf:g(/epf ?wage/), eps:g(/eps ?wage/), edli:g(/edli ?wage/), ee:g(/epf ?contri|ee ?share|employee share/), epsC:g(/eps ?contri|pension/), er:g(/diff|er ?share|employer share/), ncp:g(/ncp/), ref:g(/refund/)};
+      const rows = aoa.slice(h+1).filter(r => r && /\d{12}/.test(String(r[iUAN] || ''))).map(r => ({uan:String(r[iUAN]).replace(/\D/g,''), name:String(r[c.name] ?? '').trim(),
+        gross:num(r[c.gross]), epfWage:num(r[c.epf]), epsWage:num(r[c.eps]), edliWage:num(r[c.edli]), ee:num(r[c.ee]), eps:num(r[c.epsC]), er:num(r[c.er]), ncp:num(r[c.ncp]), refund:num(r[c.ref])}));
+      const all = aoa.slice(0, h).flat().join(' ');
+      return {kind:'pf', source:'PF sheet', month: ym(all) || ym(fileName), rows, totals:{ee:sum(rows,'ee'), eps:sum(rows,'eps'), er:sum(rows,'er')}};
+    }
+  }
+  return null;
+}
+
+async function parsePdf(pdfjs, data, fileName){
+  const pages = await pdfItems(pdfjs, data); const text = flatText(pages);
+  let doc;
+  if(/Contribution History Of|Monthly Contribution Details/i.test(text)) doc = parseEsicHistoryPdf(pages);
+  else if(/ELECTRONIC CHALLAN CUM RETURN|RETURN STATEMENT|\bECR Id\b|Return File Id/i.test(text)) doc = parseEcrPdf(pages);
+  else if(/Payment Confirmation Receipt|\bTRRN\b/i.test(text) && /Account-1/i.test(text)) doc = parsePfPaymentPdf(pages);
+  else if(/Employees.? State Insurance/i.test(text) && /challan/i.test(text)) doc = parseEsicChallanPdf(pages);
+  else return {kind:'unknown', source:'Unrecognised PDF', text: text.slice(0, 400)};
+  if(!doc.month) doc.month = ym(fileName);
+  return doc;
+}
+function sum(a, k){ return a.reduce((s, r) => s + (+r[k] || 0), 0); }
+
+/* ---------- Books of account: Tally ledger / Zoho Books export (array of arrays) ---------- */
+// Returns {source, ledger, lines:[{date, ledger, particulars, vchType, vchNo, ref, narration, debit, credit}]}
+function parseLedger(aoa, fileName){
+  const norm = v => String(v == null ? '' : v).toLowerCase().replace(/\s+/g,' ').trim();
+  for(let h = 0; h < Math.min(aoa.length, 30); h++){
+    const H = (aoa[h] || []).map(norm); const idx = re => H.findIndex(c => re.test(c));
+    const iDate = idx(/^(date|txn date|transaction date|voucher date|posting date)$/), iDr = idx(/^(debit|dr|debit amount|debit \(.*\)|withdrawal)/), iCr = idx(/^(credit|cr|credit amount|credit \(.*\)|deposit)/), iAmt = idx(/^amount/);
+    if(iDate < 0 || (iDr < 0 && iCr < 0 && iAmt < 0)) continue;
+    const c = {part: idx(/^particulars|transaction details|^description|^contact|^payee|^name/), acct: idx(/^account( name)?$|^ledger/), vt: idx(/vch type|voucher type|transaction type|^type$/),
+      vn: idx(/vch no|voucher no|^transaction ?#|entry ?(no|number|#)|^transaction number|^journal/), ref: idx(/reference|^ref/), narr: idx(/narration|^notes?$|memo/)};
+    const top = aoa.slice(0, h).map(r => (r || []).filter(v => String(v).trim()).join(' ')).filter(Boolean);
+    const tally = H.some(x => /vch type|vch no/.test(x)) || top.some(t => /ledger account|ledger:/i.test(t));
+    const zoho = H.some(x => /transaction details|transaction ?#|account transactions/.test(x)) || top.some(t => /zoho|account transactions/i.test(t));
+    const ledgerTop = (top.find(t => /ledger\s*:/i.test(t)) || '').replace(/.*ledger\s*:\s*/i, '') || (tally ? (top.find((t, i) => i > 0 && !/ledger account|^\d|to\s+\d|period|\bfrom\b/i.test(t)) || '') : '');
+    const lines = [];
+    for(const r of aoa.slice(h + 1)){
+      if(!r) continue; const g = k => c[k] >= 0 ? String(r[c[k]] ?? '').trim() : '';
+      const date = isoDate(r[iDate]); const part = g('part');
+      if(!date){ // Tally prints narration on the row below the voucher
+        const txt = r.filter(v => String(v).trim()).join(' ').trim();
+        if(lines.length && txt && !/total|closing|opening/i.test(txt) && !r.some((v, i) => (i === iDr || i === iCr) && num(v))) lines[lines.length-1].narration += (lines[lines.length-1].narration ? ' ' : '') + txt;
+        continue;
+      }
+      if(/^(opening|closing) balance|^total|current total/i.test(part)) continue;
+      let debit = iDr >= 0 ? num(r[iDr]) : 0, credit = iCr >= 0 ? num(r[iCr]) : 0;
+      if(iDr < 0 && iCr < 0){ const a = num(r[iAmt]); if(a < 0) credit = -a; else debit = a; }
+      if(!debit && !credit) continue;
+      lines.push({date, ledger: g('acct') || ledgerTop, particulars: part.replace(/^(to|by)\s+/i, ''), vchType: g('vt'), vchNo: g('vn'), ref: g('ref'), narration: g('narr'), debit, credit});
+    }
+    return {source: tally ? 'Tally' : zoho ? 'Zoho Books' : 'Ledger export', ledger: ledgerTop, lines, fileName};
+  }
+  return null;
+}
+
+const api = {parseLedger, ym, isoDate, num, pdfItems, lines, flatText, parsePdf, parseEsicHistoryPdf, parseEcrPdf, parsePfPaymentPdf, parseEsicChallanPdf, parseEcrText, parseSheet};
+if(typeof module !== 'undefined' && module.exports) module.exports = api; else root.StatParse = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+
+</script>
+<script>
+'use strict';
+/* ================= State ================= */
+const KEY = 'esic-pf-desk-v1';
+const DEF = {
+  est:{name:'', esicCode:'', esicUser:'', pfEstId:'', pfUser:''},
+  urls:{esic:'https://portal.esic.gov.in/EmployerPortal/ESICInsurancePortal/Portal_Loginnew.aspx', epfo:'https://unifiedportal-emp.epfindia.gov.in/epfo/'},
+  rates:{esicEE:0.75, esicER:3.25, esicCeil:21000, esicExemptDaily:176, pfEE:12, pfEPS:8.33, pfCap:15000, capEPF:true, adminPct:0.5, adminMin:500, edliPct:0.5}
+};
+let S = {settings:JSON.parse(JSON.stringify(DEF)), docs:[], books:[], tally:{company:'', from:'', to:'', ledgers:{}}, tab:'portal', esicSel:'', pfSel:'', gen:null};
+try { const raw = localStorage.getItem(KEY); if(raw){ const d = JSON.parse(raw); S.settings = merge(JSON.parse(JSON.stringify(DEF)), d.settings || {}); S.docs = d.docs || []; S.books = d.books || []; S.tally = Object.assign(S.tally, d.tally || {}); S.tab = d.tab || 'portal'; } } catch(e){}
+function merge(a, b){ for(const k in b){ if(b[k] && typeof b[k] === 'object' && !Array.isArray(b[k])) a[k] = merge(a[k] || {}, b[k]); else a[k] = b[k]; } return a; }
+function save(){ try { localStorage.setItem(KEY, JSON.stringify({settings:S.settings, docs:S.docs, books:S.books, tally:S.tally, tab:S.tab})); } catch(e){ toast('Could not save in this browser — use Backup on the Settings tab.'); } }
+const R = () => S.settings.rates;
+if(!S.tally.from){ const n = new Date(), fy = n.getMonth() < 3 ? n.getFullYear() - 1 : n.getFullYear(); S.tally.from = (fy - 1) + '-04-01'; S.tally.to = n.toISOString().slice(0, 10); }
+
+/* ================= Helpers ================= */
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const N = v => +v || 0;
+const inr = (v, d = 0) => N(v).toLocaleString('en-IN', {minimumFractionDigits:d, maximumFractionDigits:d});
+const pct = (a, b, d = 2) => b ? (a / b * 100).toFixed(d) + '%' : '—';
+const MN = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const monthName = ym => ym && /^\d{4}-\d{2}$/.test(ym) ? MN[+ym.slice(5) - 1] + ' ' + ym.slice(0, 4) : 'Month not set';
+const nextMonth15 = ym => { if(!ym) return ''; let [y, m] = ym.split('-').map(Number); m++; if(m > 12){ m = 1; y++; } return y + '-' + String(m).padStart(2,'0') + '-15'; };
+const fmtD = iso => iso ? iso.split('-').reverse().join('-') : '—';
+const daysBetween = (a, b) => Math.round((new Date(b) - new Date(a)) / 864e5);
+const sum = (a, f) => a.reduce((s, r) => s + N(typeof f === 'function' ? f(r) : r[f]), 0);
+const ceil = v => Math.ceil(Math.round(v * 100) / 100);
+const uid = () => Math.random().toString(36).slice(2, 10);
+const normName = s => String(s || '').toUpperCase().replace(/[^A-Z]/g, '');
+function toast(msg){ const t = $('#toast'); t.textContent = msg; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => t.hidden = true, 4200); }
+function chip(text, cls = ''){ return `<span class="chip ${cls}">${esc(text)}</span>`; }
+function download(name, data, type){ const b = data instanceof Blob ? data : new Blob([data], {type: type || 'text/plain'}); const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); }
+const libsOk = () => typeof XLSX !== 'undefined';
+
+/* ================= Statutory maths ================= */
+// ESIC: employee share rounded up to the next rupee per IP; employer share is levied on the total wages, so it is shown allocated (unrounded) per IP.
+function esicCalc(wages, days){
+  const r = R(); const daily = days ? wages / days : wages / 30;
+  const ee = wages && daily > r.esicExemptDaily ? ceil(wages * r.esicEE / 100) : 0;
+  return {ee, erAlloc: wages * r.esicER / 100, exempt: !!wages && daily <= r.esicExemptDaily};
+}
+function pfCalc(epfBase){
+  const r = R(); const epf = r.capEPF ? Math.min(epfBase, r.pfCap) : epfBase; const eps = Math.min(epfBase, r.pfCap); const edli = Math.min(epfBase, r.pfCap);
+  const ee = Math.round(epf * r.pfEE / 100), epsC = Math.round(eps * r.pfEPS / 100);
+  return {epf, eps, edli, ee, epsC, er: Math.round(epf * r.pfEE / 100) - epsC};
+}
+function pfAccounts(rows){
+  const r = R(); const epfW = sum(rows, 'epfWage'), edliW = sum(rows, 'edliWage');
+  return {ac1: sum(rows, 'ee') + sum(rows, 'er'), ac2: rows.length ? Math.max(r.adminMin, Math.round(epfW * r.adminPct / 100)) : 0, ac10: sum(rows, 'eps'), ac21: Math.round(edliW * r.edliPct / 100), ac22: 0};
+}
+
+/* ================= Documents ================= */
+const KIND = {esic:'ESIC contribution', esicpay:'ESIC challan', pf:'PF ECR', pfpay:'PF payment receipt', register:'Payroll register'};
+function docKey(d){ return [d.kind, d.month, d.estCode || d.estId || '', d.kind === 'pfpay' ? d.trrn : ''].join('|'); }
+function addDoc(d){
+  const k = docKey(d); const i = S.docs.findIndex(x => docKey(x) === k && x.month);
+  if(i >= 0){ S.docs[i] = d; return 'replaced'; } S.docs.push(d); return 'added';
+}
+const docsOf = kind => S.docs.filter(d => d.kind === kind).sort((a, b) => (a.month || '').localeCompare(b.month || ''));
+const docLabel = d => `${monthName(d.month)}${d.estCode || d.estId ? ' · ' + (d.estCode || d.estId) : ''}`;
+function regFor(month){ return S.docs.find(d => d.kind === 'register' && d.month === month); }
+
+async function importFiles(files){
+  if(!files.length) return;
+  let ok = 0, bad = [];
+  for(const f of files){
+    try {
+      const ext = (f.name.split('.').pop() || '').toLowerCase(); let doc = null;
+      if(ext === 'pdf'){
+        if(typeof pdfjsLib === 'undefined') throw new Error('PDF reader did not load (needs internet once)');
+        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+        doc = await StatParse.parsePdf(pdfjsLib, new Uint8Array(await f.arrayBuffer()), f.name);
+      } else if(ext === 'txt' || ext === 'csv' && /#~#/.test(await f.slice(0, 4000).text())){
+        const t = await f.text(); if(!/#~#/.test(t)) throw new Error('not an ECR text file'); doc = StatParse.parseEcrText(t); doc.month = StatParse.ym(f.name);
+      } else if(['xlsx','xls','csv'].includes(ext)){
+        if(!libsOk()) throw new Error('spreadsheet reader did not load');
+        const wb = XLSX.read(await f.arrayBuffer(), {type:'array', raw:false});
+        for(const sn of wb.SheetNames){ doc = StatParse.parseSheet(XLSX.utils.sheet_to_json(wb.Sheets[sn], {header:1, raw:false, defval:''}), f.name); if(doc) break; }
+      }
+      if(!doc || doc.kind === 'unknown') throw new Error('not a recognised ESIC / EPFO download');
+      if(doc.kind === 'esic' && doc.computedEE) doc.rows.forEach(r => { r.ee = esicCalc(r.wages, r.days).ee; });
+      if((doc.kind === 'esic' || doc.kind === 'pf') && !doc.rows.length) throw new Error('no member rows found');
+      Object.assign(doc, {id: uid(), fileName: f.name, importedAt: new Date().toISOString()});
+      const est = S.settings.est; if(!est.name && doc.estName) est.name = doc.estName;
+      if(!est.esicCode && doc.kind === 'esic' && doc.estCode) est.esicCode = doc.estCode; if(!est.pfEstId && doc.estId) est.pfEstId = doc.estId;
+      const how = addDoc(doc); ok++;
+      if(how === 'replaced') toast(`${f.name}: replaced the earlier ${KIND[doc.kind]} for ${monthName(doc.month)}`);
+      if(doc.kind === 'esic' || doc.kind === 'esicpay') S.esicSel = doc.id; if(doc.kind === 'pf' || doc.kind === 'pfpay') S.pfSel = doc.kind === 'pf' ? doc.id : S.pfSel;
+    } catch(e){ bad.push(f.name + ' — ' + e.message); }
+  }
+  save(); render();
+  if(bad.length) toast(`Could not read: ${bad.join('; ')}`); else if(ok) toast(`Imported ${ok} file${ok > 1 ? 's' : ''}`);
+}
+
+/* ================= Views ================= */
+const TABS = [['portal','Portal & upload'],['import','Import downloads'],['esic','ESIC analysis'],['pf','PF analysis'],['books','Match with books'],['settings','Settings & data']];
+function render(){
+  const est = S.settings.est;
+  $('#estLine').textContent = [est.name, est.esicCode && 'ESIC ' + est.esicCode, est.pfEstId && 'PF ' + est.pfEstId].filter(Boolean).join(' · ') || 'Set your establishment on the Settings tab';
+  $('#tabs').innerHTML = TABS.map(([k, l]) => `<button role="tab" aria-selected="${S.tab === k}" data-act="tab" data-tab="${k}">${l}</button>`).join('');
+  $('#main').innerHTML = ({portal:vPortal, import:vImport, esic:vEsic, pf:vPf, books:vBooks, settings:vSettings}[S.tab] || vPortal)();
+}
+
+/* ---------- Portal & upload ---------- */
+function vPortal(){
+  const est = S.settings.est, g = S.gen;
+  const id = (label, v, k) => v ? `<div class="btns small"><span class="muted">${label}</span> <b class="mono">${esc(v)}</b> <button class="btn sm" data-act="copy" data-v="${esc(v)}">Copy</button></div>` : `<div class="small muted">${label}: not set — add it on the Settings tab.</div>`;
+  return `<div class="sec-head"><div><h2>Log in, upload, download</h2><p>Open the portal from here and sign in yourself: user ID, password, captcha and OTP are typed on the government site, and this desk never sees or stores your password. Prepare the upload files below, then bring the downloaded challans and contribution reports back on the Import tab for analysis.</p></div></div>
+  <div class="split">
+    <section class="panel"><div class="sec-head"><h2 style="font-size:17px">ESIC employer portal</h2><a class="btn pri" href="${esc(S.settings.urls.esic)}" target="_blank" rel="noopener">Open ESIC login ↗</a></div>
+      ${id('Employer code', est.esicCode)}${est.esicUser && est.esicUser !== est.esicCode ? id('User ID', est.esicUser) : ''}
+      <h3>Upload this month</h3>
+      <ol class="steps"><li>Prepare the file below and click <b>ESIC upload file</b> (Excel 97-2003 .xls in the portal's monthly contribution format).</li>
+      <li>On the portal: <span class="path">Monthly Contributions → File Upload / Upload Monthly Contribution</span>, choose the month and the file, then submit.</li>
+      <li>Generate the challan from <span class="path">Monthly Contributions → Generate Challan</span> and pay online.</li></ol>
+      <h3>Download for analysis</h3>
+      <ol class="steps"><li><span class="path">Monthly Contributions → Contribution History</span> (or <span class="path">View Monthly Contribution</span>): pick the month, then save the PDF or Excel.</li>
+      <li>Save the paid challan PDF for the same month.</li><li>Drop both on the <a href="#" data-act="tab" data-tab="import">Import downloads</a> tab.</li></ol>
+      <p class="small muted">Menu names follow the current portal and can move; the reports keep the same titles.</p>
+    </section>
+    <section class="panel"><div class="sec-head"><h2 style="font-size:17px">EPFO unified portal</h2><a class="btn pri" href="${esc(S.settings.urls.epfo)}" target="_blank" rel="noopener">Open EPFO login ↗</a></div>
+      ${id('Establishment ID', est.pfEstId)}${est.pfUser ? id('User ID', est.pfUser) : ''}
+      <h3>Upload this month</h3>
+      <ol class="steps"><li>Prepare the file below and click <b>PF ECR file</b> (text file, #~# separated, ECR 2.0).</li>
+      <li>On the portal: <span class="path">Payments → ECR Upload</span>, select wage month and salary disbursal date, upload, verify and <b>Prepare Challan</b>.</li>
+      <li>Pay against the TRRN.</li></ol>
+      <h3>Download for analysis</h3>
+      <ol class="steps"><li><span class="path">Payments → ECR/Return Filing</span>: open the ECR and download the ECR statement PDF.</li>
+      <li><span class="path">Payments → Payment Confirmation / TRRN Query</span>: download the Payment Confirmation Receipt.</li><li>Drop both on the <a href="#" data-act="tab" data-tab="import">Import downloads</a> tab.</li></ol>
+    </section>
+  </div>
+  ${vGenerator(g)}`;
+}
+
+/* Payroll sheet → portal upload files */
+const GEN_FIELDS = [
+  ['name','Employee name',true,/^(employee |emp |member |ip )?name$|^name/],
+  ['code','Employee code',false,/emp.*(code|id)|^code|employee id/],
+  ['ipNo','ESIC IP number',false,/ip ?(no|number)|esic.*(no|number)|insurance/],
+  ['uan','UAN',false,/uan/],
+  ['days','Days paid',true,/days ?payable|paid ?days|days ?paid|payable ?days|no.*of.*days|days worked|^days/],
+  ['monthDays','Days in month',false,/days in month|month days|total days/],
+  ['ncp','NCP / LOP days',false,/ncp|lop|loss of pay|unpaid/],
+  ['gross','Gross wages (month)',true,/gross|net pay after leave|earned|total salary|total wages|monthly salary/],
+  ['esicWage','ESIC wages, if different',false,/esic ?wage|esi ?wage/],
+  ['epfWage','EPF wages (Basic + DA)',false,/epf ?wage|pf ?wage|^basic/],
+  ['reason','ESIC zero-days reason code',false,/reason/],
+  ['lwd','Last working day',false,/last working|lwd|date of leaving|exit date/]];
+const REASONS = {0:'Without reason / other',1:'On leave',2:'Left service',3:'Retired',4:'Out of coverage',5:'Expired',6:'Non-implemented area',7:'Compliance by immediate employer',8:'Suspension of work',9:'Strike / lockout',10:'Retrenchment',11:'No work',12:"Doesn't belong to this employer",13:'Duplicate IP'};
+function genRows(g){
+  if(!g) return [];
+  const c = g.map, col = (r, k) => c[k] >= 0 ? r[c[k]] : '';
+  const dim = g.month ? (([y, m]) => new Date(y, m, 0).getDate())(g.month.split('-').map(Number)) : 0;
+  return g.aoa.slice(g.hdr + 1).filter(r => String(col(r, 'name')).trim() && N(StatParse.num(col(r, 'gross'))) >= 0 && !/total/i.test(String(col(r, 'name')))).map(r => {
+    const P = v => StatParse.num(v);
+    const days = P(col(r, 'days')), gross = P(col(r, 'gross')), monthDays = P(col(r, 'monthDays')) || dim;
+    const esicWage = c.esicWage >= 0 ? P(col(r, 'esicWage')) : gross;
+    const epfBase = c.epfWage >= 0 ? P(col(r, 'epfWage')) : 0;
+    const ipNo = String(col(r, 'ipNo')).replace(/\D/g, ''), uan = String(col(r, 'uan')).replace(/\D/g, '');
+    const ncp = c.ncp >= 0 ? P(col(r, 'ncp')) : monthDays ? Math.max(0, monthDays - days) : 0;
+    const e = esicCalc(esicWage, days), p = pfCalc(epfBase);
+    const issues = [];
+    if(ipNo && ipNo.length !== 10) issues.push('IP number is not 10 digits');
+    if(uan && uan.length !== 12) issues.push('UAN is not 12 digits');
+    if(ipNo && esicWage > R().esicCeil) issues.push('ESIC wages above ₹' + inr(R().esicCeil) + ' (fine only inside the current contribution period)');
+    if(uan && !epfBase) issues.push('No EPF wages mapped');
+    if(ipNo && !days && !(c.reason >= 0 && String(col(r, 'reason')).trim())) issues.push('Zero days needs a reason code');
+    return {name:String(col(r, 'name')).trim(), code:String(col(r, 'code')).trim(), ipNo, uan, days, ncp, gross, esicWage, epfBase,
+      reason: c.reason >= 0 ? String(col(r, 'reason')).replace(/\D/g, '') : '', lwd: c.lwd >= 0 ? String(col(r, 'lwd')).trim() : '',
+      esicEE: ipNo ? e.ee : 0, esicER: ipNo ? e.erAlloc : 0, exempt: e.exempt,
+      epfWage: uan ? p.epf : 0, epsWage: uan ? p.eps : 0, edliWage: uan ? p.edli : 0, pfEE: uan ? p.ee : 0, pfEPS: uan ? p.epsC : 0, pfER: uan ? p.er : 0, issues};
+  });
+}
+function vGenerator(g){
+  const head = `<div class="sec-head"><div><h2 style="font-size:17px">Prepare upload files</h2><p>Load the month's salary sheet (Excel or CSV, one employee per row). Columns are matched automatically; correct any match below. Employees with an IP number go to the ESIC file and those with a UAN go to the ECR.</p></div>
+    <div class="btns"><button class="btn" data-act="gen-template">Blank input sheet <span class="ext">XLSX</span></button><button class="btn pri" data-act="pick-reg">Load salary sheet</button></div></div>`;
+  if(!g) return `<section class="panel">${head}<p class="small muted">If your payroll software already exports the ESIC upload file and the ECR text file, you can skip this step.</p></section>`;
+  const rows = genRows(g); const es = rows.filter(r => r.ipNo), pf = rows.filter(r => r.uan); const issues = rows.filter(r => r.issues.length).length;
+  const opts = sel => `<option value="-1">— not in sheet —</option>` + g.aoa[g.hdr].map((h, i) => `<option value="${i}" ${sel === i ? 'selected' : ''}>${esc(h || 'Column ' + (i + 1))}</option>`).join('');
+  const sheetSel = g.sheets.length > 1 ? `<div class="fld"><label for="g_sheet">Sheet</label><select id="g_sheet" data-gen="sheet">${g.sheets.map(s => `<option ${s === g.sheet ? 'selected' : ''}>${esc(s)}</option>`).join('')}</select></div>` : '';
+  const ee = sum(es, 'esicEE'), erE = R().esicER / 100 * sum(es, 'esicWage');
+  return `<section class="panel">${head}
+    <div class="grid-form">${sheetSel}<div class="fld"><label for="g_month">Wage month</label><input type="month" id="g_month" data-gen="month" value="${esc(g.month)}"></div>
+      <div class="fld"><label for="g_hdr">Header row</label><input type="number" min="1" id="g_hdr" data-gen="hdr" value="${g.hdr + 1}"></div>
+      ${GEN_FIELDS.map(([k, l, req]) => `<div class="fld"><label for="g_${k}">${l}${req ? ' *' : ''}</label><select id="g_${k}" data-gen="map.${k}">${opts(g.map[k])}</select></div>`).join('')}</div>
+    <div class="tiles"><div class="tile"><div class="k">Employees in sheet</div><div class="v">${rows.length}</div><div class="s">${esc(g.fileName)}</div></div>
+      <div class="tile"><div class="k">ESIC upload</div><div class="v">${es.length} IPs</div><div class="s">Wages ₹${inr(sum(es, 'esicWage'))} · EE ₹${inr(ee)} · ER ₹${inr(ceil(erE))}</div></div>
+      <div class="tile"><div class="k">PF ECR</div><div class="v">${pf.length} members</div><div class="s">EE ₹${inr(sum(pf, 'pfEE'))} · EPS ₹${inr(sum(pf, 'pfEPS'))} · ER ₹${inr(sum(pf, 'pfER'))}</div></div>
+      <div class="tile"><div class="k">Rows to check</div><div class="v ${issues ? 'bad' : 'good'}">${issues}</div><div class="s">${issues ? 'See notes in the table' : 'No problems found'}</div></div></div>
+    <div class="btns"><button class="btn pri" data-act="dl-esic-upload" ${es.length ? '' : 'disabled'}>ESIC upload file <span class="ext">XLS</span></button>
+      <button class="btn pri" data-act="dl-ecr" ${pf.length ? '' : 'disabled'}>PF ECR file <span class="ext">TXT</span></button>
+      <button class="btn" data-act="save-register" ${rows.length && g.month ? '' : 'disabled'}>Keep as payroll register for reconciliation</button>
+      <button class="btn" data-act="gen-clear">Close sheet</button></div>
+    <div class="tbl-wrap"><table><thead><tr><th>Employee</th><th>IP number</th><th>UAN</th><th class="n">Days</th><th class="n">NCP</th><th class="n">Gross</th><th class="n">ESIC wages</th><th class="n">ESIC EE</th><th class="n">EPF wages</th><th class="n">PF EE</th><th class="n">EPS</th><th class="n">ER (EPF)</th><th>Notes</th></tr></thead>
+    <tbody>${rows.map(r => `<tr><td>${esc(r.name)}${r.code ? `<div class="small muted">${esc(r.code)}</div>` : ''}</td><td class="mono">${esc(r.ipNo || '—')}</td><td class="mono">${esc(r.uan || '—')}</td><td class="n">${inr(r.days, r.days % 1 ? 1 : 0)}</td><td class="n">${inr(r.ncp, r.ncp % 1 ? 1 : 0)}</td>
+      <td class="n">${inr(r.gross)}</td><td class="n">${r.ipNo ? inr(r.esicWage) : '—'}</td><td class="n">${r.ipNo ? inr(r.esicEE) : '—'}</td><td class="n">${r.uan ? inr(r.epfWage) : '—'}</td><td class="n">${r.uan ? inr(r.pfEE) : '—'}</td><td class="n">${r.uan ? inr(r.pfEPS) : '—'}</td><td class="n">${r.uan ? inr(r.pfER) : '—'}</td>
+      <td>${r.issues.map(i => chip(i, 'c-warn')).join('')}${r.exempt && r.ipNo ? chip('Daily wage ≤ ₹' + R().esicExemptDaily + ': no EE share', 'c-info') : ''}</td></tr>`).join('')}</tbody></table></div>
+    <p class="small muted">Zero-day reason codes: ${Object.entries(REASONS).map(([k, v]) => `${k} ${esc(v)}`).join(' · ')}. Codes 2, 3, 4, 5 and 10 also need the last working day.</p></section>`;
+}
+function guessMap(hdr){
+  const H = hdr.map(h => String(h || '').toLowerCase().replace(/\s+/g, ' ').trim()); const used = new Set(); const m = {};
+  for(const [k, , , re] of GEN_FIELDS){ const i = H.findIndex((h, j) => !used.has(j) && h && re.test(h)); m[k] = i; if(i >= 0) used.add(i); }
+  return m;
+}
+function findHeader(aoa){
+  let best = 0, score = -1;
+  for(let i = 0; i < Math.min(aoa.length, 20); i++){ const m = guessMap(aoa[i] || []); const s = Object.values(m).filter(v => v >= 0).length; if(s > score){ score = s; best = i; } }
+  return best;
+}
+async function loadRegister(f){
+  if(!libsOk()) return toast('Spreadsheet reader did not load — check the internet connection and reload.');
+  const wb = XLSX.read(await f.arrayBuffer(), {type:'array', cellDates:true});
+  S.gen = {wb, fileName:f.name, sheets:wb.SheetNames, month: StatParse.ym(f.name) || ''};
+  setSheet(wb.SheetNames[0]); S.tab = 'portal'; render();
+}
+function setSheet(sn){
+  const g = S.gen; g.sheet = sn;
+  g.aoa = XLSX.utils.sheet_to_json(g.wb.Sheets[sn], {header:1, raw:true, defval:''}).map(r => r.map(v => v instanceof Date ? v.toLocaleDateString('en-GB') : v));
+  g.hdr = findHeader(g.aoa); g.map = guessMap(g.aoa[g.hdr] || []);
+  if(!g.month){ const top = g.aoa.slice(0, g.hdr).flat().map(String); const dt = top.find(v => /\d{2}\/\d{2}\/\d{4}/.test(v));
+    g.month = StatParse.ym(top.join(' ')) || (dt ? dt.split('/')[2].slice(0, 4) + '-' + dt.split('/')[1] : '') || StatParse.ym(sn) || ''; }
+}
+
+/* ---------- Import ---------- */
+function vImport(){
+  const rows = S.docs.slice().sort((a, b) => (b.month || '').localeCompare(a.month || '') || a.kind.localeCompare(b.kind));
+  const tot = d => d.kind === 'esic' ? '₹' + inr(N(d.totals.ee) + N(d.totals.er)) + (d.totals.er ? '' : ' (EE only)') : d.kind === 'pf' ? '₹' + inr(N(d.totals.ee) + N(d.totals.eps) + N(d.totals.er)) : d.kind === 'pfpay' || d.kind === 'esicpay' ? '₹' + inr(d.total) : d.kind === 'register' ? '₹' + inr(sum(d.rows, 'gross')) + ' gross' : '';
+  return `<div class="sec-head"><div><h2>Import portal downloads</h2><p>Drop the files you saved from the portals. Recognised automatically: ESIC Contribution History or Monthly Contribution Details (PDF or Excel), ESIC monthly contribution upload sheet, ESIC challan PDF, EPFO ECR statement or Return Statement PDF, ECR text file, and EPFO Payment Confirmation Receipt. Files are read in this browser and are not sent anywhere.</p></div><div class="btns"><button class="btn pri" data-act="xl-all" ${S.docs.length ? '' : 'disabled'}>Full analysis workbook <span class="ext">XLSX</span></button></div></div>
+  <label class="drop" id="drop" for="filePick"><b>Drop PDF, Excel, CSV or ECR text files here</b><br><span class="small muted">or click to choose · several at once is fine · the same month imported again replaces the earlier copy</span></label>
+  <section class="panel"><h3>Imported documents (${rows.length})</h3>
+  ${rows.length ? `<div class="tbl-wrap"><table><thead><tr><th>Document</th><th>Wage month</th><th>Establishment</th><th class="n">Members</th><th class="n">Amount</th><th>File</th><th></th></tr></thead><tbody>
+    ${rows.map(d => `<tr><td><b>${esc(KIND[d.kind] || d.kind)}</b><div class="small muted">${esc(d.source || '')}</div></td>
+      <td><input type="month" class="inline" data-docmonth="${d.id}" value="${esc(d.month || '')}" aria-label="Wage month">${d.month ? '' : ' ' + chip('Set month', 'c-warn')}</td>
+      <td>${esc(d.estName || '')}<div class="small muted mono">${esc(d.estCode || d.estId || '')}</div></td>
+      <td class="n">${d.rows ? d.rows.length : '—'}</td><td class="n">${tot(d)}</td><td class="small">${esc(d.fileName || '')}${d.trrn ? `<div class="muted">TRRN ${esc(d.trrn)}</div>` : ''}</td>
+      <td><div class="btns"><button class="btn sm" data-act="open-doc" data-id="${d.id}">Analyse</button><button class="btn sm" data-act="del-doc" data-id="${d.id}">Remove</button></div></td></tr>`).join('')}</tbody></table></div>`
+    : '<p class="small muted" style="margin:0">Nothing imported yet.</p>'}</section>`;
+}
+
+/* ---------- ESIC analysis ---------- */
+function vEsic(){
+  const docs = docsOf('esic');
+  const head = (sel) => `<div class="sec-head"><div><h2>ESIC analysis</h2><p>Contribution paid on the portal, IP number and name wise: employee share and its rate, employer share and its rate, and the monthly totals.</p></div>
+    <div class="btns"><div class="fld"><label for="esicSel">Month</label><select id="esicSel" data-sel="esicSel"><option value="all" ${sel === 'all' ? 'selected' : ''}>All months — trend</option>${docs.map(d => `<option value="${d.id}" ${sel === d.id ? 'selected' : ''}>${esc(docLabel(d))}</option>`).join('')}</select></div>
+    <button class="btn" data-act="xl-esic" style="align-self:end">ESIC analysis <span class="ext">XLSX</span></button><button class="btn pri" data-act="xl-all" style="align-self:end">Full workbook <span class="ext">XLSX</span></button></div></div>`;
+  if(!docs.length) return `<div class="sec-head"><div><h2>ESIC analysis</h2></div></div>` + emptyState('ESIC Contribution History');
+  let sel = S.esicSel; if(sel !== 'all' && !docs.find(d => d.id === sel)) sel = S.esicSel = docs[docs.length - 1].id;
+  return head(sel) + (sel === 'all' ? esicTrend(docs) : esicMonth(docs.find(d => d.id === sel)));
+}
+function emptyState(what){ return `<section class="panel"><p style="margin:0">Import a ${what} download to see the analysis here.</p><div class="btns"><button class="btn pri" data-act="tab" data-tab="import">Go to Import</button><button class="btn" data-act="tab" data-tab="portal">Open the portal</button></div></section>`; }
+function esicMonthData(d){
+  const r = R(); const rows = d.rows.map(x => {
+    const exp = esicCalc(x.wages, x.days); const erAlloc = x.wages * r.esicER / 100;
+    return Object.assign({}, x, {eeRate: x.wages ? x.ee / x.wages * 100 : 0, eeDue: exp.ee, eeDiff: N(x.ee) - exp.ee, erAlloc, total: N(x.ee) + erAlloc});
+  });
+  const wages = sum(rows, 'wages'), ee = sum(rows, 'ee');
+  const er = d.totals.er || ceil(wages * r.esicER / 100);
+  return {rows, wages, ee, er, erReported: !!d.totals.er, gov: N(d.totals.gov), total: ee + er};
+}
+function esicFlags(x, regBy){
+  const r = R(), n = [];
+  if(Math.abs(x.eeDiff) >= 1) n.push([`Employee share ${x.eeDiff > 0 ? 'over' : 'short'} by ₹${inr(Math.abs(x.eeDiff))} (due ₹${inr(x.eeDue)})`, 'c-bad']);
+  if(x.wages > r.esicCeil) n.push([`Wages above ₹${inr(r.esicCeil)}: valid only within the current contribution period`, 'c-info']);
+  if(!x.days) n.push(['Zero days' + (x.reason ? ': ' + x.reason : ' without a reason'), 'c-warn']); else if(x.reason) n.push([x.reason, '']);
+  if(x.days && x.wages / x.days <= r.esicExemptDaily) n.push([`Average daily wage ₹${inr(x.wages / x.days)}: no employee share due`, 'c-info']);
+  if(x.days && x.days < 15) n.push([`Only ${x.days} days paid: joiner, leaver or leave?`, 'c-info']);
+  if(x.disabled) n.push(['Marked disabled', 'c-info']);
+  if(regBy){ const p = regBy[x.ipNo]; if(!p) n.push(['Not in payroll register', 'c-warn']); else { if(Math.abs(p.esicWage - x.wages) >= 1) n.push([`Payroll wages ₹${inr(p.esicWage)}`, 'c-warn']); if(normName(p.name) !== normName(x.name)) n.push([`Payroll name: ${p.name}`, 'c-info']); } }
+  return n;
+}
+function esicMonth(d){
+  const r = R(); const m = esicMonthData(d); const reg = regFor(d.month);
+  const pay = S.docs.find(x => x.kind === 'esicpay' && x.month === d.month);
+  const regBy = reg ? Object.fromEntries(reg.rows.filter(x => x.ipNo).map(x => [x.ipNo, x])) : null;
+  const portalIPs = new Set(m.rows.map(x => x.ipNo));
+  const missing = reg ? reg.rows.filter(x => x.ipNo && !portalIPs.has(x.ipNo)) : [];
+  const erGap = m.er - sum(m.rows, 'erAlloc');
+  const notes = x => esicFlags(x, regBy).map(f => chip(...f)).join('');
+  const due = nextMonth15(d.month);
+  return `<div class="tiles">
+    <div class="tile"><div class="k">Insured persons</div><div class="v">${m.rows.length}</div><div class="s">${esc(monthName(d.month))}${d.estCode ? ' · ' + esc(d.estCode) : ''}</div></div>
+    <div class="tile"><div class="k">Total monthly wages</div><div class="v">₹${inr(m.wages)}</div><div class="s">Average ₹${inr(m.rows.length ? m.wages / m.rows.length : 0)} per IP</div></div>
+    <div class="tile"><div class="k">Employee contribution</div><div class="v">₹${inr(m.ee)}</div><div class="s">${pct(m.ee, m.wages)} of wages · rate ${r.esicEE}%</div></div>
+    <div class="tile"><div class="k">Employer contribution</div><div class="v">₹${inr(m.er)}</div><div class="s">${pct(m.er, m.wages)} of wages · rate ${r.esicER}%${m.erReported ? '' : ' · computed'}</div></div>
+    <div class="tile"><div class="k">Total paid</div><div class="v">₹${inr(m.total)}</div><div class="s">${pct(m.total, m.wages)} of wages${m.gov ? ` · Govt ₹${inr(m.gov)}` : ''}</div></div>
+    <div class="tile"><div class="k">Payment</div><div class="v">${pay ? '₹' + inr(pay.total) : '—'}</div><div class="s">${pay ? `Paid ${fmtD(pay.paidOn)}${pay.paidOn && pay.paidOn > due ? ' · ' + daysBetween(due, pay.paidOn) + ' days late' : ''}` : `Due ${fmtD(due)} · import the challan to track`}</div></div></div>
+  ${reg ? `<div class="note">Compared with the payroll register for ${esc(monthName(d.month))}: ${missing.length ? `<b class="bad">${missing.length} employee${missing.length > 1 ? 's' : ''} with an IP number not on the portal</b> (${missing.map(x => esc(x.name) + ' ' + esc(x.ipNo)).join(', ')}).` : 'every IP in payroll is on the portal.'} Payroll ESIC wages ₹${inr(sum(reg.rows.filter(x => x.ipNo), 'esicWage'))} against portal ₹${inr(m.wages)}.</div>` : ''}
+  <section class="panel"><div class="sec-head"><h3>IP-wise contribution · ${esc(monthName(d.month))}</h3><span class="small muted">${esc(d.source || '')}</span></div>
+  <div class="tbl-wrap"><table><thead><tr><th class="n">#</th><th>IP number</th><th>IP name</th><th class="n">Days</th><th class="n">Wages</th><th class="n">EE paid</th><th class="n">EE rate</th><th class="n">EE due @${r.esicEE}%</th><th class="n">ER share @${r.esicER}%</th><th class="n">Total</th><th class="n">Total rate</th><th>Notes</th></tr></thead>
+  <tbody>${m.rows.map((x, i) => `<tr><td class="n">${i + 1}</td><td class="mono">${esc(x.ipNo)}</td><td>${esc(x.name)}</td><td class="n">${inr(x.days)}</td><td class="n">${inr(x.wages, 2)}</td><td class="n">${inr(x.ee, 2)}</td><td class="n">${x.eeRate.toFixed(2)}%</td><td class="n">${inr(x.eeDue, 2)}</td><td class="n">${inr(x.erAlloc, 2)}</td><td class="n">${inr(x.total, 2)}</td><td class="n">${pct(x.total, x.wages)}</td><td>${notes(x)}</td></tr>`).join('')}</tbody>
+  <tfoot><tr><td></td><td colspan="2">Total · ${m.rows.length} IPs</td><td></td><td class="n">${inr(m.wages, 2)}</td><td class="n">${inr(m.ee, 2)}</td><td class="n">${pct(m.ee, m.wages)}</td><td class="n">${inr(sum(m.rows, 'eeDue'), 2)}</td><td class="n">${inr(m.er, 2)}</td><td class="n">${inr(m.total, 2)}</td><td class="n">${pct(m.total, m.wages)}</td><td></td></tr></tfoot></table></div>
+  <p class="small muted" style="margin:0">ESIC charges the employer share on the establishment's total wages and rounds it up once, so the per-IP employer figures are that share allocated at ${r.esicER}% (rounding difference ₹${inr(erGap, 2)}). Employee share is rounded up to the next rupee for each IP. Employees whose average daily wage is ₹${r.esicExemptDaily} or less pay no employee share.</p></section>`;
+}
+function esicTrend(docs){
+  const r = R(); const ms = docs.map(d => Object.assign({d}, esicMonthData(d)));
+  const ips = {}; ms.forEach(m => m.rows.forEach(x => { const k = x.ipNo; const o = ips[k] || (ips[k] = {ipNo:k, name:x.name, months:{}, wages:0, ee:0, er:0}); o.months[m.d.id] = x.ee; o.wages += x.wages; o.ee += N(x.ee); o.er += x.erAlloc; }));
+  const list = Object.values(ips).sort((a, b) => a.name.localeCompare(b.name));
+  const T = k => sum(ms, k);
+  return `<div class="tiles"><div class="tile"><div class="k">Months imported</div><div class="v">${ms.length}</div><div class="s">${esc(monthName(docs[0].month))} to ${esc(monthName(docs[docs.length - 1].month))}</div></div>
+    <div class="tile"><div class="k">Distinct IPs</div><div class="v">${list.length}</div></div>
+    <div class="tile"><div class="k">Wages</div><div class="v">₹${inr(T('wages'))}</div></div>
+    <div class="tile"><div class="k">Employee share</div><div class="v">₹${inr(T('ee'))}</div><div class="s">${pct(T('ee'), T('wages'))} of wages</div></div>
+    <div class="tile"><div class="k">Employer share</div><div class="v">₹${inr(T('er'))}</div><div class="s">${pct(T('er'), T('wages'))} of wages</div></div>
+    <div class="tile"><div class="k">Total ESIC</div><div class="v">₹${inr(T('total'))}</div></div></div>
+  <section class="panel"><h3>Month-wise</h3><div class="tbl-wrap"><table><thead><tr><th>Wage month</th><th>Establishment</th><th class="n">IPs</th><th class="n">Wages</th><th class="n">Employee</th><th class="n">EE %</th><th class="n">Employer</th><th class="n">ER %</th><th class="n">Total</th><th>Paid</th></tr></thead>
+  <tbody>${ms.map(m => { const pay = S.docs.find(x => x.kind === 'esicpay' && x.month === m.d.month); return `<tr><td><a href="#" data-act="esic-open" data-id="${m.d.id}">${esc(monthName(m.d.month))}</a></td><td class="mono small">${esc(m.d.estCode || '')}</td><td class="n">${m.rows.length}</td><td class="n">${inr(m.wages)}</td><td class="n">${inr(m.ee)}</td><td class="n">${pct(m.ee, m.wages)}</td><td class="n">${inr(m.er)}</td><td class="n">${pct(m.er, m.wages)}</td><td class="n">${inr(m.total)}</td><td class="small">${pay ? fmtD(pay.paidOn) + ' · ₹' + inr(pay.total) : '—'}</td></tr>`; }).join('')}</tbody>
+  <tfoot><tr><td colspan="2">Total</td><td></td><td class="n">${inr(T('wages'))}</td><td class="n">${inr(T('ee'))}</td><td class="n">${pct(T('ee'), T('wages'))}</td><td class="n">${inr(T('er'))}</td><td class="n">${pct(T('er'), T('wages'))}</td><td class="n">${inr(T('total'))}</td><td></td></tr></tfoot></table></div></section>
+  <section class="panel"><h3>IP-wise, employee share by month</h3><div class="tbl-wrap"><table><thead><tr><th>IP number</th><th>IP name</th>${ms.map(m => `<th class="n">${esc(monthName(m.d.month))}</th>`).join('')}<th class="n">Wages</th><th class="n">Employee</th><th class="n">Employer (alloc.)</th></tr></thead>
+  <tbody>${list.map(o => `<tr><td class="mono">${esc(o.ipNo)}</td><td>${esc(o.name)}</td>${ms.map(m => `<td class="n">${o.months[m.d.id] != null ? inr(o.months[m.d.id]) : '<span class="muted">—</span>'}</td>`).join('')}<td class="n">${inr(o.wages)}</td><td class="n">${inr(o.ee)}</td><td class="n">${inr(o.er, 2)}</td></tr>`).join('')}</tbody></table></div>
+  <p class="small muted" style="margin:0">A dash means the IP was not in that month's contribution: check for joiners, leavers, or an upload that missed someone.</p></section>`;
+}
+
+/* ---------- PF analysis ---------- */
+function vPf(){
+  const docs = docsOf('pf'), pays = docsOf('pfpay');
+  if(!docs.length && !pays.length) return `<div class="sec-head"><div><h2>PF analysis</h2></div></div>` + emptyState('EPFO ECR statement or payment receipt');
+  let sel = S.pfSel; if(sel !== 'all' && !docs.find(d => d.id === sel)) sel = S.pfSel = docs.length ? docs[docs.length - 1].id : 'all';
+  return `<div class="sec-head"><div><h2>PF analysis</h2><p>Member-wise EPF, EPS and employer contribution from the ECR, with rates, the name check against the UAN repository, and the challan accounts matched to the payment receipt.</p></div>
+    <div class="btns"><div class="fld"><label for="pfSel">Month</label><select id="pfSel" data-sel="pfSel"><option value="all" ${sel === 'all' ? 'selected' : ''}>All months — trend</option>${docs.map(d => `<option value="${d.id}" ${sel === d.id ? 'selected' : ''}>${esc(docLabel(d))}</option>`).join('')}</select></div>
+    <button class="btn" data-act="xl-pf" style="align-self:end">PF analysis <span class="ext">XLSX</span></button><button class="btn pri" data-act="xl-all" style="align-self:end">Full workbook <span class="ext">XLSX</span></button></div></div>` + (sel === 'all' ? pfTrend(docs, pays) : pfMonth(docs.find(d => d.id === sel)));
+}
+const pfExpected = x => { const r = R(); const ee = Math.round(x.epfWage * r.pfEE / 100), eps = x.deferred ? 0 : Math.round(x.epsWage * r.pfEPS / 100); return {ee, eps, er: Math.round(x.epfWage * r.pfEE / 100) - eps}; };
+const ACS = [['ac1','A/c 1','EPF: employee share + employer difference'],['ac2','A/c 2','EPF admin charges'],['ac10','A/c 10','EPS (pension)'],['ac21','A/c 21','EDLI contribution'],['ac22','A/c 22','EDLI admin charges']];
+function pfFlags(x, regBy){
+  const r = R(), n = [], e = pfExpected(x);
+  if(x.uanName && normName(x.uanName) !== normName(x.name)) n.push([`Name in return "${x.name}" differs from UAN record "${x.uanName}"`, 'c-warn']);
+  if(Math.abs(e.ee - x.ee) >= 1) n.push([`EE paid ₹${inr(x.ee)}, due ₹${inr(e.ee)}`, 'c-bad']);
+  if(Math.abs(e.eps - x.eps) >= 1) n.push([`EPS paid ₹${inr(x.eps)}, due ₹${inr(e.eps)}`, 'c-bad']);
+  if(Math.abs(e.er - x.er) >= 1) n.push([`ER paid ₹${inr(x.er)}, due ₹${inr(e.er)}`, 'c-bad']);
+  if(x.epfWage > x.gross && x.gross) n.push(['EPF wages exceed gross wages', 'c-bad']);
+  if(x.gross > x.epfWage && x.epfWage >= r.pfCap) n.push([`EPF wages capped at ₹${inr(r.pfCap)}`, 'c-info']);
+  else if(x.gross && x.epfWage / x.gross < 0.5) n.push([`EPF wages are ${pc(x.epfWage, x.gross)}% of gross: check basic + DA split`, 'c-warn']);
+  if(x.flag === '*') n.push(['Aadhaar not seeded', 'c-warn']); if(/#/.test(x.flag)) n.push(['Para 26 declaration needed', 'c-warn']);
+  if(x.deferred) n.push(['Age 58+: deferred pension', 'c-info']);
+  if(x.ncp) n.push([`${inr(x.ncp)} NCP days`, '']);
+  if(x.refund) n.push([`Refund of advance ₹${inr(x.refund)}`, 'c-info']);
+  if(regBy){ const p = regBy[x.uan]; if(!p) n.push(['Not in payroll register', 'c-warn']); else if(Math.abs(p.epfWage - x.epfWage) >= 1) n.push([`Payroll EPF wages ₹${inr(p.epfWage)}`, 'c-warn']); }
+  return n;
+}
+function pfMonth(d){
+  const r = R(); const rows = d.rows; const reg = regFor(d.month);
+  const pay = S.docs.find(x => x.kind === 'pfpay' && x.month === d.month);
+  const regBy = reg ? Object.fromEntries(reg.rows.filter(x => x.uan).map(x => [x.uan, x])) : null;
+  const missing = reg ? reg.rows.filter(x => x.uan && !rows.find(y => y.uan === x.uan)) : [];
+  const G = k => sum(rows, k); const ac = pfAccounts(rows); const acTot = Object.values(ac).reduce((a, b) => a + b, 0);
+  const due = nextMonth15(d.month);
+  const notes = x => pfFlags(x, regBy).map(f => chip(...f)).join('');
+  return `<div class="tiles">
+    <div class="tile"><div class="k">Members</div><div class="v">${rows.length}</div><div class="s">${esc(monthName(d.month))}${d.estId ? ' · ' + esc(d.estId) : ''}</div></div>
+    <div class="tile"><div class="k">Gross / EPF wages</div><div class="v">₹${inr(G('epfWage'))}</div><div class="s">Gross ₹${inr(G('gross'))}</div></div>
+    <div class="tile"><div class="k">Employee share (EPF)</div><div class="v">₹${inr(G('ee'))}</div><div class="s">${pct(G('ee'), G('epfWage'))} of EPF wages</div></div>
+    <div class="tile"><div class="k">Employer EPS</div><div class="v">₹${inr(G('eps'))}</div><div class="s">${pct(G('eps'), G('epsWage'))} of EPS wages</div></div>
+    <div class="tile"><div class="k">Employer EPF difference</div><div class="v">₹${inr(G('er'))}</div><div class="s">${pct(G('er'), G('epfWage'))} of EPF wages</div></div>
+    <div class="tile"><div class="k">Employer total incl. admin + EDLI</div><div class="v">₹${inr(G('eps') + G('er') + ac.ac2 + ac.ac21 + ac.ac22)}</div><div class="s">${pct(G('eps') + G('er') + ac.ac2 + ac.ac21 + ac.ac22, G('epfWage'))} of EPF wages</div></div></div>
+  ${reg ? `<div class="note">Compared with the payroll register for ${esc(monthName(d.month))}: ${missing.length ? `<b class="bad">${missing.length} employee${missing.length > 1 ? 's' : ''} with a UAN not in the ECR</b> (${missing.map(x => esc(x.name) + ' ' + esc(x.uan)).join(', ')}).` : 'every UAN in payroll is in the ECR.'}</div>` : ''}
+  <section class="panel"><div class="sec-head"><h3>Member-wise · ${esc(monthName(d.month))}</h3><span class="small muted">${esc(d.source || '')}${d.ecrId ? ' · ECR ' + esc(d.ecrId) : ''}</span></div>
+  <div class="tbl-wrap"><table><thead><tr><th class="n">#</th><th>UAN</th><th>Name in ECR</th><th>Name in UAN record</th><th class="n">Gross</th><th class="n">EPF wages</th><th class="n">EPS wages</th><th class="n">EDLI wages</th><th class="n">EE share</th><th class="n">EE %</th><th class="n">EPS</th><th class="n">EPS %</th><th class="n">ER diff</th><th class="n">ER %</th><th class="n">Total</th><th>Notes</th></tr></thead>
+  <tbody>${rows.map((x, i) => `<tr><td class="n">${i + 1}</td><td class="mono">${esc(x.uan)}</td><td>${esc(x.name)}</td><td>${esc(x.uanName || '—')}</td><td class="n">${inr(x.gross)}</td><td class="n">${inr(x.epfWage)}</td><td class="n">${inr(x.epsWage)}</td><td class="n">${inr(x.edliWage)}</td><td class="n">${inr(x.ee)}</td><td class="n">${pct(x.ee, x.epfWage)}</td><td class="n">${inr(x.eps)}</td><td class="n">${pct(x.eps, x.epsWage)}</td><td class="n">${inr(x.er)}</td><td class="n">${pct(x.er, x.epfWage)}</td><td class="n">${inr(N(x.ee) + N(x.eps) + N(x.er))}</td><td>${notes(x)}</td></tr>`).join('')}</tbody>
+  <tfoot><tr><td></td><td colspan="3">Total · ${rows.length} members</td><td class="n">${inr(G('gross'))}</td><td class="n">${inr(G('epfWage'))}</td><td class="n">${inr(G('epsWage'))}</td><td class="n">${inr(G('edliWage'))}</td><td class="n">${inr(G('ee'))}</td><td class="n">${pct(G('ee'), G('epfWage'))}</td><td class="n">${inr(G('eps'))}</td><td class="n">${pct(G('eps'), G('epsWage'))}</td><td class="n">${inr(G('er'))}</td><td class="n">${pct(G('er'), G('epfWage'))}</td><td class="n">${inr(G('ee') + G('eps') + G('er'))}</td><td></td></tr></tfoot></table></div></section>
+  <section class="panel"><div class="sec-head"><h3>Challan accounts · ECR against payment receipt</h3>${pay ? chip(pay.status || 'Paid', /confirm/i.test(pay.status) ? 'c-good' : 'c-warn') : chip('No payment receipt imported for this month', 'c-warn')}</div>
+  <div class="split" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr))"><div class="tbl-wrap"><table><thead><tr><th>Account</th><th class="n">As per ECR</th><th class="n">As per receipt</th><th class="n">Difference</th><th class="n">7Q / 14B</th></tr></thead>
+  <tbody>${ACS.map(([k, l, t]) => { const p = pay && pay.accounts[k]; const diff = p ? p.amount - ac[k] : null; return `<tr><td><b>${l}</b><div class="small muted">${t}</div></td><td class="n">${inr(ac[k])}</td><td class="n">${p ? inr(p.amount) : '—'}</td><td class="n ${diff ? 'bad' : ''}">${diff == null ? '—' : inr(diff)}</td><td class="n">${p ? inr(p.q7) + ' / ' + inr(p.b14) : '—'}</td></tr>`; }).join('')}</tbody>
+  <tfoot><tr><td>Total</td><td class="n">${inr(acTot)}</td><td class="n">${pay ? inr(pay.total) : '—'}</td><td class="n">${pay ? inr(pay.total - acTot) : '—'}</td><td></td></tr></tfoot></table></div>
+  <div class="kv">${pay ? `<span class="muted">TRRN</span><span class="mono">${esc(pay.trrn)}</span><span class="muted">Challan generated</span><span>${esc(pay.generated)}</span><span class="muted">Paid on</span><span>${fmtD(pay.paidOn)} ${pay.paidOn > due ? chip(daysBetween(due, pay.paidOn) + ' days after due date', 'c-bad') : chip('On time', 'c-good')}</span><span class="muted">Bank / CRN</span><span>${esc(pay.bank)} · <span class="mono">${esc(pay.crn)}</span></span><span class="muted">Payment type</span><span>${esc(pay.payType)}</span>` : ''}
+    <span class="muted">Due date</span><span>${fmtD(due)}</span>${d.disbursed ? `<span class="muted">Salary disbursed</span><span>${fmtD(d.disbursed)}</span>` : ''}${d.uploaded ? `<span class="muted">Return uploaded</span><span>${esc(d.uploaded)} ${(u => u && u > due ? chip(daysBetween(due, u) + ' days after due date', 'c-bad') : '')(StatParse.isoDate(d.uploaded))}</span>` : ''}${d.trrn ? `<span class="muted">ECR TRRN</span><span class="mono">${esc(d.trrn)}</span>` : ''}</div></div>
+  <p class="small muted" style="margin:0">ECR-side A/c 2 is admin charges at ${r.adminPct}% of EPF wages (minimum ₹${inr(r.adminMin)}) and A/c 21 is EDLI at ${r.edliPct}% of EDLI wages; A/c 22 is nil under current rules. Change rates on the Settings tab if your establishment differs.</p></section>`;
+}
+function pfTrend(docs, pays){
+  const months = [...new Set([...docs.map(d => d.month), ...pays.map(p => p.month)])].filter(Boolean).sort();
+  const line = m => { const d = docs.find(x => x.month === m); const p = pays.filter(x => x.month === m); const ac = d ? pfAccounts(d.rows) : null; const acT = ac ? Object.values(ac).reduce((a, b) => a + b, 0) : 0; const paid = sum(p, 'total'); const due = nextMonth15(m); const late = p.filter(x => x.paidOn > due);
+    return `<tr><td>${d ? `<a href="#" data-act="pf-open" data-id="${d.id}">${esc(monthName(m))}</a>` : esc(monthName(m))}</td><td class="n">${d ? d.rows.length : '—'}</td><td class="n">${d ? inr(sum(d.rows, 'epfWage')) : '—'}</td><td class="n">${d ? inr(sum(d.rows, 'ee')) : '—'}</td><td class="n">${d ? inr(sum(d.rows, 'eps')) : '—'}</td><td class="n">${d ? inr(sum(d.rows, 'er')) : '—'}</td><td class="n">${ac ? inr(ac.ac2 + ac.ac21) : '—'}</td><td class="n">${d ? inr(acT) : '—'}</td><td class="n">${p.length ? inr(paid) : '—'}</td><td class="n ${d && p.length && Math.abs(paid - acT) >= 1 ? 'bad' : ''}">${d && p.length ? inr(paid - acT) : '—'}</td><td class="small">${p.map(x => fmtD(x.paidOn) + (x.paidOn > due ? ' ' + chip(daysBetween(due, x.paidOn) + 'd late', 'c-bad') : '')).join('<br>') || '—'}</td></tr>`; };
+  return `<section class="panel"><h3>Month-wise</h3><div class="tbl-wrap"><table><thead><tr><th>Wage month</th><th class="n">Members</th><th class="n">EPF wages</th><th class="n">EE share</th><th class="n">EPS</th><th class="n">ER diff</th><th class="n">Admin + EDLI</th><th class="n">Challan per ECR</th><th class="n">Paid (TRRN)</th><th class="n">Difference</th><th>Paid on</th></tr></thead><tbody>${months.map(line).join('')}</tbody></table></div>
+  <p class="small muted" style="margin:0">Months with a receipt but no ECR show only the paid side; import that month's ECR statement to reconcile it.</p></section>
+  ${pays.length ? `<section class="panel"><h3>Payment receipts</h3><div class="tbl-wrap"><table><thead><tr><th>TRRN</th><th>Wage month</th><th>Type</th><th class="n">A/c 1</th><th class="n">A/c 2</th><th class="n">A/c 10</th><th class="n">A/c 21</th><th class="n">A/c 22</th><th class="n">Total</th><th>Paid on</th><th>Bank · CRN</th></tr></thead>
+  <tbody>${pays.map(p => `<tr><td class="mono">${esc(p.trrn)}</td><td>${esc(monthName(p.month))}</td><td>${esc(p.type)}</td>${['ac1','ac2','ac10','ac21','ac22'].map(k => `<td class="n">${inr((p.accounts[k] || {}).amount)}</td>`).join('')}<td class="n"><b>${inr(p.total)}</b></td><td>${fmtD(p.paidOn)}</td><td class="small">${esc(p.bank)} · <span class="mono">${esc(p.crn)}</span></td></tr>`).join('')}</tbody></table></div></section>` : ''}`;
+}
+
+/* ---------- Settings ---------- */
+function vSettings(){
+  const e = S.settings.est, r = R(), u = S.settings.urls;
+  const f = (path, label, v, type = 'text', step) => `<div class="fld"><label for="s_${path}">${label}</label><input id="s_${path}" type="${type}" ${step ? `step="${step}"` : ''} data-set="${path}" value="${esc(v)}"></div>`;
+  return `<div class="sec-head"><div><h2>Settings &amp; data</h2><p>Saved in this browser only. Passwords are never asked for or stored.</p></div></div>
+  <section class="panel"><h3>Establishment</h3><div class="grid-form">${f('est.name','Establishment name',e.name)}${f('est.esicCode','ESIC employer code (17 digits)',e.esicCode)}${f('est.esicUser','ESIC user ID, if different',e.esicUser)}${f('est.pfEstId','PF establishment ID',e.pfEstId)}${f('est.pfUser','EPFO user ID',e.pfUser)}</div></section>
+  <section class="panel"><h3>Portal addresses</h3><div class="grid-form" style="grid-template-columns:1fr">${f('urls.esic','ESIC employer login',u.esic,'url')}${f('urls.epfo','EPFO employer login',u.epfo,'url')}</div></section>
+  <section class="panel"><h3>Rates</h3><div class="grid-form">${f('rates.esicEE','ESIC employee %',r.esicEE,'number','0.01')}${f('rates.esicER','ESIC employer %',r.esicER,'number','0.01')}${f('rates.esicCeil','ESIC wage ceiling ₹',r.esicCeil,'number')}${f('rates.esicExemptDaily','ESIC no-EE-share daily wage ₹',r.esicExemptDaily,'number')}
+    ${f('rates.pfEE','EPF employee % (and employer total %)',r.pfEE,'number','0.01')}${f('rates.pfEPS','EPS %',r.pfEPS,'number','0.01')}${f('rates.pfCap','EPF / EPS wage ceiling ₹',r.pfCap,'number')}${f('rates.adminPct','EPF admin charges %',r.adminPct,'number','0.01')}${f('rates.adminMin','Minimum admin charges ₹',r.adminMin,'number')}${f('rates.edliPct','EDLI %',r.edliPct,'number','0.01')}
+    <div class="fld"><label for="s_cap">EPF on wages above ceiling</label><select id="s_cap" data-set="rates.capEPF"><option value="true" ${r.capEPF ? 'selected' : ''}>Cap EPF wages at the ceiling</option><option value="false" ${r.capEPF ? '' : 'selected'}>Contribute on full EPF wages</option></select></div></div>
+    <div class="btns"><button class="btn" data-act="reset-rates">Restore default rates</button></div></section>
+  <section class="panel"><h3>Data</h3><p class="small muted" style="margin:0">${S.docs.length} imported document${S.docs.length === 1 ? '' : 's'}. Back up before clearing browser data or to move to another computer.</p>
+    <div class="btns"><button class="btn" data-act="backup">Back up <span class="ext">JSON</span></button><button class="btn" data-act="restore">Restore from backup</button><button class="btn" data-act="clear-all">Remove all documents</button></div></section>`;
+}
+
+
+/* ================= Books of account (Tally / Zoho) ================= */
+const BANKISH = /bank|hdfc|icici|sbi|axis|kotak|yes bank|idfc|indusind|pnb|canara|baroda|union bank|neft|rtgs|imps|cheque|online|net ?banking|cash/i;
+function classify(l){
+  const txt = [l.ledger, l.particulars, l.narration, l.ref].join(' ');
+  const head = /\b(e\.?p\.?f\.?o?|p\.?f\.?|provident|eps|edli|pension fund|trrn)\b/i.test(txt) ? 'pf' : /\b(e\.?s\.?i\.?c?|state insurance)\b/i.test(txt) ? 'esic' : '';
+  const pay = /payment|bank|vendor payment|expense|cheque|receipt/i.test(l.vchType) || BANKISH.test(l.particulars);
+  const kind = pay ? 'payment' : 'provision';
+  const named = StatParse.ym([l.narration, l.particulars, l.ref].join(' '));
+  const vm = l.date.slice(0, 7);
+  const prev = (() => { let [y, m] = vm.split('-').map(Number); m--; if(!m){ m = 12; y--; } return y + '-' + String(m).padStart(2, '0'); })();
+  return {head, kind, month: named || (kind === 'payment' ? prev : vm)};
+}
+async function importBooks(files){
+  let ok = 0, bad = [];
+  for(const f of files){
+    try {
+      if(!libsOk()) throw new Error('spreadsheet reader did not load');
+      const wb = XLSX.read(await f.arrayBuffer(), {type:'array', cellDates:true, raw:false});
+      let got = null; for(const sn of wb.SheetNames){ got = StatParse.parseLedger(XLSX.utils.sheet_to_json(wb.Sheets[sn], {header:1, raw:true, defval:''}), f.name); if(got && got.lines.length) break; }
+      if(!got || !got.lines.length) throw new Error('no dated debit / credit rows found');
+      S.books = S.books.filter(b => b.file !== f.name);
+      let kept = 0;
+      got.lines.forEach(l => { const c = classify(l); if(!c.head) return; kept++; S.books.push(Object.assign({id:uid(), file:f.name, src:got.source}, l, c)); });
+      if(!kept) throw new Error(`${got.lines.length} entries read, none mention PF or ESIC`);
+      ok++;
+    } catch(e){ bad.push(f.name + ' — ' + e.message); }
+  }
+  save(); render();
+  toast(bad.length ? 'Could not use: ' + bad.join('; ') : `Read ${ok} ledger file${ok > 1 ? 's' : ''}`);
+}
+const bAmt = l => Math.abs(N(l.debit) - N(l.credit));
+// Everything the portal says was due or paid, one row per challan
+function challanList(){
+  const out = [];
+  docsOf('pfpay').forEach(p => out.push({head:'pf', month:p.month, amount:p.total, date:p.paidOn, refs:[p.trrn, p.crn].filter(Boolean), label:'PF challan TRRN ' + p.trrn, paid:true}));
+  docsOf('esicpay').forEach(p => out.push({head:'esic', month:p.month, amount:p.total, date:p.paidOn, refs:[p.challanNo, p.txn].filter(Boolean), label:'ESIC challan ' + (p.challanNo || ''), paid:true}));
+  docsOf('pf').filter(d => !out.some(c => c.head === 'pf' && c.month === d.month)).forEach(d => { const ac = pfAccounts(d.rows); out.push({head:'pf', month:d.month, amount:Object.values(ac).reduce((a, b) => a + b, 0), date:'', refs:[d.trrn].filter(Boolean), label:'PF due as per ECR', paid:false}); });
+  docsOf('esic').filter(d => !out.some(c => c.head === 'esic' && c.month === d.month)).forEach(d => { const m = esicMonthData(d); out.push({head:'esic', month:d.month, amount:m.total, date:'', refs:[], label:'ESIC due as per contribution history', paid:false}); });
+  return out.sort((a, b) => a.month.localeCompare(b.month) || a.head.localeCompare(b.head));
+}
+function matchBooks(){
+  const pays = S.books.filter(l => l.kind === 'payment'); const used = new Set();
+  const rows = challanList().map(c => {
+    const cand = pays.filter(l => l.head === c.head && !used.has(l.id));
+    const txt = l => [l.ref, l.narration, l.particulars, l.vchNo].join(' ');
+    const near = l => c.date ? Math.abs(daysBetween(c.date, l.date)) : (l.month === c.month ? 0 : 99);
+    let hit = cand.find(l => c.refs.some(r => r && String(r).length > 5 && txt(l).includes(r))), how = 'reference';
+    if(!hit){ hit = cand.filter(l => Math.abs(bAmt(l) - c.amount) < 1 && near(l) <= 10).sort((a, b) => near(a) - near(b))[0]; how = 'amount and date'; }
+    if(!hit){ hit = cand.filter(l => Math.abs(bAmt(l) - c.amount) < 1 && near(l) <= 60).sort((a, b) => near(a) - near(b))[0]; how = 'amount, date differs'; }
+    if(!hit){ hit = cand.filter(l => l.month === c.month).sort((a, b) => Math.abs(bAmt(a) - c.amount) - Math.abs(bAmt(b) - c.amount))[0]; how = 'same month, amount differs'; }
+    if(hit) used.add(hit.id);
+    const diff = hit ? bAmt(hit) - c.amount : null;
+    const status = !hit ? 'missing' : Math.abs(diff) >= 1 ? 'differs' : how === 'amount, date differs' ? 'late' : 'ok';
+    return Object.assign({}, c, {book:hit, how, diff, status});
+  });
+  const extra = pays.filter(l => !used.has(l.id));
+  return {rows, extra};
+}
+function bookSummary(){
+  const cl = challanList(); const keys = new Set([...cl.map(c => c.head + '|' + c.month), ...S.books.map(l => l.head + '|' + l.month)]);
+  return [...keys].sort((a, b) => a.split('|')[1].localeCompare(b.split('|')[1]) || a.localeCompare(b)).map(k => { const [head, month] = k.split('|');
+    const due = sum(cl.filter(c => c.head === head && c.month === month), 'amount'); const L = S.books.filter(l => l.head === head && l.month === month);
+    const prov = sum(L.filter(l => l.kind === 'provision'), l => N(l.credit) - N(l.debit)), paid = sum(L.filter(l => l.kind === 'payment'), bAmt);
+    return {head, month, due, hasPortal: cl.some(c => c.head === head && c.month === month), prov, paid, provN: L.filter(l => l.kind === 'provision').length}; });
+}
+const HEADS = {pf:'PF', esic:'ESIC'};
+const ST = {ok:['Matched','c-good'], late:['Matched, date differs','c-warn'], differs:['Amount differs','c-bad'], missing:['Not in books','c-bad']};
+function vBooks(){
+  const head = `<div class="sec-head"><div><h2>Match with books of account</h2><p>Fetch the PF and ESIC ledgers live from Tally, or import ledger exports from Tally or Zoho Books. Each challan is matched to the payment entry in the books by TRRN / challan number, then by amount and date, and each month's provision is compared with what the portal says was due.</p></div>
+    <div class="btns"><button class="btn" data-act="xl-books" ${S.books.length ? '' : 'disabled'}>Export reconciliation <span class="ext">XLSX</span></button><button class="btn pri" data-act="pick-books">Import ledger</button></div></div>`;
+  const how = `<div class="split"><div class="note"><b>Tally Prime:</b> Display More Reports → Account Books → Ledger → choose <i>PF Payable</i> (then <i>ESIC Payable</i>), set the period with F2, press Alt+E → Export, format Excel, and turn on narrations. A bank book export works too.</div>
+    <div class="note"><b>Zoho Books:</b> Reports → Accountant → Account Transactions (or General Ledger), filter the PF and ESIC payable accounts, set the date range, then Export as XLSX or CSV.</div></div>`;
+  if(!S.books.length) return head + vTally() + how + `<label class="drop" id="drop" for="booksPick"><b>Drop Tally or Zoho ledger exports here</b><br><span class="small muted">Excel or CSV · only entries that mention PF or ESIC are kept</span></label>`;
+  const {rows, extra} = matchBooks(); const sm = bookSummary();
+  const cnt = s => rows.filter(r => r.status === s).length;
+  const bline = l => l ? `${fmtD(l.date)} · ₹${inr(bAmt(l))}<div class="small muted">${esc([l.vchType, l.vchNo].filter(Boolean).join(' '))} ${esc(l.particulars)}${l.narration ? ' — ' + esc(l.narration.slice(0, 80)) : ''}</div>` : '<span class="muted">—</span>';
+  const files = [...new Set(S.books.map(l => l.file))];
+  return head + `<div class="tiles"><div class="tile"><div class="k">Challans and dues</div><div class="v">${rows.length}</div><div class="s">${rows.filter(r => r.paid).length} paid challans imported</div></div>
+    <div class="tile"><div class="k">Matched in books</div><div class="v good">${cnt('ok') + cnt('late')}</div><div class="s">${cnt('late')} with a different date</div></div>
+    <div class="tile"><div class="k">Amount differs</div><div class="v ${cnt('differs') ? 'bad' : ''}">${cnt('differs')}</div></div>
+    <div class="tile"><div class="k">Not in books</div><div class="v ${cnt('missing') ? 'bad' : ''}">${cnt('missing')}</div></div>
+    <div class="tile"><div class="k">Book payments with no challan</div><div class="v ${extra.length ? 'bad' : ''}">${extra.length}</div><div class="s">Import the matching receipt</div></div></div>
+  <section class="panel"><h3>Challan to books</h3><div class="tbl-wrap"><table><thead><tr><th>Wage month</th><th>Head</th><th>Challan / due</th><th class="n">Portal amount</th><th>Paid on</th><th>Entry in books</th><th class="n">Difference</th><th>Status</th></tr></thead>
+  <tbody>${rows.map(r => `<tr><td>${esc(monthName(r.month))}</td><td>${HEADS[r.head]}</td><td>${esc(r.label)}${r.paid ? '' : ' ' + chip('No receipt imported', 'c-info')}</td><td class="n">${inr(r.amount)}</td><td>${fmtD(r.date)}</td><td>${bline(r.book)}${r.book ? `<div class="small muted">Matched by ${r.how}</div>` : ''}</td><td class="n ${r.diff ? 'bad' : ''}">${r.diff == null ? '—' : inr(r.diff)}</td><td>${chip(...ST[r.status])}</td></tr>`).join('')}</tbody></table></div></section>
+  ${extra.length ? `<section class="panel"><h3>Payments in books with no challan on the portal side</h3><div class="tbl-wrap"><table><thead><tr><th>Date</th><th>Head</th><th>Wage month</th><th>Entry</th><th class="n">Amount</th><th>File</th></tr></thead><tbody>${extra.map(l => `<tr><td>${fmtD(l.date)}</td><td>${HEADS[l.head]}</td><td>${esc(monthName(l.month))}</td><td>${bline(l)}</td><td class="n">${inr(bAmt(l))}</td><td class="small">${esc(l.file)}</td></tr>`).join('')}</tbody></table></div><p class="small muted" style="margin:0">Often a payment for a month whose receipt or contribution report hasn't been imported, or interest / damages (7Q, 14B) paid separately.</p></section>` : ''}
+  <section class="panel"><h3>Month-wise: portal against books</h3><div class="tbl-wrap"><table><thead><tr><th>Wage month</th><th>Head</th><th class="n">Due / paid on portal</th><th class="n">Provision in books</th><th class="n">Provision − portal</th><th class="n">Paid in books</th><th class="n">Paid − portal</th><th class="n">Outstanding in books</th></tr></thead>
+  <tbody>${sm.map(s => `<tr><td>${esc(monthName(s.month))}</td><td>${HEADS[s.head]}</td><td class="n">${s.hasPortal ? inr(s.due) : '<span class="muted">not imported</span>'}</td><td class="n">${s.provN ? inr(s.prov) : '—'}</td><td class="n ${s.hasPortal && s.provN && Math.abs(s.prov - s.due) >= 1 ? 'bad' : ''}">${s.hasPortal && s.provN ? inr(s.prov - s.due) : '—'}</td><td class="n">${inr(s.paid)}</td><td class="n ${s.hasPortal && Math.abs(s.paid - s.due) >= 1 ? 'bad' : ''}">${s.hasPortal ? inr(s.paid - s.due) : '—'}</td><td class="n">${s.provN ? inr(s.prov - s.paid) : '—'}</td></tr>`).join('')}</tbody></table></div>
+  <p class="small muted" style="margin:0">Provision is the net credit to the PF / ESIC ledgers in journal or payroll vouchers (employee deduction plus employer share). Payments are assigned to the wage month named in the narration, or else to the month before the payment date.</p></section>
+  ${vTally()}
+  ${how}
+  <section class="panel"><div class="sec-head"><h3>Ledger entries read (${S.books.length})</h3><div class="btns">${files.map(f => `<button class="btn sm" data-act="del-books" data-f="${esc(f)}">Remove ${esc(f)}</button>`).join('')}</div></div>
+  <p class="small muted" style="margin:0">Correct the head, type or wage month of any entry the desk guessed wrong; matching updates straight away.</p>
+  <div class="tbl-wrap"><table><thead><tr><th>Date</th><th>Source</th><th>Ledger / particulars</th><th>Voucher</th><th class="n">Debit</th><th class="n">Credit</th><th>Head</th><th>Type</th><th>Wage month</th></tr></thead>
+  <tbody>${S.books.slice().sort((a, b) => a.date.localeCompare(b.date)).map(l => `<tr><td>${fmtD(l.date)}</td><td class="small">${esc(l.src)}</td><td>${esc(l.ledger)}${l.ledger && l.particulars ? ' · ' : ''}${esc(l.particulars)}${l.narration ? `<div class="small muted">${esc(l.narration)}</div>` : ''}</td><td class="small">${esc([l.vchType, l.vchNo, l.ref].filter(Boolean).join(' · '))}</td><td class="n">${l.debit ? inr(l.debit, 2) : ''}</td><td class="n">${l.credit ? inr(l.credit, 2) : ''}</td>
+    <td><select data-book="${l.id}.head" aria-label="Head"><option value="pf" ${l.head === 'pf' ? 'selected' : ''}>PF</option><option value="esic" ${l.head === 'esic' ? 'selected' : ''}>ESIC</option></select></td>
+    <td><select data-book="${l.id}.kind" aria-label="Type"><option value="payment" ${l.kind === 'payment' ? 'selected' : ''}>Payment</option><option value="provision" ${l.kind === 'provision' ? 'selected' : ''}>Provision</option><option value="ignore" ${l.kind === 'ignore' ? 'selected' : ''}>Ignore</option></select></td>
+    <td><input type="month" class="inline" data-book="${l.id}.month" value="${esc(l.month)}" aria-label="Wage month"></td></tr>`).join('')}</tbody></table></div></section>`;
+}
+function booksSheets(){
+  const {rows, extra} = matchBooks();
+  return [['Books - challan match', sheet([['Wage month','Head','Challan / due','Portal amount','Paid on','Book date','Book amount','Voucher','Particulars','Narration','Difference','Status','Matched by'],
+    ...rows.map(r => [monthName(r.month), HEADS[r.head], r.label, r.amount, fmtD(r.date), r.book ? fmtD(r.book.date) : '', r.book ? bAmt(r.book) : '', r.book ? [r.book.vchType, r.book.vchNo].filter(Boolean).join(' ') : '', r.book ? r.book.particulars : '', r.book ? r.book.narration : '', r.diff ?? '', ST[r.status][0], r.book ? r.how : '']),
+    ...extra.map(l => [monthName(l.month), HEADS[l.head], 'No challan imported', '', '', fmtD(l.date), bAmt(l), [l.vchType, l.vchNo].filter(Boolean).join(' '), l.particulars, l.narration, '', 'In books only', ''])],
+    [11, 6, 30, 12, 11, 11, 12, 14, 24, 36, 10, 18, 22])],
+    ['Books - month-wise', sheet([['Wage month','Head','Due / paid on portal','Provision in books','Provision − portal','Paid in books','Paid − portal','Outstanding in books'],
+    ...bookSummary().map(s => [monthName(s.month), HEADS[s.head], s.hasPortal ? s.due : '', s.provN ? s.prov : '', s.hasPortal && s.provN ? s.prov - s.due : '', s.paid, s.hasPortal ? s.paid - s.due : '', s.provN ? s.prov - s.paid : ''])], [12, 6, 16, 16, 15, 13, 13, 16])],
+    ['Books - entries', sheet([['Date','Source','File','Ledger','Particulars','Voucher type','Voucher no','Reference','Narration','Debit','Credit','Head','Type','Wage month'],
+    ...S.books.slice().sort((a, b) => a.date.localeCompare(b.date)).map(l => [fmtD(l.date), l.src, l.file, l.ledger, l.particulars, l.vchType, l.vchNo, l.ref, l.narration, l.debit, l.credit, HEADS[l.head] || '', l.kind, monthName(l.month)])])]];
+}
+function xlBooks(){
+  if(!libsOk()) return toast('Spreadsheet library did not load.');
+  const wb = XLSX.utils.book_new(); booksSheets().forEach(([n, ws]) => XLSX.utils.book_append_sheet(wb, ws, n));
+  XLSX.writeFile(wb, 'PF ESIC books reconciliation.xlsx');
+}
+
+/* ================= Live Tally (through tally-bridge.js on this computer) ================= */
+const viaBridge = () => location.protocol === 'http:' && /^(127\.0\.0\.1|localhost)$/.test(location.hostname);
+const xmlEsc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const tdlStr = s => '"' + String(s).replace(/"/g, '') + '"';
+function tallyEnv(id, type, fetch, vars, extra = ''){
+  return `<ENVELOPE><HEADER><VERSION>1</VERSION><TALLYREQUEST>Export</TALLYREQUEST><TYPE>Collection</TYPE><ID>${id}</ID></HEADER><BODY><DESC><STATICVARIABLES><SVEXPORTFORMAT>$$SysName:XML</SVEXPORTFORMAT>${vars}</STATICVARIABLES>` +
+    `<TDL><TDLMESSAGE><COLLECTION NAME="${id}" ISMODIFY="No"><TYPE>${type}</TYPE><FETCH>${fetch}</FETCH>${extra ? '<FILTER>WBStatVch</FILTER>' : ''}</COLLECTION>${extra}</TDLMESSAGE></TDL></DESC></BODY></ENVELOPE>`;
+}
+async function tallyCall(xml){
+  let r; try { r = await fetch('/tally', {method:'POST', headers:{'Content-Type':'text/xml'}, body:xml}); } catch(e){ throw new Error('The Tally bridge is not running. Start it with "Start ESIC-PF Desk with Tally.bat".'); }
+  const txt = await r.text();
+  if(!r.ok){ let m = txt; try { m = JSON.parse(txt).error; } catch(_){} throw new Error(m || 'Tally bridge error ' + r.status); }
+  const clean = txt.replace(/&#(?:[0-8]|1[0-9]|2[0-9]|3[01]);/g, '').replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g, '');
+  const doc = new DOMParser().parseFromString(clean, 'text/xml');
+  if(doc.getElementsByTagName('parsererror').length) throw new Error('Tally sent a reply the desk could not read.');
+  const err = doc.getElementsByTagName('LINEERROR')[0]; if(err) throw new Error('Tally: ' + err.textContent.trim());
+  return doc;
+}
+const kid = (el, tag) => { for(const c of el.children) if(c.tagName === tag) return c.textContent.trim(); return ''; };
+const companyVar = () => S.tally.company ? `<SVCURRENTCOMPANY>${xmlEsc(S.tally.company)}</SVCURRENTCOMPANY>` : '';
+async function tallyCompanies(){
+  const d = await tallyCall(tallyEnv('WBCompanies', 'Company', 'Name', ''));
+  return [...d.getElementsByTagName('COMPANY')].map(c => c.getAttribute('NAME') || kid(c, 'NAME')).filter(Boolean);
+}
+async function tallyLedgers(){
+  const d = await tallyCall(tallyEnv('WBLedgers', 'Ledger', 'Name, Parent', companyVar()));
+  return [...d.getElementsByTagName('LEDGER')].map(l => ({name: l.getAttribute('NAME') || kid(l, 'NAME'), parent: kid(l, 'PARENT')})).filter(l => l.name);
+}
+const STAT_LEDGER = /\b(e\.?p\.?f|p\.?f|provident|pension|eps|edli|e\.?s\.?i\.?c?|state insurance)\b/i;
+const isPayable = l => STAT_LEDGER.test(l.name) && (/payable|liabilit|dues/i.test(l.name) || !/expense|contribution|charges|admin/i.test(l.name + ' ' + l.parent));
+const guessHead = n => /\b(e\.?s\.?i\.?c?|state insurance)\b/i.test(n) ? 'esic' : 'pf';
+async function tallyVouchers(){
+  const t = S.tally; const names = Object.keys(t.ledgers); if(!names.length) throw new Error('Tick at least one PF or ESIC ledger.');
+  const ymd = s => s.replace(/-/g, '');
+  const vars = companyVar() + `<SVFROMDATE>${ymd(t.from)}</SVFROMDATE><SVTODATE>${ymd(t.to)}</SVTODATE>`;
+  const fetchF = 'Date, VoucherTypeName, VoucherNumber, Reference, Narration, AllLedgerEntries.LedgerName, AllLedgerEntries.Amount, LedgerEntries.LedgerName, LedgerEntries.Amount';
+  const filt = `<SYSTEM TYPE="Formulae" NAME="WBStatLed">${xmlEsc(names.map(n => '$LedgerName = ' + tdlStr(n)).join(' OR '))}</SYSTEM><SYSTEM TYPE="Formulae" NAME="WBStatVch">$$FilterCount:AllLedgerEntries:WBStatLed &gt; 0</SYSTEM>`;
+  let d, vs;
+  try { d = await tallyCall(tallyEnv('WBStatVouchers', 'Voucher', fetchF, vars, filt)); vs = [...d.getElementsByTagName('VOUCHER')]; } catch(e){ vs = null; }
+  if(!vs || !vs.length){ d = await tallyCall(tallyEnv('WBAllVouchers', 'Voucher', fetchF, vars)); vs = [...d.getElementsByTagName('VOUCHER')]; }
+  const lines = [];
+  for(const v of vs){
+    const ents = [...v.children].filter(c => c.tagName === 'ALLLEDGERENTRIES.LIST' || c.tagName === 'LEDGERENTRIES.LIST').map(e => ({ledger: kid(e, 'LEDGERNAME'), amt: StatParse.num(kid(e, 'AMOUNT'))})).filter(e => e.ledger);
+    const date = StatParse.isoDate(kid(v, 'DATE').replace(/^(\d{4})(\d{2})(\d{2})$/, '$1-$2-$3'));
+    const vt = kid(v, 'VOUCHERTYPENAME') || v.getAttribute('VCHTYPE') || '';
+    for(const e of ents){
+      if(!t.ledgers[e.ledger] || !e.amt) continue;
+      const others = [...new Set(ents.filter(o => !t.ledgers[o.ledger]).map(o => o.ledger))].join(', ');
+      // Tally signs debits negative and credits positive
+      lines.push({date, ledger:e.ledger, particulars:others, vchType:vt, vchNo:kid(v, 'VOUCHERNUMBER'), ref:kid(v, 'REFERENCE'), narration:kid(v, 'NARRATION'), debit: e.amt < 0 ? -e.amt : 0, credit: e.amt > 0 ? e.amt : 0, head: t.ledgers[e.ledger]});
+    }
+  }
+  return lines;
+}
+async function tallyAct(a){
+  const t = S.tally; S.tallyBusy = true; S.tallyMsg = ''; render();
+  try {
+    if(a === 'companies'){ S.tallyCos = await tallyCompanies(); if(!t.company && S.tallyCos.length) t.company = S.tallyCos[0]; S.tallyMsg = S.tallyCos.length ? `Connected to Tally: ${S.tallyCos.length} compan${S.tallyCos.length > 1 ? 'ies' : 'y'} open.` : 'Connected, but no company is open in Tally.'; }
+    if(a === 'ledgers' || (a === 'companies' && t.company)){ const ls = await tallyLedgers(); S.tallyLeds = ls;
+      if(!Object.keys(t.ledgers).length) ls.filter(isPayable).forEach(l => { t.ledgers[l.name] = guessHead(l.name); });
+      S.tallyMsg = `${ls.length} ledgers in ${t.company || 'the open company'}; ${ls.filter(l => STAT_LEDGER.test(l.name)).length} look like PF or ESIC.`; }
+    if(a === 'vouchers'){ const lines = await tallyVouchers(); const tag = 'Tally live · ' + (t.company || 'open company');
+      S.books = S.books.filter(b => b.file !== tag);
+      lines.forEach(l => { const c = classify(l); S.books.push(Object.assign({id:uid(), file:tag, src:'Tally (live)'}, l, c, {head:l.head})); });
+      t.fetchedAt = new Date().toISOString(); S.tallyMsg = `Fetched ${lines.length} PF / ESIC entries from Tally for ${fmtD(t.from)} to ${fmtD(t.to)}.`; }
+  } catch(e){ S.tallyMsg = '⚠ ' + e.message; }
+  S.tallyBusy = false; save(); render();
+}
+function vTally(){
+  const t = S.tally;
+  if(!viaBridge()) return `<section class="panel"><div class="sec-head"><h3>Fetch live from Tally</h3>${chip('Not connected', 'c-warn')}</div>
+    <p class="small" style="margin:0">To read ledgers straight from TallyPrime on this computer, open the desk with <b>Start ESIC-PF Desk with Tally.bat</b> (in the same folder) instead of double-clicking the HTML file. It opens the desk at <span class="mono">http://127.0.0.1:9100</span> and links it to Tally.</p>
+    <ol class="steps small"><li>In TallyPrime press <b>F1 (Help) → Settings → Connectivity → Client/Server configuration</b>.</li><li>Set <b>TallyPrime acts as</b> to <b>Both</b> (or Server), <b>Enable ODBC</b> to <b>Yes</b>, <b>Port</b> to <b>9000</b>, and accept. Restart TallyPrime if asked.</li><li>Open the company, then run the .bat file (needs Node.js).</li></ol></section>`;
+  const leds = (S.tallyLeds || []).slice().sort((a, b) => (STAT_LEDGER.test(b.name) - STAT_LEDGER.test(a.name)) || a.name.localeCompare(b.name));
+  const shown = S.tallyAll ? leds : leds.filter(l => STAT_LEDGER.test(l.name) || t.ledgers[l.name]);
+  const dis = S.tallyBusy ? 'disabled' : '';
+  return `<section class="panel"><div class="sec-head"><h3>Fetch live from Tally</h3>${S.tallyCos ? chip('Connected', 'c-good') : chip('Bridge running', 'c-info')}</div>
+    <div class="grid-form"><div class="fld"><label for="t_co">Company</label>${S.tallyCos && S.tallyCos.length ? `<select id="t_co" data-tally="company">${S.tallyCos.map(c => `<option ${c === t.company ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select>` : `<input id="t_co" data-tally="company" value="${esc(t.company)}" placeholder="Click Connect">`}</div>
+      <div class="fld"><label for="t_from">From</label><input type="date" id="t_from" data-tally="from" value="${esc(t.from)}"></div><div class="fld"><label for="t_to">To</label><input type="date" id="t_to" data-tally="to" value="${esc(t.to)}"></div></div>
+    <div class="btns"><button class="btn" data-act="tally" data-k="companies" ${dis}>Connect to Tally</button><button class="btn" data-act="tally" data-k="ledgers" ${dis}>Load ledgers</button><button class="btn pri" data-act="tally" data-k="vouchers" ${dis || (Object.keys(t.ledgers).length ? '' : 'disabled')}>Fetch PF / ESIC entries</button>${S.tallyBusy ? '<span class="small muted">Asking Tally…</span>' : ''}</div>
+    ${S.tallyMsg ? `<div class="note ${/^⚠/.test(S.tallyMsg) ? 'warn' : ''}">${esc(S.tallyMsg)}</div>` : ''}
+    ${leds.length || Object.keys(t.ledgers).length ? `<div><div class="sec-head"><span class="small muted">Ledgers to read (${Object.keys(t.ledgers).length} ticked)</span>${leds.length ? `<label class="small"><input type="checkbox" data-act="tally-all" ${S.tallyAll ? 'checked' : ''}> Show all ${leds.length} ledgers</label>` : ''}</div>
+      <div class="tbl-wrap" style="max-height:260px"><table><thead><tr><th></th><th>Ledger</th><th>Group</th><th>Head</th></tr></thead><tbody>${(shown.length ? shown : Object.keys(t.ledgers).map(n => ({name:n, parent:''}))).map(l => `<tr><td><input type="checkbox" data-tled="${esc(l.name)}" ${t.ledgers[l.name] ? 'checked' : ''} aria-label="Read ${esc(l.name)}"></td><td>${esc(l.name)}</td><td class="small muted">${esc(l.parent)}</td>
+        <td><select data-tledhead="${esc(l.name)}" ${t.ledgers[l.name] ? '' : 'disabled'} aria-label="Head"><option value="pf" ${(t.ledgers[l.name] || guessHead(l.name)) === 'pf' ? 'selected' : ''}>PF</option><option value="esic" ${(t.ledgers[l.name] || guessHead(l.name)) === 'esic' ? 'selected' : ''}>ESIC</option></select></td></tr>`).join('')}</tbody></table></div></div>` : ''}
+    <p class="small muted" style="margin:0">Read-only: the bridge only passes export requests to Tally and refuses anything that would create or change vouchers. Tick the payable ledgers (for example PF Payable, ESIC Payable); employer contribution expense ledgers are not needed.</p></section>`;
+}
+
+/* ================= Exports ================= */
+const HS = {font:{bold:true, color:{rgb:'FFFFFF'}}, fill:{fgColor:{rgb:'1F3864'}}, alignment:{wrapText:true, vertical:'center'}, border:{bottom:{style:'thin', color:{rgb:'1F3864'}}}};
+const TS = {font:{bold:true}, fill:{fgColor:{rgb:'D9E1F2'}}};
+const FS = {font:{color:{rgb:'A8261C'}}};
+function sheet(aoa, widths, totalRow){
+  const ws = XLSX.utils.aoa_to_sheet(aoa); if(!ws['!ref']) return ws; const rg = XLSX.utils.decode_range(ws['!ref']);
+  for(let c = rg.s.c; c <= rg.e.c; c++){ const a = XLSX.utils.encode_cell({r:0, c}); if(ws[a]) ws[a].s = HS; if(totalRow && rg.e.r > 0){ const t = XLSX.utils.encode_cell({r:rg.e.r, c}); if(ws[t]) ws[t].s = TS; } }
+  const pctCol = aoa[0].map(h => /%|rate/i.test(String(h)));
+  for(let rr = 1; rr <= rg.e.r; rr++) for(let c = rg.s.c; c <= rg.e.c; c++){ const a = XLSX.utils.encode_cell({r:rr, c}); if(ws[a] && ws[a].t === 'n') ws[a].z = pctCol[c] ? '0.00' : Number.isInteger(ws[a].v) ? '#,##0' : '#,##0.00'; }
+  ws['!cols'] = aoa[0].map((h, c) => ({wch: (widths && widths[c]) || Math.min(45, Math.max(9, String(h).length * 0.75, ...aoa.slice(1, 300).map(r => String(r[c] ?? '').length + 1)))}));
+  ws['!rows'] = [{hpt: 32}]; ws['!autofilter'] = {ref: XLSX.utils.encode_range({s:{r:0, c:0}, e:{r:Math.max(rg.e.r - (totalRow ? 1 : 0), 0), c:rg.e.c}})};
+  ws['!freeze'] = {xSplit:0, ySplit:1}; ws['!views'] = [{state:'frozen', ySplit:1}]; return ws;
+}
+const r2 = v => Math.round(N(v) * 100) / 100;
+const pc = (a, b) => b ? r2(a / b * 100) : '';
+const flagText = fs => fs.map(f => f[0]).join('; ');
+const lateDays = (paid, due) => paid && due && paid > due ? daysBetween(due, paid) : (paid ? 0 : '');
+
+function esicSheets(){
+  const r = R(); const docs = docsOf('esic'); if(!docs.length) return {sheets:[], ex:[]};
+  const ex = [], sumRows = [], ipRows = [];
+  docs.forEach(d => {
+    const m = esicMonthData(d); const reg = regFor(d.month); const regBy = reg ? Object.fromEntries(reg.rows.filter(x => x.ipNo).map(x => [x.ipNo, x])) : null;
+    const pay = S.docs.find(x => x.kind === 'esicpay' && x.month === d.month); const due = nextMonth15(d.month);
+    const erDue = ceil(m.wages * r.esicER / 100); let nEx = 0;
+    m.rows.forEach((x, i) => { const fs = esicFlags(x, regBy); if(fs.length) nEx++;
+      fs.forEach(f => ex.push(['ESIC', monthName(d.month), x.ipNo, x.name, f[0], f[1] === 'c-bad' ? 'Check' : f[1] === 'c-warn' ? 'Review' : 'Info']));
+      const p = regBy && regBy[x.ipNo];
+      ipRows.push([monthName(d.month), d.estCode || '', i + 1, x.ipNo, x.name, x.days, r2(x.wages), x.days ? r2(x.wages / x.days) : '', r2(x.ee), r2(x.eeRate), x.eeDue, r2(x.eeDiff), r2(x.erAlloc), r2(x.total), pc(x.total, x.wages),
+        x.wages > r.esicCeil ? 'Yes' : 'No', x.days ? 'No' : 'Yes', x.reason || '', x.disabled || '', p ? r2(p.esicWage) : '', p ? r2(x.wages - p.esicWage) : '', flagText(fs)]); });
+    if(regBy) reg.rows.filter(x => x.ipNo && !m.rows.find(y => y.ipNo === x.ipNo)).forEach(x => ex.push(['ESIC', monthName(d.month), x.ipNo, x.name, 'In payroll register but not in the ESIC contribution', 'Check']));
+    if(m.erReported && Math.abs(m.er - erDue) >= 1) ex.push(['ESIC', monthName(d.month), '', 'Establishment', `Employer share on portal ₹${inr(m.er)} differs from ${r.esicER}% of wages ₹${inr(erDue)}`, 'Check']);
+    if(pay && Math.abs(pay.total - m.total) >= 1) ex.push(['ESIC', monthName(d.month), '', 'Establishment', `Challan ₹${inr(pay.total)} differs from contribution ₹${inr(m.total)}`, 'Check']);
+    if(pay && pay.paidOn > due) ex.push(['ESIC', monthName(d.month), '', 'Establishment', `Paid ${daysBetween(due, pay.paidOn)} days after the due date`, 'Check']);
+    sumRows.push([monthName(d.month), d.estCode || '', d.estName || '', d.fileName || '', m.rows.length, r2(m.wages), m.rows.length ? r2(m.wages / m.rows.length) : 0,
+      r2(m.ee), pc(m.ee, m.wages), sum(m.rows, 'eeDue'), r2(m.ee - sum(m.rows, 'eeDue')), r2(m.er), pc(m.er, m.wages), erDue, m.erReported ? r2(m.er - erDue) : '', r2(m.total), pc(m.total, m.wages), r2(m.gov),
+      m.rows.filter(x => x.wages > r.esicCeil).length, m.rows.filter(x => !x.days).length, pay ? pay.total : '', pay ? fmtD(pay.paidOn) : '', fmtD(due), pay ? lateDays(pay.paidOn, due) : '', nEx]);
+  });
+  const T = c => r2(sum(sumRows, row => row[c]));
+  const sumAoa = [['Wage month','ESIC code','Employer name','Source file','IPs','Total wages','Average wage per IP','Employee share paid','EE % of wages','EE due @' + r.esicEE + '%','EE difference','Employer share (portal)','ER % of wages','ER due @' + r.esicER + '%','ER difference','Total contribution','Total % of wages','Govt contribution','IPs above ₹' + r.esicCeil,'IPs with zero days','Challan paid','Paid on','Due date','Days late','IPs with observations'],
+    ...sumRows, ['Total', '', '', '', T(4), T(5), '', T(7), pc(T(7), T(5)), T(9), T(10), T(11), pc(T(11), T(5)), T(13), '', T(15), pc(T(15), T(5)), T(17), '', '', '', '', '', '', '']];
+  const ipAoa = [['Wage month','ESIC code','S.No','IP number','IP name','Days','Wages','Average daily wage','EE paid','EE rate %','EE due @' + r.esicEE + '%','EE difference','ER share @' + r.esicER + '% (allocated)','Total contribution','Total rate %','Wages above ceiling','Zero days','Reason','Disabled','Payroll ESIC wages','Wages − payroll','Observations'], ...ipRows];
+  // IP × month matrix
+  const months = docs.map(d => d); const ips = {};
+  docs.forEach(d => esicMonthData(d).rows.forEach(x => { const o = ips[x.ipNo] || (ips[x.ipNo] = {ip:x.ipNo, name:x.name, m:{}}); o.m[d.id] = x; }));
+  const mx = [['IP number','IP name', ...months.flatMap(d => [monthName(d.month) + ' wages', monthName(d.month) + ' EE']), 'Months present','Total wages','Total EE','Total ER (allocated)','Total contribution'],
+    ...Object.values(ips).sort((a, b) => a.name.localeCompare(b.name)).map(o => { const xs = Object.values(o.m); const w = sum(xs, 'wages'), ee = sum(xs, 'ee'), er = sum(xs, 'erAlloc');
+      return [o.ip, o.name, ...months.flatMap(d => o.m[d.id] ? [r2(o.m[d.id].wages), r2(o.m[d.id].ee)] : ['', '']), xs.length, r2(w), r2(ee), r2(er), r2(ee + er)]; })];
+  return {sheets:[['ESIC Summary', sheet(sumAoa, null, true)], ['ESIC IP-wise', sheet(ipAoa)], ['ESIC IP x Month', sheet(mx)]], ex};
+}
+
+function pfSheets(){
+  const r = R(); const docs = docsOf('pf'), pays = docsOf('pfpay'); if(!docs.length && !pays.length) return {sheets:[], ex:[]};
+  const ex = [], sumRows = [], memRows = [], acRows = [];
+  docs.forEach(d => {
+    const rows = d.rows, ac = pfAccounts(rows), acT = Object.values(ac).reduce((a, b) => a + b, 0), G = k => sum(rows, k);
+    const reg = regFor(d.month), regBy = reg ? Object.fromEntries(reg.rows.filter(x => x.uan).map(x => [x.uan, x])) : null;
+    const pay = pays.find(p => p.month === d.month), due = nextMonth15(d.month); let nEx = 0;
+    rows.forEach((x, i) => { const e = pfExpected(x), fs = pfFlags(x, regBy); if(fs.length) nEx++;
+      fs.forEach(f => ex.push(['PF', monthName(d.month), x.uan, x.name, f[0], f[1] === 'c-bad' ? 'Check' : f[1] === 'c-warn' ? 'Review' : 'Info']));
+      const adm = G('epfWage') ? ac.ac2 * x.epfWage / G('epfWage') : 0, edli = x.edliWage * r.edliPct / 100, cost = N(x.eps) + N(x.er) + adm + edli, p = regBy && regBy[x.uan];
+      memRows.push([monthName(d.month), d.estId || '', i + 1, x.uan, x.name, x.uanName || '', !x.uanName || normName(x.uanName) === normName(x.name) ? 'Yes' : 'No', x.gross, x.epfWage, x.epsWage, x.edliWage, x.gross > x.epfWage && x.epfWage >= r.pfCap ? 'Yes' : 'No', x.ncp,
+        x.ee, pc(x.ee, x.epfWage), e.ee, x.ee - e.ee, x.eps, pc(x.eps, x.epsWage), e.eps, x.eps - e.eps, x.er, pc(x.er, x.epfWage), e.er, x.er - e.er, N(x.ee) + N(x.eps) + N(x.er), x.refund,
+        r2(adm), r2(edli), r2(cost), pc(cost, x.epfWage), p ? p.epfWage : '', flagText(fs)]); });
+    if(regBy) reg.rows.filter(x => x.uan && !rows.find(y => y.uan === x.uan)).forEach(x => ex.push(['PF', monthName(d.month), x.uan, x.name, 'In payroll register but not in the PF return', 'Check']));
+    ACS.forEach(([k, l, t]) => { const p = pay && pay.accounts[k]; acRows.push([monthName(d.month), l, t, ac[k], p ? p.amount : '', p ? p.amount - ac[k] : '', p ? p.q7 : '', p ? p.b14 : '']);
+      if(p && Math.abs(p.amount - ac[k]) >= 1) ex.push(['PF', monthName(d.month), '', 'Establishment', `${l} paid ₹${inr(p.amount)} against ₹${inr(ac[k])} per return`, 'Check']); });
+    acRows.push([monthName(d.month), 'Total', '', acT, pay ? pay.total : '', pay ? pay.total - acT : '', '', '']);
+    const up = StatParse.isoDate(d.uploaded || ''), upLate = up && up > due ? daysBetween(due, up) : 0;
+    if(upLate) ex.push(['PF', monthName(d.month), d.ecrId || '', 'Establishment', `Return uploaded on ${fmtD(up)}, ${upLate} days after the due date ${fmtD(due)}: interest 7Q / damages 14B likely`, 'Check']);
+    if(!pay) ex.push(['PF', monthName(d.month), '', 'Establishment', 'No payment confirmation imported for this month', 'Review']);
+    else if(pay.paidOn > due) ex.push(['PF', monthName(d.month), '', 'Establishment', `Paid ${daysBetween(due, pay.paidOn)} days after the due date (interest 7Q / damages 14B may apply)`, 'Check']);
+    sumRows.push([monthName(d.month), d.estId || '', d.estName || '', d.lin || '', d.ecrId || '', d.returnType || d.ecrType || '', d.uploaded || '', d.fileName || '', rows.length, G('gross'), G('epfWage'), G('epsWage'), G('edliWage'),
+      G('ee'), pc(G('ee'), G('epfWage')), G('eps'), pc(G('eps'), G('epsWage')), G('er'), pc(G('er'), G('epfWage')), G('ncp'), ac.ac1, ac.ac2, ac.ac10, ac.ac21, ac.ac22, acT,
+      r2(G('eps') + G('er') + ac.ac2 + ac.ac21 + ac.ac22), pc(G('eps') + G('er') + ac.ac2 + ac.ac21 + ac.ac22, G('epfWage')),
+      pay ? pay.total : '', pay ? pay.total - acT : '', pay ? pay.trrn : (d.trrn || ''), pay ? fmtD(pay.paidOn) : '', fmtD(due), upLate, pay ? lateDays(pay.paidOn, due) : '', nEx]);
+  });
+  pays.filter(p => !docs.find(d => d.month === p.month)).forEach(p => ex.push(['PF', monthName(p.month), p.trrn, 'Establishment', 'Payment receipt imported but no return / ECR for this month', 'Review']));
+  const T = c => sum(sumRows, row => N(row[c]));
+  const sumAoa = [['Wage month','Establishment ID','Establishment name','LIN','Return / ECR id','Return type','Uploaded','Source file','Members','Gross wages','EPF wages','EPS wages','EDLI wages','EE share','EE % of EPF wages','EPS (employer)','EPS % of EPS wages','ER EPF difference','ER % of EPF wages','NCP days','A/c 1','A/c 2 admin','A/c 10 EPS','A/c 21 EDLI','A/c 22','Challan per return','Employer cost','Employer cost % of EPF wages','Paid per receipt','Paid − return','TRRN','Paid on','Due date','Return uploaded days late','Payment days late','Members with observations'],
+    ...sumRows, ['Total', '', '', '', '', '', '', '', T(8), T(9), T(10), T(11), T(12), T(13), pc(T(13), T(10)), T(15), pc(T(15), T(11)), T(17), pc(T(17), T(10)), T(19), T(20), T(21), T(22), T(23), T(24), T(25), r2(T(26)), pc(T(26), T(10)), T(28), '', '', '', '', '', '', '']];
+  const memAoa = [['Wage month','Establishment ID','Sl','UAN','Name in return','Name in UAN record','Names match','Gross wages','EPF wages','EPS wages','EDLI wages','Capped at ceiling','NCP days','EE paid','EE %','EE due','EE difference','EPS paid','EPS %','EPS due','EPS difference','ER paid','ER %','ER due','ER difference','Total remitted','Refund','Admin charges (allocated)','EDLI (allocated)','Employer cost','Employer cost %','Payroll EPF wages','Observations'], ...memRows];
+  const out = [['PF Summary', sheet(sumAoa, null, true)], ['PF Member-wise', sheet(memAoa)]];
+  if(acRows.length) out.push(['PF Challan accounts', sheet([['Wage month','Account','Description','As per return','As per receipt','Difference','7Q interest','14B damages'], ...acRows])]);
+  if(pays.length) out.push(['PF Payment receipts', sheet([['TRRN','Wage month','Type','Status','A/c 1','A/c 2','A/c 10','A/c 21','A/c 22','7Q total','14B total','Total','Generated','Paid on','Due date','Days late','Bank','CRN'],
+    ...pays.map(p => [p.trrn, monthName(p.month), p.type, p.status, ...['ac1','ac2','ac10','ac21','ac22'].map(k => (p.accounts[k] || {}).amount || 0), sum(Object.values(p.accounts), 'q7'), sum(Object.values(p.accounts), 'b14'), p.total, p.generated, fmtD(p.paidOn), fmtD(nextMonth15(p.month)), lateDays(p.paidOn, nextMonth15(p.month)), p.bank, p.crn])])]);
+  return {sheets: out, ex};
+}
+function notesSheet(){
+  const r = R();
+  return sheet([['Item','Value / basis'], ['Prepared on', new Date().toLocaleString('en-IN')], ['Establishment', S.settings.est.name || ''],
+    ['ESIC employee rate', r.esicEE + '% of wages, rounded up to the next rupee per IP; nil where average daily wage ≤ ₹' + r.esicExemptDaily],
+    ['ESIC employer rate', r.esicER + '% of total wages, rounded up once; per-IP figures are allocated'], ['ESIC wage ceiling', '₹' + r.esicCeil + ' (coverage continues to the end of the contribution period)'],
+    ['EPF employee rate', r.pfEE + '% of EPF wages' + (r.capEPF ? ', wages capped at ₹' + r.pfCap : '')], ['EPS', r.pfEPS + '% of EPS wages (max ₹' + r.pfCap + '); ER difference = ' + r.pfEE + '% − EPS'],
+    ['Admin charges (A/c 2)', r.adminPct + '% of EPF wages, minimum ₹' + r.adminMin], ['EDLI (A/c 21)', r.edliPct + '% of EDLI wages'], ['Due date', '15th of the following month'],
+    ['Severity', 'Check = amount or compliance difference; Review = needs a look; Info = for reference']], [26, 90]);
+}
+function xlBuild(scope){
+  if(!libsOk()) return toast('Spreadsheet library did not load.');
+  const wb = XLSX.utils.book_new(); let ex = [], n = 0;
+  const add = o => { o.sheets.forEach(([name, ws]) => { XLSX.utils.book_append_sheet(wb, ws, name); n++; }); ex = ex.concat(o.ex); };
+  if(scope !== 'pf') add(esicSheets());
+  if(scope !== 'esic') add(pfSheets());
+  if(scope === 'all' && S.books.length){ const b = booksSheets(); b.forEach(([name, ws]) => { XLSX.utils.book_append_sheet(wb, ws, name); n++; }); }
+  if(!n) return toast('Nothing to export yet — import the portal downloads first.');
+  XLSX.utils.book_append_sheet(wb, sheet([['Head','Wage month','IP / UAN','Name','Observation','Severity'], ...(ex.length ? ex : [['', '', '', '', 'No observations', '']])]), 'Observations');
+  XLSX.utils.book_append_sheet(wb, notesSheet(), 'Basis');
+  const est = (S.settings.est.name || 'Statutory').replace(/[^\w ]+/g, '').trim().slice(0, 40);
+  XLSX.writeFile(wb, `${est} ${scope === 'esic' ? 'ESIC' : scope === 'pf' ? 'PF' : 'ESIC PF'} analysis.xlsx`);
+}
+const xlEsic = () => xlBuild('esic'), xlPf = () => xlBuild('pf');
+function dlEsicUpload(){
+  const g = S.gen; const rows = genRows(g).filter(r => r.ipNo);
+  const aoa = [['IP Number (10 Digits)','IP Name( Only alphabets and space )','No of Days for which wages paid/payable during the month','Total Monthly Wages','Reason Code for Zero workings days(numeric only; provide 0 for all other reasons- Click on the link for reference)','Last Working Day( Format DD/MM/YYYY  or DD-MM-YYYY)'],
+    ...rows.map(r => [r.ipNo, r.name.replace(/[^A-Za-z ]/g, '').replace(/\s+/g, ' ').trim(), r.days, Math.round(r.esicWage), r.days ? 0 : N(r.reason), r.days ? '' : r.lwd])];
+  const ws = XLSX.utils.aoa_to_sheet(aoa); rows.forEach((r, i) => { const a = XLSX.utils.encode_cell({r:i + 1, c:0}); ws[a] = {t:'s', v:r.ipNo}; });
+  ws['!cols'] = [{wch:16}, {wch:30}, {wch:14}, {wch:14}, {wch:16}, {wch:18}];
+  const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, 'Sheet1');
+  XLSX.writeFile(wb, `ESIC MC upload ${g.month || ''}.xls`, {bookType:'biff8'});
+}
+function dlEcr(){
+  const g = S.gen; const rows = genRows(g).filter(r => r.uan);
+  const txt = rows.map(r => [r.uan, r.name.toUpperCase(), Math.round(r.gross), r.epfWage, r.epsWage, r.edliWage, r.pfEE, r.pfEPS, r.pfER, Math.round(r.ncp), 0].join('#~#')).join('\n');
+  download(`ECR ${g.month || ''}.txt`, txt, 'text/plain');
+}
+function genTemplate(){
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, sheet([['Employee code','Employee name','ESIC IP number','UAN','Days paid','NCP days','Gross wages','EPF wages','ESIC reason code','Last working day'],
+    ['E001','RAVI KUMAR','6931418892','101249095822',30,0,20000,15000,'',''],['E002','SITA DEVI','','100520684465',26,4,32000,15000,'','']], [12, 22, 15, 15, 9, 9, 12, 11, 12, 14]), 'Salary');
+  XLSX.writeFile(wb, 'ESIC-PF input sheet.xlsx');
+}
+
+/* ================= Events ================= */
+document.addEventListener('click', async e => {
+  const b = e.target.closest('[data-act]'); if(!b) return; const a = b.dataset.act;
+  if(b.tagName === 'A' && b.getAttribute('href') === '#') e.preventDefault();
+  if(a === 'tab'){ S.tab = b.dataset.tab; save(); render(); scrollTo(0, 0); }
+  else if(a === 'copy'){ try { await navigator.clipboard.writeText(b.dataset.v); toast('Copied'); } catch(_){ toast(b.dataset.v); } }
+  else if(a === 'pick-reg') $('#regPick').click();
+  else if(a === 'gen-clear'){ S.gen = null; render(); }
+  else if(a === 'gen-template') libsOk() ? genTemplate() : toast('Spreadsheet library did not load.');
+  else if(a === 'dl-esic-upload') dlEsicUpload();
+  else if(a === 'dl-ecr') dlEcr();
+  else if(a === 'save-register'){ const g = S.gen; const rows = genRows(g).map(r => { const o = Object.assign({}, r); delete o.issues; return o; });
+    const how = addDoc({id:uid(), kind:'register', source:'Salary sheet: ' + g.fileName, fileName:g.fileName, month:g.month, rows, importedAt:new Date().toISOString()}); save(); render(); toast(`Payroll register for ${monthName(g.month)} ${how}. The ESIC and PF analysis will compare against it.`); }
+  else if(a === 'del-doc'){ S.docs = S.docs.filter(d => d.id !== b.dataset.id); save(); render(); }
+  else if(a === 'open-doc'){ const d = S.docs.find(x => x.id === b.dataset.id); if(!d) return;
+    if(d.kind === 'esic'){ S.esicSel = d.id; S.tab = 'esic'; } else if(d.kind === 'pf'){ S.pfSel = d.id; S.tab = 'pf'; } else if(d.kind === 'pfpay'){ const e2 = S.docs.find(x => x.kind === 'pf' && x.month === d.month); S.pfSel = e2 ? e2.id : 'all'; S.tab = 'pf'; }
+    else if(d.kind === 'esicpay'){ const e2 = S.docs.find(x => x.kind === 'esic' && x.month === d.month); S.esicSel = e2 ? e2.id : 'all'; S.tab = 'esic'; } else { S.tab = 'esic'; }
+    save(); render(); scrollTo(0, 0); }
+  else if(a === 'esic-open'){ S.esicSel = b.dataset.id; render(); }
+  else if(a === 'pf-open'){ S.pfSel = b.dataset.id; render(); }
+  else if(a === 'xl-esic') xlEsic();
+  else if(a === 'xl-pf') xlPf();
+  else if(a === 'xl-all') xlBuild('all');
+  else if(a === 'xl-books') xlBooks();
+  else if(a === 'tally') tallyAct(b.dataset.k);
+  else if(a === 'tally-all'){ S.tallyAll = b.checked; render(); }
+  else if(a === 'pick-books') $('#booksPick').click();
+  else if(a === 'del-books'){ S.books = S.books.filter(l => l.file !== b.dataset.f); save(); render(); }
+  else if(a === 'reset-rates'){ S.settings.rates = JSON.parse(JSON.stringify(DEF.rates)); save(); render(); toast('Default rates restored'); }
+  else if(a === 'backup') download(`esic-pf-desk-backup-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify({settings:S.settings, docs:S.docs, books:S.books}, null, 1), 'application/json');
+  else if(a === 'restore') $('#backupPick').click();
+  else if(a === 'clear-all'){ if(b.dataset.confirm){ S.docs = []; save(); render(); toast('All documents removed'); } else { b.dataset.confirm = '1'; b.textContent = 'Click again to remove all'; b.classList.add('pri'); } }
+});
+document.addEventListener('change', async e => {
+  const t = e.target;
+  if(t.id === 'filePick'){ await importFiles([...t.files]); t.value = ''; return; }
+  if(t.id === 'booksPick'){ await importBooks([...t.files]); t.value = ''; return; }
+  if(t.dataset.tally){ S.tally[t.dataset.tally] = t.value; if(t.dataset.tally === 'company'){ S.tally.ledgers = {}; S.tallyLeds = null; } save(); render(); return; }
+  if(t.dataset.tled != null){ const n = t.dataset.tled; if(t.checked) S.tally.ledgers[n] = guessHead(n); else delete S.tally.ledgers[n]; save(); render(); return; }
+  if(t.dataset.tledhead != null){ S.tally.ledgers[t.dataset.tledhead] = t.value; save(); render(); return; }
+  if(t.dataset.book){ const [id, k] = t.dataset.book.split('.'); const l = S.books.find(x => x.id === id); if(l){ l[k] = t.value; save(); render(); } return; }
+  if(t.id === 'regPick'){ if(t.files[0]) await loadRegister(t.files[0]); t.value = ''; return; }
+  if(t.id === 'backupPick'){ const f = t.files[0]; t.value = ''; if(!f) return; try { const d = JSON.parse(await f.text()); if(!Array.isArray(d.docs)) throw 0; S.settings = merge(JSON.parse(JSON.stringify(DEF)), d.settings || {}); S.docs = d.docs; S.books = d.books || []; save(); render(); toast(`Restored ${d.docs.length} documents`); } catch(_){ toast('That is not a backup from this desk.'); } return; }
+  if(t.dataset.sel){ S[t.dataset.sel] = t.value; render(); return; }
+  if(t.dataset.docmonth){ const d = S.docs.find(x => x.id === t.dataset.docmonth); if(d){ d.month = t.value; save(); render(); } return; }
+  if(t.dataset.set){ const [grp, k] = t.dataset.set.split('.'); let v = t.value; if(grp === 'rates') v = k === 'capEPF' ? v === 'true' : N(v); S.settings[grp][k] = typeof v === 'string' ? v.trim() : v; save(); render(); return; }
+  if(t.dataset.gen){ const g = S.gen, k = t.dataset.gen;
+    if(k === 'sheet') setSheet(t.value); else if(k === 'month') g.month = t.value; else if(k === 'hdr'){ g.hdr = Math.max(0, (+t.value || 1) - 1); g.map = guessMap(g.aoa[g.hdr] || []); } else if(k.startsWith('map.')) g.map[k.slice(4)] = +t.value;
+    render(); }
+});
+const dz = () => $('#drop');
+document.addEventListener('dragover', e => { if(S.tab !== 'import' && S.tab !== 'books') return; e.preventDefault(); dz() && dz().classList.add('over'); });
+document.addEventListener('dragleave', e => { if(e.target === dz()) dz().classList.remove('over'); });
+document.addEventListener('drop', e => { if(S.tab !== 'import' && S.tab !== 'books') return; e.preventDefault(); dz() && dz().classList.remove('over'); (S.tab === 'books' ? importBooks : importFiles)([...e.dataTransfer.files]); });
+render();
+</script>
+</body>
+</html>
