@@ -1,0 +1,17 @@
+node_modules/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Real client data never goes into the repository
+import/
+backups/
+*.csv
+*.dump
+test-results/
+playwright-report/

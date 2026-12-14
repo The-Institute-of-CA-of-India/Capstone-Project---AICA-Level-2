@@ -1,0 +1,8 @@
+import
+backups
+*.csv
+.env
+.env.*
+test-results
+playwright-report
+.claude
