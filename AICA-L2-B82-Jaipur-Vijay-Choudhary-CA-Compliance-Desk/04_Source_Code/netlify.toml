@@ -1,0 +1,7 @@
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  # Netlify's free plan pins a "Powered by Netlify" badge to the bottom of the page.
+  NEXT_PUBLIC_HOST_BADGE_GAP = "4rem"
