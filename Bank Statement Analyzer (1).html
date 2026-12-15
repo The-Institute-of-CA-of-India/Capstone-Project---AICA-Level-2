@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bank Statement Analyzer</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<style>
+:root{
+  --blue-50:#f3f9ff; --blue-100:#e3f1ff; --blue-200:#c8e3fb; --blue-300:#9fcdf6;
+  --blue-400:#5aaaee; --blue-500:#2b8be0; --blue-600:#1c6fbd; --blue-700:#155592;
+  --ink:#16324f; --muted:#5f7a95; --line:#d6e8fa; --danger:#c8453f; --danger-bg:#fdeeee;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--ink);
+  background:linear-gradient(180deg,var(--blue-100) 0,var(--blue-50) 420px,#fff 100%);min-height:100vh}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header{background:linear-gradient(135deg,#d3eaff 0%,#eaf5ff 60%,#ffffff 100%);border-bottom:1px solid var(--blue-200)}
+.hero{display:flex;align-items:center;gap:16px;padding:26px 0}
+.logo{width:56px;height:56px;border-radius:15px;background:#fff;border:1px solid var(--blue-200);display:grid;place-items:center;box-shadow:0 4px 14px rgba(43,139,224,.18);flex:none}
+h1{margin:0;font-size:29px;letter-spacing:-.3px;color:var(--blue-600)}
+.sub{color:var(--muted);font-size:14px;margin-top:3px}
+.card{background:#fff;border:1px solid var(--blue-200);border-radius:16px;padding:22px;box-shadow:0 6px 20px rgba(43,139,224,.08);margin-top:20px}
+.card h2{margin:0 0 4px;font-size:18px;color:var(--blue-700)}
+.card .hint{color:var(--muted);font-size:13px;margin:0 0 14px}
+.drop{display:block;border:2px dashed var(--blue-300);background:var(--blue-50);border-radius:14px;padding:32px 20px;text-align:center;cursor:pointer;transition:.15s}
+.drop:hover,.drop.over{background:var(--blue-100);border-color:var(--blue-500)}
+.drop svg{width:40px;height:40px}
+.drop b{display:block;margin-top:8px;color:var(--blue-600);font-size:16px}
+.drop span{color:var(--muted);font-size:13px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin-top:16px}
+.field{display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--muted);flex:1;min-width:240px}
+input[type=number]{border:1px solid var(--blue-200);border-radius:10px;padding:10px 12px;font-size:14px;color:var(--ink);background:#fff}
+input[type=number]:focus{outline:2px solid var(--blue-300);border-color:var(--blue-400)}
+button{font:inherit;cursor:pointer;border-radius:10px;padding:10px 18px;font-weight:600;border:1px solid var(--blue-500);transition:.15s}
+.btn-primary{background:var(--blue-500);color:#fff}
+.btn-primary:hover{background:var(--blue-600)}
+.btn-ghost{background:#fff;color:var(--blue-600)}
+.btn-ghost:hover{background:var(--blue-100)}
+.fname{margin-top:12px;font-size:14px;color:var(--blue-700);background:var(--blue-100);border-radius:8px;padding:8px 12px;display:none}
+.status{margin-top:14px;display:none;align-items:center;gap:10px;color:var(--blue-700);font-size:14px}
+.spin{width:18px;height:18px;border:3px solid var(--blue-200);border-top-color:var(--blue-500);border-radius:50%;animation:s 0.8s linear infinite}
+@keyframes s{to{transform:rotate(360deg)}}
+.error{margin-top:14px;display:none;background:var(--danger-bg);border:1px solid #f1c4c2;color:var(--danger);border-radius:10px;padding:12px 14px;font-size:14px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-top:20px}
+.kpi{background:#fff;border:1px solid var(--blue-200);border-radius:14px;padding:16px;box-shadow:0 4px 14px rgba(43,139,224,.07)}
+.kpi .l{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px}
+.kpi .v{font-size:21px;font-weight:700;margin-top:6px;color:var(--blue-700);word-break:break-word}
+.kpi.hl{background:linear-gradient(135deg,var(--blue-500),var(--blue-400));border:none}
+.kpi.hl .l,.kpi.hl .v{color:#fff}
+.tablewrap{overflow-x:auto;margin-top:10px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{background:var(--blue-100);color:var(--blue-700);text-align:left;padding:11px 12px;font-weight:600;white-space:nowrap}
+th:first-child{border-radius:10px 0 0 10px} th:last-child{border-radius:0 10px 10px 0}
+td{padding:11px 12px;border-bottom:1px solid var(--line)}
+tr:hover td{background:var(--blue-50)}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+th.num{text-align:right}
+tfoot td{font-weight:700;background:var(--blue-50);border-bottom:none}
+.pill{display:inline-block;min-width:26px;text-align:center;padding:2px 9px;border-radius:99px;font-size:13px;font-weight:600}
+.pill.ok{background:var(--blue-100);color:var(--blue-700)}
+.pill.bad{background:var(--danger-bg);color:var(--danger)}
+.chart{display:flex;gap:18px;align-items:flex-end;height:230px;margin-top:14px;padding:10px 6px 0;overflow-x:auto;border-bottom:1px solid var(--blue-200)}
+.grp{display:flex;flex-direction:column;align-items:center;min-width:64px;height:100%;justify-content:flex-end}
+.bars{display:flex;align-items:flex-end;gap:5px;height:190px}
+.bar{width:22px;border-radius:6px 6px 0 0;min-height:2px}
+.bar.cr{background:var(--blue-500)} .bar.dr{background:var(--blue-300)}
+.lbl{font-size:12px;color:var(--muted);margin:8px 0 6px;white-space:nowrap}
+.legend{display:flex;gap:18px;font-size:13px;color:var(--muted);margin-top:10px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.rank{width:28px;height:28px;border-radius:50%;background:var(--blue-100);color:var(--blue-700);display:inline-grid;place-items:center;font-weight:700;font-size:13px}
+.share{height:8px;background:var(--blue-100);border-radius:99px;min-width:90px;overflow:hidden}
+.share div{height:100%;background:linear-gradient(90deg,var(--blue-400),var(--blue-500));border-radius:99px}
+.note{font-size:12.5px;color:var(--muted);margin-top:12px;line-height:1.55}
+.chip{display:inline-block;background:var(--blue-100);color:var(--blue-700);border-radius:99px;padding:4px 12px;font-size:12.5px;margin:0 6px 6px 0}
+details{margin-top:14px} summary{cursor:pointer;color:var(--blue-600);font-weight:600;font-size:14px}
+dialog{border:1px solid var(--blue-200);border-radius:14px;padding:22px;max-width:360px;width:90%}
+dialog::backdrop{background:rgba(22,50,79,.35)}
+dialog input{width:100%;border:1px solid var(--blue-200);border-radius:10px;padding:10px 12px;font-size:14px;margin:10px 0 14px}
+footer{text-align:center;color:var(--muted);font-size:12.5px;padding:30px 0 40px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+#results{display:none}
+@media print{.noprint{display:none!important} body{background:#fff} .card,.kpi{box-shadow:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap hero">
+    <div class="logo">
+      <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><rect x="3" y="14" width="26" height="13" rx="2" fill="#e3f1ff" stroke="#2b8be0" stroke-width="2"/><path d="M16 4 3 12h26L16 4Z" fill="#2b8be0"/><rect x="7" y="16" width="3" height="8" rx="1" fill="#2b8be0"/><rect x="14.5" y="16" width="3" height="8" rx="1" fill="#2b8be0"/><rect x="22" y="16" width="3" height="8" rx="1" fill="#2b8be0"/></svg>
+    </div>
+    <div>
+      <h1>Bank Statement Analyzer</h1>
+      <div class="sub">Upload a bank statement (PDF, Excel or CSV) and get a month-wise financial summary in seconds.</div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card noprint">
+    <h2>1. Upload your statement</h2>
+    <p class="hint">Your file is processed entirely inside your browser. Nothing is uploaded to any server.</p>
+    <label class="drop" id="drop">
+      <svg viewBox="0 0 40 40" fill="none"><path d="M20 28V10m0 0-7 7m7-7 7 7" stroke="#2b8be0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 28v3a3 3 0 0 0 3 3h20a3 3 0 0 0 3-3v-3" stroke="#5aaaee" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <b>Click to choose a file, or drag and drop it here</b>
+      <span>Supported: .pdf &nbsp;·&nbsp; .xlsx &nbsp;·&nbsp; .xls &nbsp;·&nbsp; .csv</span>
+      <input type="file" id="file" accept=".pdf,.xlsx,.xls,.xlsm,.csv" hidden>
+    </label>
+    <div class="fname" id="fname"></div>
+    <div class="row">
+      <label class="field">Opening balance (optional, only needed if the statement has no balance column)
+        <input type="number" id="opening" step="any" placeholder="e.g. 250000">
+      </label>
+      <button class="btn-ghost" id="reBtn" style="display:none">Re-analyze</button>
+      <button class="btn-primary" id="sampleBtn">Try with sample data</button>
+    </div>
+    <div class="status" id="status"><div class="spin"></div><span id="statusTxt"></span></div>
+    <div class="error" id="error"></div>
+  </section>
+
+  <div id="results">
+    <div class="kpis" id="kpis"></div>
+
+    <section class="card">
+      <h2>2. Month-wise summary</h2>
+      <p class="hint" id="periodHint"></p>
+      <div class="tablewrap"><table id="monthTable"></table></div>
+      <div class="note">
+        <b>Average balance</b> = average of the end-of-day balance for every calendar day of the month covered by the statement (days with no transaction carry the previous balance forward).
+        <b>Cheque bounces</b> are detected from narration keywords such as "CHQ RETURN", "CHEQUE BOUNCE", "DISHONOURED" or "FUNDS INSUFFICIENT". Separate bounce-charge entries are not double-counted.
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Debit vs credit by month</h2>
+      <div class="chart" id="chart"></div>
+      <div class="legend"><span><i style="background:#2b8be0"></i>Total credit</span><span><i style="background:#9fcdf6"></i>Total debit</span></div>
+    </section>
+
+    <section class="card">
+      <h2>3. Top 5 parties by payments received</h2>
+      <p class="hint">Ranked by total amount credited to the account.</p>
+      <div class="tablewrap"><table id="partyTable"></table></div>
+      <div class="note" id="partyNote"></div>
+      <h2 style="margin-top:26px">Month-wise inflows from these top 5 parties</h2>
+      <p class="hint">Amount credited by each of the parties above in every month of the statement.</p>
+      <div class="tablewrap"><table id="partyMonthTable"></table></div>
+    </section>
+
+    <section class="card" id="emiCard">
+      <h2>4. Monthly EMI paid from the account</h2>
+      <p class="hint" id="emiHint"></p>
+      <div class="tablewrap"><table id="emiTable"></table></div>
+      <div class="note">EMIs are identified from debit narrations containing words such as "EMI", "LOAN", "INSTALMENT", "REPAYMENT" or a finance company name (e.g. "FINANCE", "FINSERV"). Detection is keyword-based, so please verify the list below against the statement.</div>
+      <details><summary>Show EMI transactions</summary><div class="tablewrap"><table id="emiTxnTable"></table></div></details>
+    </section>
+
+    <section class="card" id="bounceCard" style="display:none">
+      <h2>Cheque bounce details</h2>
+      <div class="tablewrap"><table id="bounceTable"></table></div>
+    </section>
+
+    <section class="card">
+      <h2>Parsed transactions</h2>
+      <p class="hint">Use this to verify that the statement was read correctly.</p>
+      <div id="recon"></div>
+      <details><summary>Show first 100 transactions</summary><div class="tablewrap"><table id="txnTable"></table></div></details>
+      <div class="actions noprint">
+        <button class="btn-primary" id="csvBtn">Download summary (CSV)</button>
+        <button class="btn-ghost" id="printBtn">Print / Save as PDF</button>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>Bank Statement Analyzer · AI Project · All processing happens locally in your browser</footer>
+
+<dialog id="pwdDlg">
+  <form method="dialog">
+    <b id="pwdMsg">This PDF is password protected.</b>
+    <input type="password" id="pwdInput" placeholder="Enter PDF password" autocomplete="off">
+    <div style="display:flex;gap:10px;justify-content:flex-end">
+      <button value="cancel" class="btn-ghost" formnovalidate>Cancel</button>
+      <button value="ok" class="btn-primary">Unlock</button>
+    </div>
+  </form>
+</dialog>
+
+<script id="logic">
+/* ================= PARSING + ANALYSIS LOGIC ================= */
+const MN={jan:0,feb:1,mar:2,apr:3,may:4,jun:5,jul:6,aug:7,sep:8,oct:9,nov:10,dec:11};
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+function mk(y,m,d){
+  if(y<100)y+=2000;
+  if(m<0||m>11||d<1||d>31||y<1990||y>2100)return null;
+  const dt=new Date(y,m,d);
+  return dt.getMonth()===m?dt:null;
+}
+function parseDate(v){
+  if(v==null||v==='')return null;
+  if(v instanceof Date){
+    if(isNaN(v))return null;
+    const t=new Date(v.getTime()+12*3600e3);
+    return mk(t.getFullYear(),t.getMonth(),t.getDate());
+  }
+  if(typeof v==='number'){
+    if(v>20000&&v<80000){const t=new Date(Math.round((v-25569)*864e5));return mk(t.getUTCFullYear(),t.getUTCMonth(),t.getUTCDate());}
+    return null;
+  }
+  const s=String(v).trim();let m;
+  if((m=s.match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{2,4})(?!\d)/)))return mk(+m[3],+m[2]-1,+m[1]);
+  if((m=s.match(/^(\d{4})[\/\-.](\d{1,2})[\/\-.](\d{1,2})/)))return mk(+m[1],+m[2]-1,+m[3]);
+  if((m=s.match(/^(\d{1,2})[\s\-\/]([A-Za-z]{3,9})[\s\-\/,.]*(\d{2,4})/))){
+    const mi=MN[m[2].slice(0,3).toLowerCase()];return mi===undefined?null:mk(+m[3],mi,+m[1]);
+  }
+  if((m=s.match(/^([A-Za-z]{3,9})\s+(\d{1,2}),?\s+(\d{4})/))){
+    const mi=MN[m[1].slice(0,3).toLowerCase()];return mi===undefined?null:mk(+m[3],mi,+m[2]);
+  }
+  return null;
+}
+function parseAmt(v,isBal){
+  if(v==null||v==='')return NaN;
+  if(typeof v==='number')return v;
+  let s=String(v).trim();if(!s)return NaN;
+  const neg=/^\(.*\)$/.test(s)||/^-/.test(s)||(isBal&&/dr\.?$/i.test(s));
+  s=s.replace(/(cr|dr)\.?$/i,'').replace(/[₹,\s()\-]|rs\.?|inr/gi,'');
+  const n=parseFloat(s);
+  return isNaN(n)?NaN:(neg?-n:n);
+}
+
+/* ---------- Cheque bounce detection ---------- */
+const BOUNCE_RE=/\b(?:chq|cheque|check|cq|instrument|inst)\W{0,3}(?:no\W{0,3}\d+\W{0,3})?(?:return(?:ed)?|retn|ret|rtn|rtd|bounced?|dishonou?red?|unpaid)\b|\b(?:return(?:ed)?|retn|rtn|bounced?|dishonou?red?|unpaid)\W{0,3}(?:chq|cheque|check|instrument)\b|\bbounce[ds]?\b|dishonou?r|insufficient\s*fund|funds?\s*insufficient|\b[io]\/?w\s*(?:chq|cheque)?\s*(?:ret|rtn|return)\b|\binward\s*return\b/i;
+const CHARGE_RE=/charge|chrg|chgs|penalt|\bfee\b|\bgst\b|\bsgst\b|\bcgst\b|\bigst\b/i;
+
+/* ---------- Party extraction (for credits) ---------- */
+const STOP=new Set(('UPI NEFT RTGS IMPS CR DR P2A P2M P2P TRANSFER TRF BY TO FROM PAYMENT PAYMT PYMT REF CLG CHQ CHEQUE DEP DEPOSIT MOB INB NET BANKING CREDIT DEBIT INWARD OUTWARD REMITTANCE RECEIVED RCVD PAID AC ACCOUNT BANK MR MRS MS MMT INFT FT PAY XFER ONLINE SBIN HDFC ICIC UTIB KKBK YESB PUNB BARB CNRB IDIB UBIN BKID IBKL SBI ICICI PNB NA NIL NACH ECS ACH TPT BILLPAY IFT INVOICE PAYMENTS TXN TRANSACTION OKHDFCBANK OKSBI OKICICI OKAXIS YBL PAYTM').split(' '));
+function isStop(w){return STOP.has(w)||STOP.has(w.replace(/[^A-Z]/g,''));}
+function cleanSeg(seg){
+  let s=seg.trim();
+  if(s.includes('@')){const loc=s.split('@')[0];if(/\d/.test(loc))return '';s=loc.replace(/[._]+/g,' ');}
+  let w=s.split(/\s+/).filter(Boolean);
+  w=w.filter(x=>!(/\d/.test(x)&&x.length>=6)&&!/^[A-Z]{4}0[A-Z0-9]{6}$/.test(x));
+  while(w.length&&isStop(w[0]))w.shift();
+  while(w.length&&isStop(w[w.length-1]))w.pop();
+  s=w.join(' ').replace(/[^A-Z&.' ]/g,' ').replace(/\s+/g,' ').trim();
+  return s.replace(/[^A-Z]/g,'').length>=3?s:'';
+}
+function toTitle(s){return s.toLowerCase().replace(/\b[a-z]/g,c=>c.toUpperCase());}
+/* returns {skip:'reason'} | {name} | null */
+function extractParty(desc){
+  const d=String(desc).toUpperCase();
+  if(/INTEREST|\bINT\.?\s*(PD|PAID|CR)\b/.test(d))return {skip:'interest'};
+  if(/CASH\s*(DEP|DEPOSIT)|\bCDM\b|^\s*(BY\s+)?CASH\b/.test(d))return {skip:'cash'};
+  for(const seg of d.split(/[\/\-*|:;,~]+/)){
+    const c=cleanSeg(seg);if(c)return {name:toTitle(c),key:c};
+  }
+  return null;
+}
+
+/* ---------- EMI / loan repayment detection (debits) ---------- */
+const EMI_RE=/\bE\.?M\.?I\b|\bLOANS?\b|\bINSTAL+MENTS?\b|\bREPAYMENT\b|\bFINANCE\b|\bFINSERV\b|\bFINCORP\b|\bHOUSING\s*FIN|\bBAJAJ\s*FIN|TATA\s*CAPITAL|\bLN\s*(A\/C|REPAY|INST)/i;
+function extractLender(desc){
+  const d=String(desc).toUpperCase().replace(/\b(E\.?M\.?I|LOANS?|INSTAL+MENTS?|REPAYMENT|REPAY|AUTO|DEBIT|MANDATE|ECS|NACH|ACH|DR|A\/C|AC|SI|STANDING|INSTRUCTION)\b/g,' ');
+  for(const seg of d.split(/[\/\-*|:;,~]+/)){const c=cleanSeg(seg);if(c)return toTitle(c);}
+  return 'Loan / EMI (unnamed)';
+}
+
+/* ---------- PDF text -> rows ---------- */
+const NUM_RE=/^\(?-?(?:₹|rs\.?|inr)?([\d,]+\.\d{2})\)?(cr|dr)?\.?$/i;
+const DATE_START=/^\s*(\d{1,2}[\/\-.]\d{1,2}[\/\-.]\d{2,4}|\d{4}[\/\-.]\d{1,2}[\/\-.]\d{1,2}|\d{1,2}[\s\-\/][A-Za-z]{3,9}[\s\-\/,.]*\d{2,4})(?!\d)/;
+const HDR_RE=/page\s*\d|statement\s*(of|for|summary)|account\s*(no|number|statement)|opening|closing|narration|withdrawal|deposit|balance|particulars|ifsc|branch|customer|generated|computer|registered|www\.|^date\b|total/i;
+
+function groupLines(items){
+  const its=items.filter(i=>i.str.trim()).sort((a,b)=>b.y-a.y||a.x-b.x);
+  const lines=[];let cur=null,cy=0;
+  for(const it of its){
+    if(cur&&Math.abs(it.y-cy)<=3)cur.push(it);else{cur=[it];cy=it.y;lines.push(cur);}
+  }
+  return lines.map(l=>{
+    l.sort((a,b)=>a.x-b.x);
+    const m=[];
+    for(const it of l){
+      const p=m[m.length-1];
+      if(p&&it.x-(p.x+p.w)<0.8&&!/\s$/.test(p.str)&&!/^\s/.test(it.str)){p.str+=it.str;p.w=it.x+it.w-p.x;}
+      else m.push({str:it.str,x:it.x,w:it.w});
+    }
+    return m;
+  });
+}
+function tokenize(items){
+  const toks=[];
+  for(const it of items){
+    const str=it.str.trim();if(!str)continue;
+    const len=str.length;let pos=0;
+    for(const p of str.split(/\s+/)){
+      const st=str.indexOf(p,pos);pos=st+p.length;
+      const t={s:p,x:it.x+it.w*st/len,w:it.w*p.length/len};
+      const m=NUM_RE.exec(p);
+      if(m){t.num=parseFloat(m[1].replace(/,/g,''));t.sfx=m[2]?m[2].toLowerCase():undefined;}
+      else if(/^(cr|dr)\.?$/i.test(p)&&toks.length&&toks[toks.length-1].num!==undefined&&!toks[toks.length-1].sfx){
+        toks[toks.length-1].sfx=p.slice(0,2).toLowerCase();continue;
+      }
+      toks.push(t);
+    }
+  }
+  return toks;
+}
+function cleanDesc(s){
+  s=s.replace(DATE_START,' ').trim();
+  s=s.replace(DATE_START,' ').trim();
+  return s.replace(/\b\d{1,2}[\/\-.]\d{1,2}[\/\-.]\d{2,4}\b/g,' ').replace(/\s+/g,' ').trim();
+}
+function assignNums(row,nums,colX){
+  const n=nums.length;if(!n)return;
+  const bal=t=>(t.sfx==='dr'?-t.num:t.num);
+  const hintOf=t=>{
+    if(t.sfx==='cr')return 'cr';
+    if(t.sfx==='dr')return 'dr';
+    if(colX.debit!=null&&colX.credit!=null){
+      const c=t.x+t.w/2;return Math.abs(c-colX.debit)<Math.abs(c-colX.credit)?'dr':'cr';
+    }
+    return null;
+  };
+  if(n>=3&&(nums[n-3].num===0||nums[n-2].num===0)){
+    const w=nums[n-3],d=nums[n-2];
+    if(w.num===0&&d.num!==0){row.amount=d.num;row.hint='cr';}
+    else if(d.num===0&&w.num!==0){row.amount=w.num;row.hint='dr';}
+    else{row.amount=0;}
+    row.balance=bal(nums[n-1]);
+  }else if(n>=2){
+    const a=nums[n-2];row.amount=a.num;row.hint=hintOf(a);row.balance=bal(nums[n-1]);
+  }else{
+    const a=nums[0];row.amount=a.num;row.hint=hintOf(a);
+  }
+}
+function parsePdfLines(lines){
+  const rows=[];let cur=null,cont=0,opening=null;const colX={debit:null,credit:null};
+  for(const items of lines){
+    const toks=tokenize(items);if(!toks.length)continue;
+    const text=toks.map(t=>t.s).join(' ');
+    if(/balance/i.test(text)&&/date/i.test(text)){
+      for(const t of toks){
+        if(/^(withdrawals?|debits?|dr\.?)$/i.test(t.s))colX.debit=t.x+t.w/2;
+        if(/^(deposits?|credits?|cr\.?)$/i.test(t.s))colX.credit=t.x+t.w/2;
+      }
+      continue;
+    }
+    const dm=DATE_START.exec(text);const dt=dm?parseDate(dm[1]):null;
+    const nums=toks.filter(t=>t.num!==undefined);
+    if(dt){
+      const desc=cleanDesc(toks.filter(t=>t.num===undefined).map(t=>t.s).join(' '));
+      if(/opening\s*balance|b\/f|brought\s*forward/i.test(desc)){
+        if(nums.length){const l=nums[nums.length-1];opening=l.sfx==='dr'?-l.num:l.num;}
+        cur=null;continue;
+      }
+      if(/closing\s*balance|c\/f|carried\s*forward|grand\s*total|^total\b/i.test(desc)){cur=null;continue;}
+      const row={date:dt,desc,amount:null,balance:null,hint:null};
+      assignNums(row,nums,colX);
+      rows.push(row);cur=row;cont=0;
+    }else if(cur){
+      const d=toks.filter(t=>t.num===undefined).map(t=>t.s).join(' ').trim();
+      let just=false;
+      if(cur.amount==null&&nums.length){assignNums(cur,nums,colX);just=true;}
+      if(d&&!HDR_RE.test(d)&&cont<4&&(nums.length===0||just)){cur.desc+=' '+d;cont++;}
+    }
+  }
+  return {rows:rows.filter(r=>r.amount!=null&&r.amount>0),opening};
+}
+
+/* ---------- Excel / CSV rows (array of arrays) -> rows ---------- */
+function findHeader(rows){
+  for(let i=0;i<Math.min(rows.length,40);i++){
+    const cells=(rows[i]||[]).map(c=>String(c==null?'':c).trim().toLowerCase());
+    const has=re=>cells.some(c=>re.test(c));
+    let sc=0;
+    if(has(/date/))sc++;
+    if(has(/narration|description|particular|remark|detail/))sc++;
+    if(has(/debit|withdraw|\bdr\b/))sc++;
+    if(has(/credit|deposit|\bcr\b/))sc++;
+    if(has(/balance/))sc++;
+    if(sc>=3)return i;
+  }
+  return -1;
+}
+function mapCols(hdr){
+  const cells=hdr.map(c=>String(c==null?'':c).trim().toLowerCase());
+  const find=(re,ex,skip)=>cells.findIndex((c,i)=>c&&i!==skip&&re.test(c)&&!(ex&&ex.test(c)));
+  const c={};
+  c.type=find(/^(dr\s*\/\s*cr|cr\s*\/\s*dr|credit\s*\/\s*debit|debit\s*\/\s*credit|txn\s*type|transaction\s*type|type|dr\s*cr|cr\s*dr)$/);
+  c.date=find(/(txn|tran|transaction|posting|post)\w*\s*date|^date\b/,/value/);
+  if(c.date<0)c.date=find(/date/);
+  c.desc=[];
+  cells.forEach((cc,i)=>{if(i!==c.date&&i!==c.type&&/narration|description|particular|remark|detail|chq|cheque|instrument/.test(cc))c.desc.push(i);});
+  c.debit=find(/debit|withdraw|paid out|money out|^dr\b|\bdr\.?\s*amt|\bdr\.?\s*amount/,null,c.type);
+  c.credit=find(/credit|deposit|paid in|money in|^cr\b|\bcr\.?\s*amt|\bcr\.?\s*amount/,null,c.type);
+  c.amount=(c.debit<0&&c.credit<0)?find(/amount|amt/,/balance/):-1;
+  c.balance=find(/balance|\bbal\b/,/opening/);
+  return c;
+}
+function parseSheetRows(aoa){
+  const h=findHeader(aoa);
+  if(h<0)return {rows:[],opening:null};
+  const c=mapCols(aoa[h]);
+  if(c.date<0)return {rows:[],opening:null};
+  const out=[];let opening=null;
+  for(let r=h+1;r<aoa.length;r++){
+    const row=aoa[r]||[];
+    const date=parseDate(row[c.date]);
+    const desc=c.desc.map(i=>String(row[i]==null?'':row[i]).trim()).filter(Boolean).join(' ');
+    if(!date){
+      const others=row.some((v,i)=>v!==''&&v!=null&&!c.desc.includes(i));
+      if(out.length&&desc&&!others&&!/total|summary|opening|closing|statement/i.test(desc))out[out.length-1].desc+=' '+desc;
+      continue;
+    }
+    let debit=0,credit=0;
+    if(c.debit>=0||c.credit>=0){
+      const d=parseAmt(row[c.debit]),cr=parseAmt(row[c.credit]);
+      debit=isNaN(d)?0:Math.abs(d);credit=isNaN(cr)?0:Math.abs(cr);
+    }else if(c.amount>=0){
+      const a=parseAmt(row[c.amount]);if(isNaN(a))continue;
+      let isCr;
+      if(c.type>=0){isCr=/^(cr|c\b|credit|deposit)/i.test(String(row[c.type]).trim());}
+      else isCr=a>0;
+      if(isCr)credit=Math.abs(a);else debit=Math.abs(a);
+    }
+    const b=c.balance>=0?parseAmt(row[c.balance],true):NaN;
+    if(!debit&&!credit){
+      if(/opening|b\/f|brought/i.test(desc)&&!isNaN(b))opening=b;
+      continue;
+    }
+    out.push({date,desc,debit,credit,balance:isNaN(b)?null:b});
+  }
+  return {rows:out,opening};
+}
+
+/* ---------- Common pipeline ---------- */
+function orderRows(rows){
+  if(rows.length>1&&rows[0].date>rows[rows.length-1].date)rows=rows.slice().reverse();
+  return rows.map((r,i)=>({r,i})).sort((a,b)=>a.r.date-b.r.date||a.i-b.i).map(o=>o.r);
+}
+function guessDir(desc){return /\bcr\b|credit|deposit|inward|received|refund|interest|\bby\b/i.test(desc)?'cr':'dr';}
+function resolveDirections(rows,openBal){
+  rows.forEach((r,i)=>{
+    if(r.amount==null)return;
+    let dir=null;
+    const prev=i>0&&rows[i-1].balance!=null?rows[i-1].balance:(i===0&&openBal!=null?openBal:null);
+    if(r.balance!=null&&prev!=null){
+      const d=r.balance-prev;
+      if(Math.abs(d-r.amount)<0.02)dir='cr';else if(Math.abs(d+r.amount)<0.02)dir='dr';
+    }
+    if(!dir)dir=r.hint;
+    if(!dir)dir=guessDir(r.desc);
+    r.credit=dir==='cr'?r.amount:0;r.debit=dir==='dr'?r.amount:0;
+  });
+}
+function fillBalances(rows,openingInput){
+  let prev=rows.every(r=>r.balance==null)&&openingInput!=null?openingInput:null;
+  for(const r of rows){
+    if(r.balance==null&&prev!=null)r.balance=Math.round((prev+r.credit-r.debit)*100)/100;
+    prev=r.balance!=null?r.balance:null;
+  }
+  return rows.every(r=>r.balance!=null);
+}
+function reconcile(rows){
+  let ok=0,tot=0;
+  for(let i=1;i<rows.length;i++){
+    if(rows[i].balance==null||rows[i-1].balance==null)continue;
+    tot++;if(Math.abs(rows[i-1].balance+rows[i].credit-rows[i].debit-rows[i].balance)<0.05)ok++;
+  }
+  return {ok,tot};
+}
+function analyze(rows,hasBal){
+  const keyOf=d=>d.getFullYear()*12+d.getMonth();
+  const first=rows[0].date,last=rows[rows.length-1].date;
+  const months=new Map();
+  for(let k=keyOf(first);k<=keyOf(last);k++)
+    months.set(k,{key:k,y:Math.floor(k/12),m:k%12,credit:0,debit:0,count:0,returns:0,charges:0,balSum:0,days:0,closing:null,emi:0,emiCount:0,lenders:{}});
+  const bounces=[],emiTxns=[];
+  rows.forEach(r=>{
+    const t=r.desc;
+    r.bounce=BOUNCE_RE.test(t);r.isCharge=CHARGE_RE.test(t);
+    const mo=months.get(keyOf(r.date));
+    mo.credit+=r.credit;mo.debit+=r.debit;mo.count++;
+    if(r.bounce){
+      if(r.isCharge)mo.charges++;else mo.returns++;
+      bounces.push({date:r.date,desc:r.desc,amount:r.debit||r.credit,type:r.isCharge?'Bounce charges':'Cheque returned'});
+    }
+    if(r.debit&&!r.bounce&&!r.isCharge&&EMI_RE.test(t)){
+      const ln=extractLender(t);
+      mo.emi+=r.debit;mo.emiCount++;mo.lenders[ln]=(mo.lenders[ln]||0)+r.debit;
+      emiTxns.push({date:r.date,desc:r.desc,amount:r.debit,lender:ln});
+    }
+  });
+  if(hasBal){
+    const eod=new Map();rows.forEach(r=>eod.set(+r.date,r.balance));
+    let cur=rows[0].balance;
+    for(let d=new Date(first);d<=last;d=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1)){
+      const v=eod.get(+d);if(v!==undefined)cur=v;
+      const mo=months.get(keyOf(d));mo.balSum+=cur;mo.days++;mo.closing=cur;
+    }
+  }
+  const list=[...months.values()];
+  list.forEach(m=>{
+    m.bounceCount=m.returns>0?m.returns:m.charges;
+    m.avgBal=hasBal&&m.days?m.balSum/m.days:null;
+  });
+  const totDays=list.reduce((a,m)=>a+m.days,0),totSum=list.reduce((a,m)=>a+m.balSum,0);
+  // top parties
+  const pm=new Map();let unattr=0,skipped=0,partyTotal=0;
+  rows.forEach(r=>{
+    if(!r.credit||r.bounce)return;
+    const p=extractParty(r.desc);
+    if(!p){unattr++;return;}
+    if(p.skip){skipped++;return;}
+    const e=pm.get(p.key)||{name:p.name,total:0,count:0,byMonth:{}};
+    e.total+=r.credit;e.count++;pm.set(p.key,e);partyTotal+=r.credit;
+    const mk2=keyOf(r.date);e.byMonth[mk2]=(e.byMonth[mk2]||0)+r.credit;
+  });
+  const parties=[...pm.values()].sort((a,b)=>b.total-a.total);
+  return {
+    months:list,bounces,first,last,
+    totalCredit:list.reduce((a,m)=>a+m.credit,0),
+    totalDebit:list.reduce((a,m)=>a+m.debit,0),
+    totalBounces:list.reduce((a,m)=>a+m.bounceCount,0),
+    overallAvg:hasBal&&totDays?totSum/totDays:null,
+    totalEmi:list.reduce((a,m)=>a+m.emi,0),emiTxns,
+    parties:parties.slice(0,5),partyCount:parties.length,partyTotal,unattr,skipped,hasBal,txns:rows.length
+  };
+}
+
+/* ---------- Sample data ---------- */
+function sampleRows(){
+  let seed=11;const rnd=()=>(seed=(seed*1664525+1013904223)%4294967296)/4294967296;
+  const ri=(a,b)=>Math.round((a+rnd()*(b-a))/100)*100;
+  const P=[['Sharma Traders',25000,110000],['Acme Industries Pvt Ltd',60000,210000],['Bright Future Enterprises',20000,80000],['Kumar and Sons',15000,60000],['Vertex Solutions LLP',40000,140000],['Om Sai Distributors',10000,50000],['Greenfield Agro',8000,35000]];
+  const S=['Raj Steel Suppliers','Metro Packaging','Prime Logistics','Delta Components'];
+  const out=[];let bal=250000,ref=482000;
+  for(let mi=0;mi<6;mi++){
+    const y=2026,m=5+mi,ev=[];
+    ev.push({d:1,desc:'NEFT DR-STAFF PAYROLL-SALARY TRANSFER',dr:ri(95000,125000)});
+    ev.push({d:5,desc:'NEFT DR-OFFICE RENT-LANDLORD',dr:40000});
+    ev.push({d:12,desc:'ELECTRICITY BILL PAYMENT-BILLDESK',dr:ri(7000,14000)});
+    ev.push({d:7,desc:'ECS DR-BAJAJ FINANCE LTD-LOAN EMI 4471',dr:18500});
+    if(mi>=2)ev.push({d:10,desc:'NACH DR-TATA CAPITAL-EMI AUTO DEBIT',dr:12250});
+    ev.push({d:20,desc:'GST PAYMENT-CBDT/GSTN CHALLAN',dr:ri(20000,55000)});
+    for(let k=0;k<3;k++)ev.push({d:2+Math.floor(rnd()*26),desc:'NEFT DR-'+S[Math.floor(rnd()*S.length)].toUpperCase()+'-SUPPLIER PAYMENT',dr:ri(15000,70000)});
+    const nc=7+Math.floor(rnd()*3);
+    for(let k=0;k<nc;k++){
+      const p=P[Math.floor(rnd()*P.length)];const mode=['NEFT','RTGS','IMPS','UPI'][Math.floor(rnd()*4)];
+      const amt=ri(p[1],p[2]),nm=p[0].toUpperCase();ref++;
+      const desc=mode==='NEFT'?`NEFT-N${ref}${ref}-${nm}-INVOICE PAYMENT`:mode==='RTGS'?`RTGS CR-HDFCR5${ref}-${nm}`:mode==='IMPS'?`IMPS/P2A/${ref}${ref}/${nm}/SBIN`:`UPI/CR/4${ref}${ref}/${nm}/HDFC/Payment`;
+      ev.push({d:1+Math.floor(rnd()*27),desc,cr:amt});
+    }
+    if([1,2,4].includes(mi)){
+      const d=8+Math.floor(rnd()*15),n=4500+mi;
+      ev.push({d,desc:`O/W CHQ RET ${n} - FUNDS INSUFFICIENT`,dr:ri(20000,45000)});
+      ev.push({d,desc:`CHQ RETURN CHARGES ${n}`,dr:590});
+    }
+    if(mi===2)ev.push({d:24,desc:'I/W CHQ RETURNED 004612 - DISHONOURED',dr:18000});
+    ev.sort((a,b)=>a.d-b.d);
+    for(const e of ev){
+      const cr=e.cr||0,dr=e.dr||0;
+      if(dr&&bal-dr<5000)continue;
+      bal+=cr-dr;
+      out.push({date:new Date(y,m,e.d),desc:e.desc,credit:cr,debit:dr,balance:Math.round(bal*100)/100});
+    }
+  }
+  return out;
+}
+</script>
+
+<script id="ui">
+/* ================= UI ================= */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>'₹'+Number(n).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
+const fmtDate=d=>String(d.getDate()).padStart(2,'0')+' '+MON[d.getMonth()]+' '+d.getFullYear();
+let RAW=null,LAST=null;
+
+function setStatus(t){$('status').style.display=t?'flex':'none';$('statusTxt').textContent=t||'';}
+function showError(m){$('error').style.display='block';$('error').textContent=m;}
+function clearError(){$('error').style.display='none';}
+
+function askPassword(wrong){
+  return new Promise(res=>{
+    const dlg=$('pwdDlg');
+    $('pwdMsg').textContent=wrong?'Incorrect password. Please try again.':'This PDF is password protected.';
+    $('pwdInput').value='';dlg.returnValue='';dlg.showModal();
+    dlg.addEventListener('close',()=>res(dlg.returnValue==='ok'?$('pwdInput').value:null),{once:true});
+  });
+}
+let workerReady=false;
+async function ensureWorker(){
+  if(workerReady)return;
+  const url='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  try{
+    const t=await (await fetch(url)).text();
+    pdfjsLib.GlobalWorkerOptions.workerSrc=URL.createObjectURL(new Blob([t],{type:'text/javascript'}));
+  }catch(e){pdfjsLib.GlobalWorkerOptions.workerSrc=url;}
+  workerReady=true;
+}
+async function parsePdf(file){
+  if(typeof pdfjsLib==='undefined')throw new Error('The PDF library could not be loaded. Please check your internet connection and reload the page.');
+  await ensureWorker();
+  const task=pdfjsLib.getDocument({data:new Uint8Array(await file.arrayBuffer())});
+  task.onPassword=async(update,reason)=>{const p=await askPassword(reason===2);if(p===null)task.destroy();else update(p);};
+  let pdf;
+  try{pdf=await task.promise;}
+  catch(e){throw new Error(e&&e.name==='PasswordException'?'The PDF password was not provided or was incorrect.':'Could not open the PDF ('+(e&&e.message?e.message:'unknown error')+').');}
+  const lines=[];let chars=0;
+  for(let p=1;p<=pdf.numPages;p++){
+    setStatus(`Reading page ${p} of ${pdf.numPages}…`);
+    const page=await pdf.getPage(p);
+    const tc=await page.getTextContent();
+    const items=tc.items.filter(i=>i.str!==undefined).map(i=>({str:i.str,x:i.transform[4],y:i.transform[5],w:i.width}));
+    chars+=items.reduce((a,i)=>a+i.str.length,0);
+    lines.push(...groupLines(items));
+  }
+  if(chars<20)throw new Error('This PDF looks like a scanned image, so no text could be read. Please download the Excel/CSV version of the statement from your bank, or use a text-based PDF.');
+  return parsePdfLines(lines);
+}
+async function parseSheetFile(file,ext){
+  if(typeof XLSX==='undefined')throw new Error('The spreadsheet library could not be loaded. Please check your internet connection and reload the page.');
+  const wb=ext==='csv'?XLSX.read(await file.text(),{type:'string',cellDates:true}):XLSX.read(await file.arrayBuffer(),{type:'array',cellDates:true});
+  const all=[];let opening=null;
+  for(const n of wb.SheetNames){
+    const aoa=XLSX.utils.sheet_to_json(wb.Sheets[n],{header:1,raw:true,defval:''});
+    const r=parseSheetRows(aoa);all.push(...r.rows);if(opening==null)opening=r.opening;
+  }
+  return {rows:all,opening};
+}
+
+async function runFile(file){
+  clearError();$('results').style.display='none';
+  $('fname').style.display='block';$('fname').textContent='Selected: '+file.name+' ('+Math.round(file.size/1024)+' KB)';
+  setStatus('Reading '+file.name+'…');
+  try{
+    const ext=file.name.split('.').pop().toLowerCase();
+    let r;
+    if(ext==='pdf')r=await parsePdf(file);
+    else if(['xlsx','xls','xlsm','csv'].includes(ext))r=await parseSheetFile(file,ext);
+    else throw new Error('Unsupported file type. Please upload a PDF, Excel (.xlsx/.xls) or CSV file.');
+    RAW={rows:r.rows,opening:r.opening,name:file.name};
+    process();
+  }catch(e){showError(e.message||String(e));}
+  finally{setStatus('');}
+}
+function process(){
+  clearError();
+  try{
+    if(!RAW||!RAW.rows.length)throw new Error('No transactions could be found in this file. Make sure it is a bank statement with columns such as Date, Narration/Description, Debit/Withdrawal, Credit/Deposit and Balance. Statements in Excel/CSV format work best.');
+    let rows=orderRows(RAW.rows.map(r=>({...r})));
+    resolveDirections(rows,RAW.opening);
+    const mo=parseFloat($('opening').value);
+    const hasBal=fillBalances(rows,isNaN(mo)?null:mo);
+    rows=rows.filter(r=>r.debit||r.credit);
+    if(!rows.length)throw new Error('No debit or credit amounts could be identified in this file.');
+    LAST={res:analyze(rows,hasBal),rows,name:RAW.name,recon:reconcile(rows)};
+    render();
+    $('reBtn').style.display='inline-block';
+  }catch(e){showError(e.message||String(e));$('results').style.display='none';}
+}
+
+function render(){
+  const {res,rows,name,recon}=LAST;
+  $('results').style.display='block';
+  const k=[
+    ['Total credits',fmt(res.totalCredit)],['Total debits',fmt(res.totalDebit)],
+    ['Transactions',res.txns.toLocaleString('en-IN')],['Cheque bounces',res.totalBounces],
+    ['Average balance (overall)',res.overallAvg==null?'N/A':fmt(res.overallAvg)]
+  ];
+  $('kpis').innerHTML=k.map((x,i)=>`<div class="kpi${i===0?' hl':''}"><div class="l">${x[0]}</div><div class="v">${x[1]}</div></div>`).join('');
+  $('periodHint').textContent=`${name} · Statement period: ${fmtDate(res.first)} to ${fmtDate(res.last)}`;
+  const ml=m=>MON[m.m]+' '+m.y;
+  let h='<thead><tr><th>Month</th><th class="num">Total credit</th><th class="num">Total debit</th><th class="num">Net flow</th><th class="num">Cheque bounces</th><th class="num">Average balance</th><th class="num">Closing balance</th><th class="num">Txns</th></tr></thead><tbody>';
+  for(const m of res.months){
+    const net=m.credit-m.debit;
+    h+=`<tr><td><b>${ml(m)}</b></td><td class="num">${fmt(m.credit)}</td><td class="num">${fmt(m.debit)}</td><td class="num" style="color:${net<0?'#c8453f':'#1c6fbd'}">${net<0?'-':''}${fmt(Math.abs(net))}</td><td class="num"><span class="pill ${m.bounceCount?'bad':'ok'}">${m.bounceCount}</span></td><td class="num">${m.avgBal==null?'N/A':fmt(m.avgBal)}</td><td class="num">${m.closing==null?'N/A':fmt(m.closing)}</td><td class="num">${m.count}</td></tr>`;
+  }
+  const tn=res.totalCredit-res.totalDebit;
+  h+=`</tbody><tfoot><tr><td>Total</td><td class="num">${fmt(res.totalCredit)}</td><td class="num">${fmt(res.totalDebit)}</td><td class="num">${tn<0?'-':''}${fmt(Math.abs(tn))}</td><td class="num">${res.totalBounces}</td><td class="num">${res.overallAvg==null?'N/A':fmt(res.overallAvg)}</td><td class="num"></td><td class="num">${res.txns}</td></tr></tfoot>`;
+  $('monthTable').innerHTML=h;
+  if(!res.hasBal)$('periodHint').textContent+=' · No balance column was found, enter an opening balance above and click Re-analyze to compute average balances.';
+
+  const max=Math.max(1,...res.months.map(m=>Math.max(m.credit,m.debit)));
+  $('chart').innerHTML=res.months.map(m=>`<div class="grp"><div class="bars"><div class="bar cr" style="height:${m.credit/max*100}%" title="Credit ${esc(fmt(m.credit))}"></div><div class="bar dr" style="height:${m.debit/max*100}%" title="Debit ${esc(fmt(m.debit))}"></div></div><div class="lbl">${ml(m)}</div></div>`).join('');
+
+  if(res.parties.length){
+    const top=res.parties[0].total;
+    $('partyTable').innerHTML='<thead><tr><th>Rank</th><th>Party</th><th class="num">Payments</th><th class="num">Total received</th><th>Share of party credits</th></tr></thead><tbody>'+
+      res.parties.map((p,i)=>`<tr><td><span class="rank">${i+1}</span></td><td><b>${esc(p.name)}</b></td><td class="num">${p.count}</td><td class="num">${fmt(p.total)}</td><td><div class="share"><div style="width:${(p.total/top*100).toFixed(0)}%"></div></div><span style="font-size:12px;color:#5f7a95">${(p.total/res.partyTotal*100).toFixed(1)}%</span></td></tr>`).join('')+'</tbody>';
+  }else $('partyTable').innerHTML='<tbody><tr><td>No named payers could be identified from the credit narrations.</td></tr></tbody>';
+  let note=`Party names are read from the transaction narration (NEFT / RTGS / IMPS / UPI details), so they are best-effort. Bank interest and cash deposits are excluded because they have no paying party.`;
+  if(res.unattr)note+=` ${res.unattr} credit(s) had no readable party name and were left out.`;
+  $('partyNote').textContent=note;
+
+  if(res.parties.length){
+    const ps=res.parties,colTot=ps.map(()=>0);let gt=0;
+    let ph='<thead><tr><th>Month</th>'+ps.map(p=>`<th class="num">${esc(p.name)}</th>`).join('')+'<th class="num">Total (top 5)</th></tr></thead><tbody>';
+    for(const m of res.months){
+      let rt=0;
+      ph+=`<tr><td><b>${ml(m)}</b></td>`+ps.map((p,i)=>{const v=p.byMonth[m.key]||0;colTot[i]+=v;rt+=v;return `<td class="num">${v?fmt(v):'<span style="color:#9fb6cc">–</span>'}</td>`;}).join('')+`<td class="num"><b>${rt?fmt(rt):'–'}</b></td></tr>`;
+      gt+=rt;
+    }
+    ph+='</tbody><tfoot><tr><td>Total</td>'+colTot.map(v=>`<td class="num">${fmt(v)}</td>`).join('')+`<td class="num">${fmt(gt)}</td></tr></tfoot>`;
+    $('partyMonthTable').innerHTML=ph;
+  }else $('partyMonthTable').innerHTML='';
+
+  const withEmi=res.months.filter(m=>m.emi>0);
+  if(withEmi.length){
+    $('emiHint').textContent=`Total EMI paid: ${fmt(res.totalEmi)} · Average per month with EMI: ${fmt(res.totalEmi/withEmi.length)} · ${res.emiTxns.length} EMI debit(s) found`;
+    $('emiTable').innerHTML='<thead><tr><th>Month</th><th class="num">EMI paid</th><th class="num">No. of EMI debits</th><th>Lender-wise split</th></tr></thead><tbody>'+
+      res.months.map(m=>`<tr><td><b>${ml(m)}</b></td><td class="num">${m.emi?fmt(m.emi):'<span style="color:#9fb6cc">–</span>'}</td><td class="num">${m.emiCount||'–'}</td><td>${Object.entries(m.lenders).map(([n,v])=>`${esc(n)}: ${fmt(v)}`).join('<br>')||'<span style="color:#9fb6cc">–</span>'}</td></tr>`).join('')+
+      `</tbody><tfoot><tr><td>Total</td><td class="num">${fmt(res.totalEmi)}</td><td class="num">${res.emiTxns.length}</td><td></td></tr></tfoot>`;
+    $('emiTxnTable').innerHTML='<thead><tr><th>Date</th><th>Narration</th><th>Lender</th><th class="num">Amount</th></tr></thead><tbody>'+
+      res.emiTxns.map(t=>`<tr><td>${fmtDate(t.date)}</td><td>${esc(t.desc)}</td><td>${esc(t.lender)}</td><td class="num">${fmt(t.amount)}</td></tr>`).join('')+'</tbody>';
+  }else{
+    $('emiHint').textContent='No EMI or loan-repayment debits were detected in this statement.';
+    $('emiTable').innerHTML='';$('emiTxnTable').innerHTML='';
+  }
+
+  if(res.bounces.length){
+    $('bounceCard').style.display='block';
+    $('bounceTable').innerHTML='<thead><tr><th>Date</th><th>Narration</th><th>Type</th><th class="num">Amount</th></tr></thead><tbody>'+
+      res.bounces.map(b=>`<tr><td>${fmtDate(b.date)}</td><td>${esc(b.desc)}</td><td><span class="pill ${b.type==='Cheque returned'?'bad':'ok'}">${b.type}</span></td><td class="num">${fmt(b.amount)}</td></tr>`).join('')+'</tbody>';
+  }else $('bounceCard').style.display='none';
+
+  const pct=recon.tot?Math.round(recon.ok/recon.tot*100):null;
+  $('recon').innerHTML=`<span class="chip">${res.txns} transactions read</span>`+
+    (pct!=null?`<span class="chip">Balance check: ${pct}% of rows reconcile${pct<90?' (some rows may be mis-read, please verify)':''}</span>`:'');
+  $('txnTable').innerHTML='<thead><tr><th>Date</th><th>Narration</th><th class="num">Debit</th><th class="num">Credit</th><th class="num">Balance</th></tr></thead><tbody>'+
+    rows.slice(0,100).map(r=>`<tr><td>${fmtDate(r.date)}</td><td>${esc(r.desc)}</td><td class="num">${r.debit?fmt(r.debit):''}</td><td class="num">${r.credit?fmt(r.credit):''}</td><td class="num">${r.balance==null?'':fmt(r.balance)}</td></tr>`).join('')+'</tbody>';
+  $('results').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function downloadCsv(){
+  if(!LAST)return;
+  const {res}=LAST;const q=v=>'"'+String(v).replace(/"/g,'""')+'"';
+  const L=[['Month','Total Credit','Total Debit','Cheque Bounces','Average Balance','Closing Balance'].map(q).join(',')];
+  res.months.forEach(m=>L.push([MON[m.m]+' '+m.y,m.credit.toFixed(2),m.debit.toFixed(2),m.bounceCount,m.avgBal==null?'':m.avgBal.toFixed(2),m.closing==null?'':m.closing.toFixed(2)].map(q).join(',')));
+  L.push('');L.push(['Rank','Top Party','Payments','Total Received'].map(q).join(','));
+  res.parties.forEach((p,i)=>L.push([i+1,p.name,p.count,p.total.toFixed(2)].map(q).join(',')));
+  L.push('');L.push(['Month'].concat(res.parties.map(p=>p.name)).concat(['EMI Paid']).map(q).join(','));
+  res.months.forEach(m=>L.push([MON[m.m]+' '+m.y].concat(res.parties.map(p=>(p.byMonth[m.key]||0).toFixed(2))).concat([m.emi.toFixed(2)]).map(q).join(',')));
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([L.join('\n')],{type:'text/csv'}));
+  a.download='bank-statement-summary.csv';a.click();
+}
+
+const drop=$('drop');
+$('file').addEventListener('change',e=>{if(e.target.files[0])runFile(e.target.files[0]);e.target.value='';});
+['dragenter','dragover'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('over');}));
+['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('over');}));
+drop.addEventListener('drop',e=>{const f=e.dataTransfer.files[0];if(f)runFile(f);});
+$('sampleBtn').addEventListener('click',()=>{
+  RAW={rows:sampleRows(),opening:null,name:'Sample data (fictional statement, Jun–Nov 2026)'};
+  $('fname').style.display='block';$('fname').textContent='Using built-in sample data';
+  process();
+});
+$('reBtn').addEventListener('click',process);
+$('csvBtn').addEventListener('click',downloadCsv);
+$('printBtn').addEventListener('click',()=>window.print());
+</script>
+</body>
+</html>
