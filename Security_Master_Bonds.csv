@@ -1,0 +1,8 @@
+ISIN,Security Name,Category,Face Value,Coupon %,Coupon Frequency (per year),Maturity Date,Listed (Y/N)
+IN002023Z718,7.18% GOI 2033 (G-Sec),Government Securities,100,7.18,2,22-08-2033,Y
+IN002024Z710,7.10% GOI 2034 (G-Sec),Government Securities,100,7.1,2,08-04-2034,Y
+IN002025Z364,364 Day T-Bill 14-Jan-2027,Government Securities,100,0.0,0,14-01-2027,Y
+INE0BI107T34,Bharat Infra Finance 8.20% Tax Free Bond 2034,Tax-Free Bonds,1000,8.2,1,25-01-2034,Y
+INE0AH108N28,Apex Housing Finance 7.85% NCD 2028,Corporate Bonds,100000,7.85,1,15-06-2028,Y
+INE0KP109N30,Kestrel Power Grid 7.40% NCD 2030,Corporate Bonds,100000,7.4,1,30-09-2030,Y
+INE0SB110B33,Summit Bank 7.70% Infra Bond 2033,Corporate Bonds,100000,7.7,1,20-03-2033,Y
