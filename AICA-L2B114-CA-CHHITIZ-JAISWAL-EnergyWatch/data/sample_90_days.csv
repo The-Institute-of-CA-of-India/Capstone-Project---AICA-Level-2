@@ -1,0 +1,91 @@
+date,energy_kwh,production_units,operating_hours,notes
+2026-09-01,1754.16,657,8,Regular production
+2026-09-02,1274.67,455,8,Regular production
+2026-09-03,1230.54,444,8,Regular production
+2026-09-04,1854.73,709,8,Regular production
+2026-09-05,1632.62,609,8,Regular production
+2026-09-06,114.89,0,0,Scheduled non-production day
+2026-09-07,1005.28,345,8,Regular production
+2026-09-08,1689.0,638,8,Regular production
+2026-09-09,950.75,343,8,Regular production
+2026-09-10,1784.85,689,8,Regular production
+2026-09-11,1588.22,609,8,Regular production
+2026-09-12,1301.9,472,8,Regular production
+2026-09-13,630.37,0,0,Scheduled non-production day
+2026-09-14,1143.3,411,8,Regular production
+2026-09-15,1777.33,687,8,Regular production
+2026-09-16,1223.05,440,8,Regular production
+2026-09-17,1866.52,720,8,Regular production
+2026-09-18,1079.71,379,8,Regular production
+2026-09-19,1404.33,513,8,Regular production
+2026-09-20,99.98,0,0,Scheduled non-production day
+2026-09-21,1003.42,352,8,Regular production
+2026-09-22,1379.54,523,8,Regular production
+2026-09-23,1006.76,370,8,Regular production
+2026-09-24,1683.6,646,8,Regular production
+2026-09-25,1357.11,515,8,Regular production
+2026-09-26,992.04,353,8,Regular production
+2026-09-27,101.8,0,0,Scheduled non-production day
+2026-09-28,1014.43,370,8,Regular production
+2026-09-29,1250.84,449,8,Regular production
+2026-09-30,1483.24,562,8,Regular production
+2026-10-01,1726.46,655,8,Regular production
+2026-10-02,2048.5,511,8,Regular production
+2026-10-03,1189.0,437,8,Regular production
+2026-10-04,97.72,0,0,Scheduled non-production day
+2026-10-05,1755.99,679,8,Regular production
+2026-10-06,1133.58,417,8,Regular production
+2026-10-07,1595.18,603,8,Regular production
+2026-10-08,1397.19,524,8,Regular production
+2026-10-09,1314.03,468,8,Regular production
+2026-10-10,1622.99,615,8,Regular production
+2026-10-11,111.51,0,0,Scheduled non-production day
+2026-10-12,1042.16,358,8,Regular production
+2026-10-13,1249.37,447,8,Regular production
+2026-10-14,1398.19,535,8,Regular production
+2026-10-15,1325.98,467,8,Regular production
+2026-10-16,1658.43,620,8,Regular production
+2026-10-17,1804.1,697,8,Regular production
+2026-10-18,482.07,0,0,Scheduled non-production day
+2026-10-19,1455.99,532,8,Regular production
+2026-10-20,1104.22,403,8,Regular production
+2026-10-21,1298.11,465,8,Regular production
+2026-10-22,1632.26,605,8,Regular production
+2026-10-23,1269.92,464,8,Regular production
+2026-10-24,2210.42,628,8,Regular production
+2026-10-25,104.89,0,0,Scheduled non-production day
+2026-10-26,1129.98,400,8,Regular production
+2026-10-27,1526.23,590,8,Regular production
+2026-10-28,1088.74,386,8,Regular production
+2026-10-29,1109.19,408,8,Regular production
+2026-10-30,1432.56,546,8,Regular production
+2026-10-31,1693.93,635,8,Regular production
+2026-11-01,113.43,0,0,Scheduled non-production day
+2026-11-02,1454.33,569,8,Regular production
+2026-11-03,955.63,335,8,Regular production
+2026-11-04,1766.66,678,8,Regular production
+2026-11-05,1563.7,604,8,Regular production
+2026-11-06,1854.28,714,8,Regular production
+2026-11-07,1123.61,387,8,Regular production
+2026-11-08,108.57,0,0,Scheduled non-production day
+2026-11-09,971.41,331,8,Regular production
+2026-11-10,1835.99,699,8,Regular production
+2026-11-11,1543.9,586,8,Regular production
+2026-11-12,1894.97,720,8,Regular production
+2026-11-13,1755.26,650,8,Regular production
+2026-11-14,1328.26,482,8,Regular production
+2026-11-15,101.01,0,0,Scheduled non-production day
+2026-11-16,1956.18,431,8,Regular production
+2026-11-17,1637.45,606,8,Regular production
+2026-11-18,1620.63,601,8,Regular production
+2026-11-19,1527.1,580,8,Regular production
+2026-11-20,994.04,339,8,Regular production
+2026-11-21,1339.18,487,8,Regular production
+2026-11-22,110.44,0,0,Scheduled non-production day
+2026-11-23,1654.78,620,8,Regular production
+2026-11-24,1073.27,370,8,Regular production
+2026-11-25,1051.94,365,8,Regular production
+2026-11-26,1857.47,719,8,Regular production
+2026-11-27,1744.91,667,8,Regular production
+2026-11-28,1540.17,573,8,Regular production
+2026-11-29,108.23,0,0,Scheduled non-production day

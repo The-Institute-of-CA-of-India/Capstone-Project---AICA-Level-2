@@ -1,0 +1,12 @@
+date,energy_kwh,production_units,operating_hours,notes
+2026-09-01,1754.16,657,8,Regular production
+2026-09-02,-10,455,8,Regular production
+not-a-date,1230.54,444,8,Regular production
+2026-09-04,1854.73,missing,8,Regular production
+2026-09-05,1632.62,609,30,Regular production
+2026-09-06,114.89,0,0,Scheduled non-production day
+2026-09-07,1005.28,345,8,Regular production
+2026-09-08,1689.0,638,8,Regular production
+2026-09-09,950.75,343,8,Regular production
+2026-09-10,1784.85,689,8,Regular production
+2026-09-01,1754.16,657,8,Regular production

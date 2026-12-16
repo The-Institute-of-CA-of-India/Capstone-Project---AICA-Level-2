@@ -1,0 +1,32 @@
+{
+  "true_positives": 5,
+  "false_positives": 0,
+  "false_negatives": 0,
+  "precision": 1.0,
+  "recall": 1.0,
+  "summary": {
+    "valid_days": 90,
+    "total_kwh": 113274.67000000001,
+    "total_cost": 906197.3600000001,
+    "production_units": 40468.0,
+    "weighted_kwh_per_unit": 2.799117080162104,
+    "anomaly_days": 5,
+    "idle_review_days": 13,
+    "flagged_excess_kwh": 2867.61804915815,
+    "flagged_excess_cost": 22940.9443932652
+  },
+  "model": {
+    "method": "Robust linear baseline: fixed daily load + production \u00d7 variable load",
+    "fixed_load_kwh": 180.16961232704057,
+    "variable_kwh_per_unit": 2.35081774610003,
+    "residual_centre_kwh": 3.8297508278939176,
+    "residual_scale_kwh": 26.731590845350382,
+    "reference_days": 90,
+    "operating_reference_days": 77,
+    "tariff": 8.0,
+    "sensitivity": 3.0,
+    "minimum_excess_pct": 15.0,
+    "reference_mode": "Exploratory fit to uploaded data",
+    "warnings": []
+  }
+}
