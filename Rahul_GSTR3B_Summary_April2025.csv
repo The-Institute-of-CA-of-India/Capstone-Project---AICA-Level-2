@@ -1,0 +1,5 @@
+Category,Taxable value,CGST,SGST,IGST
+Outward taxable supplies,147000,9630,9630,7200
+Eligible ITC,50000,4500,4500,0
+Reverse charge,0,0,0,0
+Net payable,,5130,5130,7200

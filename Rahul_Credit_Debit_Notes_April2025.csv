@@ -1,0 +1,3 @@
+Date,Note,Type,Original invoice,HSN,Taxable adjustment,CGST,SGST,IGST
+2025-04-25,CN01,Credit,R001,8471,-5000,-450,-450,0
+2025-04-26,DN01,Debit,R001,8471,2000,180,180,0

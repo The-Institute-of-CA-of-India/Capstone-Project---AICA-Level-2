@@ -1,0 +1,2 @@
+Invoice,Supplier,Taxable value,CGST,SGST,IGST,Eligible ITC
+P001,Demo Supplier,50000,4500,4500,0,9000
