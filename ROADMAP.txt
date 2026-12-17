@@ -1,0 +1,28 @@
+INTERNAL AUDIT AI AGENT — DEVELOPMENT ROADMAP
+Phase 1: Implemented in earlier editions and retained in V2.0.
+Multi-source ingestion, 60 dataset categories, ledger heads, bank accounts,
+cash verification inputs, asset calculations, ATR, risk scoring, reviewer
+workflow, reports and synthetic demonstration.
+Phase 2: Selected specialist automation implemented and tested in V2.0.
+18 procedures: procurement, GST, TDS, payroll, ROC, loan, stock, depreciation,
+receivable/payable comparisons. Results are based on supplied data/criteria.
+Remaining Phase 2 scope: full transaction-level multi-line and cumulative
+PO/GRN/invoice allocations; full trial balance, control accounts and financial
+statement reconciliation; legal rule engine with versioned effective dates,
+validated rates/thresholds, sections, exemptions and client applicability;
+MSME, PF, ESI, RCM and ITC eligibility; loan contractual calculation options;
+industry-specific cost accounting, production and internal control tests;
+risk-based sampling with complete population and sampling documentation.
+Phase 3: Planned — verified legal/accounting knowledge base, RAG, OCR and
+optional generative AI explanation service. Source citations and manager
+approval mandatory; explicit consent before any external processing.
+Phase 4: Planned — secure multi-user client separation and authentication,
+independent maker-checker, engagement planning/calendar, evidence retention,
+backup/restore, approved report publication and production security testing.
+Phase 5: Planned — read-only ERP/Tally integration, periodic audit runs,
+continuous monitoring, alerts, multi-location dashboards and pilot evaluation.
+
+Do not represent planned functionality as implemented. Validate the capstone
+locally and measure detection accuracy, false positives, completeness and
+review time before estimating manpower/cost savings. Maintain professional
+judgement and applicable confidentiality obligations.

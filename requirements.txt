@@ -1,9 +1,6 @@
-# Vendor Name Matching: third party libraries
-# Everything else comes with Python 3.8 or newer.
-# The tool installs these by itself on first run, so this file is only needed
-# for a manual install:   pip install -r requirements.txt
-#
-# Tested with Python 3.13, PyQt5 5.15.11, openpyxl 3.1.5 and reportlab 5.0.1
-PyQt5>=5.15
-openpyxl>=3.1
-reportlab>=3.6
+# Optional packages for Excel import and Office report generation.
+# Core CSV audit and HTML/CSV reports need no third-party packages.
+openpyxl>=3.1,<4
+python-docx>=1.1,<2
+reportlab>=4,<5
+xlsxwriter>=3.1,<4

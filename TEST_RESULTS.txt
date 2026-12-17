@@ -1,0 +1,38 @@
+INTERNAL AUDIT AI AGENT V2.0 - ACTUAL TEST RESULTS
+================================================
+Python 3.13.5, Linux.
+Command: python -m unittest discover -s tests -v
+
+test_abc_demo_complete_and_idempotent (test_complete.CompleteEditionTests.test_abc_demo_complete_and_idempotent) ... ok
+test_excel_debit_credit_mapping (test_complete.CompleteEditionTests.test_excel_debit_credit_mapping) ... ok
+test_http_workflow_and_individual_removal (test_complete.CompleteEditionTests.test_http_workflow_and_individual_removal) ... ok
+test_optional_ml_failure (test_complete.CompleteEditionTests.test_optional_ml_failure) ... ok
+test_ambiguous_bank (test_engine.TestAudit.test_ambiguous_bank) ... ok
+test_asset (test_engine.TestAudit.test_asset) ... ok
+test_bank (test_engine.TestAudit.test_bank) ... ok
+test_cash (test_engine.TestAudit.test_cash) ... ok
+test_duplicate_detection (test_engine.TestAudit.test_duplicate_detection) ... ok
+test_machine_learning (test_engine.TestAudit.test_machine_learning) ... ok
+test_project_workflow_exports (test_engine.TestAudit.test_project_workflow_exports) ... ok
+test_rejected_rows_and_money (test_engine.TestAudit.test_rejected_rows_and_money) ... ok
+test_risk_atr (test_engine.TestAudit.test_risk_atr) ... ok
+test_core_demo_and_fallback_reports_without_site_packages (test_no_packages.NoPackageTests.test_core_demo_and_fallback_reports_without_site_packages) ... ok
+test_csv_invalid_width_and_duplicate_headers (test_no_packages.NoPackageTests.test_csv_invalid_width_and_duplicate_headers) ... ok
+test_ambiguous_keys_not_force_matched (test_specialist.SpecialistTests.test_ambiguous_keys_not_force_matched) ... ok
+test_coverage_and_evidence (test_specialist.SpecialistTests.test_coverage_and_evidence) ... ok
+test_export_contains_specialist_coverage (test_specialist.SpecialistTests.test_export_contains_specialist_coverage) ... ok
+test_missing_and_invalid_are_not_passes (test_specialist.SpecialistTests.test_missing_and_invalid_are_not_passes) ... ok
+test_no_answer_key_required (test_specialist.SpecialistTests.test_no_answer_key_required) ... ok
+test_planted_non_numeric_flags (test_specialist.SpecialistTests.test_planted_non_numeric_flags) ... ok
+test_planted_numeric_differences (test_specialist.SpecialistTests.test_planted_numeric_differences) ... ok
+test_sales_basis_and_partial_month_guard (test_specialist.SpecialistTests.test_sales_basis_and_partial_month_guard) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 4.634s
+
+OK
+
+Python compileall and node --check static/app.js passed.
+23 tests passed, including an HTTP demo/export subprocess launched with python -S (no site-packages).
+Full installed environment: 150 candidate findings, 111 Phase 2. Without site-packages: 140.
+Windows/Python 3.15.2 and interactive browser rendering not tested.
