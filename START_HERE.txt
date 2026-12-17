@@ -1,24 +1,126 @@
-LIFE PLANNER
-1. Extract the ZIP completely. Do not run inside the ZIP.
-2. Double-click Run_Life_Planner.bat on Windows.
-3. Requires Python 3 with Tkinter (included in the standard Windows installer).
-   No pip packages, subscriptions or API keys required.
-4. Add your real tasks and choose date/time, reminder lead and repeat pattern.
-   Work: client follow-up, payroll review, meetings.
-   Daughter / School: homework, activity day, uniform, school bag.
-   Home / Personal: appointments, shopping, family tasks.
-5. Tomorrow is the default view. Today and All active also show relevant tasks;
-   check All active for overdue items. Completed tasks remain in Completed.
-6. Complete a recurring task to create its next future occurrence automatically.
-   Missed occurrences are skipped, not duplicated. Monthly dates are clamped to
-   the last valid day; following months use that clamped date.
-7. Reminders appear with a sound inside desktop popup windows. Keep this app
-   open (minimized is fine), your computer awake, and your clock/time zone correct.
-   There are no mobile, WhatsApp, email or closed-app notifications.
-   Unfinished tasks repeat reminders every 30 minutes. Snooze delays 10 minutes.
-   On reopening, overdue reminders resume. Run only one app window at a time.
-8. Data persists in LOCALAPPDATA\MunazzaLifePlanner\planner.sqlite3 on Windows.
-   CSV exports include all tasks for reference; CSV import is not included.
-   For full recovery, close the app and copy planner.sqlite3 to a safe backup.
-9. This is an offline planner, not an AI scheduling service. No school or work
-   account is connected and no real reminders are configured until you add tasks.
+INTERNAL AUDIT AI AGENT — VERSION 2.0 CAPSTONE EDITION
+Developed for CA Brijesh Pednekar | AI in CA Level 2 Capstone
+================================================================
+QUICK START — WINDOWS
+1. Stop older audit servers using Ctrl+C. Back up the ENTIRE local_data
+   folder (or custom AUDIT_AGENT_DATA folder) before deleting old versions.
+2. Extract this complete ZIP to a new folder. Do not run from inside the ZIP.
+3. Double-click START_AUDIT_AGENT.bat, next to app.py. It uses Python 3.10+
+   (including 3.15; no artificial upper version restriction). Core CSV audit
+   starts with Python alone, using its standard library. No pip installation
+   is required to start the core. The Windows launcher is not Windows-tested.
+4. Keep the black command window open. Open http://127.0.0.1:8765 if the
+   browser does not open automatically. This is a local Python application;
+   HTML/CSS/JS are its browser interface, not a cloud service.
+5. Click Load ABC Ltd. demo. A complete synthetic quarterly engagement is
+   loaded, processed and saved locally. This is not a real client.
+6. Review Phase 2 procedure coverage on Overview and candidates under Ledger
+   scrutiny. Management actions, ATR, banking, assets, cash and reports are
+   available through the left menu. Use Reports & exports to download results.
+
+OPTIONAL LIBRARIES — INSTALL ONLY IF NEEDED
+The application can import CSV and generate printable HTML audit reports,
+HTML management representation forms and a ZIP of CSV working papers
+without third-party packages. Open the HTML file and print/save as PDF.
+Native XLSX import requires openpyxl; DOCX reports require python-docx;
+native PDF reports require reportlab; XLSX working papers require xlsxwriter;
+optional Isolation Forest requires scikit-learn (and its dependencies).
+To install these on Windows, stop the application, open CMD in its folder
+(type cmd into the File Explorer address bar), and run:
+    START_AUDIT_AGENT.bat --install-extras
+The same launcher creates a private .venv when needed and attempts each
+optional package separately. Internet access is required for installation.
+If a compatible package build is unavailable for Python 3.15.2, the core
+still works. A tested Linux combination was Python 3.13.5 with openpyxl
+3.1.5, python-docx 1.2.0, reportlab 4.4.9, xlsxwriter 3.2.9 and
+scikit-learn 1.8.0. Windows/Python 3.15.2 and library builds are unverified.
+You can install a compatible Python version alongside 3.15.2 if needed,
+then create a .venv with that specific interpreter. Do not remove 3.15.2.
+If an incomplete .venv exists, rename only .venv (not local_data) and retry.
+You can start directly with `py app.py` from the application folder.
+
+DEMONSTRATION — ABC LTD.
+The bundled ABC sample pack contains 51 CSV source files; the one-click
+loader selects 44 non-overlapping files, including component ledgers and
+supporting schedules. 324 valid in-period ledger transactions across 15
+module/head combinations. Bank A and Bank B independently matched 60 and
+58 transactions. Simulated cash shortage INR 1,800. 12 valid fixed assets,
+5 prior audit findings. Two source rows rejected, visible in import quality.
+The demo button is idempotent: it opens the existing V2 demonstration rather
+than overwriting manager changes. Create a new engagement for manual tests.
+The 03_Answer_Key folder holds older Phase 1 training references plus new
+V2 actual findings, specialist coverage and planted-error cross-checks.
+Never upload answer-key files as audit evidence. Data is fictional; identifiers,
+training deadlines, contractual rates and simulated physical evidence are
+not real and must not be interpreted as law or real financial records.
+
+ACTUAL CLIENT WORKFLOW
+* Create an engagement with client/constitution, start/end date, frequency,
+  scope and manager. Monthly, quarterly, half-yearly and annual are options.
+* Import one or more CSVs (or optional XLSX, first worksheet only), select
+  the dataset type and preview/edit field mappings. All 60 types have CSV
+  templates and a detailed field mapping guide. Each source can be removed
+  individually; original bytes and historical observations remain retained.
+* Do not import both a consolidated GL and its component ledgers. Exact file
+  hashes prevent repeat imports; cross-file overlap is not fully deduplicated.
+* Map bank account labels consistently: same label for book and statement,
+  different labels for different bank accounts. Set separate opening balances.
+  Cash records must refer to one cash pool. Receipts positive, payments negative.
+* For PO/GRN matching, retain vendor ID, PO, GRN, item code, quantity and unit
+  rate in the purchase ledger. This is a unique-line comparison, not a full
+  cumulative goods-receipt allocation system; ambiguous keys need review.
+* GST invoice comparisons require unique invoice keys. Use month labels
+  YYYY-MM and complete calendar-month audit periods. For sales vs GSTR-1,
+  confirm the ledger amount is taxable value excluding GST in configuration;
+  otherwise that procedure is explicitly not performed. Differences can be
+  caused by timing, amendments, credit notes or eligibility adjustments.
+* TDS books-vs-26Q requires full financial quarters, with labels such as
+  Q1 FY 2026-27. Expected TDS and interest comparisons use supplied, independently
+  approved benchmark amounts, not statutory rates or automatic legal inference.
+* ROC tracker and challan target dates must be independently approved before
+  use. Set the compliance review as-of date. Demo dates are fictional only.
+  Other audit ageing/ATR computations are as at the audit period end.
+* Book depreciation comparison uses Q1 April-June column/SLM assumptions only.
+  For other periods the dedicated comparison is not performed. Physical cash
+  or stock count evidence requires independent verification and user input.
+* Run audit. Review specialist procedure status (Performed, Partial or Not
+  performed). Partial indicates rejected inputs; missing columns/data block a
+  procedure instead of showing a clean result. Procedure results apply to
+  supplied populations only. Check completeness and reconcile to trial balance.
+* Review findings and risk scores, attach/record evidence references, obtain
+  actual management responses and assign actions, dates and owners. No closure
+  without reviewer approval and evidence. Source removal/settings changes
+  invalidate results until audit rerun. Manager-reviewed reports are drafts.
+
+PHASE 2 IMPLEMENTED (18 SPECIALIST PROCEDURES)
+PO/GRN unique-line matching; PO approval/inspection; vendor shared accounts;
+GST books vs 2B; sales vs GSTR-1; GSTR-1 vs 3B output; 2B vs 3B ITC;
+TDS expected-vs-booked; 26Q; challans; payroll vs 24Q; payroll bank/attendance/
+arithmetic; ROC tracker; loan benchmark and roll-forward; stock count and
+movement; Q1 book depreciation comparison; receivable and payable ageing.
+Each specialist finding enters the same review/management workflow as Phase 1
+and links to the source file/hash/row. Current coverage is included in exports.
+
+MIGRATION (OPTIONAL)
+With applications stopped, copy a separately backed-up entire local_data folder
+from an earlier ChatGPT edition into the NEW folder BEFORE first start. Only
+projects.sqlite3 databases from the earlier ChatGPT editions are eligible;
+ICAI's separate audit.db schema is not migrated. Preserve separate backups.
+For old projects, some new fields (quantity and unit_rate_INR) may need source
+removal/re-import with new mappings. Do not combine consolidated and component
+exports. Review every retained project, rerun audit after migration and verify
+findings. No client database is shipped in the ZIP. Do not delete old backups.
+
+LIMITATIONS & ROADMAP
+Phase 2 implements selected record reconciliations, not comprehensive legal
+compliance or an audit assurance opinion. GST/TDS/ROC applicability, sections,
+actual deadlines, rates, SIA/AS/Ind AS criteria and industry rules need verified
+professional approval. No live portal connection, ERP integration, automated
+physical verification, external confirmation, certified final audit opinion,
+full trial balance/financial statement reconciliation or production security.
+The application is a local single-user capstone prototype. No cloud/API key
+required. Machine learning optional; findings are candidate exceptions, not
+proof of fraud. Generative AI, RAG and OCR are NOT included in this version.
+No production authentication, encrypted DB or multi-user roles. Protect access
+and storage of actual client data, and maintain independent secure backups.
+See ROADMAP.txt for remaining modules. See TEST_RESULTS.txt for actual tests.

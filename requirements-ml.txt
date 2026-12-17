@@ -1,0 +1,2 @@
+# Optional anomaly detection. Rule-based audit still runs without this package.
+scikit-learn>=1.5,<2
