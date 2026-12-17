@@ -1,0 +1,4 @@
+HSN,Description,Category,Taxable value,CGST,SGST,IGST,Total
+8471,Computer equipment,B2B,97000,5130,5130,7200,114460
+8471,Computer equipment,B2C,50000,4500,4500,0,59000
+TOTAL,,,147000,9630,9630,7200,173460

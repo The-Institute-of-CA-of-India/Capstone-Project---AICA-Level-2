@@ -1,0 +1,3 @@
+Date,Invoice,Customer,Recipient GSTIN (demo),Place of supply,HSN,Taxable value,GST rate %,CGST,SGST,IGST,Total
+2025-04-05,R001,Demo Office A,DEMO-GSTIN-A,Maharashtra,8471,60000,18,5400,5400,0,70800
+2025-04-12,R002,Demo Office B,DEMO-GSTIN-B,Gujarat,8471,40000,18,0,0,7200,47200
