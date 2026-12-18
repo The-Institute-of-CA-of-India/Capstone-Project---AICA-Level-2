@@ -1,0 +1,33 @@
+﻿EVOLO by Homecraft - Cost Estimate
+Project,Compact U-Kitchen with Study (Sample)
+Client,Sample Client (dummy)
+Quotation no,Q-001
+
+Section,Item,Qty,Unit,Rate (INR),Amount (INR)
+Civil and finishes,Kitchen & Utility - floor (Beige Marble Polished Tile),24.75,m2,2800,69300
+Civil and finishes,Kitchen & Utility - walls (Ceramic Subway Tile & White Emulsion),53.34,m2,900,48006
+Civil and finishes,Kitchen & Utility - ceiling (Plaster White with Recessed Spotlights),24.75,m2,520,12870
+Civil and finishes,Study / Puja Area - floor (Engineered Timber),7.5,m2,2200,16500
+Civil and finishes,Study / Puja Area - walls (Soft Off-White),33,m2,260,8580
+Civil and finishes,Study / Puja Area - ceiling (Standard White),7.5,m2,320,2400
+Doors and windows,Doors (1 nos),1.89,m2,9000,17010
+Doors and windows,Windows (1 nos),2.25,m2,6500,14625
+Doors and windows,Openings and grills (1 nos),2.52,m2,3500,8820
+Furniture and fittings,Side-by-Side Refrigerator,1,nos,45000,45000
+Furniture and fittings,Hob & Chimney Unit,1,nos,45000,45000
+Furniture and fittings,Wet Zone Sink & Faucet,1,nos,45000,45000
+Furniture and fittings,Tall Pantry Unit,1,nos,45000,45000
+
+,,,,Subtotal,378111
+,,,,Contingency 5%,18905.55
+,,,,Taxable value,397016.55
+,,,,CGST 9%,35731.49
+,,,,SGST 9%,35731.49
+,,,,Grand total,468479.53
+,,,,Client budget,500000
+,,,,Under budget by,31520.47
+
+Payment schedule
+On order (30%),140543.86
+On progress (40%),187391.81
+On handover (30%),140543.86
