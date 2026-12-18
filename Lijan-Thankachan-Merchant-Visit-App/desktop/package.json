@@ -1,0 +1,23 @@
+{
+  "name": "merch-visits",
+  "productName": "Merch Visits",
+  "version": "2.1.0",
+  "description": "Merchandiser visits, stock checks and visit planning",
+  "author": "Merch Visits",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "pack:win": "electron-builder --win dir --x64"
+  },
+  "build": {
+    "appId": "com.merchvisits.app",
+    "productName": "Merch Visits",
+    "files": ["main.js", "icon.png", "web/**/*"],
+    "win": { "target": "dir", "signAndEditExecutable": false },
+    "directories": { "output": "dist" }
+  },
+  "devDependencies": {
+    "electron": "33.2.1",
+    "electron-builder": "25.1.8"
+  }
+}
