@@ -1,0 +1,6 @@
+{
+  "name": "EVOLO-By Homecraft",
+  "description": "Home Interior Planning, 2D Drawings, and 3D Visualization App",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

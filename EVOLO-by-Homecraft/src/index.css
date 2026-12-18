@@ -1,0 +1,7 @@
+@import "tailwindcss";
+
+@media print {
+  header { display: none !important; }
+  main { padding: 0 !important; }
+  body { background: #fff !important; }
+}
