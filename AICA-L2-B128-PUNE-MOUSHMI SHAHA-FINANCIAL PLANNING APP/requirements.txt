@@ -1,0 +1,6 @@
+﻿PyQt6>=6.7
+reportlab>=4.2
+matplotlib>=3.9
+openpyxl>=3.1
+pypdfium2>=4.30
+pyinstaller>=6.10
