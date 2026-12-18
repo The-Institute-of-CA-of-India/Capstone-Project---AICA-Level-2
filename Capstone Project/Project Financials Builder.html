@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Project Financials Builder</title>
+<meta name="claude:search" content="A project report and projected financials generator for bank loan proposals in India. Enter capital expenditure, loan terms, entity and industry to get five years of profit and loss, balance sheet, cash flow, ratios and DSCR as an Excel file, then edit and upload it to recalculate. Also known as a CMA-style projection or project report maker.">
+<style>
+:root{--bg:#f4f6f8;--card:#fff;--ink:#17202b;--mute:#5d6875;--line:#d9e0e7;--brand:#12355b;--sec:#e3ecf5;--edit:#fff2b3;--editink:#0b3d91;--ok:#0f6b3a;--okbg:#e2f4e9;--bad:#9b2c1f;--badbg:#fbe6e3}
+@media(prefers-color-scheme:dark){:root{--bg:#11161d;--card:#1a212b;--ink:#e8edf3;--mute:#9aa6b4;--line:#2e3947;--brand:#8cb8e8;--sec:#223247;--edit:#3d3612;--editink:#cfe0ff;--ok:#7fd6a4;--okbg:#14321f;--bad:#f2a398;--badbg:#3b1d19}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}h1{margin:0;font-size:24px;color:var(--brand)}h2{font-size:16px;margin:0 0 12px;color:var(--brand)}
+p{margin:6px 0}.mute{color:var(--mute);font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px;margin-top:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px 14px}
+label{display:flex;flex-direction:column;justify-content:flex-end;gap:3px;font-size:12px;color:var(--mute)}
+input,select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:5px;padding:6px 8px;width:100%;min-width:0}
+button{font:inherit;font-weight:600;border:1px solid var(--brand);border-radius:6px;padding:8px 14px;background:transparent;color:var(--brand);cursor:pointer}
+button.main{background:var(--brand);color:var(--card)}button:disabled{opacity:.5;cursor:default}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+summary{cursor:pointer;font-weight:600;color:var(--brand)}details[open] summary{margin-bottom:10px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+td{padding:4px 8px;border-bottom:1px solid var(--line);vertical-align:top}td.num{text-align:right;white-space:nowrap}td:first-child{min-width:190px}
+tr .head{background:#12355b;color:#fff;font-weight:600}tr .sec{background:var(--sec);font-weight:600}td.total{font-weight:700}td.edit{background:var(--edit);color:var(--editink)}td.title{font-weight:700;font-size:15px}td.note{color:var(--mute);font-style:italic}
+#tabs{display:flex;gap:4px;overflow-x:auto;margin-bottom:10px;border-bottom:1px solid var(--line)}
+#tabs button{border:0;border-bottom:3px solid transparent;border-radius:0;white-space:nowrap;color:var(--mute);padding:6px 10px}
+#tabs button[aria-selected=true]{color:var(--brand);border-bottom-color:var(--brand)}
+#checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;margin:10px 0}
+.chk{border-radius:6px;padding:8px 10px;background:var(--okbg);color:var(--ok)}.chk.bad{background:var(--badbg);color:var(--bad)}.chk b{display:block;font-size:18px}
+#msg{margin-top:8px;font-size:13px;white-space:pre-line}#msg.err{color:var(--bad)}
+#peers input{min-width:74px}#peers td{padding:2px;border:0}#peers td:first-child{min-width:150px}
+</style></head><body><main>
+<h1>Project Financials Builder</h1>
+<p class="mute">Five-year projections for a new project, for bank loan proposals and government submissions. Amounts are in ₹ lakhs. The figures shown to start with are a sample: replace them with yours. Your data stays in this browser.</p>
+
+<form id="f">
+<div class="card"><h2>1. Project</h2><div class="grid" id="g-project"></div></div>
+<div class="card"><h2>2. Capital expenditure (₹ lakhs)</h2><div class="grid" id="g-capex"></div><p class="mute" id="capextot"></p></div>
+<div class="card"><h2>3. Loan and finance</h2><div class="grid" id="g-fin"></div></div>
+<div class="card"><details><summary>Peer benchmarking: 3 to 5 units in the same line (recommended)</summary>
+<p class="mute">Enter figures from their audited or published accounts. Percentages are of sales. A column you fill replaces the industry estimate with the peer average.</p>
+<div class="scroll"><table id="peers"></table></div></details></div>
+<div class="card"><details><summary>Operating, inflation, tax and bank-norm assumptions</summary><p class="mute">Leave a box empty to use the automatic figure shown in grey.</p><div class="grid" id="g-adv"></div></details></div>
+</form>
+
+<div class="card"><div class="bar">
+<button class="main" id="dl" type="button">Download Excel</button>
+<button id="up" type="button">Upload edited Excel</button><input type="file" id="file" accept=".xlsx" hidden>
+<button id="opt" type="button">Suggest financing that meets bank norms</button>
+<button id="reset" type="button" hidden>Reset typed figures</button>
+<button id="undo" type="button" hidden>Undo suggestion</button>
+</div><div id="msg" role="status"></div>
+<p class="mute">To revise: download, type over any yellow cell (mostly on the Edit_Figures and Inputs tabs), save, then upload. Excel also recalculates as you type. Uploading gives you a clean, rebalanced copy to download, as many times as you like.</p></div>
+
+<div class="card"><h2>Bank acceptability</h2><div id="checks"></div></div>
+<div class="card"><h2>Preview</h2><div id="tabs" role="tablist"></div><div class="scroll" id="view"></div></div>
+<p class="mute">Industry defaults are indicative professional estimates, not data taken from named companies' accounts. Tax is computed at Tax Year 2026-27 rates for every year. Have the assumptions reviewed before submission; a chartered accountant cannot certify that projections will be achieved.</p>
+</main>
+<script>/* Minimal dependency-free XLSX writer/reader + formula evaluator */
+(function(G){
+const enc=new TextEncoder(), dec=new TextDecoder();
+const CRC=(()=>{const t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+function crc32(b){let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=CRC[(c^b[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0}
+function zip(files){const parts=[],cen=[];let off=0;const u=(n,l)=>{const a=[];for(let i=0;i<l;i++)a.push((n>>>(8*i))&255);return a};
+ for(const [name,text] of files){const n=enc.encode(name),d=enc.encode(text),c=crc32(d);
+  const h=new Uint8Array([...u(0x04034b50,4),...u(20,2),...u(0,2),...u(0,2),...u(0,2),...u(33,2),...u(c,4),...u(d.length,4),...u(d.length,4),...u(n.length,2),...u(0,2)]);
+  cen.push(new Uint8Array([...u(0x02014b50,4),...u(20,2),...u(20,2),...u(0,2),...u(0,2),...u(0,2),...u(33,2),...u(c,4),...u(d.length,4),...u(d.length,4),...u(n.length,2),...u(0,2),...u(0,2),...u(0,2),...u(0,2),...u(0,4),...u(off,4)]),n);
+  parts.push(h,n,d);off+=h.length+n.length+d.length}
+ const cs=cen.reduce((a,b)=>a+b.length,0);
+ const end=new Uint8Array([...u(0x06054b50,4),...u(0,4),...u(files.length,2),...u(files.length,2),...u(cs,4),...u(off,4),...u(0,2)]);
+ const all=[...parts,...cen,end],out=new Uint8Array(all.reduce((a,b)=>a+b.length,0));let p=0;for(const a of all){out.set(a,p);p+=a.length}return out}
+async function unzip(buf){const b=new Uint8Array(buf),dv=new DataView(b.buffer,b.byteOffset,b.byteLength);let e=b.length-22;while(e>=0&&dv.getUint32(e,true)!==0x06054b50)e--;
+ if(e<0)throw new Error('This is not a valid .xlsx file.');const n=dv.getUint16(e+10,true);let p=dv.getUint32(e+16,true);const out={};let total=0;
+ for(let i=0;i<n;i++){const m=dv.getUint16(p+10,true),cs=dv.getUint32(p+20,true),nl=dv.getUint16(p+28,true),el=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true),lo=dv.getUint32(p+42,true);
+  const name=dec.decode(b.subarray(p+46,p+46+nl));const s=lo+30+dv.getUint16(lo+26,true)+dv.getUint16(lo+28,true);let d=b.subarray(s,s+cs);
+  if(/\.(xml|rels)$/.test(name)){if(m===8){d=new Uint8Array(await new Response(new Blob([d]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer())}
+   total+=d.length;if(total>6e7)throw new Error('File is too large.');out[name]=dec.decode(d)}
+  p+=46+nl+el+cl}return out}
+const esc=s=>String(s).replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g,'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const unesc=s=>s.replace(/&(lt|gt|quot|apos|amp|#\d+|#x[0-9a-fA-F]+);/g,(m,x)=>x==='lt'?'<':x==='gt'?'>':x==='quot'?'"':x==='apos'?"'":x==='amp'?'&':String.fromCodePoint(x[1]==='x'?parseInt(x.slice(2),16):+x.slice(1)));
+const colN=s=>[...s].reduce((a,c)=>a*26+c.charCodeAt(0)-64,0);
+const colS=n=>{let s='';while(n){n--;s=String.fromCharCode(65+n%26)+s;n=Math.floor(n/26)}return s};
+
+/* styles: kind + number format */
+const FMT={n:'#,##0.00;(#,##0.00);"-"',p:'0.0%',x:'0.00"x"',i:'0',d:'dd-mm-yyyy',g:'General'};
+const KINDS={plain:{font:0,fill:0},title:{font:2,fill:0},head:{font:3,fill:2},sec:{font:1,fill:3},total:{font:1,fill:0,border:1},edit:{font:4,fill:4,border:2,unlock:1},note:{font:5,fill:0},text:{font:0,fill:0,wrap:1}};
+const KL=Object.keys(KINDS),FL=Object.keys(FMT);
+function stylesXml(){let xf='';for(const k of KL)for(const f of FL){const s=KINDS[k];xf+=`<xf numFmtId="${164+FL.indexOf(f)}" fontId="${s.font}" fillId="${s.fill}" borderId="${s.border||0}" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1" applyProtection="1"><alignment vertical="top"${s.wrap?' wrapText="1"':''}/><protection locked="${s.unlock?0:1}"/></xf>`}
+ const font=(extra,color,sz)=>`<font>${extra}<sz val="${sz||10}"/><color rgb="${color}"/><name val="Calibri"/></font>`;
+ const fill=c=>`<fill><patternFill patternType="solid"><fgColor rgb="${c}"/></patternFill></fill>`;
+ return `<?xml version="1.0" encoding="UTF-8"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="${FL.length}">${FL.map((f,i)=>`<numFmt numFmtId="${164+i}" formatCode="${esc(FMT[f])}"/>`).join('')}</numFmts><fonts count="6">${font('','FF1A1A1A')}${font('<b/>','FF1A1A1A')}${font('<b/>','FF12355B',14)}${font('<b/>','FFFFFFFF')}${font('','FF0B3D91')}${font('<i/>','FF5F6368')}</fonts><fills count="5"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>${fill('FF12355B')}${fill('FFE3ECF5')}${fill('FFFFF2B3')}</fills><borders count="3"><border/><border><top style="thin"/><bottom style="thin"/></border><border><left style="hair"/><right style="hair"/><top style="hair"/><bottom style="hair"/></border></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="${KL.length*FL.length}">${xf}</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`}
+const styleId=(k,f)=>KL.indexOf(k||'plain')*FL.length+FL.indexOf(f||'n');
+
+function write(wb){const files=[];const S=wb.sheets;
+ files.push(['[Content_Types].xml',`<?xml version="1.0" encoding="UTF-8"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${S.map((s,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}</Types>`]);
+ files.push(['_rels/.rels',`<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`]);
+ files.push(['xl/workbook.xml',`<?xml version="1.0" encoding="UTF-8"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><bookViews><workbookView/></bookViews><sheets>${S.map((s,i)=>`<sheet name="${s.name}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join('')}</sheets><calcPr calcId="191029" fullCalcOnLoad="1"/></workbook>`]);
+ files.push(['xl/_rels/workbook.xml.rels',`<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${S.map((s,i)=>`<Relationship Id="rId${i+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join('')}<Relationship Id="rId${S.length+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`]);
+ files.push(['xl/styles.xml',stylesXml()]);
+ S.forEach((s,i)=>{const rows={};for(const a in s.cells){const m=a.match(/^([A-Z]+)(\d+)$/);(rows[m[2]]=rows[m[2]]||[]).push([colN(m[1]),a,s.cells[a]])}
+  let data='';for(const r of Object.keys(rows).map(Number).sort((a,b)=>a-b)){let ht='';if(s.wrapCol){const c=rows[r].find(x=>x[0]===s.wrapCol);if(c){const t=String(c[2].f!==undefined?c[2].r:c[2].v);const lines=Math.ceil(t.length/(s.cols[s.wrapCol-1]*1.1));if(lines>1)ht=` ht="${lines*13.5}" customHeight="1"`}}data+=`<row r="${r}"${ht}>`;for(const [,a,c] of rows[r].sort((x,y)=>x[0]-y[0])){const st=` s="${styleId(c.s,c.z)}"`,val=c.f!==undefined?c.r:c.v;
+     if(c.f!==undefined){const f=`<f>${esc(c.f)}</f>`;data+=typeof val==='string'?`<c r="${a}"${st} t="str">${f}<v>${esc(val)}</v></c>`:typeof val==='boolean'?`<c r="${a}"${st} t="b">${f}<v>${+val}</v></c>`:`<c r="${a}"${st}>${f}${isFinite(val)?`<v>${val}</v>`:''}</c>`}
+     else if(typeof val==='number')data+=`<c r="${a}"${st}><v>${val}</v></c>`;
+     else if(val===''||val===undefined||val===null)data+=`<c r="${a}"${st}/>`;
+     else data+=`<c r="${a}"${st} t="inlineStr"><is><t xml:space="preserve">${esc(val)}</t></is></c>`}data+='</row>'}
+  const dv=s.validations&&s.validations.length?`<dataValidations count="${s.validations.length}">${s.validations.map(v=>`<dataValidation type="list" allowBlank="0" showErrorMessage="1" sqref="${v.ref}"><formula1>${esc(v.list)}</formula1></dataValidation>`).join('')}</dataValidations>`:'';
+  files.push([`xl/worksheets/sheet${i+1}.xml`,`<?xml version="1.0" encoding="UTF-8"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><sheetViews><sheetView workbookViewId="0" showGridLines="0">${s.freeze?`<pane ySplit="${s.freeze}" topLeftCell="A${s.freeze+1}" state="frozen"/>`:''}</sheetView></sheetViews><sheetFormatPr defaultRowHeight="13.5"/><cols>${s.cols.map((w,k)=>`<col min="${k+1}" max="${k+1}" width="${w}" customWidth="1"/>`).join('')}</cols><sheetData>${data}</sheetData><sheetProtection sheet="1" objects="1" scenarios="1" formatColumns="0" formatRows="0"/>${dv}<pageMargins left="0.4" right="0.4" top="0.5" bottom="0.5" header="0.2" footer="0.2"/><pageSetup paperSize="9" orientation="${s.cols.length>6?'landscape':'portrait'}" fitToHeight="0"/></worksheet>`])});
+ return zip(files)}
+
+function shiftFormula(f,dr,dc){return f.replace(/("[^"]*")|(\$?)([A-Z]{1,3})(\$?)(\d+)(?![\d(A-Za-z_!])/g,(m,str,a,c,b,r)=>str?str:a+(a?c:colS(colN(c)+dc))+b+(b?r:+r+dr))}
+async function read(buf){const z=await unzip(buf);const wbx=z['xl/workbook.xml'];if(!wbx)throw new Error('No workbook found. Please upload an .xlsx file.');
+ const attr=(s,n)=>{const m=s.match(new RegExp('(?:^|\\s)'+n+'="([^"]*)"'));return m?unesc(m[1]):null};
+ const texts=s=>{let o='';s.replace(/<(?:\w+:)?rPh[\s\S]*?<\/(?:\w+:)?rPh>/g,'').replace(/<(?:\w+:)?t(?:\s[^>]*)?>([\s\S]*?)<\/(?:\w+:)?t>/g,(m,t)=>o+=unesc(t));return o};
+ const ss=[];(z['xl/sharedStrings.xml']||'').replace(/<(?:\w+:)?si>([\s\S]*?)<\/(?:\w+:)?si>/g,(m,x)=>ss.push(texts(x)));
+ const rels={};(z['xl/_rels/workbook.xml.rels']||'').replace(/<Relationship\s([^>]*?)\/?>/g,(m,a)=>rels[attr(a,'Id')]=attr(a,'Target'));
+ const out={};const re=/<(?:\w+:)?sheet\s([^>]*?)\/>/g;let m;
+ while((m=re.exec(wbx))){const name=attr(m[1],'name');let t=rels[attr(m[1],'r:id')];if(!t)continue;t=t.startsWith('/')?t.slice(1):'xl/'+t;const x=z[t]||'';const cells={},shared={};
+  const cre=/<(?:\w+:)?c\s([^>]*?)(?:\/>|>([\s\S]*?)<\/(?:\w+:)?c>)/g;let c;
+  while((c=cre.exec(x))){const a=attr(c[1],'r'),ty=attr(c[1],'t'),body=c[2]||'';if(!a)continue;const o={};
+   const vm=body.match(/<(?:\w+:)?v>([\s\S]*?)<\/(?:\w+:)?v>/);if(vm){const v=unesc(vm[1]);o.v=ty==='s'?ss[+v]:ty==='str'||ty==='e'?v:ty==='b'?v==='1':+v}else if(ty==='inlineStr')o.v=texts(body);
+   const fm=body.match(/<(?:\w+:)?f(\s[^>]*?)?(?:\/>|>([\s\S]*?)<\/(?:\w+:)?f>)/);
+   if(fm){const fa=fm[1]||'',si=attr(fa,'si'),am=a.match(/([A-Z]+)(\d+)/);if(fm[2]){o.f=unesc(fm[2]);if(si!==null)shared[si]={f:o.f,r:+am[2],c:colN(am[1])}}else if(si!==null&&shared[si])o.f=shiftFormula(shared[si].f,+am[2]-shared[si].r,colN(am[1])-shared[si].c)}
+   cells[a]=o}
+  out[name]=cells}
+ return out}
+
+/* formula evaluator */
+const serial=(y,m,d)=>Math.round((Date.UTC(y,m-1,d)-Date.UTC(1899,11,30))/864e5);
+const dt=s=>new Date(Date.UTC(1899,11,30)+s*864e5);
+function compile(src){const T=[];const re=/\s*(?:("(?:[^"]|"")*")|(\d+(?:\.\d+)?(?:[eE][+-]?\d+)?)|((?:'?[A-Za-z_]+'?!)?\$?[A-Z]{1,3}\$?\d+(?::\$?[A-Z]{1,3}\$?\d+)?)|([A-Za-z]+)(?=\()|(TRUE|FALSE)|(<>|<=|>=|[-+*\/^&=<>(),%]))/y;let m,i=0;src=src.replace(/^=/,'');
+ while(re.lastIndex<src.length){if(!(m=re.exec(src))){if(/^\s*$/.test(src.slice(i)))break;throw new Error('Unsupported formula: '+src)}i=re.lastIndex;
+  T.push(m[1]!==undefined?{s:m[1].slice(1,-1).replace(/""/g,'"')}:m[2]!==undefined?{n:+m[2]}:m[3]?{ref:m[3].replace(/[$']/g,'')}:m[4]?{fn:m[4].toUpperCase()}:m[5]?{n:m[5]==='TRUE'}:{op:m[6]})}
+ let p=0;const peek=()=>T[p]&&T[p].op;
+ const bin=(next,ops)=>()=>{let a=next();while(ops.includes(peek())){const o=T[p++].op,b=next(),l=a;a={o,l,r:b}}return a};
+ const prim=()=>{const t=T[p++];if(!t)throw new Error('Unsupported formula: '+src);if(t.op==='('){const e=cmp();p++;return e}if(t.op==='-')return{o:'neg',l:prim()};if(t.op==='+')return prim();
+  if(t.fn){p++;const args=[];if(peek()!==')'){do{args.push(cmp())}while(T[p]&&T[p++].op===',');}else p++;return{fn:t.fn,args}}if('n'in t||'s'in t||t.ref)return t;throw new Error('Unsupported formula: '+src)};
+ const pct=()=>{let a=prim();while(peek()==='%'){p++;a={o:'/',l:a,r:{n:100}}}return a};
+ const pow=bin(pct,['^']),mul=bin(pow,['*','/']),add=bin(mul,['+','-']),cat=bin(add,['&']),cmp=bin(cat,['=','<>','<','>','<=','>=']);
+ const e=cmp();return e}
+function evaluator(wb){const sheets={};for(const s of wb.sheets)sheets[s.name]=s.cells;const cache=new Map(),busy=new Set(),asts=new Map();
+ const num=v=>{if(v===''||v===undefined||v===null)return 0;const n=+v;if(Number.isNaN(n))throw new Error('#VALUE!');return n};
+ function cell(sh,a){const k=sh+'!'+a;if(cache.has(k))return cache.get(k);const c=sheets[sh]&&sheets[sh][a];if(!c)return '';if(c.f===undefined)return c.v===undefined?'':c.v;
+  if(busy.has(k))throw new Error('Circular reference at '+k);busy.add(k);let v;try{let t=asts.get(c.f);if(!t)asts.set(c.f,t=compile(c.f));v=ev(t,sh)}catch(e){if(/Circular/.test(e.message))throw e;v=c.fallback!==undefined?c.fallback:'#ERR'}busy.delete(k);if(v==='')v=0;cache.set(k,v);return v}
+ function range(ref,sh){let s=sh;if(ref.includes('!'))[s,ref]=ref.split('!');const [a,b]=ref.split(':');if(!b)return cell(s,a);const x=a.match(/([A-Z]+)(\d+)/),y=b.match(/([A-Z]+)(\d+)/),out=[];
+  for(let r=+x[2];r<=+y[2];r++)for(let c=colN(x[1]);c<=colN(y[1]);c++)out.push(cell(s,colS(c)+r));return out}
+ const flat=(args,sh)=>args.flatMap(a=>{const v=ev(a,sh);return a.ref&&a.ref.includes(':')?v.filter(x=>typeof x==='number'):[num(v)]});
+ function ev(t,sh){if('n'in t)return t.n;if('s'in t)return t.s;if(t.ref)return range(t.ref,sh);
+  if(t.o){if(t.o==='neg')return -num(ev(t.l,sh));const a=ev(t.l,sh),b=ev(t.r,sh);if(t.o==='&')return String(a)+String(b);
+   if(t.o==='='||t.o==='<>'){const eq=typeof a==='string'||typeof b==='string'?String(a).toLowerCase()===String(b).toLowerCase():a===b;return t.o==='='?eq:!eq}
+   const x=num(a),y=num(b);switch(t.o){case'+':return x+y;case'-':return x-y;case'*':return x*y;case'/':if(!y)throw new Error('#DIV/0!');return x/y;case'^':return x**y;case'<':return x<y;case'>':return x>y;case'<=':return x<=y;case'>=':return x>=y}}
+  const A=t.args,v=i=>ev(A[i],sh),n=i=>num(v(i));
+  switch(t.fn){case'SUM':return flat(A,sh).reduce((a,b)=>a+b,0);case'MAX':{const l=flat(A,sh);return l.length?Math.max(...l):0}case'MIN':{const l=flat(A,sh);return l.length?Math.min(...l):0}
+   case'AVERAGE':{const l=flat(A,sh);if(!l.length)throw new Error('#DIV/0!');return l.reduce((a,b)=>a+b,0)/l.length}case'COUNT':return flat(A,sh).length;
+   case'IF':return v(0)&&v(0)!=='FALSE'?v(1):(A[2]?v(2):false);case'AND':return A.every((_,i)=>!!v(i));case'OR':return A.some((_,i)=>!!v(i));
+   case'IFERROR':try{const r=v(0);return r==='#ERR'?v(1):r}catch(e){if(/Circular/.test(e.message))throw e;return v(1)}
+   case'ROUND':{const f=10**n(1);return Math.round(n(0)*f)/f}case'INT':return Math.floor(n(0));case'ABS':return Math.abs(n(0));case'MOD':{const a=n(0),b=n(1);return a-b*Math.floor(a/b)}
+   case'MONTH':return dt(n(0)).getUTCMonth()+1;case'YEAR':return dt(n(0)).getUTCFullYear();case'DATE':return serial(n(0),n(1),n(2));case'RIGHT':return String(v(0)).slice(-n(1));
+   case'SUMIF':{const k=v(0),c=v(1),s=v(2);let o=0;for(let i=0;i<k.length;i++)if(k[i]===c)o+=num(s[i]);return o}
+   case'INDEX':{const l=v(0);const r=l[n(1)-1];if(r===undefined)throw new Error('#REF!');return r}
+   case'MATCH':{const k=String(v(0)).toLowerCase(),i=v(1).findIndex(x=>String(x).toLowerCase()===k);if(i<0)throw new Error('#N/A');return i+1}}
+  throw new Error('Unsupported function '+t.fn)}
+ return{cell}}
+function calculate(wb){const E=evaluator(wb);for(const s of wb.sheets)for(const a in s.cells){const c=s.cells[a];if(c.f!==undefined)c.r=E.cell(s.name,a)}return wb}
+G.XL={write,read,calculate,colS,colN,serial,dt,compile};
+})(typeof window!=='undefined'?window:globalThis);
+
+/* Projected financials model: every figure is an Excel formula */
+(function(G){
+const XL=G.XL;
+const ENTITIES=['Proprietorship','Partnership','LLP','Small Company','Large Company'];
+const ACTIVITIES=['Manufacturing','Trading','Service'];
+/* material, power, employee, other direct, admin, selling (share of sales); inventory, debtor, creditor days; sales / non-land capex; service flag */
+const BENCH=[
+['Paper',.56,.10,.07,.03,.03,.03,60,60,45,1.6,0],
+['Cement',.36,.22,.06,.07,.03,.08,45,30,45,1.1,0],
+['Automobile components',.60,.05,.09,.04,.03,.02,50,60,60,1.9,0],
+['Textiles and garments',.58,.08,.11,.03,.03,.03,90,60,45,1.8,0],
+['Food processing',.68,.04,.06,.03,.03,.05,60,35,30,2.5,0],
+['Pharmaceuticals',.42,.04,.15,.06,.06,.07,90,75,75,1.7,0],
+['Chemicals',.58,.08,.07,.04,.03,.04,70,65,60,1.7,0],
+['Steel and metals',.68,.09,.04,.03,.02,.02,60,35,35,2.2,0],
+['Plastics and packaging',.65,.06,.07,.03,.03,.02,50,55,45,2.0,0],
+['Electronics and electricals',.68,.02,.08,.03,.04,.04,70,65,60,3.0,0],
+['Furniture and wood products',.55,.04,.13,.04,.04,.05,75,40,40,2.0,0],
+['Leather and footwear',.56,.03,.14,.04,.04,.05,80,60,50,2.2,0],
+['Engineering and machinery',.56,.04,.12,.05,.04,.03,80,75,60,1.8,0],
+['Solar power generation',0,.01,.03,.04,.03,0,5,45,30,.20,1],
+['IT and ITeS',.03,.02,.55,.08,.10,.04,0,60,30,2.5,1],
+['Hospitality',.20,.08,.22,.08,.10,.06,15,15,30,.8,1],
+['Healthcare services',.24,.03,.24,.14,.09,.03,30,40,45,1.2,1],
+['Logistics and transport',.05,.30,.15,.22,.06,.02,5,60,20,1.4,1],
+['Education',0,.03,.40,.10,.15,.07,0,20,30,.8,1],
+['Others',.55,.06,.10,.05,.04,.04,60,60,45,1.7,0],
+['Trading (general)',.84,.005,.04,.01,.02,.025,45,30,30,5.0,0],
+['Services (general)',.08,.03,.35,.14,.09,.05,5,45,30,1.6,1]];
+const INDUSTRIES=BENCH.slice(0,20).map(b=>b[0]);
+const CLASSES=[['land','Land',0,0],['bldg','Building',.10,30],['plant','Plant and machinery',.15,15],['furn','Furniture and fittings',.10,10],['veh','Vehicles',.15,8],['comp','Computer equipment',.40,3],['solar','Solar power equipment',.40,25]];
+const DEFAULTS={name:'Proposed Project',promoter:'',place:'',entity:'Small Company',activity:'Manufacturing',industry:'Paper',other:'',start:XL.serial(2027,4,1),
+ land:0,bldg:0,plant:0,furn:0,veh:0,comp:0,solar:0,loanPct:.70,tenure:7,moratorium:6,rate:.105,ccRate:.11,capacity:0,preop:5};
+const Y=[1,2,3,4,5],YC=['B','C','D','E','F'];
+
+function build(inp,opt){opt=opt||{};const I=Object.assign({},DEFAULTS,inp),ov=opt.overrides||{};
+ const sheets=[],S={};
+ function sheet(name,cols,freeze){const s={name,cols,cells:{},validations:[],freeze};sheets.push(s);S[name]=s;return s}
+ const put=(s,a,c)=>{S[s].cells[a]=c};
+ /* key-value sheets */
+ const KV={},ROW={};
+ const ref=(k,abs)=>{const m=KV[k];if(!m)throw new Error('no input '+k);return abs===false?m:'Inputs!'+m};
+ const R=(key,y)=>{const m=ROW[key];if(!m)throw new Error('no row '+key);return m.s+'!'+YC[y-1]+m.r};
+ const span=key=>{const m=ROW[key];return m.s+'!B'+m.r+':F'+m.r};
+
+ /* ---------- Cover, Inputs ---------- */
+ sheet('Summary',[46,16,16,16,16,16],0);
+ sheet('Inputs',[52,20,62],3);
+ const inRows=[
+  ['h','Project details'],
+  ['name','Name of project / business',I.name,'g'],['promoter','Promoter(s)',I.promoter,'g'],['place','Location',I.place,'g'],
+  ['entity','Entity type',I.entity,'g','Drop-down',ENTITIES],
+  ['activity','Nature of activity',I.activity,'g','Drop-down',ACTIVITIES],
+  ['industry','Nature of industry',I.industry,'g','Drop-down',INDUSTRIES],
+  ['other','If "Others", name of industry',I.other,'g'],
+  ['start','Project start / capitalisation date',I.start,'d','dd-mm-yyyy'],
+  ['h','Capital expenditure (Rs in lakhs)'],
+  ...CLASSES.map(c=>[c[0],c[1],+I[c[0]]||0,'n']),
+  ['capex','Total capital expenditure',{f:()=>`SUM(${ref(CLASSES[0][0],false)}:${ref('solar',false)})`},'n'],
+  ['preop','Preliminary and pre-operative expenses (written off in year 1)',+I.preop||0,'n'],
+  ['h','Finance'],
+  ['loanPct','Term loan as % of capital expenditure',+I.loanPct,'p'],
+  ['tenure','Loan duration including moratorium (years, max 20)',+I.tenure,'g'],
+  ['moratorium','Moratorium on principal (months)',+I.moratorium,'g'],
+  ['rate','Rate of interest on term loan (p.a.)',+I.rate,'p'],
+  ['ccRate','Rate of interest on working capital loan (p.a.)',+I.ccRate,'p'],
+  ['fee','Loan processing fee (% of term loan)',.005,'p'],
+  ['loan','Term loan amount',{f:()=>`ROUND(${ref('capex',false)}*${ref('loanPct',false)},2)`},'n'],
+  ['capacity','Expected annual turnover at 100% capacity (0 = estimate from industry)',+I.capacity||0,'n','Rs lakhs, at first-year prices'],
+  ['h','Operating drivers (yellow: type over to change; default follows peers, then industry)'],
+  ['profile','Benchmark profile applied',{f:()=>`IF(${ref('activity',false)}="Trading","Trading (general)",IF(AND(${ref('activity',false)}="Service",INDEX(Benchmarks!L4:L25,MATCH(${ref('industry',false)},Benchmarks!A4:A25,0))=0),"Services (general)",${ref('industry',false)}))`},'g'],
+  ...[['mat','Materials / purchases (% of sales)','B','p'],['pow','Power and fuel (% of sales)','C','p'],['emp','Salaries and wages (% of sales at 70% capacity)','D','p'],['odir','Other direct expenses (% of sales)','E','p'],['adm','Administrative expenses (% of sales at 70% capacity)','F','p'],['sell','Selling and distribution (% of sales)','G','p'],['invD','Inventory holding (days of direct cost)','H','g'],['debD','Debtor collection period (days)','I','g'],['credD','Creditor payment period (days of materials)','J','g'],['turn','Turnover to non-land capital expenditure (times)','K','x']]
+    .map(([k,l,c,z])=>[k,l,{edit:1,f:()=>{const p=XL.colS(XL.colN(c)-0);return `IF(COUNT(Peers!${p}5:${p}9)>0,AVERAGE(Peers!${p}5:${p}9),INDEX(Benchmarks!${c}4:${c}25,MATCH(${ref('profile',false)},Benchmarks!A4:A25,0)))`}},z]),
+  ['capTurn','Annual turnover at 100% capacity used',{f:()=>`IF(${ref('capacity',false)}>0,${ref('capacity',false)},ROUND((${ref('capex',false)}-${ref('land',false)})*${ref('turn',false)},2))`},'n'],
+  ['util1','Capacity utilisation: year 1',.55,'p','',null,1],['util2','Capacity utilisation: year 2',.65,'p','',null,1],['util3','Capacity utilisation: year 3',.72,'p','',null,1],['util4','Capacity utilisation: year 4',.78,'p','',null,1],['util5','Capacity utilisation: year 5',.83,'p','',null,1],
+  ['priceInf','Selling price inflation (p.a.)',.05,'p','',null,1],['costInf','Material and power cost inflation (p.a.)',.05,'p','',null,1],['wageInf','Salary and wage increase (p.a.)',.08,'p','',null,1],['ohInf','Overhead inflation (p.a.)',.06,'p','',null,1],
+  ['oinc','Other income (% of sales)',.0025,'p','',null,1],['rm','Repairs and maintenance (% of non-land gross block)',.015,'p','',null,1],
+  ['solarSave','Annual power cost saved by solar (% of solar capex)',.18,'p','',null,1],
+  ['remun','Annual remuneration to partners / directors (Rs lakhs)',0,'n','',null,1],
+  ['oca','Loans, advances and other current assets (% of sales)',.04,'p','',null,1],['ocl','Other current liabilities (% of sales)',.03,'p','',null,1],['prov','Provisions (% of salaries and wages)',.08,'p','',null,1],['dep0','Security deposits (% of capital expenditure)',.01,'p','',null,1],
+  ['payout','Drawings / dividend (% of profit after tax)',{edit:1,f:()=>`IF(${ref('entity',false)}="Large Company",0.1,IF(${ref('entity',false)}="Small Company",0,IF(${ref('entity',false)}="LLP",0.25,0.3)))`},'p'],
+  ['wcMargin','Margin money for working capital in project cost',{edit:1,f:()=>`ROUND(0.25*${ref('capTurn',false)}*${ref('util1',false)}*(${ref('invD',false)}+${ref('debD',false)})/365,2)`},'n'],
+  ['h','Depreciation and tax'],
+  ['depM','Book depreciation method',{edit:1,f:()=>`IF(OR(${ref('entity',false)}="Proprietorship",${ref('entity',false)}="Partnership"),"WDV","SLM")`},'g','SLM (useful life) or WDV (tax rates)',['SLM','WDV']],
+  ['ctax','Company tax rate incl. surcharge and cess',.25168,'p','22% regime, section 200, Income-tax Act 2025',null,1],
+  ['frate','Firm / LLP base tax rate',.30,'p','plus 12% surcharge above Rs 1 crore and 4% cess',null,1],
+  ['cess','Health and education cess',.04,'p','',null,1],
+  ['h','Bank acceptability norms (editable)'],
+  ['nDscrA','Minimum average DSCR',1.5,'x','',null,1],['nDscr','Minimum DSCR in any repayment year',1.25,'x','',null,1],['nCR','Minimum current ratio',1.33,'x','Also caps working capital borrowing',null,1],['nDE','Maximum term debt to equity',2,'x','',null,1],['nTOL','Maximum total outside liabilities to net worth',3,'x','',null,1],['nFACR','Minimum fixed asset coverage ratio',1.25,'x','',null,1]];
+ put('Inputs','A1',{v:'Inputs and assumptions',s:'title'});put('Inputs','A2',{v:'Yellow cells can be changed. Amounts are in Rs lakhs.',s:'note'});
+ let r=3;for(const x of inRows){if(x[0]==='h'){r++;x.r=r}else{x.r=r;KV[x[0]]='B'+r}r++}
+ const editable=[];  /* [sheet,addr,key,isFormulaDefault] */
+ for(const x of inRows){const [k,label,val,z,note,list,kept]=x;
+  if(k==='h'){put('Inputs','A'+x.r,{v:label,s:'sec'});put('Inputs','B'+x.r,{v:'',s:'sec'});put('Inputs','C'+x.r,{v:'',s:'sec'});continue}
+  put('Inputs','A'+x.r,{v:label,s:'text'});if(note)put('Inputs','C'+x.r,{v:note,s:'note'});
+  const isF=val&&typeof val==='object';const c=isF?{f:val.f(),s:val.edit?'edit':'total',z}:{v:val,s:'edit',z};put('Inputs',KV[k],c);
+  if(!isF||val.edit)editable.push(['Inputs',KV[k],k,isF,!!kept||!!isF]);
+  if(list)S.Inputs.validations.push({ref:KV[k],list:k==='industry'?'Benchmarks!$A$4:$A$23':'"'+list.join(',')+'"'})}
+
+ /* ---------- Benchmarks and peers ---------- */
+ const heads=['Materials %','Power %','Salaries %','Other direct %','Admin %','Selling %','Inventory days','Debtor days','Creditor days','Turnover / capex','Service (1=yes)'];
+ const zs=['p','p','p','p','p','p','g','g','g','x','g'];
+ sheet('Peers',[34,13,13,13,13,13,13,13,13,13,17,19],4);
+ put('Peers','A1',{v:'Peer benchmarking: enter 3 to 5 units in the same line of business',s:'title'});
+ put('Peers','A2',{v:'Take figures from audited or published accounts. Any column with entries replaces the industry default with the peer average. Leave blank to use the default. Percentages are of sales.',s:'note'});
+ ['Name of peer',...heads.slice(0,10),'Sales growth % p.a.'].forEach((h,i)=>put('Peers',XL.colS(i+1)+'4',{v:h,s:'head'}));
+ for(let p=0;p<5;p++){const row=p+5,d=(I.peers||[])[p]||[];for(let c=0;c<12;c++){const v=d[c];put('Peers',XL.colS(c+1)+row,{v:v===undefined||v===null?'':v,s:'edit',z:c===0?'g':c===11?'p':zs[c-1]});editable.push(['Peers',XL.colS(c+1)+row,'peer'+p+'_'+c,false])}}
+ put('Peers','A10',{v:'Peer average used',s:'total'});for(let c=2;c<=12;c++){const L=XL.colS(c);put('Peers',L+'10',{f:`IF(COUNT(${L}5:${L}9)>0,AVERAGE(${L}5:${L}9),"-")`,s:'total',z:c===12?'p':zs[c-2]})}
+ sheet('Benchmarks',[34,13,13,13,13,13,13,13,13,13,17,15],3);
+ put('Benchmarks','A1',{v:'Industry default drivers (indicative professional estimates, not sourced from published peer accounts)',s:'title'});
+ ['Industry',...heads].forEach((h,i)=>put('Benchmarks',XL.colS(i+1)+'3',{v:h,s:'head'}));
+ BENCH.forEach((b,j)=>b.forEach((v,i)=>put('Benchmarks',XL.colS(i+1)+(j+4),{v,s:i?'plain':'text',z:i?zs[i-1]:'g'})));
+
+ /* ---------- year-wise sheets ---------- */
+ const YS={};
+ function ysheet(name,title,rows){sheet(name,[52,15,15,15,15,15,30],3);YS[name]={title,rows};let r=4;for(const x of rows){if(!x)  {r++;continue}x.r=r;if(x.k)ROW[x.k]={s:name,r};r++}}
+ const H=l=>({h:l});
+ const row=(k,label,f,o)=>Object.assign({k,label,f},o||{});
+ const E=(k,label,f,o)=>row(k,label,f,Object.assign({edit:1},o||{}));
+ const T=(k,label,f,o)=>row(k,label,f,Object.assign({s:'total'},o||{}));
+ const In=k=>ref(k);
+ const prev=(key,y,first)=>y===1?(first===undefined?'0':first):R(key,y-1);
+ const sumKeys=(keys,y)=>'('+keys.map(k=>R(k,y)).join('+')+')';
+ const frac=y=>`(${R('months',y)}/12)`;
+ const isCo=`OR(${In('entity')}="Small Company",${In('entity')}="Large Company")`;
+
+ ysheet('Edit_Figures','Year-wise figures (yellow cells can be typed over; untouched cells recalculate by themselves)',[
+  H('Time line'),
+  row('fy','Financial year starting April of',y=>y===1?`YEAR(${In('start')})-IF(MONTH(${In('start')})<4,1,0)`:`${R('fy',y-1)}+1`,{z:'i'}),
+  row('months','Months of operation in the year',y=>y===1?`MAX(0.5,MIN(12,ROUND((DATE(${R('fy',1)}+1,3,31)-${In('start')}+1)/30.4375,1)))`:'12'),
+  H('Income'),
+  E('sales','Revenue from operations (turnover)',y=>`ROUND(${In('capTurn')}*IF(COUNT(Peers!L5:L9)>0,${In('util1')}*(1+AVERAGE(Peers!L5:L9))^${y-1},IF(${In('profile')}="Solar power generation",1,${In('util'+y)})*(1+${In('priceInf')})^${y-1})*${frac(y)},2)`),
+  E('oinc','Other income',y=>`ROUND(${R('sales',y)}*${In('oinc')},2)`),
+  H('Expenses'),
+  E('mat','Cost of materials consumed / goods sold',y=>`ROUND(${R('sales',y)}*${In('mat')}*((1+${In('costInf')})/(1+${In('priceInf')}))^${y-1},2)`),
+  E('pow','Power and fuel (net of solar saving)',y=>`ROUND(MAX(0,${R('sales',y)}*${In('pow')}*((1+${In('costInf')})/(1+${In('priceInf')}))^${y-1}-${In('solar')}*${In('solarSave')}*(1+${In('costInf')})^${y-1}*${frac(y)}),2)`),
+  E('emp','Salaries and wages',y=>`ROUND(${In('capTurn')}*0.7*${In('emp')}*(1+${In('wageInf')})^${y-1}*${frac(y)},2)`),
+  E('odir','Other direct expenses',y=>`ROUND(${R('sales',y)}*${In('odir')},2)`),
+  E('rmx','Repairs and maintenance',y=>`ROUND((${R('gb',y)}-${R('gb_land',y)})*${In('rm')}*${frac(y)},2)`),
+  E('adm','Administrative expenses',y=>`ROUND(${In('capTurn')}*0.7*${In('adm')}*(1+${In('ohInf')})^${y-1}*${frac(y)},2)`),
+  E('sell','Selling and distribution expenses',y=>`ROUND(${R('sales',y)}*${In('sell')},2)`),
+  E('remun','Remuneration to partners / directors',y=>`IF(${In('entity')}="Proprietorship",0,ROUND(${In('remun')}*${frac(y)},2))`),
+  E('preopx','Preliminary and pre-operative expenses written off',y=>y===1?In('preop'):'0'),
+  E('tlInt','Interest on term loan',y=>`ROUND(MAX(0,SUMIF(Loan_Schedule!B5:B244,${y},Loan_Schedule!E5:E244)-(${y===1?'0':`SUM(Edit_Figures!B$TLREP:${YC[y-2]}$TLREP)-SUMIF(Loan_Schedule!B5:B244,"<",Loan_Schedule!D5:D244)`})*${In('rate')}),2)`),
+  E('ccInt','Interest on working capital loan',y=>`ROUND(${R('cc',y)}*${In('ccRate')}*${frac(y)},2)`),
+  E('fee','Bank charges and processing fee',y=>y===1?`ROUND(${In('loan')}*${In('fee')},2)`:'0'),
+  H('Additions to fixed assets'),
+  ...CLASSES.map(c=>E('add_'+c[0],c[1],y=>y===1?In(c[0]):'0')),
+  H('Current assets and deposits (closing balance)'),
+  E('inv','Inventory',y=>`ROUND((${R('mat',y)}+${R('pow',y)}+${R('odir',y)})*${In('invD')}/(365*${frac(y)}),2)`),
+  E('deb','Trade receivables (debtors)',y=>`ROUND(${R('sales',y)}*${In('debD')}/(365*${frac(y)}),2)`),
+  E('oca','Loans, advances and other current assets',y=>`ROUND(${R('sales',y)}*${In('oca')}/${frac(y)},2)`),
+  E('dep0','Security deposits (non-current)',y=>y===1?`ROUND(${In('capex')}*${In('dep0')},2)`:R('dep0',y-1)),
+  H('Liabilities and capital'),
+  E('cred','Trade payables (creditors)',y=>`ROUND(${R('mat',y)}*${In('credD')}/(365*${frac(y)}),2)`),
+  E('ocl','Other current liabilities',y=>`ROUND(${R('sales',y)}*${In('ocl')}/${frac(y)},2)`),
+  E('prov','Provisions',y=>`ROUND(${R('emp',y)}*${In('prov')},2)`),
+  E('cc','Working capital loan from bank (cash credit)',y=>`INT(MAX(0,${sumKeys(['inv','deb','oca'],y)}/${In('nCR')}-${sumKeys(['cred','ocl','prov'],y)}-${R('cpltd',y)})*100)/100`),
+  E('capital','Capital introduced during the year',y=>y===1?`ROUND(MAX(0,${In('capex')}+${In('preop')}+${In('wcMargin')}-${In('loan')}),2)`:'0'),
+  E('unsec','Unsecured loans (closing balance)',y=>y===1?'0':R('unsec',y-1)),
+  E('tlRep','Term loan principal repaid in the year',y=>`ROUND(MIN(${In('loan')}-${y===1?'0':`SUM(Edit_Figures!B$TLREP:${YC[y-2]}$TLREP)`},SUMIF(Loan_Schedule!B5:B244,${y},Loan_Schedule!D5:D244)),2)`),
+  E('draw','Drawings / dividend paid',y=>`ROUND(MAX(0,${R('pat',y)})*${In('payout')},2)`)
+ ]);
+
+ ysheet('Profit_and_Loss','Projected Profit and Loss Account (Rs in lakhs)',[
+  H('Income'),
+  row('p_sales','Revenue from operations',y=>R('sales',y)),row('p_oinc','Other income',y=>R('oinc',y)),
+  T('totinc','Total income',y=>`${R('p_sales',y)}+${R('p_oinc',y)}`),
+  H('Operating expenses'),
+  ...[['mat','Cost of materials consumed / goods sold'],['pow','Power and fuel'],['emp','Salaries and wages'],['odir','Other direct expenses'],['rmx','Repairs and maintenance'],['adm','Administrative expenses'],['sell','Selling and distribution expenses'],['remun','Remuneration to partners / directors'],['preopx','Preliminary and pre-operative expenses']].map(([k,l])=>row('p_'+k,l,y=>R(k,y))),
+  T('opex','Total operating expenses',y=>`SUM(${YC[y-1]}${ROW.p_mat.r}:${YC[y-1]}${ROW.p_preopx.r})`),
+  T('ebitda','EBITDA (profit before interest, depreciation and tax)',y=>`${R('totinc',y)}-${R('opex',y)}`),
+  row('p_dep','Depreciation',y=>R('bdep',y)),
+  row('p_tlInt','Interest on term loan',y=>R('tlInt',y)),row('p_ccInt','Interest on working capital loan',y=>R('ccInt',y)),row('p_fee','Bank charges and processing fee',y=>R('fee',y)),
+  T('pbt','Profit before tax',y=>`${R('ebitda',y)}-${R('p_dep',y)}-${R('p_tlInt',y)}-${R('p_ccInt',y)}-${R('p_fee',y)}`),
+  row('p_ctax','Current tax',y=>R('tax',y)),row('p_dtax','Deferred tax (companies only)',y=>`${R('dtl',y)}-${prev('dtl',y)}`),
+  T('pat','Profit after tax',y=>`${R('pbt',y)}-${R('p_ctax',y)}-${R('p_dtax',y)}`),
+  row('cashacc','Cash accrual (PAT + depreciation + deferred tax)',y=>`${R('pat',y)}+${R('p_dep',y)}+${R('p_dtax',y)}`)
+ ]);
+
+ ysheet('Balance_Sheet','Projected Balance Sheet as at 31 March (Rs in lakhs)',[
+  H('EQUITY AND LIABILITIES'),
+  row('b_cap',"Capital (owners' contribution / share capital)",y=>R('capcl',y)),
+  row('b_res','Reserves and surplus / accumulated profit',y=>R('rescl',y)),
+  T('nw','Net worth',y=>`${R('b_cap',y)}+${R('b_res',y)}`),
+  row('b_tl','Term loan (non-current portion)',y=>`${R('tlcl',y)}-${R('b_cpltd',y)}`),
+  row('b_unsec','Unsecured loans',y=>R('unsec',y)),
+  row('b_short','Further promoter funds required (cash shortfall)',y=>R('short',y)),
+  row('b_dtl','Deferred tax liability (net; negative = asset)',y=>R('dtl',y)),
+  T('ncl','Total non-current liabilities',y=>sumKeys(['b_tl','b_unsec','b_short','b_dtl'],y)),
+  row('b_cc','Working capital loan (cash credit)',y=>R('cc',y)),
+  row('b_cpltd','Current maturities of term loan',y=>`MIN(${R('cpltd',y)},${R('tlcl',y)})`),
+  row('b_cred','Trade payables',y=>R('cred',y)),row('b_ocl','Other current liabilities',y=>R('ocl',y)),row('b_prov','Provisions',y=>R('prov',y)),
+  T('cl','Total current liabilities',y=>sumKeys(['b_cc','b_cpltd','b_cred','b_ocl','b_prov'],y)),
+  T('totL','TOTAL EQUITY AND LIABILITIES',y=>sumKeys(['nw','ncl','cl'],y)),
+  null,
+  H('ASSETS'),
+  row('b_gb','Gross block',y=>R('gb',y)),row('b_ad','Less: accumulated depreciation',y=>R('accdep',y)),
+  T('nfa','Net fixed assets',y=>`${R('b_gb',y)}-${R('b_ad',y)}`),
+  row('b_dep0','Security deposits',y=>R('dep0',y)),
+  row('b_inv','Inventory',y=>R('inv',y)),row('b_deb','Trade receivables',y=>R('deb',y)),
+  row('b_cash','Cash and bank balances',y=>R('cashcl',y)),row('b_oca','Loans, advances and other current assets',y=>R('oca',y)),
+  T('ca','Total current assets',y=>sumKeys(['b_inv','b_deb','b_cash','b_oca'],y)),
+  T('totA','TOTAL ASSETS',y=>sumKeys(['nfa','b_dep0','ca'],y)),
+  null,
+  row('diff','Balance check: liabilities minus assets (must be nil)',y=>`ROUND(${R('totL',y)}-${R('totA',y)},2)`)
+ ]);
+
+ ysheet('Cash_Flow','Projected Cash Flow Statement (Rs in lakhs)',[
+  H('Operating activities'),
+  row('cf_pbt','Profit before tax',y=>R('pbt',y)),row('cf_dep','Add: depreciation',y=>R('bdep',y)),row('cf_int','Add: interest and charges',y=>sumKeys(['tlInt','ccInt','fee'],y)),
+  row('cf_wca','(Increase) / decrease in current assets',y=>`(${prev('inv',y)}+${prev('deb',y)}+${prev('oca',y)})-(${sumKeys(['inv','deb','oca'],y)})`),
+  row('cf_wcl','Increase / (decrease) in current liabilities',y=>`(${sumKeys(['cred','ocl','prov'],y)})-(${prev('cred',y)}+${prev('ocl',y)}+${prev('prov',y)})`),
+  row('cf_tax','Less: tax paid',y=>`-${R('tax',y)}`),
+  T('cfo','Cash from operating activities',y=>`SUM(${YC[y-1]}${ROW.cf_pbt.r}:${YC[y-1]}${ROW.cf_tax.r})`),
+  H('Investing activities'),
+  row('cf_capex','Purchase of fixed assets',y=>`-SUM(${YC[y-1]}${ROW.add_land.r.toString()})`),
+  row('cf_dep0','Security deposits',y=>`${prev('dep0',y)}-${R('dep0',y)}`),
+  T('cfi','Cash from investing activities',y=>`${R('cf_capex',y)}+${R('cf_dep0',y)}`),
+  H('Financing activities'),
+  row('cf_cap','Capital introduced',y=>R('capital',y)),row('cf_draw','Drawings / dividend',y=>`-${R('draw',y)}`),
+  row('cf_tl','Term loan received',y=>y===1?In('loan'):'0'),row('cf_rep','Term loan repaid',y=>`-${R('tlRep',y)}`),
+  row('cf_cc','Change in working capital loan',y=>`${R('cc',y)}-${prev('cc',y)}`),
+  row('cf_un','Change in unsecured loans',y=>`${R('unsec',y)}-${prev('unsec',y)}`),
+  row('cf_short','Change in further promoter funds required',y=>`${R('short',y)}-${prev('short',y)}`),
+  row('cf_ic','Less: interest and charges paid',y=>`-${R('cf_int',y)}`),
+  T('cff','Cash from financing activities',y=>`SUM(${YC[y-1]}${ROW.cf_cap.r}:${YC[y-1]}${ROW.cf_ic.r})`),
+  null,
+  row('cf_open','Opening cash and bank',y=>prev('cf_close',y)),
+  T('cf_close','Closing cash and bank',y=>`${R('cf_open',y)}+${R('cfo',y)}+${R('cfi',y)}+${R('cff',y)}`),
+  row('cf_chk','Check: difference from balance sheet (must be nil)',y=>`ROUND(${R('cf_close',y)}-${R('b_cash',y)},2)`)
+ ]);
+
+ /* schedules */
+ const sched=[];
+ sched.push(H('Schedule 1: Fixed assets (books)'));
+ for(const c of CLASSES){const k=c[0];sched.push({sub:c[1]},
+  row('gb_'+k,'Gross block, closing',y=>`${prev('gb_'+k,y)}+${R('add_'+k,y)}`),
+  row('bd_'+k,'Depreciation for the year',y=>{if(k==='land')return'0';const open=`(${prev('gb_'+k,y)}-${prev('ad_'+k,y)}+${R('add_'+k,y)})`;
+     return `ROUND(IF(${In('depM')}="WDV",${open}*${c[2]}*${frac(y)},MIN(${R('gb_'+k,y)}*0.95/${c[3]}*${frac(y)},MAX(0,${open}-${R('gb_'+k,y)}*0.05))),2)`}),
+  row('ad_'+k,'Accumulated depreciation',y=>`${prev('ad_'+k,y)}+${R('bd_'+k,y)}`),
+  row('nb_'+k,'Net block',y=>`${R('gb_'+k,y)}-${R('ad_'+k,y)}`))}
+ sched.push({sub:'Total'},
+  T('gb','Gross block',y=>sumKeys(CLASSES.map(c=>'gb_'+c[0]),y)),T('bdep','Depreciation for the year',y=>sumKeys(CLASSES.map(c=>'bd_'+c[0]),y)),T('accdep','Accumulated depreciation',y=>sumKeys(CLASSES.map(c=>'ad_'+c[0]),y)),
+  H('Schedule 2: Depreciation as per Income-tax rates (WDV)'));
+ for(const c of CLASSES.slice(1)){const k=c[0];sched.push(
+  row('td_'+k,c[1]+' ('+c[2]*100+'%): depreciation',y=>`ROUND((${prev('tw_'+k,y)}+${R('add_'+k,y)})*${c[2]}${y===1?`*IF(DATE(${R('fy',1)}+1,3,31)-${In('start')}+1<180,0.5,1)`:''},2)`),
+  row('tw_'+k,c[1]+': written down value',y=>`${prev('tw_'+k,y)}+${R('add_'+k,y)}-${R('td_'+k,y)}`))}
+ const inc=y=>R('taxable',y);
+ const slab=x=>`(MAX(0,MIN(${x},8)-4)*0.05+MAX(0,MIN(${x},12)-8)*0.1+MAX(0,MIN(${x},16)-12)*0.15+MAX(0,MIN(${x},20)-16)*0.2+MAX(0,MIN(${x},24)-20)*0.25+MAX(0,${x}-24)*0.3)`;
+ sched.push(
+  T('tdep','Total tax depreciation',y=>sumKeys(CLASSES.slice(1).map(c=>'td_'+c[0]),y)),
+  H('Schedule 3: Computation of income tax'),
+  row('t_pbt','Profit before tax as per books',y=>R('pbt',y)),
+  row('t_add','Add: book depreciation',y=>R('bdep',y)),
+  row('t_less','Less: tax depreciation',y=>R('tdep',y)),
+  row('t_inc','Income / (loss) for the year',y=>`${R('t_pbt',y)}+${R('t_add',y)}-${R('t_less',y)}`),
+  row('t_bf','Loss brought forward',y=>prev('t_cf',y)),
+  row('taxable','Taxable income',y=>`MAX(0,${R('t_inc',y)}-${R('t_bf',y)})`),
+  row('t_cf','Loss carried forward',y=>`MAX(0,${R('t_bf',y)}-${R('t_inc',y)})`),
+  T('tax','Tax payable (including surcharge and cess)',y=>{const x=inc(y);
+    const ind=`IF(${x}<=12,0,MIN(${x}-12,${slab(x)}))`;
+    const sur=`IF(${x}<=50,${ind},IF(${x}<=100,MIN(${slab(x)}*1.1,10.8+${x}-50),IF(${x}<=200,MIN(${slab(x)}*1.15,25.8*1.1+${x}-100),MIN(${slab(x)}*1.25,55.8*1.15+${x}-200))))`;
+    const firm=`IF(${x}<=100,${x}*${In('frate')},MIN(${x}*${In('frate')}*1.12,100*${In('frate')}+${x}-100))`;
+    return `ROUND(IF(${isCo},${x}*${In('ctax')},IF(${In('entity')}="Proprietorship",${sur},${firm})*(1+${In('cess')})),2)`}),
+  row('dtl','Deferred tax liability (asset), closing: companies only',y=>{const d=`(${R('gb',y)}-${R('accdep',y)}-${R('gb_land',y)}-(${CLASSES.slice(1).map(c=>R('tw_'+c[0],y)).join('+')}))`;return `IF(${isCo},ROUND(IF(${d}>0,MAX(0,${d}-${R('t_cf',y)}),${d})*${In('ctax')},2),0)`}),
+  H('Schedule 4: Capital account'),
+  row('capop','Opening capital',y=>prev('capcl',y)),row('capin','Add: capital introduced',y=>R('capital',y)),
+  T('capcl','Closing capital',y=>`${R('capop',y)}+${R('capin',y)}`),
+  H('Schedule 5: Reserves and surplus / accumulated profit'),
+  row('resop','Opening balance',y=>prev('rescl',y)),row('respat','Add: profit after tax',y=>R('pat',y)),row('resdr','Less: drawings / dividend',y=>R('draw',y)),
+  T('rescl','Closing balance',y=>`${R('resop',y)}+${R('respat',y)}-${R('resdr',y)}`),
+  H('Schedule 6: Term loan'),
+  row('tlop','Opening balance',y=>prev('tlcl',y)),row('tladd','Add: disbursement',y=>y===1?In('loan'):'0'),row('tlrp','Less: repayment',y=>R('tlRep',y)),
+  T('tlcl','Closing balance',y=>`MAX(0,${R('tlop',y)}+${R('tladd',y)}-${R('tlrp',y)})`),
+  row('cpltd','Repayment due in the following year',y=>`ROUND(SUMIF(Loan_Schedule!B5:B244,${y+1},Loan_Schedule!D5:D244),2)`),
+  H('Schedule 7: Working capital assessment (second method of lending)'),
+  row('w_ca','Current assets excluding cash',y=>sumKeys(['inv','deb','oca'],y)),
+  row('w_ocl','Current liabilities other than bank borrowing',y=>sumKeys(['cred','ocl','prov'],y)),
+  row('w_gap','Working capital gap',y=>`${R('w_ca',y)}-${R('w_ocl',y)}`),
+  row('w_mpbf','Indicative maximum permissible bank finance (75% of current assets less other liabilities)',y=>`MAX(0,0.75*${R('w_ca',y)}-${R('w_ocl',y)})`),
+  row('w_cc','Working capital loan taken in projections',y=>R('cc',y)),
+  H('Schedule 8: Cash position'),
+  row('funds','Funds available before further promoter support',y=>`(${sumKeys(['capcl','rescl','tlcl','unsec','dtl','cc','cred','ocl','prov'],y)})-(${R('gb',y)}-${R('accdep',y)}+${sumKeys(['dep0','inv','deb','oca'],y)})`),
+  row('short','Further promoter funds required',y=>`IF(${R('funds',y)}<0,-INT(${R('funds',y)}*100)/100,0)`),
+  row('cashcl','Cash and bank balance',y=>`${R('funds',y)}+${R('short',y)}`)
+ );
+ ysheet('Schedules','Schedules forming part of the financial statements (Rs in lakhs)',sched);
+
+ /* ratios */
+ const div=(a,b)=>`IFERROR(${a}/${b},"n.a.")`;
+ const nwPos=(a,y)=>`IF(${R('nw',y)}>0,${a}/${R('nw',y)},"n.a.")`;
+ const dscrDen=y=>`(${R('tlInt',y)}+${R('tlRep',y)})`;
+ ysheet('Ratios','Key financial ratios',[
+  H('Profitability'),
+  row('g_sales','Growth in turnover',y=>y===1?'"-"':div(`(${R('sales',y)}/${frac(y)}-${R('sales',y-1)}/(${frac(y-1)}))`,`(${R('sales',y-1)}/(${frac(y-1)}))`),{z:'p'}),
+  row('gm','Gross margin (sales less direct costs)',y=>div(`(${R('sales',y)}-${sumKeys(['mat','pow','odir'],y)})`,R('sales',y)),{z:'p'}),
+  row('em','EBITDA margin',y=>div(R('ebitda',y),R('totinc',y)),{z:'p'}),
+  row('nm','Net profit margin',y=>div(R('pat',y),R('totinc',y)),{z:'p'}),
+  row('roce','Return on capital employed (annualised)',y=>div(`(${R('pbt',y)}+${R('tlInt',y)}+${R('ccInt',y)})/(${frac(y)})`,`(${R('nw',y)}+${R('ncl',y)}+${R('b_cc',y)}+${R('b_cpltd',y)})`),{z:'p'}),
+  row('ronw','Return on net worth (annualised)',y=>`IF(${R('nw',y)}>0,${R('pat',y)}/(${frac(y)})/${R('nw',y)},"n.a.")`,{z:'p'}),
+  H('Liquidity and solvency'),
+  row('cr','Current ratio',y=>div(R('ca',y),R('cl',y)),{z:'x'}),
+  row('qr','Quick ratio',y=>div(`(${R('ca',y)}-${R('inv',y)})`,R('cl',y)),{z:'x'}),
+  row('de','Term debt to equity',y=>nwPos(R('tlcl',y),y),{z:'x'}),
+  row('tol','Total outside liabilities to net worth',y=>nwPos(`(${R('ncl',y)}+${R('cl',y)})`,y),{z:'x'}),
+  row('facr','Fixed asset coverage ratio',y=>`IF(${R('tlcl',y)}>0,${R('nfa',y)}/${R('tlcl',y)},"n.a.")`,{z:'x'}),
+  H('Debt servicing'),
+  row('ds_num','Funds available: cash accrual + term loan interest',y=>`${R('cashacc',y)}+${R('tlInt',y)}`),
+  row('ds_den','Debt obligation: term loan interest + principal',y=>dscrDen(y)),
+  row('dscr','Debt service coverage ratio (DSCR)',y=>`IF(${dscrDen(y)}>0,${R('ds_num',y)}/${R('ds_den',y)},"n.a.")`,{z:'x'}),
+  row('dscrR','DSCR in repayment years only',y=>`IF(${R('tlRep',y)}>0,${R('dscr',y)},"-")`,{z:'x'}),
+  row('iscr','Interest coverage ratio',y=>div(R('ebitda',y),`(${R('tlInt',y)}+${R('ccInt',y)})`),{z:'x'}),
+  H('Activity and break-even'),
+  row('fat','Fixed asset turnover (annualised)',y=>div(`${R('sales',y)}/(${frac(y)})`,R('nfa',y)),{z:'x'}),
+  row('invd','Inventory days',y=>div(`${R('inv',y)}*365*${frac(y)}`,`(${sumKeys(['mat','pow','odir'],y)})`),{z:'n'}),
+  row('debd','Debtor days',y=>div(`${R('deb',y)}*365*${frac(y)}`,R('sales',y)),{z:'n'}),
+  row('credd','Creditor days',y=>div(`${R('cred',y)}*365*${frac(y)}`,R('mat',y)),{z:'n'}),
+  row('contrib','Contribution (sales less variable costs)',y=>`${R('sales',y)}-${sumKeys(['mat','pow','odir','sell'],y)}`),
+  row('fixed','Fixed costs (salaries, admin, repairs, remuneration, depreciation, interest)',y=>sumKeys(['emp','adm','rmx','remun','preopx','p_dep','tlInt','ccInt','fee'],y)),
+  row('bep','Break-even point (% of projected sales)',y=>`IF(${R('contrib',y)}>0,${R('fixed',y)}/${R('contrib',y)},"n.a.")`,{z:'p'}),
+  row('cbep','Cash break-even (% of projected sales)',y=>`IF(${R('contrib',y)}>0,(${R('fixed',y)}-${R('p_dep',y)})/${R('contrib',y)},"n.a.")`,{z:'p'})
+ ]);
+
+ /* loan schedule */
+ sheet('Loan_Schedule',[10,12,16,16,16,16],4);
+ put('Loan_Schedule','A1',{v:'Term loan repayment schedule (monthly, equal principal instalments after moratorium)',s:'title'});
+ ['Month','Year no.','Opening balance','Principal','Interest','Closing balance'].forEach((h,i)=>put('Loan_Schedule',XL.colS(i+1)+'4',{v:h,s:'head'}));
+ const ten=`MIN(240,${In('tenure')}*12)`,mor=In('moratorium');
+ for(let m=1;m<=240;m++){const n=m+4;
+  put('Loan_Schedule','A'+n,{v:m,z:'i'});
+  put('Loan_Schedule','B'+n,{f:`INT((MOD(MONTH(${In('start')})-4,12)+${m-1})/12)+1`,z:'i'});
+  put('Loan_Schedule','C'+n,{f:m===1?In('loan'):`F${n-1}`});
+  put('Loan_Schedule','D'+n,{f:`IF(AND(A${n}>${mor},A${n}<=${ten}),MIN(C${n},${In('loan')}/MAX(1,${ten}-${mor})),0)`});
+  put('Loan_Schedule','E'+n,{f:`C${n}*${In('rate')}/12`});
+  put('Loan_Schedule','F'+n,{f:`MAX(0,C${n}-D${n})`})}
+
+ /* emit year sheets */
+ const tlr=ROW.tlRep.r;
+ for(const name in YS){const {title,rows}=YS[name];put(name,'A1',{v:title,s:'title'});put(name,'A2',{f:`${ref('name')}&" | "&${ref('entity')}&" | "&${ref('activity')}&" | "&IF(${ref('industry')}="Others",${ref('other')},${ref('industry')})`,s:'note'});
+  put(name,'A3',{v:'Particulars',s:'head'});Y.forEach(y=>put(name,YC[y-1]+'3',{f:`"FY "&${R('fy',y)}&"-"&RIGHT(${R('fy',y)}+1,2)`,s:'head'}));
+  for(const x of rows){if(!x)continue;const n=x.r;
+   if(x.h){['A','B','C','D','E','F'].forEach(c=>put(name,c+n,{v:c==='A'?x.h:'',s:'sec'}));continue}
+   if(x.sub){put(name,'A'+n,{v:x.sub,s:'total'});continue}
+   put(name,'A'+n,{v:x.label,s:x.s||'text'});
+   Y.forEach(y=>{let f=x.f(y).replace(/\$TLREP/g,'$'+tlr);
+     if(x.k==='cf_capex')f='-('+CLASSES.map(c=>R('add_'+c[0],y)).join('+')+')';
+     if(x.k==='tlInt'&&y>1)f=f.replace(`SUMIF(Loan_Schedule!B5:B244,"<",Loan_Schedule!D5:D244)`,Array.from({length:y-1},(_,i)=>`SUMIF(Loan_Schedule!B5:B244,${i+1},Loan_Schedule!D5:D244)`).join('-'));
+     put(name,YC[y-1]+n,{f,s:x.edit?'edit':(x.s||'plain'),z:x.z||'n'});
+     if(x.edit)editable.push([name,YC[y-1]+n,x.k+'_'+y,true,true])})}}
+
+ /* ---------- Assumption notes ---------- */
+ sheet('Assumptions',[6,120],2).wrapCol=2;
+ put('Assumptions','A1',{v:'Summary of assumptions',s:'title'});
+ const t=(a,fmt)=>fmt==='p'?`ROUND(${a}*100,2)&"%"`:fmt==='n'?`ROUND(${a},2)`:a;
+ const d=In('start');
+ const notes=[
+  ['Project'],
+  [`"Constitution: "&${In('entity')}&"; activity: "&${In('activity')}&"; industry: "&IF(${In('industry')}="Others",${In('other')},${In('industry')})`],
+  [`"Commercial operations and capitalisation from "&RIGHT("0"&(${d}-DATE(YEAR(${d}),MONTH(${d}),1)+1),2)&"-"&RIGHT("0"&MONTH(${d}),2)&"-"&YEAR(${d})&". Year 1 covers "&${R('months',1)}&" months; financial years end on 31 March."`],
+  [`"Total capital expenditure Rs "&${t(In('capex'),'n')}&" lakhs, term loan Rs "&${t(In('loan'),'n')}&" lakhs ("&${t(In('loanPct'),'p')}&"), capital introduced in year 1 Rs "&${t(R('capital',1),'n')}&" lakhs."`],
+  ['Revenue'],
+  [`"Turnover at full capacity Rs "&${t(In('capTurn'),'n')}&" lakhs at first-year prices"&IF(${In('capacity')}>0," (given by the promoter)."," (estimated from the turnover-to-capex ratio of the profile: "&${In('profile')}&").")`],
+  [`IF(COUNT(Peers!L5:L9)>0,"Turnover grows at the peer average of "&ROUND(AVERAGE(Peers!L5:L9)*100,1)&"% a year from year 1.","Capacity utilisation "&${t(In('util1'),'p')}&", "&${t(In('util2'),'p')}&", "&${t(In('util3'),'p')}&", "&${t(In('util4'),'p')}&", "&${t(In('util5'),'p')}&" in years 1 to 5 (100% for solar generation); selling prices rise "&${t(In('priceInf'),'p')}&" a year.")`],
+  [`"Peer units entered: "&COUNT(Peers!B5:B9)&" (materials column). Where no peer figure is entered, the indicative industry default applies."`],
+  ['Expenses'],
+  [`"Materials "&${t(In('mat'),'p')}&", power "&${t(In('pow'),'p')}&", other direct "&${t(In('odir'),'p')}&", selling "&${t(In('sell'),'p')}&" of sales. Material and power cost inflation "&${t(In('costInf'),'p')}&"."`],
+  [`"Salaries "&${t(In('emp'),'p')}&" and administration "&${t(In('adm'),'p')}&" of sales at 70% capacity, rising "&${t(In('wageInf'),'p')}&" and "&${t(In('ohInf'),'p')}&" a year. Repairs "&${t(In('rm'),'p')}&" of non-land gross block."`],
+  [`"Solar saving: "&${t(In('solarSave'),'p')}&" of solar capex a year, set off against power cost."`],
+  ['Working capital'],
+  [`"Inventory "&${t(In('invD'),'n')}&" days, debtors "&${t(In('debD'),'n')}&" days, creditors "&${t(In('credD'),'n')}&" days."`],
+  [`"Other current assets "&${t(In('oca'),'p')}&" and other current liabilities "&${t(In('ocl'),'p')}&" of sales; provisions "&${t(In('prov'),'p')}&" of salaries."`],
+  [`"Working capital bank loan is limited so that the current ratio (before cash) does not fall below "&${In('nCR')}&"; interest "&${t(In('ccRate'),'p')}&" on the closing balance."`],
+  ['Finance'],
+  [`"Term loan interest "&${t(In('rate'),'p')}&", duration "&${In('tenure')}&" years including "&${In('moratorium')}&" months moratorium; equal monthly principal; full disbursement on the start date."`],
+  [`"Drawings / dividend "&${t(In('payout'),'p')}&" of profit after tax. Any cash shortfall is shown as further promoter funds required (interest free)."`],
+  ['Depreciation and tax (Tax Year 2026-27 rates held constant for all years)'],
+  [`"Book depreciation: "&IF(${In('depM')}="WDV","written down value at income-tax rates","straight line over useful life (building 30, plant 15, furniture 10, vehicles 8, computers 3, solar 25 years) with 5% residual value")&"."`],
+  ['"Tax depreciation (WDV): building 10%, plant 15%, furniture 10%, vehicles 15%, computers 40%, solar 40%; half rate in year 1 if used for less than 180 days. Solar rate to be confirmed for the specific equipment."'],
+  [`IF(${isCo},"Company tax at "&${t(In('ctax'),'p')}&" (22% concessional regime, so no minimum alternate tax); deferred tax on depreciation timing differences.",IF(${In('entity')}="Proprietorship","Individual new-regime slabs with rebate up to Rs 12 lakhs, surcharge (capped at 25%) and "&${t(In('cess'),'p')}&" cess; the proprietor is assumed to have no other income.","Firm / LLP rate "&${t(In('frate'),'p')}&", surcharge 12% above Rs 1 crore, cess "&${t(In('cess'),'p')}&"; alternate minimum tax not considered."))`],
+  ['"Losses are carried forward and set off against later profits; a deferred tax liability is reduced by such losses. Tax is assumed paid in the year it arises."'],
+  [`IF(${In('entity')}="Small Company",IF(OR(${R('capital',1)}>1000,MAX(${span('sales')})>10000),"REVIEW: projected capital or turnover exceeds the small company limits (paid-up capital Rs 10 crore, turnover Rs 100 crore).","Capital and turnover are within the small company limits (Rs 10 crore and Rs 100 crore)."),"Constitution-specific limits (for example partners' remuneration allowable for tax) are to be checked separately.")`],
+  ['Important'],
+  ['"These are projections based on stated assumptions, not audited results or a guarantee of performance. The promoter should confirm every assumption before submission."']];
+ let n=3,sn=0;for(const x of notes){const v=x[0];if(!/[("]/.test(v)||/^Depreciation and tax/.test(v)){n++;put('Assumptions','A'+n,{v:'',s:'sec'});put('Assumptions','B'+n,{v,s:'sec'})}else{sn++;put('Assumptions','A'+n,{v:sn,s:'plain',z:'i'});put('Assumptions','B'+n,{f:v,s:'text'})}n++}
+
+ /* ---------- Summary ---------- */
+ const su=(a,c)=>put('Summary',a,c);
+ su('A1',{f:`"Projected Financials: "&${ref('name')}`,s:'title'});
+ su('A2',{f:`${ref('entity')}&" | "&${ref('activity')}&" | "&IF(${ref('industry')}="Others",${ref('other')},${ref('industry')})&IF(${ref('place')}="",""," | "&${ref('place')})`,s:'note'});
+ let q=4;const sec=l=>{['A','B','C','D','E','F'].forEach(c=>su(c+q,{v:c==='A'?l:'',s:'sec'}));q++};
+ sec('Cost of project and means of finance (Rs lakhs)');
+ const kv=(l,f,s)=>{su('A'+q,{v:l,s:s||'text'});su('B'+q,{f,s:s||'plain'});q++};
+ const c0=q;for(const c of CLASSES)kv(c[1],ref(c[0]));
+ kv('Preliminary and pre-operative expenses',ref('preop'));kv('Margin money for working capital',ref('wcMargin'));kv('Total cost of project',`SUM(B${c0}:B${q-1})`,'total');
+ const m0=q;kv('Term loan from bank',ref('loan'));kv("Promoters' contribution",R('capital',1));kv('Total means of finance',`SUM(B${m0}:B${q-1})`,'total');
+ q++;sec('Performance highlights');su('A'+q,{v:'Particulars',s:'head'});Y.forEach(y=>su(YC[y-1]+q,{f:`"FY "&${R('fy',y)}&"-"&RIGHT(${R('fy',y)}+1,2)`,s:'head'}));q++;
+ for(const [l,k,z] of [['Turnover','sales'],['EBITDA','ebitda'],['Profit after tax','pat'],['Cash accrual','cashacc'],['Net worth','nw'],['Current ratio','cr','x'],['Term debt to equity','de','x'],['DSCR','dscr','x'],['Further promoter funds required','short'],['Balance sheet difference','diff']]){su('A'+q,{v:l,s:'text'});Y.forEach(y=>su(YC[y-1]+q,{f:R(k,y),z:z||'n'}));q++}
+ q++;sec('Bank acceptability checks');su('A'+q,{v:'Check',s:'head'});su('B'+q,{v:'Projected',s:'head'});su('C'+q,{v:'Norm',s:'head'});su('D'+q,{v:'Result',s:'head'});q++;
+ const checks=[];
+ const chk=(l,val,norm,cmp,z)=>{su('A'+q,{v:l,s:'text'});su('B'+q,{f:`IFERROR(ROUND(${val},2),"n.a.")`,z});su('C'+q,{f:norm,z});su('D'+q,{f:`IF(B${q}="n.a.","n.a.",IF(B${q}${cmp}C${q},"Meets norm","REVIEW"))`,z:'g'});checks.push(q);q++};
+ const rg=k=>span(k);
+ chk('Average DSCR (repayment years)',`IFERROR(AVERAGE(${rg('dscrR')}),"n.a.")`,ref('nDscrA'),'>=','x');
+ chk('Lowest DSCR (repayment years)',`IF(COUNT(${rg('dscrR')})>0,MIN(${rg('dscrR')}),"n.a.")`,ref('nDscr'),'>=','x');
+ chk('Lowest current ratio (from year 2)',`MIN(${R('cr',2)}:F${ROW.cr.r})`,ref('nCR'),'>=','x');
+ chk('Highest term debt to equity',`MAX(${rg('de')})`,ref('nDE'),'<=','x');
+ chk('Highest outside liabilities to net worth',`MAX(${rg('tol')})`,ref('nTOL'),'<=','x');
+ chk('Lowest fixed asset coverage',`IF(COUNT(${rg('facr')})>0,MIN(${rg('facr')}),"n.a.")`,ref('nFACR'),'>=','x');
+ chk('Further promoter funds needed (maximum)',`MAX(${rg('short')})`,'0','<=','n');
+ chk('Lowest net worth',`MIN(${rg('nw')})`,'0','>=','n');
+ q++;su('A'+q,{v:'How to revise: change yellow cells in Inputs, Peers or Edit_Figures. Excel recalculates at once. Upload the file back into the app to get a fresh copy.',s:'note'});
+ q++;su('A'+q,{v:'A figure typed into a yellow cell of Edit_Figures stays fixed. To return it to automatic, use "Reset typed figures" in the app.',s:'note'});
+
+ /* apply overrides */
+ const formulas={};for(const [s,a,k,isF,keep] of editable){const c=S[s].cells[a];if(c.f!==undefined)formulas[s+'!'+a]=c.f;
+  const o=ov[s+'!'+a];if(o){if(o.f!==undefined){c.f=o.f;c.fallback=o.v}else{delete c.f;c.v=o.v}}}
+ const wb={sheets,editable,formulas,inputs:I,KV,ROW,checks};
+ XL.calculate(wb);return wb}
+
+/* Read an uploaded workbook back into inputs + typed-over cells */
+async function fromFile(buf){const x=await XL.read(buf);
+ if(!x.Inputs||!x.Edit_Figures||!x.Peers)throw new Error('This file was not generated by this app (Inputs / Edit_Figures / Peers sheets are missing).');
+ const base=build({});const warnings=[];
+ for(const sh of ['Inputs','Edit_Figures'])for(const a in base.sheets.find(s=>s.name===sh).cells){if(!/^A\d+$/.test(a)||a==='A2')continue;const want=base.sheets.find(s=>s.name===sh).cells[a].v;if(typeof want==='string'&&want&&(!x[sh][a]||x[sh][a].v!==want))throw new Error(`The layout of the ${sh} sheet has changed (cell ${a}). Please do not insert, delete or move rows.`)}
+ const inp={},num=(v,l)=>{if(v===''||v===undefined)return 0;const n=typeof v==='number'?v:Number(String(v).replace(/[,₹\s]/g,''));if(!isFinite(n))throw new Error(`"${v}" is not a number (${l}).`);return n};
+ const texts=['name','promoter','place','entity','activity','industry','other'];
+ for(const [s,a,k,isF,keep] of base.editable){if(s!=='Inputs'||isF||keep)continue;const c=x.Inputs[a]||{},v=c.v;
+  if(texts.includes(k))inp[k]=v===undefined?'':String(v);
+  else if(k==='start'){let d=v;if(typeof v==='string'){const m=v.trim().match(/^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{4})$/);d=m?XL.serial(+m[3],+m[2],+m[1]):NaN}if(!(d>36526&&d<73051))throw new Error('Project start date is not a valid date. Use dd-mm-yyyy.');inp.start=Math.floor(d)}
+  else inp[k]=num(v,k)}
+ const pick=(l,v,k)=>{const f=l.find(e=>e.toLowerCase()===String(v).trim().toLowerCase());if(!f)throw new Error(`"${v}" is not a valid ${k}. Choose from the drop-down.`);return f};
+ inp.entity=pick(ENTITIES,inp.entity,'entity type');inp.activity=pick(ACTIVITIES,inp.activity,'nature of activity');inp.industry=pick(INDUSTRIES,inp.industry,'industry');
+ inp.peers=[0,1,2,3,4].map(p=>Array.from({length:12},(_,c)=>{const cell=x.Peers[XL.colS(c+1)+(p+5)];const v=cell?cell.v:'';return v===undefined||v===''?'':c===0?String(v):num(v,'peer data')}));
+ const clean=build(inp);const overrides={};
+ for(const [s,a,k,isF,keep] of clean.editable){if(!keep)continue;const c=(x[s]||{})[a];const tf=clean.formulas[s+'!'+a];const tv=clean.sheets.find(q=>q.name===s).cells[a].v;
+  const norm=f=>String(f).replace(/[\s$']/g,'').toUpperCase();
+  if(!c||(c.f===undefined&&(c.v===undefined||c.v===''))){if(tf!==undefined)warnings.push(`${s} ${a} was left blank; the automatic figure is used.`);continue}
+  if(c.f!==undefined){if(tf===undefined||norm(c.f)!==norm(tf))overrides[s+'!'+a]={f:c.f,v:c.v}}
+  else{const v=k==='depM'?String(c.v).toUpperCase():num(c.v,s+' '+a);if(tf!==undefined||v!==tv)overrides[s+'!'+a]={v}}}
+ return{inputs:inp,overrides,warnings}}
+
+
+/* Search financing structures only (tenure, moratorium, loan %, promoter margin); sales and costs are never changed */
+function checkState(wb){const s=wb.sheets.find(x=>x.name==='Summary');return wb.checks.map(q=>({label:s.cells['A'+q].v,value:s.cells['B'+q].r,norm:s.cells['C'+q].r,result:s.cells['D'+q].r}))}
+async function optimise(inputs,overrides,tick){
+ const t0=+inputs.tenure,m0=+inputs.moratorium,l0=+inputs.loanPct,list=[];
+ const tens=[];for(let t=t0;t<=Math.max(t0,12);t++)tens.push(t);
+ const mors=[m0,...[12,18,24].filter(m=>m>m0)],loans=[l0];for(let l=Math.floor((l0-1e-9)*20)/20;l>=.4-1e-9;l-=.05)loans.push(Math.round(l*100)/100);
+ for(const t of tens)for(const m of mors)for(const l of loans)if(m<t*12)list.push({t,m,l,cost:(t-t0)+(mors.indexOf(m))*.8+loans.indexOf(l)*1.2});
+ list.sort((a,b)=>a.cost-b.cost);let n=0;
+ for(const c of list){const inp=Object.assign({},inputs,{tenure:c.t,moratorium:c.m,loanPct:c.l});const ov=Object.assign({},overrides);
+  let wb=build(inp,{overrides:ov});const addr='Inputs!'+wb.KV.wcMargin;let st=checkState(wb);
+  const bad=r=>st.filter(x=>x.result==='REVIEW').map(x=>x.label);
+  /* skip quickly when debt service fails: extra capital cannot cure it */
+  if(!st.slice(0,2).some(x=>x.result==='REVIEW')){
+   for(let k=0;k<6&&bad().length;k++){const g=(key,y)=>wb.sheets.find(s=>s.name===wb.ROW[key].s).cells[XL.colS(y+1)+wb.ROW[key].r].r;
+    let need=0;for(let y=1;y<=5;y++){need=Math.max(need,g('short',y));if(y>1)need=Math.max(need,1.34*g('cl',y)-g('ca',y))}
+    if(need<=0)break;const cur=wb.sheets.find(s=>s.name==='Inputs').cells[wb.KV.wcMargin];ov[addr]={v:Math.ceil((cur.f!==undefined?cur.r:cur.v)+need+1)};
+    wb=build(inp,{overrides:ov});st=checkState(wb)}
+   if(!bad().length)return{inputs:inp,overrides:ov,wb}}
+  if(tick&&++n%8===0)await tick(n,list.length)}
+ return null}
+G.PF={optimise,checkState,build,fromFile,ENTITIES,ACTIVITIES,INDUSTRIES,CLASSES,DEFAULTS,BENCH};
+})(typeof window!=='undefined'?window:globalThis);
+</script>
+<script>
+(function(){
+const $=s=>document.querySelector(s),C=(t,p,...k)=>{const e=document.createElement(t);Object.assign(e,p||{});e.append(...k);return e};
+const SAMPLE=Object.assign({},PF.DEFAULTS,{name:'Sample Paper Unit',land:50,bldg:150,plant:500,furn:15,veh:25,comp:10,solar:50});
+let inputs=Object.assign({},SAMPLE,{peers:[]}),overrides={},wb=null,tab='Summary',before=null,fname='';
+try{const s=JSON.parse(localStorage.getItem('pf1'));if(s&&s.inputs){inputs=s.inputs;overrides=s.overrides||{}}}catch(e){}
+
+const P=(id,fields)=>{const g=$('#'+id);for(const [k,label,type,opt] of fields){let el;
+ if(type==='select'){el=C('select');for(const o of opt)el.append(C('option',{value:o,textContent:o}))}
+ else el=C('input',{type:type==='pct'?'number':type,step:'any',min:type==='pct'||type==='number'?0:undefined});
+ el.dataset.k=k;el.dataset.t=type;g.append(C('label',{id:'l-'+k},label,el))}};
+P('g-project',[['name','Name of project / business','text'],['promoter','Promoter(s)','text'],['place','Location','text'],['entity','Entity type','select',PF.ENTITIES],['activity','Nature of activity','select',PF.ACTIVITIES],['industry','Nature of industry','select',PF.INDUSTRIES],['other','Which industry?','text'],['start','Project start (capitalisation) date','date']]);
+P('g-capex',PF.CLASSES.map(c=>[c[0],c[1],'number']));
+P('g-fin',[['loanPct','Loan as % of capital expenditure','pct'],['tenure','Loan duration incl. moratorium (years, max 20)','number'],['moratorium','Moratorium (months)','number'],['rate','Term loan interest (% p.a.)','pct'],['ccRate','Working capital interest (% p.a.)','pct'],['preop','Preliminary and pre-operative expenses','number'],['capacity','Turnover at full capacity (0 = estimate)','number']]);
+const ADV=[['mat','Materials (% of sales)',1],['pow','Power and fuel (% of sales)',1],['emp','Salaries (% of sales)',1],['odir','Other direct (% of sales)',1],['adm','Admin (% of sales)',1],['sell','Selling (% of sales)',1],['invD','Inventory days'],['debD','Debtor days'],['credD','Creditor days'],['turn','Turnover / capex (times)'],['util1','Utilisation year 1 (%)',1],['util2','Utilisation year 2 (%)',1],['util3','Utilisation year 3 (%)',1],['util4','Utilisation year 4 (%)',1],['util5','Utilisation year 5 (%)',1],['priceInf','Price inflation (%)',1],['costInf','Cost inflation (%)',1],['wageInf','Wage increase (%)',1],['ohInf','Overhead inflation (%)',1],['solarSave','Solar saving (% of solar capex)',1],['remun','Partners\' / directors\' remuneration (₹ lakhs a year)'],['payout','Drawings / dividend (% of profit)',1],['wcMargin','Working capital margin (₹ lakhs)'],['depM','Book depreciation','dep'],['ctax','Company tax rate (%)',1],['nDscrA','Norm: average DSCR'],['nDscr','Norm: minimum DSCR'],['nCR','Norm: current ratio'],['nDE','Norm: debt-equity'],['nTOL','Norm: TOL/TNW']];
+P('g-adv',ADV.map(([k,l,p])=>[k,l,p==='dep'?'select':p?'pct':'number',p==='dep'?['Automatic','SLM','WDV']:null]));
+const pcols=['Name','Materials %','Power %','Salaries %','Other direct %','Admin %','Selling %','Inventory days','Debtor days','Creditor days','Turnover/capex','Sales growth %'];
+const isPct=c=>(c>=1&&c<=6)||c===11;
+const pt=$('#peers');pt.append(C('tr',null,...pcols.map(h=>C('td',{className:'mute',textContent:h}))));
+for(let p=0;p<5;p++)pt.append(C('tr',null,...pcols.map((h,c)=>{const i=C('input',{type:c?'number':'text',step:'any',placeholder:c?'':'Peer '+(p+1)});i.setAttribute('aria-label',h+' peer '+(p+1));i.dataset.p=p;i.dataset.c=c;return C('td',null,i)})));
+
+const addr=k=>'Inputs!'+wb.KV[k];
+const round=v=>Math.round(v*10000)/10000;
+function fill(){for(const el of document.querySelectorAll('#g-project [data-k],#g-capex [data-k],#g-fin [data-k]')){const k=el.dataset.k,v=inputs[k];
+  el.value=k==='start'?XL.dt(v).toISOString().slice(0,10):el.dataset.t==='pct'?round(v*100):v}
+ for(const el of document.querySelectorAll('#peers input')){const v=((inputs.peers||[])[el.dataset.p]||[])[el.dataset.c];el.value=v===undefined||v===''?'':isPct(+el.dataset.c)?round(v*100):v}}
+function fillAdv(){const cells=wb.sheets.find(s=>s.name==='Inputs').cells;for(const el of document.querySelectorAll('#g-adv [data-k]')){const k=el.dataset.k,o=overrides[addr(k)],c=cells[wb.KV[k]],cur=c.f!==undefined?c.r:c.v,sc=el.dataset.t==='pct'?100:1;
+  if(el.tagName==='SELECT'){el.value=o?o.v:'Automatic';continue}
+  if(document.activeElement!==el)el.value=o&&o.v!==undefined?round(o.v*sc):'';el.placeholder=typeof cur==='number'?round(cur*sc):cur}}
+
+const fmt=(v,z)=>{if(v===''||v===undefined||v===null)return'';if(typeof v!=='number')return String(v);
+ if(z==='p')return(v*100).toFixed(1)+'%';if(z==='x')return v.toFixed(2)+'x';if(z==='i'||z==='g')return String(round(v));if(z==='d')return XL.dt(v).toISOString().slice(0,10).split('-').reverse().join('-');
+ if(Math.abs(v)<.005)return'-';const t=Math.abs(v).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});return v<0?'('+t+')':t};
+const TABS=[['Summary','Summary'],['Profit_and_Loss','Profit and loss'],['Balance_Sheet','Balance sheet'],['Cash_Flow','Cash flow'],['Schedules','Schedules'],['Ratios','Ratios'],['Assumptions','Assumptions'],['Edit_Figures','Editable figures'],['Loan_Schedule','Loan schedule']];
+function view(){const t=$('#tabs');t.replaceChildren(...TABS.map(([id,l])=>{const b=C('button',{type:'button',textContent:l,onclick:()=>{tab=id;view()}});b.setAttribute('role','tab');b.setAttribute('aria-selected',id===tab);return b}));
+ const s=wb.sheets.find(x=>x.name===tab),rows={};for(const a in s.cells){const m=a.match(/^([A-Z])(\d+)$/);(rows[m[2]]=rows[m[2]]||{})[m[1]]=s.cells[a]}
+ const table=C('table');const last=tab==='Loan_Schedule'?4+Math.min(240,Math.max(1,inputs.tenure*12)):1e9;
+ for(const r of Object.keys(rows).map(Number).sort((a,b)=>a-b)){if(r>last)break;const tr=C('tr');
+  for(let i=0;i<s.cols.length;i++){const c=rows[r][XL.colS(i+1)];if(tab==='Summary'&&i>0&&!c&&r<3)continue;const v=c?(c.f!==undefined?c.r:c.v):'';
+   const td=C('td',{textContent:c?fmt(v,c.z):'',className:(c&&c.s||'')+(typeof v==='number'?' num':'')});if((c&&(c.s==='title'||c.s==='note'))&&!rows[r].B){td.colSpan=s.cols.length;tr.append(td);break}tr.append(td)}
+  table.append(tr)}
+ $('#view').replaceChildren(table)}
+
+function render(){
+ wb=PF.build(inputs,{overrides});
+ $('#checks').replaceChildren(...PF.checkState(wb).map(c=>{const bad=c.result==='REVIEW';const z=/DSCR|ratio|debt|outside|coverage/i.test(c.label)?'x':'n';const show=v=>typeof v==='number'?(v===0?'0':fmt(v,z)):v;
+  return C('div',{className:'chk'+(bad?' bad':'')},c.label,C('b',{textContent:show(c.value)}),(bad?'Review':c.result)+' (norm '+show(c.norm)+')')}));
+ $('#capextot').textContent='Total capital expenditure: ₹'+fmt(PF.CLASSES.reduce((a,c)=>a+(+inputs[c[0]]||0),0))+' lakhs';
+ $('#l-other').style.display=inputs.industry==='Others'?'':'none';
+ const n=Object.keys(overrides).length;$('#reset').hidden=!n;$('#reset').textContent=`Reset ${n} typed figure${n>1?'s':''}`;$('#undo').hidden=!before;
+ fillAdv();view();
+ try{localStorage.setItem('pf1',JSON.stringify({inputs,overrides}))}catch(e){}}
+function say(t,err){const m=$('#msg');m.textContent=t;m.className=err?'err':''}
+function problem(){const capex=PF.CLASSES.reduce((a,c)=>a+(+inputs[c[0]]||0),0);if(!(capex>0))return'Enter at least one capital expenditure amount.';
+ if(!(inputs.tenure>0&&inputs.tenure<=20))return'Loan duration must be between 1 and 20 years.';if(!(inputs.moratorium>=0&&inputs.moratorium<inputs.tenure*12))return'Moratorium must be shorter than the loan duration.';
+ if(!(inputs.loanPct>=0&&inputs.loanPct<=1))return'Loan percentage must be between 0 and 100.';if(inputs.industry==='Others'&&!inputs.other.trim())return'Please type which industry you mean.';return''}
+
+$('#f').addEventListener('submit',e=>e.preventDefault());
+let timer;$('#f').addEventListener('input',e=>{const el=e.target,k=el.dataset.k;before=null;
+ if(el.dataset.p!==undefined){const p=+el.dataset.p,c=+el.dataset.c;inputs.peers=inputs.peers||[];for(let i=0;i<5;i++)inputs.peers[i]=inputs.peers[i]||Array(12).fill('');inputs.peers[p][c]=el.value===''?'':c?(isPct(c)?el.value/100:+el.value):el.value}
+ else if(el.closest('#g-adv')){const a=addr(k);if(el.value===''||el.value==='Automatic')delete overrides[a];else overrides[a]={v:el.tagName==='SELECT'?el.value:el.dataset.t==='pct'?el.value/100:+el.value}}
+ else if(k==='start'){if(!el.value)return;const [y,m,d]=el.value.split('-').map(Number);if(y<2000||y>2099)return;inputs.start=XL.serial(y,m,d)}
+ else inputs[k]=el.dataset.t==='pct'?el.value/100:el.dataset.t==='number'?+el.value:el.value;
+ clearTimeout(timer);timer=setTimeout(()=>{const p=problem();say(p,!!p);$('#dl').disabled=$('#opt').disabled=!!p;if(!p)render()},350)});
+
+$('#dl').onclick=async()=>{try{render();const data=XL.write(wb);const safe=(inputs.name||'Project').replace(/[^\p{L}\p{N} _.-]/gu,'').trim()||'Project';fname=safe+' Projected Financials.xlsx';
+ const blob=new Blob([data],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+ const d=window.claude&&window.claude.use?await window.claude.use('downloads'):null;
+ if(d)await d.save({filename:fname,data:blob});
+ else if(window.claude){say('Downloading is not available in this view. Open the page while signed in to claude.ai.',true);return}
+ else{const a=C('a',{href:URL.createObjectURL(blob),download:fname});document.body.append(a);a.click();a.remove()}
+ say('Excel file prepared: '+fname)}catch(e){say('The file was not saved. '+(e&&e.message||''),true)}};
+$('#up').onclick=()=>$('#file').click();
+$('#file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{if(f.size>8e6)throw new Error('File is larger than 8 MB.');
+ const r=await PF.fromFile(await f.arrayBuffer());PF.build(r.inputs,{overrides:r.overrides});inputs=r.inputs;overrides=r.overrides;before=null;fill();const p=problem();if(p)throw new Error(p);render();$('#dl').disabled=$('#opt').disabled=false;
+ const n=Object.keys(overrides).length;say(`Recalculated from "${f.name}". ${n} typed or changed cell${n===1?'':'s'} kept, and the balance sheet rebalanced. Download the revised Excel when ready.`+(r.warnings.length?'\n'+r.warnings.slice(0,4).join('\n'):''))}
+ catch(err){say(err.message||'Could not read that file.',true)}};
+$('#reset').onclick=()=>{overrides={};before=null;render();say('All figures are automatic again.')};
+$('#undo').onclick=()=>{inputs=before.inputs;overrides=before.overrides;before=null;fill();render();say('Suggestion undone.')};
+$('#opt').onclick=async()=>{const b=$('#opt');render();if(PF.checkState(wb).every(c=>c.result!=='REVIEW')){say('All bank checks are already met.');return}
+ b.disabled=true;say('Trying loan structures…');await new Promise(r=>setTimeout(r,30));
+ try{const r=await PF.optimise(inputs,overrides,(n,t)=>new Promise(res=>{say(`Trying loan structures… ${n} of up to ${t}`);setTimeout(res,0)}));
+ if(!r)say('No structure within 12 years and at least 40% loan meets every norm. The operating assumptions (turnover, margins, costs) need a closer look; they are not changed automatically.',true);
+ else{before={inputs:Object.assign({},inputs),overrides:Object.assign({},overrides)};const was=before.inputs;inputs=r.inputs;overrides=r.overrides;fill();render();
+  const m=wb.sheets.find(s=>s.name==='Inputs').cells[wb.KV.wcMargin];
+  say(`All checks met with: loan ${Math.round(inputs.loanPct*100)}% (was ${Math.round(was.loanPct*100)}%), duration ${inputs.tenure} years (was ${was.tenure}), moratorium ${inputs.moratorium} months (was ${was.moratorium}), working capital margin ₹${fmt(m.f!==undefined?m.r:m.v)} lakhs.\nSales and costs are unchanged. Confirm the promoters can bring the contribution and the bank will agree the tenure.`)}}
+ catch(e){say(e.message,true)}b.disabled=false};
+fill();try{render()}catch(e){inputs=Object.assign({},SAMPLE,{peers:[]});overrides={};fill();render()}
+})();
+</script></body></html>
