@@ -283,6 +283,14 @@
       const head = rows.shift().map((h) => h.trim().toLowerCase());
       const col = (name) => head.indexOf(name.toLowerCase());
       if (col('unit') < 0) throw new Error('The CSV needs a "unit" column. Use the CSV template.');
+      // Check every row first, so a file with a mistake changes nothing
+      const NUMS = ['area', 'garage', 'openCar', 'twoWheeler', 'balanceBF', 'paymentAmount', 'depOverall', 'depMaint', 'depParking', 'depOther'];
+      rows.forEach((r) => {
+        const cell = (name) => (col(name) >= 0 ? (r[col(name)] || '').trim() : '');
+        if (!cell('unit')) return;
+        NUMS.forEach((k) => { if (SBG.csvNum(cell(k)) === null) throw new Error(`Nothing imported. Flat ${cell('unit')}: "${cell(k)}" in ${k} is not a number.`); });
+        if (SBG.csvDate(cell('paymentDate')) === null) throw new Error(`Nothing imported. Flat ${cell('unit')}: "${cell('paymentDate')}" is not a valid date. Use day-month-year, e.g. 15-09-2025.`);
+      });
       let added = 0, updated = 0;
       rows.forEach((r) => {
         const get = (name) => (col(name) >= 0 ? (r[col(name)] || '').trim() : '');
@@ -292,15 +300,15 @@
         const f = idx >= 0 ? state.flats[idx] : SBG.blankFlat();
         f.unit = unit;
         ['member', 'email', 'mobile'].forEach((k) => { if (col(k) >= 0) f[k] = get(k); });
-        ['area', 'garage', 'openCar', 'twoWheeler', 'balanceBF'].forEach((k) => { if (col(k) >= 0) f[k] = SBG.num(get(k)); });
+        ['area', 'garage', 'openCar', 'twoWheeler', 'balanceBF'].forEach((k) => { if (col(k) >= 0) f[k] = SBG.csvNum(get(k)); });
         // A CSV row holds one payment against the previous bill; more instalments can be added in the flat form
         if (col('paymentAmount') >= 0) {
-          const amt = SBG.num(get('paymentAmount'));
-          f.prevPayments = amt ? [{ id: SBG.newId('p'), date: get('paymentDate'), amount: amt }] : [];
+          const amt = SBG.csvNum(get('paymentAmount'));
+          f.prevPayments = amt ? [{ id: SBG.newId('p'), date: SBG.csvDate(get('paymentDate')), amount: amt }] : [];
         }
         if (col('sublet') >= 0) f.sublet = /^(y|yes|true|1)$/i.test(get('sublet'));
         [['depOverall', 'overall'], ['depMaint', 'maint'], ['depParking', 'parking'], ['depOther', 'other']].forEach(([c, k]) => {
-          if (col(c) >= 0) f.deposits[k] = SBG.num(get(c));
+          if (col(c) >= 0) f.deposits[k] = SBG.csvNum(get(c));
         });
         if (idx >= 0) updated++; else { state.flats.push(f); added++; }
       });

@@ -21,6 +21,32 @@
     const [y, m, d] = s.split('-');
     return `${d}/${m}/${y}`;
   };
+  // Reads a date from a CSV file. Excel may save 2025-09-15 as 15-09-2025 or 15/09/2025 (day first).
+  // Returns yyyy-mm-dd, '' for blank, or null if it is not a valid date.
+  SBG.csvDate = (v) => {
+    const s = String(v == null ? '' : v).trim();
+    if (!s) return '';
+    let y, m, d;
+    let x = /^(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})$/.exec(s);
+    if (x) [, y, m, d] = x;
+    else {
+      x = /^(\d{1,2})[-\/. ](\d{1,2}|[A-Za-z]{3,9})[-\/. ](\d{4}|\d{2})$/.exec(s);
+      if (!x) return null;
+      [, d, m, y] = x;
+      if (/[A-Za-z]/.test(m)) m = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'].indexOf(m.slice(0, 3).toLowerCase()) + 1;
+      if (y.length === 2) y = '20' + y;
+    }
+    [y, m, d] = [y, m, d].map(Number);
+    const t = new Date(Date.UTC(y, m - 1, d));
+    if (t.getUTCFullYear() !== y || t.getUTCMonth() !== m - 1 || t.getUTCDate() !== d) return null;
+    return `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+  };
+  // Reads an amount such as 12,000 or Rs 12,000. Blank means 0; null if it is not a number.
+  SBG.csvNum = (v) => {
+    const s = String(v == null ? '' : v).replace(/^\s*(rs\.?|₹)/i, '').replace(/[,\s]/g, '');
+    if (s === '' || s === '-') return 0;
+    return /^-?\d*\.?\d+$|^-?\d+\.$/.test(s) ? Number(s) : null;
+  };
   SBG.daysBetween = (a, b) => Math.round((SBG.utc(b) - SBG.utc(a)) / 86400000);
   SBG.addYears = (s, n) => {
     if (!s) return s;
