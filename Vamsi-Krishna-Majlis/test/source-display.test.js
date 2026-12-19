@@ -1,0 +1,10 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {recognisedEnglishText} from '../public/source-display.js';
+test('recognised English keeps words, financial values, negations and decimals',()=>{assert.equal(recognisedEnglishText('Cash flow is not -2.4 million KWD. EBITDA rose 12.5%.'),'Cash flow is not -2.4 million KWD.\nEBITDA rose 12.5%.');});
+test('Arabic source never masquerades as an English translation',()=>{assert.equal(recognisedEnglishText('الإيرادات زادت ١٢ بالمئة.'),'');});
+test('mixed sentence is kept in the optional original panel rather than losing Arabic context',()=>{assert.equal(recognisedEnglishText('المبلغ مو 2.4 million KWD.'),'');});
+test('English sentences after Arabic remain readable without lifting mixed fragments',()=>{assert.equal(recognisedEnglishText('الإيرادات زادت. Cash flow is positive. المبلغ مو 2.4 million. EBITDA is unchanged.'),'Cash flow is positive.\n…\nEBITDA is unchanged.');});
+test('source revisions that become mixed retract tentative English-only presentation',()=>{assert.equal(recognisedEnglishText('EBITDA is '),'EBITDA is');assert.equal(recognisedEnglishText('EBITDA is مو 2.4 مليون.'),'');});
+test('whitespace, numeric-only and non-Latin source do not become English captions',()=>{for(const text of ['', '  ', '2.4 12%', '売上高 12%'])assert.equal(recognisedEnglishText(text),'');});
+test('paragraph boundaries are presentation separators without changing amounts or dates',()=>{assert.equal(recognisedEnglishText('Review IFRS on 2026-11-03.\nProvision: 350,000 KWD.'),'Review IFRS on 2026-11-03.\nProvision: 350,000 KWD.');});

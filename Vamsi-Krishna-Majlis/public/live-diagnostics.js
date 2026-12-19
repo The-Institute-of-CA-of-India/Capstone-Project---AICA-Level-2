@@ -1,0 +1,19 @@
+// Numeric, process-local measurements only. No text, audio, provider payloads or credentials.
+const reasons = new Set(['no_signal','clipping','noise','uncertain','missing_measurements','source_failed','source_timeout','unreferenced','overflow','provider_error','network','timeout','duplicate','cancelled']);
+function percentile(values, fraction) { if (!values.length) return null; const sorted=[...values].sort((a,b)=>a-b); return sorted[Math.ceil(sorted.length*fraction)-1]; }
+export class LiveDiagnostics {
+  constructor(clock=()=>performance.now()){this.clock=clock;this.reset();}
+  reset(){this.started=this.clock();this.capture=null;this.activity=null;this.connection='Off';this.speech=0;this.fragments=0;this.sourceFragments=0;this.translationFragments=0;this.completed=0;this.errors=0;this.reconnects=0;this.rejected={};this.turns=new Map();this.first=[];this.total=[];this.lastFragment=null;this.firstFragment=null;this.firstSpeech=null;this.connected=null;this.firstVisible=null;this.firstSourceVisible=null;this.firstSourceFragment=null;this.firstTranslationFragment=null;}
+  setConnection(state){if(['Off','Connecting','Listening','Reconnecting','Error','Finishing'].includes(state)){this.connection=state;if(state==='Listening'&&this.connected===null)this.connected=this.clock();}}
+  captured(){this.capture=this.clock();}
+  frame(frame){if(Number.isFinite(frame.db)&&frame.db>-60)this.activity=this.clock();}
+  speechStart(id){if(this.firstSpeech===null)this.firstSpeech=this.clock();this.speech++;this.ensure(id);}
+  ensure(id){if(!this.turns.has(id)){if(this.turns.size>=100)this.turns.delete(this.turns.keys().next().value);this.turns.set(id,{start:this.clock(),visible:false});}return this.turns.get(id);}
+  fragment(id,kind='translation'){this.ensure(id);this.fragments++;if(kind==='source'){this.sourceFragments++;this.firstSourceFragment??=this.clock();}else{this.translationFragments++;this.firstTranslationFragment??=this.clock();}this.lastFragment=this.clock();if(this.firstFragment===null)this.firstFragment=this.lastFragment;}
+  sourceVisible(){this.firstSourceVisible??=this.clock();}
+  visible(id){this.firstVisible??=this.clock();const turn=this.ensure(id);if(!turn.visible){turn.visible=true;this.first.push(this.clock()-turn.start);if(this.first.length>100)this.first.shift();}}
+  complete(id){const turn=this.turns.get(id);if(!turn)return;this.total.push(this.clock()-turn.start);if(this.total.length>100)this.total.shift();this.completed++;this.turns.delete(id);}
+  reject(reason){if(reasons.has(reason))this.rejected[reason]=(this.rejected[reason]||0)+1;}
+  error(reason='provider_error'){this.errors++;this.reject(reason);}
+  snapshot(){return {connection:this.connection,firstVisibleMs:this.firstVisible===null?null:this.firstVisible-this.started,firstSourceVisibleMs:this.firstSourceVisible===null?null:this.firstSourceVisible-this.started,firstSourceFragmentMs:this.firstSourceFragment===null?null:this.firstSourceFragment-this.started,firstTranslationFragmentMs:this.firstTranslationFragment===null?null:this.firstTranslationFragment-this.started,connectedMs:this.connected===null?null:this.connected-this.started,firstSpeechMs:this.firstSpeech===null?null:this.firstSpeech-this.started,firstFragmentMs:this.firstFragment===null?null:this.firstFragment-this.started,captureMs:this.capture===null?null:this.capture-this.started,audioActiveAgoMs:this.activity===null?null:this.clock()-this.activity,speechStarts:this.speech,fragments:this.fragments,sourceFragments:this.sourceFragments,translationFragments:this.translationFragments,completed:this.completed,errors:this.errors,reconnects:this.reconnects,rejected:{...this.rejected},samples:this.first.length,firstCaptionMedianMs:percentile(this.first,.5),firstCaptionP95Ms:this.first.length>=20?percentile(this.first,.95):null,completionMedianMs:percentile(this.total,.5),completionP95Ms:this.total.length>=20?percentile(this.total,.95):null};}
+}
