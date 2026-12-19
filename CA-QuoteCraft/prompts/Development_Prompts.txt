@@ -1,0 +1,8 @@
+AI-assisted development brief (English paraphrase of the participant's requests):
+1. Create a quotation builder for CA firms. Include common professional services with objective, scope, client responsibilities, deliverables, fees and payment schedule. Show a professional cover page.
+2. Add a combined service and fee master with editable defaults. Set statutory audit at Rs. 100,000 and financial planning at Rs. 150,000; populate other suggested fees.
+3. Add the ability to create a new service, edit its description and master fee, and generate a quotation immediately.
+4. Expand service descriptions so each proposal page is substantive and professional. Remove the live AI integration; the app should work without an API or model.
+5. Prepare source code, documentation, dummy inputs, sample output and a demonstration script for the AICA Level 2 individual Capstone.
+
+These are the development requirements, not runtime AI prompts. The application uses deterministic templates and calculations.

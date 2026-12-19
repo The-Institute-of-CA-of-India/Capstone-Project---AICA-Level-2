@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "details": {
+    "prepared": "ADV. Rishabh Jain",
+    "client": "Sample Manufacturing Pvt. Ltd. (fictional)",
+    "ref": "DEMO-001",
+    "date": "2026-12-19",
+    "period": "FY 2026-27",
+    "validity": "30",
+    "taxMode": "extra",
+    "advance": "50",
+    "balance": "On delivery of agreed reports",
+    "terms": "Statutory fees and out-of-pocket expenses are excluded. Extra work will be separately agreed. Timelines depend on timely receipt of complete information."
+  },
+  "services": {
+    "Statutory Audit": {
+      "objective": "Assess the financial statements for the agreed period and obtain sufficient appropriate evidence to support independent reporting. The engagement is subject to applicable professional standards, appointment, independence and access to records.",
+      "scope": [
+        "Understand the entity, its operations, accounting policies and financial reporting framework.",
+        "Prepare an engagement plan, identify key reporting risks and agree information requirements with management.",
+        "Evaluate relevant internal controls and perform selected substantive procedures on material transactions and balances.",
+        "Review the trial balance, ledger schedules, supporting vouchers, bank reconciliations and significant year-end adjustments.",
+        "Examine supporting evidence for material receivables, payables, assets, liabilities and related disclosures.",
+        "Review management estimates, significant accounting judgments and presentation of financial statements.",
+        "Discuss audit observations, proposed adjustments and outstanding matters with management before final reporting."
+      ],
+      "responsibilities": [
+        "Provide complete books of account, trial balance, financial statements and supporting schedules on time.",
+        "Make relevant records, personnel and explanations available during the engagement.",
+        "Prepare and approve financial statements, accounting policies and management representations.",
+        "Respond to queries, resolve discrepancies and provide final approvals within the agreed timeline."
+      ],
+      "deliverables": [
+        "Applicable audit report, subject to proper professional appointment and sufficient evidence.",
+        "Summary of significant observations and agreed follow-up items, where applicable.",
+        "Status of outstanding information and reporting matters at completion."
+      ],
+      "fee": 100000,
+      "basis": "Per financial year",
+      "timeline": "As mutually agreed after receipt of complete records"
+    },
+    "Financial Planning & Advisory": {
+      "objective": "Develop an agreed financial plan to support management decisions by analysing the business's financial position, forecasts, cash flows and funding needs. Recommendations depend on available data and assumptions and are not a guarantee of results.",
+      "scope": [
+        "Understand business objectives, current financial position and management's planning priorities.",
+        "Review historical financial statements, key operating drivers and available budget information.",
+        "Prepare agreed revenue, cost, working capital and cash flow projections for the planning period.",
+        "Assess liquidity, capital expenditure and funding requirements using the agreed assumptions.",
+        "Develop base-case and selected sensitivity scenarios to highlight key financial risks.",
+        "Discuss indicators, funding considerations and practical actions with management.",
+        "Present the financial plan and record significant assumptions, limitations and next steps."
+      ],
+      "responsibilities": [
+        "Provide reliable historical financial data, budgets and operating assumptions.",
+        "Confirm strategic priorities, financing constraints and intended planning horizon.",
+        "Validate the assumptions and review the projected results before relying on them.",
+        "Retain responsibility for commercial, financing and investment decisions."
+      ],
+      "deliverables": [
+        "Financial planning memorandum and agreed financial projection schedules.",
+        "Cash flow and funding requirement analysis with selected scenarios.",
+        "Summary of key assumptions, sensitivities and recommended follow-up actions."
+      ],
+      "fee": 150000,
+      "basis": "Per financial planning engagement",
+      "timeline": "As mutually agreed after initial discussion"
+    }
+  }
+}
