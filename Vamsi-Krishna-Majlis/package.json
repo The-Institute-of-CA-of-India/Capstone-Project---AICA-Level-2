@@ -1,0 +1,16 @@
+{
+  "name": "majlis-live",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.js",
+    "test": "node --test test/*.test.js",
+    "test:browser": "node scripts/browser-smoke.js",
+    "check": "node --check server.js && node --check public/app.js && node --check scripts/browser-smoke.js && node --check public/audio.js && node --check scripts/local-setup.js && node --check scripts/configure-api-key.js && node --check public/meeting.js && node --check meeting-ai.js && node --check public/theme.js && node --check public/live-diagnostics.js && node --check public/translation-stream.js && node --check public/turn-buffer.js && node --check public/event-stream.js && node --check public/translation-webrtc.js && node --check public/source-display.js",
+    "password": "node scripts/hash-password.js"
+  }
+}

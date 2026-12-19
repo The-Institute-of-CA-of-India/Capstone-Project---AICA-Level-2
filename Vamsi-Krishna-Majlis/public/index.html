@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#173d34">
+<title>Majlis · Your private interpreter</title>
+<script src="/theme.js"></script><link rel="stylesheet" href="/styles.css">
+<script type="module" src="/app.js"></script>
+</head>
+<body>
+<div id="login-view" class="login-shell">
+<section class="login-card"><a class="brand" href="/" aria-label="Majlis dashboard"><span class="mark" aria-hidden="true">م</span><span>majlis<small>YOUR PRIVATE ASSISTANT</small></span></a><span class="eyebrow">A LITTLE CLOSER TO EVERY WORD</span><h1>Understand the<br>conversation.</h1>
+<p>Arabic speech. Clear English subtitles.<br>A quiet space, just for you.</p>
+<form id="login-form">
+<label for="password">Your private access password</label><input id="password" type="password" autocomplete="current-password" required maxlength="512"><button id="login-button" class="primary">Enter your space ↗</button><p id="login-error" class="error" role="alert"></p>
+</form>
+<p class="small">◈ Single-user access · No automatic storage</p></section><aside class="login-art" aria-hidden="true"><span lang="ar">أهلاً</span><p>Words bring us closer.</p>
+<small>DESIGNED FOR THE WAY YOU LISTEN</small></aside>
+</div>
+<div id="app-view" hidden>
+<header><a class="brand" href="/" aria-label="Majlis dashboard"><span class="mark" aria-hidden="true">م</span><span>majlis<small>YOUR PRIVATE ASSISTANT</small></span></a><div class="header-actions">
+<a id="microphone-test-link" class="quiet" href="/microphone-test">Microphone test</a><span class="badge">◈ Private space</span><button id="theme" class="icon" aria-label="Switch to dark mode">◐</button><button id="logout" class="quiet">Sign out</button>
+</div></header><main><nav id="mic-navigation" class="mic-navigation" aria-label="Microphone test navigation" hidden><a id="back-to-majlis" class="primary back-to-majlis" href="/">← Back to Majlis</a></nav><div class="heading">
+<div>
+<span class="eyebrow">LISTEN. UNDERSTAND. STAY PRESENT.</span><h1>Live English captions</h1>
+<p>Arabic, English and mixed conversations · private by design</p>
+</div>
+<span class="arabic" lang="ar" dir="rtl" aria-hidden="true">نفهم بعض</span>
+</div>
+<section id="control-bar" class="control-bar" aria-label="Live caption controls"><details id="session-controls" class="session-controls" open="open"><summary>Session settings</summary><div class="toolbar-fields">
+<div class="toolbar-field caption-option">
+<label for="mode">Session</label><select id="mode"><option value="demo">Demo · Free</option>
+<option value="offline" disabled>Offline speech · Proposed, not installed</option>
+<option value="live" disabled>Live translation requires API configuration</option></select>
+</div>
+<div class="toolbar-field caption-option">
+<label for="retention">Privacy</label><select id="retention"><option value="live">Live-only</option>
+<option value="notes">Meeting Notes</option></select>
+</div>
+<div class="toolbar-field caption-option">
+<label for="workflow">Caption workflow</label><select id="workflow"><option value="bilingual">Bilingual</option>
+<option value="interpreter">Interpreter</option><option value="streaming" disabled>Streaming translation · Preview</option></select>
+</div>
+<div class="toolbar-field caption-option">
+<label for="profile">Arabic dialect</label><select id="profile"><option value="kw">Kuwaiti</option>
+<option value="gulf">Gulf</option>
+<option value="ar">General Arabic</option></select>
+</div>
+<fieldset id="microphone-selection" class="microphone-selection">
+<legend class="sr-only">Microphone selection</legend>
+<div class="toolbar-field ">
+<label for="microphone">Microphone</label><select id="microphone"><option value="">System default</option></select>
+</div>
+</fieldset>
+<div class="toolbar-field font-field caption-option">
+<label for="font-size" class="range-label">Subtitle size <output id="font-value">32 px</output></label><input id="font-size" type="range" min="24" max="56" value="32" step="2">
+</div>
+</div></details><div class="toolbar-session">
+<div class="transport translation-controls">
+<button id="start" class="primary">▶ Start</button><button id="stop" disabled>■ Stop</button><span id="transport-note">No microphone needed in demo mode.</span>
+</div>
+<div class="panel-top translation-controls">
+<div>
+<span id="status-dot" class="dot"></span><span id="status" role="status">Ready when you are</span>
+</div>
+<span id="timer" aria-label="Session duration">00:00</span>
+</div>
+<div class="capture-strip translation-controls">
+<span id="capture-label">○ Microphone off</span><span id="mode-label">DEMONSTRATION</span>
+</div>
+<button id="advanced-toggle" class="advanced-toggle" type="button" aria-expanded="false" aria-controls="advanced-panel">Advanced Settings</button>
+</div>
+<div class="consent-strip translation-controls">
+<label id="notes-consent-wrap" class="consent" hidden><input id="notes-consent" type="checkbox"><span>I have permission to retain participants' speech temporarily for meeting notes and explicit export.</span></label><label id="consent-wrap" class="consent" hidden><input id="consent" type="checkbox"><span>I have permission from the meeting organiser and participants to transmit this audio to OpenAI and process recognised text for English captions.</span></label>
+</div>
+<p id="streaming-help" class="help translation-controls" hidden>Streaming preview · English captions first. Original speech is optional in Advanced Settings. Source recognition remains on (may add cost). Audio muted. Verify figures.</p><p id="api-config-note" class="help api-config-note translation-controls">Live translation requires API configuration.</p>
+<section id="advanced-panel" class="advanced-panel" hidden="" aria-labelledby="advanced-heading"><h2 id="advanced-heading">Advanced Settings</h2>
+<label id="original-toggle" class="consent" hidden><input id="show-original" type="checkbox" autocomplete="off" aria-controls="original-speech" aria-describedby="original-toggle-help"><span>Show original speech</span></label><p id="original-toggle-help" class="help">Off by default. Source recognition continues for spoken-English handling. Mixed source text stays available here; no additional API request is made by this display toggle.</p>
+<fieldset id="audio-settings">
+<legend class="sr-only">Microphone processing settings</legend>
+<div class="advanced-field">
+<h3>Browser processing</h3>
+<div id="processing-options"></div>
+</div>
+<div class="toolbar-field advanced-field">
+<label for="enhancement">Far-field enhancement</label><select id="enhancement"><option value="far_field">Far-field noise reduction</option>
+<option value="off">Off (compare room DSP)</option></select>
+</div>
+<div class="toolbar-field advanced-field">
+<label for="sensitivity">Voice detection</label><select id="sensitivity"><option value="balanced">Balanced</option>
+<option value="quiet">Sensitive · quiet room</option>
+<option value="noisy">Conservative · noisy room</option></select>
+</div>
+<button id="refresh-devices" class="quiet" type="button">Refresh available inputs</button>
+</fieldset>
+<p id="applied-settings" class="help">Applied settings appear after capture starts.</p>
+<div class="audio-diagnostics">
+<label for="input-level">Input level (dBFS)</label><meter id="input-level" min="-80" max="0" low="-50" high="-6" optimum="-20" value="-80"></meter><output id="audio-level">Off</output><p id="audio-quality" role="status">Quality not assessed</p>
+<p id="audio-detail" class="help">No audio capture or analysis is running.</p>
+<button id="calibrate" disabled>Measure room noise · 2 seconds</button><p class="help">Stay silent during noise measurement. Level and energy detection cannot prove intelligibility or distinguish every distant voice from silence.</p>
+</div>
+<details id="live-diagnostics" class="session-guidance translation-controls"><summary>Live diagnostics · local measurements</summary>
+<p class="help">Nothing here is saved or uploaded. Times start at received speech events, not measured acoustic onset. English success does not validate Arabic. Approximate controlled-test goal: 2–3 seconds; not guaranteed.</p>
+<dl class="live-metrics"><dt>Connection</dt><dd id="diagnostic-connection">Off</dd><dt>Microphone activity</dt><dd id="diagnostic-audio">No measured activity</dd></dl>
+<p id="diagnostic-counts" class="help"></p><p id="diagnostic-latency" class="help"></p><p id="diagnostic-withheld" class="help"></p>
+<p class="help">Connection loss stops capture. Automatic reconnect/replay is disabled to avoid duplicate captions and unintended charges; restart explicitly. Local energy is not speech-recognition confidence.</p>
+<label class="consent"><input id="show-source" type="checkbox"><span>Show recent source text in diagnostics (Bilingual / Streaming). Cleared on Stop/exit; not part of numeric diagnostics.</span></label><p id="source-preview" class="source-preview" dir="auto"></p>
+<p id="streaming-timing-note" class="help" hidden>Streaming exposes no per-turn VAD/final-text events here. Timing starts at connection/local receipt, not acoustic speech onset; chunks are display boundaries. Original and translated streams are independently timed.</p></details>
+<details class="session-guidance translation-controls"><summary>Session &amp; privacy information</summary><p id="mode-help" class="help">Explore a sample Gulf business conversation. No audio is captured.</p>
+<p id="retention-help" class="help">Live-only keeps only recent captions. Choose Meeting Notes before Start for a complete, exportable transcript.</p>
+<p id="provider-note" class="help" hidden>Live audio goes to OpenAI. Bilingual mode also sends recognised Arabic text for translation. Provider retention policies apply separately. Use only in authorised meetings.</p>
+<div class="privacy">
+<span aria-hidden="true">◈</span><div>
+<strong>Present, never permanent.</strong><p>We don't record audio or save notes automatically. Stop keeps captured text temporarily. Clear, sign-out, expiry or leaving removes it.</p>
+</div>
+</div>
+<p class="help">English is also recognised in bilingual mode. Microphone device names may appear only after permission; stop before changing input. No listening distance is guaranteed.</p></details><button id="advanced-close" type="button" class="quiet">Close Advanced Settings</button></section></section><div class="workspace">
+<section id="translation-panel" class="caption-panel" aria-label="Live translation"><div id="caption-stage" class="caption-stage">
+<div id="empty-state">
+<div class="wave" aria-hidden="true">
+<i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+</div>
+<span class="eyebrow">ROOM FOR UNDERSTANDING</span><h2>Your live English captions appear here.</h2>
+<p id="empty-caption-help">Start a session and stay with the conversation.</p>
+<div class="language-pair">
+<span lang="ar">العربية</span><span>⟶</span><span>English</span>
+</div>
+</div>
+<div id="captions" role="log" aria-live="polite" aria-relevant="additions text" aria-label="English subtitles" tabindex="0" hidden></div>
+</div>
+<section id="original-speech" class="original-speech" hidden aria-label="Original speech including English"><h3>Original speech · includes spoken English</h3><p class="help">Untranslated recognition, not phrase-aligned to the English stream. Verify figures in both. Source recognition can also be wrong.</p><div id="original-captions" dir="auto" role="log" aria-live="polite" aria-label="Original speech captions"></div></section>
+<div class="transcript-toolbar" aria-label="Transcript controls">
+<button id="copy-transcript" disabled>Copy Transcript</button><button id="download-transcript" disabled>Download Transcript</button><button id="clear-transcript" disabled>Clear Transcript</button><a class="quiet" href="#meeting-notes">Review Meeting Notes ↓</a><span id="transcript-count" role="status">No saved session text</span>
+</div>
+<p class="transcript-help">Meeting Notes stays in memory after Stop. Unsaved text is lost when you leave. Copy/download only happens when you click.</p></section>
+<section id="mic-test" class="caption-panel test-panel" hidden aria-labelledby="test-heading"><h2 id="test-heading">Boardroom microphone test</h2>
+<p>Check your setup before a meeting. This page never sends audio to the translation service or records it.</p>
+<label class="consent"><input id="test-consent" type="checkbox"><span>I am testing my own voice or have permission from everyone audible. Local analysis only.</span></label><div class="test-actions">
+<button id="test-start" class="primary" type="button" aria-describedby="test-start-help" disabled>Start authorised mic test</button><button id="synthetic-start" type="button">Run synthetic signal</button><button id="test-stop" type="button" disabled>Stop test</button>
+</div>
+<p id="test-start-help" class="help" role="status">Check the authorisation box to enable the microphone test. The synthetic test needs no microphone permission.</p><p id="test-status" role="status">Microphone off. Synthetic tests do not open the microphone.</p>
+<p class="help">The synthetic 440 Hz signal checks the meter, not Arabic recognition or listening range. A tone can trigger the speech-like energy heuristic; it is not human speech. No speaker playback.</p></section>
+</div>
+<section id="meeting-notes" class="notes-panel" aria-labelledby="notes-heading"><h2 id="notes-heading">Your meeting workspace</h2>
+<p>Choose Meeting Notes before capture to keep the complete transcript temporarily. Stop before drafting. Drafts are not verified minutes.</p>
+<div class="metadata-grid">
+<div>
+<label for="meeting-title">Meeting title</label><input id="meeting-title" maxlength="200" placeholder="Optional meeting title">
+</div>
+<div>
+<label for="attendees">Attendees (only names you supply)</label><input id="attendees" maxlength="1000" placeholder="Otherwise: To be confirmed">
+</div>
+<div>
+<label for="meeting-zone">Meeting time zone</label><select id="meeting-zone"><option>Asia/Riyadh</option>
+<option>UTC</option>
+<option>Europe/London</option>
+<option>America/New_York</option></select>
+</div>
+</div>
+<label for="notes-engine">Draft method</label><select id="notes-engine"><option value="local">Local extractive outline · Free, no external calls</option>
+<option value="ai" disabled>AI structured draft · Paid API, not configured</option></select><label id="ai-consent-wrap" class="consent" hidden><input id="ai-consent" type="checkbox"><span>I authorise sending the current transcript to OpenAI for this draft. Charges and provider retention apply. No automatic upload.</span></label><div class="notes-actions">
+<button id="generate-summary" disabled>Generate Summary</button><button id="generate-minutes" disabled>Generate Minutes &amp; Actions</button>
+</div>
+<p id="draft-status" role="status"></p>
+<div id="summary-output"></div>
+<div class="actions-scroll"><table id="action-table" hidden>
+<caption>Draft action items — verify against transcript references</caption>
+<thead><tr>
+<th>Action</th>
+<th>Owner</th>
+<th>Deadline</th>
+<th>Status</th>
+<th>Evidence</th>
+</tr></thead>
+<tbody></tbody>
+</table></div>
+<label for="minutes-editor">Editable draft minutes</label><textarea id="minutes-editor" rows="14" placeholder="Generate minutes, then review and correct them here."></textarea><label class="consent"><input id="reviewed-minutes" type="checkbox"><span>I reviewed and corrected this draft against the transcript before export.</span></label><div class="notes-actions">
+<button id="export-word" disabled>Export for Word (.rtf)</button><button id="export-pdf" disabled>Print / Save as PDF</button>
+</div></section><dialog id="clear-dialog"><h2>Clear this meeting?</h2>
+<p>This stops capture and removes the full temporary transcript, captions, summaries and minutes. Existing exported files or clipboard content remain under your control.</p>
+<button id="cancel-clear">Keep transcript</button><button id="confirm-clear">Clear everything</button></dialog><div id="message" class="notice" role="alert" hidden></div>
+<footer><span>MAJLIS / MADE FOR UNDERSTANDING</span><span>For personal use · Verify critical numbers and financial terms.</span></footer></main>
+</div>
+</body>
+</html>

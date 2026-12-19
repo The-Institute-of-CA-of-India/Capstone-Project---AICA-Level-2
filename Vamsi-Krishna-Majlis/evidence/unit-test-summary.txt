@@ -1,0 +1,10 @@
+✔ connection loss and invalid provider payload stop capture and do not replay (0.656652ms)
+✔ malformed data-channel events are redacted and shut down capture (0.82514ms)
+ℹ tests 80
+ℹ suites 0
+ℹ pass 80
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1512.640831
