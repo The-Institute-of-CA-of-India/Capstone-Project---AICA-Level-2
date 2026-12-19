@@ -1,0 +1,6 @@
+{
+  "name": "Veritas Forensics",
+  "description": "AI Financial Forensics Investigator for Chartered Accountants featuring deterministic anomaly detection, Benford's Law analysis, Gemini-assisted audit reasoning, and PDF/Excel investigation reports.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

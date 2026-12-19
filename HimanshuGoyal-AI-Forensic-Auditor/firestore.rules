@@ -1,0 +1,301 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isEngagementOwner(engagementId) {
+      return isSignedIn()
+        && exists(/databases/$(database)/documents/engagements/$(engagementId))
+        && get(/databases/$(database)/documents/engagements/$(engagementId)).data.ownerId == request.auth.uid;
+    }
+
+    function isValidEngagement(data) {
+      return data.keys().hasAll([
+          'ownerId', 'clientEntity', 'engagementRef', 'datasetName',
+          'firmName', 'auditorName', 'currencyCode', 'totalTransactions',
+          'totalValue', 'suspiciousTransactionCount', 'suspiciousValue',
+          'settings', 'hasAiReport', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'clientEntity', 'engagementRef', 'datasetName',
+          'firmName', 'auditorName', 'currencyCode', 'totalTransactions',
+          'totalValue', 'suspiciousTransactionCount', 'suspiciousValue',
+          'settings', 'hasAiReport', 'aiReport', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && data.clientEntity is string && data.clientEntity.size() >= 1 && data.clientEntity.size() <= 180
+        && data.engagementRef is string && data.engagementRef.size() >= 1 && data.engagementRef.size() <= 80
+        && data.datasetName is string && data.datasetName.size() >= 1 && data.datasetName.size() <= 200
+        && data.firmName is string && data.firmName.size() >= 1 && data.firmName.size() <= 180
+        && data.auditorName is string && data.auditorName.size() >= 1 && data.auditorName.size() <= 140
+        && data.currencyCode in ['INR', 'USD', 'EUR', 'GBP']
+        && data.totalTransactions is int && data.totalTransactions >= 0 && data.totalTransactions <= 50000
+        && data.totalValue is number && data.totalValue >= 0
+        && data.suspiciousTransactionCount is int && data.suspiciousTransactionCount >= 0
+        && data.suspiciousValue is number && data.suspiciousValue >= 0
+        && data.settings is map
+        && data.hasAiReport is bool
+        && (!('aiReport' in data) || data.aiReport is map)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidLedgerChunk(data) {
+      return data.keys().hasAll(['ownerId', 'chunkIndex', 'rows', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'chunkIndex', 'rows', 'updatedAt'])
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && data.chunkIndex is int && data.chunkIndex >= 0 && data.chunkIndex <= 500
+        && data.rows is list && data.rows.size() >= 0 && data.rows.size() <= 250
+        && (data.rows.size() == 0 || data.rows[0] is map)
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidDisposition(data) {
+      return data.keys().hasAll([
+          'ownerId', 'findingId', 'transactionId', 'status',
+          'remark', 'evidenceRef', 'updatedByName', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'findingId', 'transactionId', 'status',
+          'remark', 'evidenceRef', 'updatedByName', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && data.findingId is string && data.findingId.size() >= 1 && data.findingId.size() <= 128
+        && data.transactionId is string && data.transactionId.size() >= 1 && data.transactionId.size() <= 80
+        && data.status in ['Open', 'False Positive', 'Query Raised', 'Confirmed Exception']
+        && data.remark is string && data.remark.size() <= 1000
+        && data.evidenceRef is string && data.evidenceRef.size() <= 200
+        && data.updatedByName is string && data.updatedByName.size() >= 1 && data.updatedByName.size() <= 140
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidAuditTask(data) {
+      return data.keys().hasAll(['ownerId', 'title', 'txnId', 'status', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'title', 'txnId', 'status', 'createdAt', 'updatedAt'])
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 300
+        && data.txnId is string && data.txnId.size() <= 80
+        && data.status in ['pending', 'in_review', 'completed']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidEvidenceCheck(data) {
+      return data.keys().hasAll([
+          'ownerId', 'transactionId', 'fileName', 'verdict', 'summary',
+          'extractedVendor', 'extractedInvoiceNo', 'extractedAmount',
+          'extractedDate', 'discrepancies', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'transactionId', 'fileName', 'verdict', 'summary',
+          'extractedVendor', 'extractedInvoiceNo', 'extractedAmount',
+          'extractedDate', 'discrepancies', 'createdAt'
+        ])
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && data.transactionId is string && data.transactionId.size() >= 1 && data.transactionId.size() <= 80
+        && data.fileName is string && data.fileName.size() >= 1 && data.fileName.size() <= 200
+        && data.verdict in ['Consistent', 'Discrepancy Found', 'Inconclusive']
+        && data.summary is string && data.summary.size() >= 1 && data.summary.size() <= 3000
+        && data.extractedVendor is string && data.extractedVendor.size() <= 200
+        && data.extractedInvoiceNo is string && data.extractedInvoiceNo.size() <= 120
+        && data.extractedAmount is string && data.extractedAmount.size() <= 80
+        && data.extractedDate is string && data.extractedDate.size() <= 80
+        && data.discrepancies is list && data.discrepancies.size() <= 25
+        && (data.discrepancies.size() == 0 || data.discrepancies[0] is string)
+        && data.createdAt is timestamp;
+    }
+
+    function isValidChatMessage(data) {
+      return data.keys().hasAll(['ownerId', 'role', 'content', 'createdAt'])
+        && data.keys().hasOnly(['ownerId', 'role', 'content', 'createdAt'])
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && data.role in ['user', 'assistant']
+        && data.content is string && data.content.size() >= 1 && data.content.size() <= 8000
+        && data.createdAt is timestamp;
+    }
+
+    match /engagements/{engagementId} {
+      allow get: if isSignedIn() && isValidId(engagementId) && existing().ownerId == request.auth.uid;
+      allow list: if isSignedIn() && existing().ownerId == request.auth.uid;
+      allow create: if isVerifiedUser()
+        && isValidId(engagementId)
+        && isValidEngagement(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser()
+        && isValidId(engagementId)
+        && existing().ownerId == request.auth.uid
+        && isValidEngagement(incoming())
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'clientEntity', 'engagementRef', 'datasetName', 'firmName',
+          'auditorName', 'currencyCode', 'totalTransactions', 'totalValue',
+          'suspiciousTransactionCount', 'suspiciousValue', 'settings',
+          'hasAiReport', 'aiReport', 'updatedAt'
+        ]);
+      allow delete: if isVerifiedUser() && isValidId(engagementId) && existing().ownerId == request.auth.uid;
+
+      match /ledgerChunks/{chunkId} {
+        allow get: if isSignedIn() && isValidId(engagementId) && isValidId(chunkId)
+          && existing().ownerId == request.auth.uid && isEngagementOwner(engagementId);
+        allow list: if isSignedIn() && existing().ownerId == request.auth.uid;
+        allow create: if isVerifiedUser() && isValidId(engagementId) && isValidId(chunkId)
+          && isValidLedgerChunk(incoming())
+          && incoming().updatedAt == request.time
+          && isEngagementOwner(engagementId);
+        allow update: if isVerifiedUser() && isValidId(engagementId) && isValidId(chunkId)
+          && existing().ownerId == request.auth.uid
+          && isValidLedgerChunk(incoming())
+          && incoming().ownerId == existing().ownerId
+          && incoming().chunkIndex == existing().chunkIndex
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['rows', 'updatedAt'])
+          && isEngagementOwner(engagementId);
+        allow delete: if isVerifiedUser() && isValidId(engagementId) && isValidId(chunkId)
+          && existing().ownerId == request.auth.uid && isEngagementOwner(engagementId);
+      }
+
+      match /dispositions/{dispositionId} {
+        allow get: if isSignedIn() && isValidId(engagementId) && isValidId(dispositionId)
+          && existing().ownerId == request.auth.uid && isEngagementOwner(engagementId);
+        allow list: if isSignedIn() && existing().ownerId == request.auth.uid;
+        allow create: if isVerifiedUser() && isValidId(engagementId) && isValidId(dispositionId)
+          && isValidDisposition(incoming())
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && isEngagementOwner(engagementId);
+        allow update: if isVerifiedUser() && isValidId(engagementId) && isValidId(dispositionId)
+          && existing().ownerId == request.auth.uid
+          && isValidDisposition(incoming())
+          && incoming().ownerId == existing().ownerId
+          && incoming().findingId == existing().findingId
+          && incoming().transactionId == existing().transactionId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'status', 'remark', 'evidenceRef', 'updatedByName', 'updatedAt'
+          ])
+          && isEngagementOwner(engagementId);
+        allow delete: if isVerifiedUser() && isValidId(engagementId) && isValidId(dispositionId)
+          && existing().ownerId == request.auth.uid && isEngagementOwner(engagementId);
+      }
+
+      match /tasks/{taskId} {
+        allow get: if isSignedIn() && isValidId(engagementId) && isValidId(taskId)
+          && existing().ownerId == request.auth.uid && isEngagementOwner(engagementId);
+        allow list: if isSignedIn() && existing().ownerId == request.auth.uid;
+        allow create: if isVerifiedUser() && isValidId(engagementId) && isValidId(taskId)
+          && isValidAuditTask(incoming())
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && isEngagementOwner(engagementId);
+        allow update: if isVerifiedUser() && isValidId(engagementId) && isValidId(taskId)
+          && existing().ownerId == request.auth.uid
+          && isValidAuditTask(incoming())
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['title', 'txnId', 'status', 'updatedAt'])
+          && isEngagementOwner(engagementId);
+        allow delete: if isVerifiedUser() && isValidId(engagementId) && isValidId(taskId)
+          && existing().ownerId == request.auth.uid && isEngagementOwner(engagementId);
+      }
+
+      match /evidenceChecks/{checkId} {
+        allow get: if isSignedIn() && isValidId(engagementId) && isValidId(checkId)
+          && existing().ownerId == request.auth.uid && isEngagementOwner(engagementId);
+        allow list: if isSignedIn() && existing().ownerId == request.auth.uid;
+        allow create: if isVerifiedUser() && isValidId(engagementId) && isValidId(checkId)
+          && isValidEvidenceCheck(incoming())
+          && incoming().createdAt == request.time
+          && isEngagementOwner(engagementId);
+        allow delete: if isVerifiedUser() && isValidId(engagementId) && isValidId(checkId)
+          && existing().ownerId == request.auth.uid && isEngagementOwner(engagementId);
+      }
+
+      match /reversalChunks/{chunkId} {
+        allow get: if isSignedIn() && isValidId(engagementId) && isValidId(chunkId)
+          && existing().ownerId == request.auth.uid && isEngagementOwner(engagementId);
+        allow list: if isSignedIn() && existing().ownerId == request.auth.uid;
+        allow create: if isVerifiedUser() && isValidId(engagementId) && isValidId(chunkId)
+          && isValidLedgerChunk(incoming())
+          && incoming().updatedAt == request.time
+          && isEngagementOwner(engagementId);
+        allow update: if isVerifiedUser() && isValidId(engagementId) && isValidId(chunkId)
+          && existing().ownerId == request.auth.uid
+          && isValidLedgerChunk(incoming())
+          && incoming().ownerId == existing().ownerId
+          && incoming().chunkIndex == existing().chunkIndex
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['rows', 'updatedAt'])
+          && isEngagementOwner(engagementId);
+        allow delete: if isVerifiedUser() && isValidId(engagementId) && isValidId(chunkId)
+          && existing().ownerId == request.auth.uid && isEngagementOwner(engagementId);
+      }
+
+      match /masterChunks/{chunkId} {
+        allow get: if isSignedIn() && isValidId(engagementId) && isValidId(chunkId)
+          && existing().ownerId == request.auth.uid && isEngagementOwner(engagementId);
+        allow list: if isSignedIn() && existing().ownerId == request.auth.uid;
+        allow create: if isVerifiedUser() && isValidId(engagementId) && isValidId(chunkId)
+          && isValidLedgerChunk(incoming())
+          && incoming().updatedAt == request.time
+          && isEngagementOwner(engagementId);
+        allow update: if isVerifiedUser() && isValidId(engagementId) && isValidId(chunkId)
+          && existing().ownerId == request.auth.uid
+          && isValidLedgerChunk(incoming())
+          && incoming().ownerId == existing().ownerId
+          && incoming().chunkIndex == existing().chunkIndex
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['rows', 'updatedAt'])
+          && isEngagementOwner(engagementId);
+        allow delete: if isVerifiedUser() && isValidId(engagementId) && isValidId(chunkId)
+          && existing().ownerId == request.auth.uid && isEngagementOwner(engagementId);
+      }
+
+      match /chatMessages/{messageId} {
+        allow get: if isSignedIn() && isValidId(engagementId) && isValidId(messageId)
+          && existing().ownerId == request.auth.uid && isEngagementOwner(engagementId);
+        allow list: if isSignedIn() && existing().ownerId == request.auth.uid;
+        allow create: if isVerifiedUser() && isValidId(engagementId) && isValidId(messageId)
+          && isValidChatMessage(incoming())
+          && incoming().createdAt == request.time
+          && isEngagementOwner(engagementId);
+        allow delete: if isVerifiedUser() && isValidId(engagementId) && isValidId(messageId)
+          && existing().ownerId == request.auth.uid && isEngagementOwner(engagementId);
+      }
+    }
+  }
+}

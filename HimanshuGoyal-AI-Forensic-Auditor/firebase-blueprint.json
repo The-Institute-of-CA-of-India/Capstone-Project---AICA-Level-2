@@ -1,0 +1,339 @@
+{
+  "entities": {
+    "Engagement": {
+      "title": "Engagement",
+      "description": "A Chartered Accountant forensic audit engagement workspace.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "clientEntity": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 180
+        },
+        "engagementRef": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "datasetName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "firmName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 180
+        },
+        "auditorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "currencyCode": {
+          "type": "string",
+          "enum": ["INR", "USD", "EUR", "GBP"]
+        },
+        "totalTransactions": {
+          "type": "integer"
+        },
+        "totalValue": {
+          "type": "number"
+        },
+        "suspiciousTransactionCount": {
+          "type": "integer"
+        },
+        "suspiciousValue": {
+          "type": "number"
+        },
+        "settings": {
+          "type": "object"
+        },
+        "hasAiReport": {
+          "type": "boolean"
+        },
+        "aiReport": {
+          "type": "object"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "clientEntity",
+        "engagementRef",
+        "datasetName",
+        "firmName",
+        "auditorName",
+        "currencyCode",
+        "totalTransactions",
+        "totalValue",
+        "suspiciousTransactionCount",
+        "suspiciousValue",
+        "settings",
+        "hasAiReport",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "LedgerChunk": {
+      "title": "LedgerChunk",
+      "description": "Bounded slice of up to 250 validated transactions belonging to an engagement.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "chunkIndex": {
+          "type": "integer"
+        },
+        "rows": {
+          "type": "array"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "chunkIndex", "rows", "updatedAt"]
+    },
+    "FindingDisposition": {
+      "title": "FindingDisposition",
+      "description": "Auditor working-paper disposition for a deterministic forensic finding.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "findingId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "transactionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Open", "False Positive", "Query Raised", "Confirmed Exception"]
+        },
+        "remark": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "evidenceRef": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "updatedByName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "findingId",
+        "transactionId",
+        "status",
+        "remark",
+        "evidenceRef",
+        "updatedByName",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AuditTask": {
+      "title": "AuditTask",
+      "description": "Fieldwork action item tracked in the engagement Audit To-Do queue.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "txnId": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "in_review", "completed"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "title", "txnId", "status", "createdAt", "updatedAt"]
+    },
+    "EvidenceCheck": {
+      "title": "EvidenceCheck",
+      "description": "Multimodal Gemini Vision invoice verification result for a flagged transaction.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "transactionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "fileName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "verdict": {
+          "type": "string",
+          "enum": ["Consistent", "Discrepancy Found", "Inconclusive"]
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 3000
+        },
+        "extractedVendor": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "extractedInvoiceNo": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "extractedAmount": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "extractedDate": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "discrepancies": {
+          "type": "array"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "transactionId",
+        "fileName",
+        "verdict",
+        "summary",
+        "extractedVendor",
+        "extractedInvoiceNo",
+        "extractedAmount",
+        "extractedDate",
+        "discrepancies",
+        "createdAt"
+      ]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Persisted forensic AI Q&A message belonging to an engagement.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "role": {
+          "type": "string",
+          "enum": ["user", "assistant"]
+        },
+        "content": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 8000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "role", "content", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/engagements/{engagementId}": {
+      "schema": { "$ref": "#/entities/Engagement" },
+      "description": "Auditor-owned forensic engagement metadata, settings, and AI report summary."
+    },
+    "/engagements/{engagementId}/ledgerChunks/{chunkId}": {
+      "schema": { "$ref": "#/entities/LedgerChunk" },
+      "description": "Chunked transaction records belonging to the parent engagement."
+    },
+    "/engagements/{engagementId}/reversalChunks/{chunkId}": {
+      "schema": { "$ref": "#/entities/LedgerChunk" },
+      "description": "Chunked credit and period-end reversal rows belonging to the parent engagement."
+    },
+    "/engagements/{engagementId}/masterChunks/{chunkId}": {
+      "schema": { "$ref": "#/entities/LedgerChunk" },
+      "description": "Chunked Vendor and Employee Master KYC records belonging to the parent engagement."
+    },
+    "/engagements/{engagementId}/dispositions/{dispositionId}": {
+      "schema": { "$ref": "#/entities/FindingDisposition" },
+      "description": "Working-paper disposition status and audit remarks per finding."
+    },
+    "/engagements/{engagementId}/tasks/{taskId}": {
+      "schema": { "$ref": "#/entities/AuditTask" },
+      "description": "Audit fieldwork action checklist items for the engagement."
+    },
+    "/engagements/{engagementId}/evidenceChecks/{checkId}": {
+      "schema": { "$ref": "#/entities/EvidenceCheck" },
+      "description": "Gemini Vision invoice verification results linked to transactions."
+    },
+    "/engagements/{engagementId}/chatMessages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Persisted forensic AI Q&A conversation messages for the engagement."
+    }
+  }
+}
