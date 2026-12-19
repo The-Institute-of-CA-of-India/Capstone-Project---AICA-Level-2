@@ -1,0 +1,11 @@
+# Tested together on Python 3.14 (December 2026)
+streamlit>=1.68
+playwright>=1.66
+pandas>=3.0
+openpyxl>=3.1.5
+cryptography>=51
+keyring>=25.7
+pillow>=13
+pyinstaller>=6.22
+pytest>=9
+pywinauto>=0.6.9 ; sys_platform == "win32"
