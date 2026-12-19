@@ -1,0 +1,18 @@
+# Never commit real client data
+Client_Credentials*.xlsx
+!Demo_Client_Credentials.xlsx
+Certificates/
+*.db
+*.sqlite
+*.log
+settings_override.json*
+# Environments / caches / build
+.venv/
+__pycache__/
+.pytest_cache/
+build/
+dist/
+*.spec
+# Third-party TRACES PDF utility and wheels (download yourself)
+tools/
+"Claude outputs"/
