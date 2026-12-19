@@ -1,0 +1,5 @@
+unit,member,email,mobile,area,garage,openCar,twoWheeler,sublet,balanceBF,paymentAmount,paymentDate,depOverall,depMaint,depParking,depOther
+A/101,Mr Sample One,sample.one@example.com,90000 00101,950,1,0,1,No,12000,12000,2025-07-05,0,0,0,0
+A/102,Mrs Sample Two / Ravi,sample.two@example.com,90000 00102,1100,0,1,2,Yes,18500,10000,2025-09-20,0,0,9600,0
+B/201,Ms Sample Three,,90000 00201,780,0,0,1,No,25000,0,,0,0,0,0
+B/202,Sample Enterprises,accounts@sample.example.com,90000 00202,1400,2,0,0,No,9800,9800,2025-06-28,0,15000,0,0
