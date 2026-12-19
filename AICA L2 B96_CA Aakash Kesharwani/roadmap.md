@@ -1,0 +1,4 @@
+- [x] Correct handled AI failures and resolve the compilation errors reported by the preview.
+- [x] Verify the consultation brief flow and regression tests (Demo AI; live provider credentials are not configured).
+- [x] Handle absent AI credentials as explicit Demo AI mode without an HTTP error; preserve 503 for provider outages.
+- [x] Verify successful triage HTTP responses and completed briefs without page errors; checked all AI callers and tested all AI handlers.
