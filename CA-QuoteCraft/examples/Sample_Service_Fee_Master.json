@@ -1,0 +1,305 @@
+{
+  "version": 2,
+  "services": {
+    "Statutory Audit": {
+      "objective": "Assess the financial statements for the agreed period and obtain sufficient appropriate evidence to support independent reporting. The engagement is subject to applicable professional standards, appointment, independence and access to records.",
+      "scope": [
+        "Understand the entity, its operations, accounting policies and financial reporting framework.",
+        "Prepare an engagement plan, identify key reporting risks and agree information requirements with management.",
+        "Evaluate relevant internal controls and perform selected substantive procedures on material transactions and balances.",
+        "Review the trial balance, ledger schedules, supporting vouchers, bank reconciliations and significant year-end adjustments.",
+        "Examine supporting evidence for material receivables, payables, assets, liabilities and related disclosures.",
+        "Review management estimates, significant accounting judgments and presentation of financial statements.",
+        "Discuss audit observations, proposed adjustments and outstanding matters with management before final reporting."
+      ],
+      "responsibilities": [
+        "Provide complete books of account, trial balance, financial statements and supporting schedules on time.",
+        "Make relevant records, personnel and explanations available during the engagement.",
+        "Prepare and approve financial statements, accounting policies and management representations.",
+        "Respond to queries, resolve discrepancies and provide final approvals within the agreed timeline."
+      ],
+      "deliverables": [
+        "Applicable audit report, subject to proper professional appointment and sufficient evidence.",
+        "Summary of significant observations and agreed follow-up items, where applicable.",
+        "Status of outstanding information and reporting matters at completion."
+      ],
+      "fee": 100000,
+      "basis": "Per financial year"
+    },
+    "Tax Audit": {
+      "objective": "Review the agreed tax audit reporting requirements for the relevant financial year, reconcile accounting information and assist in preparation of applicable reporting schedules, subject to professional eligibility and verification.",
+      "scope": [
+        "Obtain the final trial balance, financial statements and relevant statutory records.",
+        "Map ledger balances to the reporting schedules and review material reconciliation differences.",
+        "Review tax-related expenses, deductions, disallowances and information supplied for applicable reporting clauses.",
+        "Review recorded loans, deposits, specified transactions, statutory dues and tax deduction records as relevant to the engagement.",
+        "Identify missing evidence, inconsistencies and matters requiring client clarification; document responses.",
+        "Prepare the agreed report schedules for professional review and discuss unresolved matters before finalisation.",
+        "Coordinate authorised filing or handover of the report after client approval where applicable."
+      ],
+      "responsibilities": [
+        "Provide complete books, tax records, transaction details and supporting schedules.",
+        "Confirm all material declarations and disclose relevant transactions and information.",
+        "Provide explanations for identified discrepancies and final management confirmations.",
+        "Arrange applicable statutory payments, authorisations and timely approval of the final report."
+      ],
+      "deliverables": [
+        "Agreed tax audit reporting schedules and applicable report, subject to eligibility.",
+        "Reconciliation and exception summary for management review.",
+        "Filing acknowledgement or final report copy where authorised and completed."
+      ],
+      "fee": 75000,
+      "basis": "Per financial year"
+    },
+    "Income Tax Return": {
+      "objective": "Prepare the agreed income tax computation and return using complete client-provided information, review available tax records and support authorised filing for the specified assessment period.",
+      "scope": [
+        "Collect income details, prior return information, relevant deduction records and tax payments.",
+        "Review available statements and reconcile reported income and withholding information with client records.",
+        "Prepare income classification and agreed computation schedules; identify information gaps for clarification.",
+        "Review the applicable tax treatment with reference to the information provided and discuss material assumptions.",
+        "Prepare the draft return and computation for client review, approval and confirmation.",
+        "Assist with authorised filing and verification coordination after receipt of approval.",
+        "Provide the final acknowledgement and note any agreed follow-up action within the engagement scope."
+      ],
+      "responsibilities": [
+        "Provide complete and accurate details of all sources of income, assets and relevant transactions.",
+        "Disclose relevant foreign income, reporting information and exceptions where applicable.",
+        "Provide timely clarification and supporting documents for claims and deductions.",
+        "Review and approve the return, arrange tax payment and complete required verification."
+      ],
+      "deliverables": [
+        "Income tax computation and draft return for review.",
+        "Filed return acknowledgement, where filing is completed.",
+        "Summary of key assumptions, outstanding issues and follow-up items."
+      ],
+      "fee": 25000,
+      "basis": "Per return"
+    },
+    "GST Compliance": {
+      "objective": "Support the agreed periodic GST compliance and reconciliation of supplied business records, with a focus on consistent return preparation and timely exception reporting for management review.",
+      "scope": [
+        "Collect agreed outward supply, inward supply and relevant tax information for each reporting period.",
+        "Review completeness and apparent consistency of invoice registers and supporting transaction details.",
+        "Reconcile agreed return data and purchase records; identify apparent tax, value and classification differences.",
+        "Prepare period-wise working schedules and communicate exceptions requiring client clarification.",
+        "Prepare draft returns and review reconciliations with the authorised client representative.",
+        "Coordinate authorised filing after confirmation and payment arrangements by the client.",
+        "Maintain the agreed periodic compliance summary, including open matters and filing acknowledgements."
+      ],
+      "responsibilities": [
+        "Provide complete invoices, transaction registers, reconciliations and necessary portal access on time.",
+        "Confirm classifications, transaction treatment and reconciled values before filing.",
+        "Arrange payment of tax and other applicable charges and supply proof where required.",
+        "Respond to exceptions and approve each return before authorised submission."
+      ],
+      "deliverables": [
+        "Agreed periodic GST return workings and draft returns.",
+        "Exception and reconciliation summary for the relevant period.",
+        "Filing acknowledgements for returns filed within scope."
+      ],
+      "fee": 60000,
+      "basis": "Per financial year"
+    },
+    "GST Registration": {
+      "objective": "Assist the applicant in preparing a GST registration application, coordinating required supporting documents and authorised submission, without guaranteeing approval or processing time.",
+      "scope": [
+        "Understand the proposed business structure, activities and locations relevant to the application.",
+        "Provide a tailored checklist of identity, constitution, address and other supporting records.",
+        "Review the submitted documents for apparent completeness and consistency.",
+        "Prepare the application details using information and declarations supplied by the client.",
+        "Coordinate required authentication, signatures and authorised submission.",
+        "Assist with routine clarification requests and track the agreed application status.",
+        "Handover available acknowledgement and registration information once issued."
+      ],
+      "responsibilities": [
+        "Provide genuine identity, business constitution and address documents.",
+        "Confirm accurate information about business activities, locations and authorised signatories.",
+        "Complete required authentication and arrange government charges where applicable.",
+        "Supply timely clarifications and acknowledge that approval rests with the authority."
+      ],
+      "deliverables": [
+        "Prepared application and supporting document checklist.",
+        "Application acknowledgement where submitted.",
+        "Registration evidence if granted and agreed handover note."
+      ],
+      "fee": 15000,
+      "basis": "Per registration"
+    },
+    "Accounting & Bookkeeping": {
+      "objective": "Maintain or review agreed accounting records for the specified period and provide reliable management information from the records supplied by the client. Final management decisions and primary record accuracy remain with the client.",
+      "scope": [
+        "Agree the accounting scope, chart of accounts, frequency and format of reporting.",
+        "Record or review supplied sales, purchases, expenses, receipts, payments and journal entries.",
+        "Classify transactions against the agreed ledger structure and identify unclear items for confirmation.",
+        "Reconcile agreed bank accounts and material party ledgers using available statements.",
+        "Review periodic trial balance and identify outstanding balances, errors or unreconciled items.",
+        "Prepare periodic accounting summaries and supporting schedules for management review.",
+        "Discuss open items and incorporate approved corrections before closing the reporting period."
+      ],
+      "responsibilities": [
+        "Provide complete invoices, bank statements, vouchers and other primary records promptly.",
+        "Confirm classifications, opening balances and transaction explanations.",
+        "Review and approve material journal entries and adjustments.",
+        "Inform the team of omitted records and ensure timely resolution of outstanding items."
+      ],
+      "deliverables": [
+        "Updated agreed ledger records and trial balance.",
+        "Periodic reconciliation and exception summary.",
+        "Agreed management accounting schedules and handover records."
+      ],
+      "fee": 120000,
+      "basis": "Per financial year"
+    },
+    "Internal Audit": {
+      "objective": "Evaluate agreed processes and selected internal controls to identify practical improvement opportunities, report observations and support management's review of corrective actions.",
+      "scope": [
+        "Agree the areas, audit cycle, objectives and sampling approach with management.",
+        "Understand process flows, responsibilities, existing controls and available records.",
+        "Review selected transactions and supporting evidence against the agreed control procedures.",
+        "Identify apparent gaps, deviations and process inconsistencies within the agreed scope.",
+        "Discuss factual observations with process owners and obtain management responses.",
+        "Prepare actionable recommendations and agreed ownership or follow-up points.",
+        "Present findings and agree reporting of unresolved or recurring matters."
+      ],
+      "responsibilities": [
+        "Provide access to relevant records, personnel, systems and process documentation.",
+        "Identify process owners and support coordination of information requests.",
+        "Confirm factual observations and provide management responses in a timely manner.",
+        "Own and implement corrective actions; communicate progress where follow-up is agreed."
+      ],
+      "deliverables": [
+        "Internal audit report for the agreed areas and cycle.",
+        "Observation register with suggested corrective actions and management responses.",
+        "Agreed follow-up summary, where included in scope."
+      ],
+      "fee": 150000,
+      "basis": "Per financial year / agreed audit cycle"
+    },
+    "Financial Planning & Advisory": {
+      "objective": "Develop an agreed financial plan to support management decisions by analysing the business's financial position, forecasts, cash flows and funding needs. Recommendations depend on available data and assumptions and are not a guarantee of results.",
+      "scope": [
+        "Understand business objectives, current financial position and management's planning priorities.",
+        "Review historical financial statements, key operating drivers and available budget information.",
+        "Prepare agreed revenue, cost, working capital and cash flow projections for the planning period.",
+        "Assess liquidity, capital expenditure and funding requirements using the agreed assumptions.",
+        "Develop base-case and selected sensitivity scenarios to highlight key financial risks.",
+        "Discuss indicators, funding considerations and practical actions with management.",
+        "Present the financial plan and record significant assumptions, limitations and next steps."
+      ],
+      "responsibilities": [
+        "Provide reliable historical financial data, budgets and operating assumptions.",
+        "Confirm strategic priorities, financing constraints and intended planning horizon.",
+        "Validate the assumptions and review the projected results before relying on them.",
+        "Retain responsibility for commercial, financing and investment decisions."
+      ],
+      "deliverables": [
+        "Financial planning memorandum and agreed financial projection schedules.",
+        "Cash flow and funding requirement analysis with selected scenarios.",
+        "Summary of key assumptions, sensitivities and recommended follow-up actions."
+      ],
+      "fee": 150000,
+      "basis": "Per financial planning engagement"
+    },
+    "Merger & Acquisition Advisory": {
+      "objective": "Assist with the financial evaluation of an agreed potential transaction, identifying key information requirements and commercial considerations. Legal opinions, independent valuations and formal due diligence are excluded unless separately agreed.",
+      "scope": [
+        "Understand transaction objectives, indicative structure and management's evaluation criteria.",
+        "Review supplied financial summaries and relevant available commercial information.",
+        "Identify key financial diligence areas and information requests for consideration.",
+        "Prepare agreed analytical schedules, illustrative scenarios and material transaction considerations.",
+        "Discuss apparent financial risks, working capital considerations and significant assumptions.",
+        "Coordinate agreed inputs with authorised transaction advisers and client representatives.",
+        "Present findings and limitations to assist management in deciding further steps."
+      ],
+      "responsibilities": [
+        "Provide complete transaction information and obtain permissions for use of third-party records.",
+        "Identify the authorised transaction representatives and specialist advisers.",
+        "Validate assumptions, review findings and make all commercial decisions.",
+        "Obtain independent legal, regulatory, tax or valuation advice where separately required."
+      ],
+      "deliverables": [
+        "Agreed financial evaluation memorandum and analytical schedules.",
+        "Indicative diligence information request and key observations.",
+        "Recommendations for further review; no assurance of transaction completion."
+      ],
+      "fee": 300000,
+      "basis": "Per agreed transaction advisory engagement"
+    },
+    "Company Incorporation": {
+      "objective": "Assist with preparation and coordination of the agreed company incorporation application and handover of registration documents, subject to applicable requirements, professional authorisation and authority processing.",
+      "scope": [
+        "Understand the proposed entity type, business activity and ownership structure.",
+        "Provide a tailored document checklist for proposed promoters, directors and registered office.",
+        "Review submitted records for apparent completeness and consistent information.",
+        "Prepare agreed incorporation information and coordinate documentation with relevant advisers.",
+        "Coordinate signatures, required authentication and authorised filing.",
+        "Assist with routine clarification requests within the agreed engagement scope.",
+        "Handover acknowledgement and approved incorporation records when available."
+      ],
+      "responsibilities": [
+        "Provide genuine identity, ownership, office and business documents.",
+        "Confirm name preferences, proposed ownership and authorised representatives.",
+        "Arrange signatures, government fees and applicable approvals.",
+        "Provide timely clarifications and acknowledge that incorporation depends on authority approval."
+      ],
+      "deliverables": [
+        "Document checklist and prepared incorporation application records.",
+        "Application acknowledgement where submission is completed.",
+        "Available certificate and registration information if approved."
+      ],
+      "fee": 40000,
+      "basis": "Per incorporation"
+    },
+    "Partnership / RFS Registration": {
+      "objective": "Assist with preparation and coordination of the agreed partnership registration documentation, including the relevant application for the Registrar of Firms, where applicable. Registration approval is subject to authority requirements.",
+      "scope": [
+        "Understand the partnership constitution, business activity and proposed registration details.",
+        "Collect partner particulars, office information and relevant deed or agreement records.",
+        "Review supplied information for apparent completeness and consistency.",
+        "Prepare agreed registration paperwork and supporting documentation for review.",
+        "Coordinate partner confirmations, signatures and authorised submission.",
+        "Assist with routine authority clarifications within the agreed scope.",
+        "Track agreed status and hand over available registration evidence."
+      ],
+      "responsibilities": [
+        "Provide genuine partner identity, address, constitution and business documents.",
+        "Confirm deed terms, partner shares and authorised signatories.",
+        "Arrange signatures, applicable charges and required consents.",
+        "Provide timely clarifications and accept responsibility for the accuracy of supplied information."
+      ],
+      "deliverables": [
+        "Prepared registration documentation and supporting checklist.",
+        "Submission acknowledgement where completed.",
+        "Registration evidence if issued by the concerned authority."
+      ],
+      "fee": 25000,
+      "basis": "Per registration"
+    },
+    "ROC & Secretarial Compliance": {
+      "objective": "Support agreed company compliance documentation and coordinated filings for the specified period, subject to appropriate professional review and authorisation. This engagement does not replace statutory responsibilities of management.",
+      "scope": [
+        "Agree the compliance calendar and the filings or document preparation within scope.",
+        "Collect relevant corporate, financial and governance records from the client.",
+        "Review supplied records for apparent completeness and consistency with agreed requirements.",
+        "Prepare agreed draft documents, forms and supporting information for professional review.",
+        "Identify missing records, pending approvals and matters requiring clarification.",
+        "Coordinate applicable signatures, authorised submission and agreed payment arrangements.",
+        "Handover available filing acknowledgements and pending-action summary."
+      ],
+      "responsibilities": [
+        "Provide complete board, shareholder, financial and corporate information.",
+        "Arrange required approvals, meetings, signatures and statutory charges.",
+        "Confirm factual information and review each draft before submission.",
+        "Disclose changes in company particulars or other material events promptly."
+      ],
+      "deliverables": [
+        "Agreed compliance drafts and supporting working schedules.",
+        "Filing acknowledgements where submissions have been completed.",
+        "Open compliance items and agreed handover summary."
+      ],
+      "fee": 60000,
+      "basis": "Per financial year"
+    }
+  }
+}
