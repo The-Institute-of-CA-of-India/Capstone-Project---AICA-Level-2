@@ -1,0 +1,15 @@
+﻿GSTIN,Supplier,Invoice No,Invoice Date,Document Type,RCM,Period,Original Invoice No,Original Invoice Date,ITC Remark,Taxable Value,IGST,CGST,SGST,CESS
+08ZZZZZ0001Z1ZP,Fictional Supplier 1,INV-001,05/04/2026,Invoice,No,Apr 2026,,,,1000,0,90,90,0
+08ZZZZZ0001Z1ZP,Fictional Supplier 1,INV-002,05/04/2026,Invoice,No,Apr 2026,,,,1000.5,0,90.25,90.25,0
+08ZZZZZ0002Z1ZO,Fictional Supplier 2,INV-003,05/04/2026,Invoice,No,Apr 2026,,,,2000,350,0,0,0
+08ZZZZZ0003Z1ZN,Fictional Supplier 3,2B-004,05/04/2026,Invoice,No,Apr 2026,,,,1500,0,135,135,0
+08ZZZZZ0004Z1ZM,Fictional Supplier 4,INV005,05/04/2026,Invoice,No,Apr 2026,,,,1000,0,90,90,0
+08ZZZZZ0005Z1ZL,Fictional Supplier 5,DUP-006,05/04/2026,Invoice,No,Apr 2026,,,,1000,0,90,90,0
+08ZZZZZ0006Z1ZK,Fictional Supplier 6,CN-007,05/04/2026,Credit Note,No,Apr 2026,,,,-500,0,-45,-45,0
+08ZZZZZ0007Z1ZJ,Fictional Supplier 7,DN-008,05/04/2026,Debit Note,No,Apr 2026,,,,400,72,0,0,0
+08ZZZZZ0008Z1ZI,Fictional Supplier 8,RCM-009,05/04/2026,Invoice,Yes,Apr 2026,,,Check RCM,1000,0,90,90,0
+08ZZZZZ0009Z1ZH,Fictional Supplier 9,AMD-010,05/04/2026,Amendment,No,Apr 2026,INV-010,01/04/2026,,1500,0,135,135,0
+08ZZZZZ0011Z1ZN,Fictional Supplier 11,DATE-012,06/04/2026,Invoice,No,Apr 2026,,,,1000,0,90,90,0
+08ZZZZZ0012Z1ZM,Fictional Supplier 12,CESS-013,05/04/2026,Invoice,No,Apr 2026,,,,1000,0,90,90,15
+08ZZZZZ0013Z1ZL,Fictional Supplier 13,PER-014,05/04/2026,Invoice,No,Apr 2026,,,Not available - review,1000,0,90,90,0
+08ZZZZZ0009Z1ZH,Fictional Supplier 9,INV-010,05/04/2026,Invoice,No,Apr 2026,,,,1000,0,90,90,0
