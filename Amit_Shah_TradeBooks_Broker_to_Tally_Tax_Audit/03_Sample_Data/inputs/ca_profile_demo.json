@@ -1,0 +1,42 @@
+{
+  "firm_name": "Shah Amit & Associates",
+  "firm_frn": "021348C",
+  "partner": "Amit Shah",
+  "membership_no": "401265",
+  "firm_address": "D-34, Jyoti Marg, Bapu Nagar, Jaipur - 302015",
+  "firm_contact": "",
+  "place": "Jaipur",
+  "report_date": "20/12/2026",
+  "udin": "",
+  "assessee_address": "12, Demo Colony, Malviya Nagar, Jaipur - 302017",
+  "father_name": "-",
+  "dob": "",
+  "residential_status": "Resident",
+  "business_codes": [
+    [
+      "21011",
+      "OTHER SERVICES",
+      "Buying and selling shares"
+    ],
+    [
+      "21010",
+      "OTHER SERVICES",
+      "Futures and Options trading"
+    ]
+  ],
+  "books_address": "12, Demo Colony, Malviya Nagar, Jaipur - 302017",
+  "method": "Mercantile",
+  "prev_year_audited": false,
+  "regime": "115BAC",
+  "gst_registered": "No",
+  "observations": [
+    "clause44",
+    "opening",
+    "broker_books"
+  ],
+  "custom_observations": [],
+  "policies_a": [],
+  "notes_b": [],
+  "brief": "",
+  "clause_overrides": {}
+}
