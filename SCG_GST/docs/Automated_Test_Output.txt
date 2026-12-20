@@ -1,0 +1,28 @@
+test_ambiguous_fuzzy (test_recon.ReconciliationTests.test_ambiguous_fuzzy) ... ok
+test_amendment (test_recon.ReconciliationTests.test_amendment) ... ok
+test_amendment_reference_lookup (test_recon.ReconciliationTests.test_amendment_reference_lookup) ... ok
+test_blank_tax_not_zero (test_recon.ReconciliationTests.test_blank_tax_not_zero) ... ok
+test_credit_note (test_recon.ReconciliationTests.test_credit_note) ... ok
+test_csv_and_header (test_recon.ReconciliationTests.test_csv_and_header) ... ok
+test_date_tolerance (test_recon.ReconciliationTests.test_date_tolerance) ... ok
+test_debit_note_separate (test_recon.ReconciliationTests.test_debit_note_separate) ... ok
+test_duplicate (test_recon.ReconciliationTests.test_duplicate) ... ok
+test_exact (test_recon.ReconciliationTests.test_exact) ... ok
+test_exact_before_fuzzy (test_recon.ReconciliationTests.test_exact_before_fuzzy) ... ok
+test_fuzzy (test_recon.ReconciliationTests.test_fuzzy) ... ok
+test_gstin_checksum (test_recon.ReconciliationTests.test_gstin_checksum) ... ok
+test_invalid_duplicate_quarantine (test_recon.ReconciliationTests.test_invalid_duplicate_quarantine) ... ok
+test_invalid_tolerance (test_recon.ReconciliationTests.test_invalid_tolerance) ... ok
+test_mapping (test_recon.ReconciliationTests.test_mapping) ... ok
+test_period_flag (test_recon.ReconciliationTests.test_period_flag) ... ok
+test_rcm_and_itc_flags (test_recon.ReconciliationTests.test_rcm_and_itc_flags) ... ok
+test_sample_and_reports (test_recon.ReconciliationTests.test_sample_and_reports) ... ok
+test_tax_head_mismatch (test_recon.ReconciliationTests.test_tax_head_mismatch) ... ok
+test_tolerance_per_component (test_recon.ReconciliationTests.test_tolerance_per_component) ... ok
+test_unmatched_and_total (test_recon.ReconciliationTests.test_unmatched_and_total) ... ok
+test_validation (test_recon.ReconciliationTests.test_validation) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 0.598s
+
+OK
