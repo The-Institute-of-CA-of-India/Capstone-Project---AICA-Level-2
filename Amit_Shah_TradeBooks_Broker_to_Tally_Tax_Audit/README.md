@@ -2,7 +2,7 @@
 
 **ICAI AICA Level 2 - Capstone Project (Module C)**
 **Participant:** CA Amit Shah, M.No. 401265 | **Batch:** 82, ICAI COE Jaipur | **Firm:** Shah Amit & Associates, Chartered Accountants
-**Video:** `<paste YouTube unlisted / Google Drive link here>`
+**Video:** https://drive.google.com/file/d/1qZfS13PvoDGHnVj5UdrNE_eROWun8Z-z/view?usp=drive_link
 
 ---
 
