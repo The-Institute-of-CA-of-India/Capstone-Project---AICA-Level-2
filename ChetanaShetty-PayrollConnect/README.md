@@ -16,7 +16,7 @@ Payroll Connect is a pair of Windows desktop applications that carry a monthly p
 | **Payroll_Client.exe** | Employer / HR | Company and employee master, monthly salary entry (on screen, from the Excel template, or from the employer's own salary sheet), validation, encrypted `.payroll` file to the CA, import of the CA-approved payroll, payslips and bank payout file |
 | **Payroll_CA.exe** | CA office (many clients) | Opens client files, keeps a historical register, records tax declarations, projects annual taxable salary, computes monthly TDS (salary and incentive), compares regimes, flags anomalies, finalises the month, returns the approved payroll, reports, tax-configuration approval, audit trail |
 
-> **Download the Windows apps:** <paste the GitHub Release link here> (Payroll_Client_v1.0.zip and Payroll_CA_v1.0.zip). Extract each ZIP and run the .exe inside; demo login in section 3.
+> **Download the Windows apps:** <(https://github.com/aicachetana/Capstone-Project---AICA-Level-2/releases/tag/PayrollConnectv1.0)> (Payroll_Client_v1.0.zip and Payroll_CA_v1.0.zip). Extract each ZIP and run the .exe inside; demo login in section 3.
 
 > **Status.** A capstone prototype, tested with synthetic data and reconciled locally against real workbooks that are **not** included here. It is **not production-ready**. Before practical use it needs CA verification of the tax configuration against the statute, independent checking against manually verified computations, and user acceptance testing.
 
