@@ -1,0 +1,112 @@
+{
+  "schema_version": "1.0",
+  "year_code": "FY2025-26",
+  "start_year": 2025,
+  "law": "Income-tax Act, 1961 as amended by the Finance Act, 2025",
+  "effective_date": "2025-04-01",
+  "config_version": "1.0.0",
+  "salary_tds_section": "Section 192 of the Income-tax Act, 1961",
+  "statutory_references": {
+    "new_regime": "Section 115BAC(1A)",
+    "rebate": "Section 87A (as amended by Finance Act, 2025)",
+    "standard_deduction": "Section 16(ia)",
+    "professional_tax": "Section 16(iii)",
+    "hra_exemption": "Section 10(13A) read with Rule 2A",
+    "house_property_interest": "Section 24(b); set-off limited by Section 71(3A); employer may consider under Section 192(2B)",
+    "chapter_via": "Sections 80C, 80CCD(1B), 80CCD(2), 80D",
+    "pan_not_furnished": "Section 206AA",
+    "cess": "Health and Education Cess - Finance Act, 2025",
+    "surcharge": "Part I/Part III of First Schedule, Finance Act, 2025",
+    "rounding": "Sections 288A and 288B"
+  },
+  "official_sources": [
+    "Finance Act, 2025 (Gazette of India)",
+    "Income Tax Department - https://www.incometax.gov.in",
+    "India Code - https://www.indiacode.nic.in"
+  ],
+  "verification": {
+    "verified_on": "2026-12-15",
+    "verified_by": "Development team (secondary review of Finance Act, 2025 provisions)",
+    "notes": "Rates as enacted by the Finance Act, 2025. CA must re-verify against the Gazette text before approval."
+  },
+  "approval_status": "pending_ca_approval",
+  "default_regime": "new",
+  "cess_rate": 4,
+  "senior_age": 60,
+  "super_senior_age": 80,
+  "rounding": {"total_income_nearest": 10, "tax_nearest": 10},
+  "pan_missing": {"apply": true, "minimum_rate": 20, "cess_on_206aa": false},
+  "excess_employer_contribution_limit": 750000,
+  "regimes": {
+    "new": {
+      "slabs": {
+        "all": [
+          {"upto": 400000, "rate": 0},
+          {"upto": 800000, "rate": 5},
+          {"upto": 1200000, "rate": 10},
+          {"upto": 1600000, "rate": 15},
+          {"upto": 2000000, "rate": 20},
+          {"upto": 2400000, "rate": 25},
+          {"upto": null, "rate": 30}
+        ]
+      },
+      "standard_deduction": 75000,
+      "rebate": {"income_limit": 1200000, "max_rebate": 60000, "marginal_relief": true, "residents_only": true},
+      "surcharge": [
+        {"above": 5000000, "rate": 10},
+        {"above": 10000000, "rate": 15},
+        {"above": 20000000, "rate": 25}
+      ],
+      "allow_hra_exemption": false,
+      "allow_professional_tax": false,
+      "allow_house_property_loss": false,
+      "allow_chapter_via": ["80CCD2"],
+      "employer_nps_limit_pct": 14,
+      "deduction_limits": {}
+    },
+    "old": {
+      "slabs": {
+        "normal": [
+          {"upto": 250000, "rate": 0},
+          {"upto": 500000, "rate": 5},
+          {"upto": 1000000, "rate": 20},
+          {"upto": null, "rate": 30}
+        ],
+        "senior": [
+          {"upto": 300000, "rate": 0},
+          {"upto": 500000, "rate": 5},
+          {"upto": 1000000, "rate": 20},
+          {"upto": null, "rate": 30}
+        ],
+        "super_senior": [
+          {"upto": 500000, "rate": 0},
+          {"upto": 1000000, "rate": 20},
+          {"upto": null, "rate": 30}
+        ]
+      },
+      "standard_deduction": 50000,
+      "rebate": {"income_limit": 500000, "max_rebate": 12500, "marginal_relief": false, "residents_only": true},
+      "surcharge": [
+        {"above": 5000000, "rate": 10},
+        {"above": 10000000, "rate": 15},
+        {"above": 20000000, "rate": 25},
+        {"above": 50000000, "rate": 37}
+      ],
+      "allow_hra_exemption": true,
+      "allow_professional_tax": true,
+      "allow_house_property_loss": true,
+      "allow_chapter_via": ["80C", "80CCD1B", "80CCD2", "80D", "OTHER_VIA"],
+      "employer_nps_limit_pct": 10,
+      "deduction_limits": {
+        "80C": 150000,
+        "80CCD1B": 50000,
+        "80D_self": 25000,
+        "80D_self_senior": 50000,
+        "80D_parents": 25000,
+        "80D_parents_senior": 50000,
+        "house_property_loss_setoff": 200000,
+        "professional_tax": 2500
+      }
+    }
+  }
+}

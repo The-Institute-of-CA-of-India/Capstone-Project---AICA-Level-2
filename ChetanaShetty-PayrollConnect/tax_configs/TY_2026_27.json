@@ -1,0 +1,108 @@
+{
+  "schema_version": "1.0",
+  "year_code": "TY2026-27",
+  "start_year": 2026,
+  "law": "Income-tax Act, 2025 (in force from 1 April 2026) read with the Finance Act, 2026",
+  "effective_date": "2026-04-01",
+  "config_version": "1.0.0",
+  "salary_tds_section": "Section 392 of the Income-tax Act, 2025",
+  "statutory_references": {
+    "new_regime": "Income-tax Act, 2025 - provision corresponding to s.115BAC of the 1961 Act [section number to be verified by CA]",
+    "rebate": "Income-tax Act, 2025 - provision corresponding to s.87A [section number to be verified by CA]",
+    "standard_deduction": "Income-tax Act, 2025 - deduction from salaries corresponding to s.16(ia) [to be verified]",
+    "salary_tds": "Section 392, Income-tax Act, 2025",
+    "pan_not_furnished": "Income-tax Act, 2025 - provision corresponding to s.206AA [to be verified]",
+    "cess": "Health and Education Cess - Finance Act, 2026",
+    "surcharge": "First Schedule, Finance Act, 2026"
+  },
+  "official_sources": [
+    "Income-tax Act, 2025 (Gazette of India)",
+    "Finance Act, 2026 (Gazette of India)",
+    "Income Tax Department - https://www.incometax.gov.in"
+  ],
+  "verification": {
+    "verified_on": "2026-12-15",
+    "verified_by": "Development team - secondary sources only (Budget 2026 reporting: slabs, s.87A-equivalent rebate and standard deduction unchanged from FY 2025-26; salary TDS moved to s.392)",
+    "notes": "NOT yet compared with the Gazette text of the Income-tax Act, 2025 / Finance Act, 2026. Section numbers marked 'to be verified' must be confirmed by the CA. Computation is disabled until a CA approves this configuration in the Tax Configuration screen."
+  },
+  "approval_status": "pending_ca_approval",
+  "default_regime": "new",
+  "cess_rate": 4,
+  "senior_age": 60,
+  "super_senior_age": 80,
+  "rounding": {"total_income_nearest": 10, "tax_nearest": 10},
+  "pan_missing": {"apply": true, "minimum_rate": 20, "cess_on_206aa": false},
+  "excess_employer_contribution_limit": 750000,
+  "regimes": {
+    "new": {
+      "slabs": {
+        "all": [
+          {"upto": 400000, "rate": 0},
+          {"upto": 800000, "rate": 5},
+          {"upto": 1200000, "rate": 10},
+          {"upto": 1600000, "rate": 15},
+          {"upto": 2000000, "rate": 20},
+          {"upto": 2400000, "rate": 25},
+          {"upto": null, "rate": 30}
+        ]
+      },
+      "standard_deduction": 75000,
+      "rebate": {"income_limit": 1200000, "max_rebate": 60000, "marginal_relief": true, "residents_only": true},
+      "surcharge": [
+        {"above": 5000000, "rate": 10},
+        {"above": 10000000, "rate": 15},
+        {"above": 20000000, "rate": 25}
+      ],
+      "allow_hra_exemption": false,
+      "allow_professional_tax": false,
+      "allow_house_property_loss": false,
+      "allow_chapter_via": ["80CCD2"],
+      "employer_nps_limit_pct": 14,
+      "deduction_limits": {}
+    },
+    "old": {
+      "slabs": {
+        "normal": [
+          {"upto": 250000, "rate": 0},
+          {"upto": 500000, "rate": 5},
+          {"upto": 1000000, "rate": 20},
+          {"upto": null, "rate": 30}
+        ],
+        "senior": [
+          {"upto": 300000, "rate": 0},
+          {"upto": 500000, "rate": 5},
+          {"upto": 1000000, "rate": 20},
+          {"upto": null, "rate": 30}
+        ],
+        "super_senior": [
+          {"upto": 500000, "rate": 0},
+          {"upto": 1000000, "rate": 20},
+          {"upto": null, "rate": 30}
+        ]
+      },
+      "standard_deduction": 50000,
+      "rebate": {"income_limit": 500000, "max_rebate": 12500, "marginal_relief": false, "residents_only": true},
+      "surcharge": [
+        {"above": 5000000, "rate": 10},
+        {"above": 10000000, "rate": 15},
+        {"above": 20000000, "rate": 25},
+        {"above": 50000000, "rate": 37}
+      ],
+      "allow_hra_exemption": true,
+      "allow_professional_tax": true,
+      "allow_house_property_loss": true,
+      "allow_chapter_via": ["80C", "80CCD1B", "80CCD2", "80D", "OTHER_VIA"],
+      "employer_nps_limit_pct": 10,
+      "deduction_limits": {
+        "80C": 150000,
+        "80CCD1B": 50000,
+        "80D_self": 25000,
+        "80D_self_senior": 50000,
+        "80D_parents": 25000,
+        "80D_parents_senior": 50000,
+        "house_property_loss_setoff": 200000,
+        "professional_tax": 2500
+      }
+    }
+  }
+}
