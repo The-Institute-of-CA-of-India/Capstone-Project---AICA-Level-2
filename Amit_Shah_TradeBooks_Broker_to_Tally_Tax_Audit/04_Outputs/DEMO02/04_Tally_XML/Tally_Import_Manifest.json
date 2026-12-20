@@ -1,0 +1,25 @@
+{
+  "company": "TEST TradeBooks Demo 2",
+  "masters": {
+    "stock_items": 64,
+    "ledgers": 24,
+    "opening_stock": 14752496.79,
+    "capital_opening": 13507505.42
+  },
+  "vouchers": 1592,
+  "by_type": {
+    "Purchase": 41,
+    "Sales": 34,
+    "Journal": 1445,
+    "Receipt": 57,
+    "Payment": 15
+  },
+  "total_debits": 2050194749.46,
+  "sha256_02": "502344e9940b4b96f6179adcf8d4ae9cf35a4d3261560a543bb2de617d34e4cb",
+  "import_steps": [
+    "Back up data / use a TEST company with inventory enabled and F11 > Integrate accounts with inventory = Yes",
+    "Gateway of Tally > Import > Masters > 01_Masters.xml",
+    "Gateway of Tally > Import > Transactions > 02_Vouchers.xml",
+    "Check Trial Balance and Stock Summary against 03_Accounting_and_Reconciliation.xlsx"
+  ]
+}
