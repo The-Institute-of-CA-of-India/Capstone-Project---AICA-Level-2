@@ -34,7 +34,7 @@ Files included (folder ChetanaShetty-PayrollConnect):
   sample_data\                                    - synthetic sample input files
 
   Windows apps (too large for this repository; download from the Release):
-  <paste the GitHub Release link here>
+  <https://github.com/aicachetana/Capstone-Project---AICA-Level-2/releases/tag/PayrollConnectv1.0>
     Payroll_Client_v1.0.zip                       - Client app (run Payroll_Client.exe)
     Payroll_CA_v1.0.zip                           - CA app (run Payroll_CA.exe)
 
