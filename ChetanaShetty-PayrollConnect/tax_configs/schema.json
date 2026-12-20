@@ -1,0 +1,408 @@
+{
+  "$defs": {
+    "PanMissing": {
+      "properties": {
+        "apply": {
+          "default": true,
+          "title": "Apply",
+          "type": "boolean"
+        },
+        "minimum_rate": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "default": "20",
+          "title": "Minimum Rate"
+        },
+        "cess_on_206aa": {
+          "default": false,
+          "title": "Cess On 206Aa",
+          "type": "boolean"
+        }
+      },
+      "title": "PanMissing",
+      "type": "object"
+    },
+    "Rebate": {
+      "properties": {
+        "income_limit": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "title": "Income Limit"
+        },
+        "max_rebate": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "title": "Max Rebate"
+        },
+        "marginal_relief": {
+          "default": false,
+          "title": "Marginal Relief",
+          "type": "boolean"
+        },
+        "residents_only": {
+          "default": true,
+          "title": "Residents Only",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "income_limit",
+        "max_rebate"
+      ],
+      "title": "Rebate",
+      "type": "object"
+    },
+    "RegimeConfig": {
+      "properties": {
+        "slabs": {
+          "additionalProperties": {
+            "items": {
+              "$ref": "#/$defs/Slab"
+            },
+            "type": "array"
+          },
+          "title": "Slabs",
+          "type": "object"
+        },
+        "standard_deduction": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "title": "Standard Deduction"
+        },
+        "rebate": {
+          "$ref": "#/$defs/Rebate"
+        },
+        "surcharge": {
+          "items": {
+            "$ref": "#/$defs/SurchargeBand"
+          },
+          "title": "Surcharge",
+          "type": "array"
+        },
+        "allow_hra_exemption": {
+          "default": false,
+          "title": "Allow Hra Exemption",
+          "type": "boolean"
+        },
+        "allow_professional_tax": {
+          "default": false,
+          "title": "Allow Professional Tax",
+          "type": "boolean"
+        },
+        "allow_house_property_loss": {
+          "default": false,
+          "title": "Allow House Property Loss",
+          "type": "boolean"
+        },
+        "allow_chapter_via": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Allow Chapter Via",
+          "type": "array"
+        },
+        "employer_nps_limit_pct": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "default": "10",
+          "title": "Employer Nps Limit Pct"
+        },
+        "deduction_limits": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "title": "Deduction Limits",
+          "type": "object"
+        }
+      },
+      "required": [
+        "slabs",
+        "standard_deduction",
+        "rebate"
+      ],
+      "title": "RegimeConfig",
+      "type": "object"
+    },
+    "Rounding": {
+      "properties": {
+        "total_income_nearest": {
+          "default": 10,
+          "title": "Total Income Nearest",
+          "type": "integer"
+        },
+        "tax_nearest": {
+          "default": 10,
+          "title": "Tax Nearest",
+          "type": "integer"
+        }
+      },
+      "title": "Rounding",
+      "type": "object"
+    },
+    "Slab": {
+      "properties": {
+        "upto": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Upto"
+        },
+        "rate": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "title": "Rate"
+        }
+      },
+      "required": [
+        "rate"
+      ],
+      "title": "Slab",
+      "type": "object"
+    },
+    "SurchargeBand": {
+      "properties": {
+        "above": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "title": "Above"
+        },
+        "rate": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "title": "Rate"
+        }
+      },
+      "required": [
+        "above",
+        "rate"
+      ],
+      "title": "SurchargeBand",
+      "type": "object"
+    },
+    "Verification": {
+      "properties": {
+        "verified_on": {
+          "title": "Verified On",
+          "type": "string"
+        },
+        "verified_by": {
+          "title": "Verified By",
+          "type": "string"
+        },
+        "notes": {
+          "default": "",
+          "title": "Notes",
+          "type": "string"
+        }
+      },
+      "required": [
+        "verified_on",
+        "verified_by"
+      ],
+      "title": "Verification",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "schema_version": {
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "year_code": {
+      "title": "Year Code",
+      "type": "string"
+    },
+    "start_year": {
+      "title": "Start Year",
+      "type": "integer"
+    },
+    "law": {
+      "title": "Law",
+      "type": "string"
+    },
+    "effective_date": {
+      "title": "Effective Date",
+      "type": "string"
+    },
+    "config_version": {
+      "title": "Config Version",
+      "type": "string"
+    },
+    "salary_tds_section": {
+      "title": "Salary Tds Section",
+      "type": "string"
+    },
+    "statutory_references": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Statutory References",
+      "type": "object"
+    },
+    "official_sources": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Official Sources",
+      "type": "array"
+    },
+    "verification": {
+      "$ref": "#/$defs/Verification"
+    },
+    "approval_status": {
+      "default": "pending_ca_approval",
+      "title": "Approval Status",
+      "type": "string"
+    },
+    "default_regime": {
+      "default": "new",
+      "title": "Default Regime",
+      "type": "string"
+    },
+    "cess_rate": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "string"
+        }
+      ],
+      "title": "Cess Rate"
+    },
+    "senior_age": {
+      "default": 60,
+      "title": "Senior Age",
+      "type": "integer"
+    },
+    "super_senior_age": {
+      "default": 80,
+      "title": "Super Senior Age",
+      "type": "integer"
+    },
+    "rounding": {
+      "$ref": "#/$defs/Rounding",
+      "default": {
+        "total_income_nearest": 10,
+        "tax_nearest": 10
+      }
+    },
+    "pan_missing": {
+      "$ref": "#/$defs/PanMissing",
+      "default": {
+        "apply": true,
+        "minimum_rate": "20",
+        "cess_on_206aa": false
+      }
+    },
+    "excess_employer_contribution_limit": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "string"
+        }
+      ],
+      "default": "750000",
+      "title": "Excess Employer Contribution Limit"
+    },
+    "regimes": {
+      "additionalProperties": {
+        "$ref": "#/$defs/RegimeConfig"
+      },
+      "title": "Regimes",
+      "type": "object"
+    },
+    "file_hash": {
+      "default": "",
+      "title": "File Hash",
+      "type": "string"
+    },
+    "source_file": {
+      "default": "",
+      "title": "Source File",
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "year_code",
+    "start_year",
+    "law",
+    "effective_date",
+    "config_version",
+    "salary_tds_section",
+    "statutory_references",
+    "official_sources",
+    "verification",
+    "cess_rate",
+    "regimes"
+  ],
+  "title": "TaxConfig",
+  "type": "object"
+}
