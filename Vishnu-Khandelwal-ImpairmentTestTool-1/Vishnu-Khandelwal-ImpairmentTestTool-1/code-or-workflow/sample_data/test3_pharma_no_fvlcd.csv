@@ -1,0 +1,21 @@
+﻿Parameter,Value
+Company,Sample Pharma Ltd (fictional)
+CGU,Generic Formulations CGU
+Test_Date,31-Mar-2026
+Goodwill,300
+Intangibles,120
+PPE,380
+Net_Working_Capital,90
+Other_Net_Assets,60
+Base_Revenue,800
+Growth_Year_1,0.14
+Growth_Year_2,0.12
+Growth_Year_3,0.11
+Growth_Year_4,0.09
+Growth_Year_5,0.08
+EBITDA_Margin,0.12
+Capex_Pct_Revenue,0.05
+WC_Pct_Incremental_Revenue,0.12
+Pre_Tax_Discount_Rate,0.135
+Terminal_Growth,0.04
+Data_Source,Fictional test data for software testing only.
