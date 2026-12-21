@@ -1,0 +1,33 @@
+<svg viewBox="0 0 420 320" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Scales of justice before a tribunal bench">
+ <defs>
+  <linearGradient id="g" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#E8CF7E"/><stop offset="1" stop-color="#A8852F"/></linearGradient>
+  <radialGradient id="halo" cx="50%" cy="38%" r="55%"><stop offset="0" stop-color="#C9A84C" stop-opacity=".22"/><stop offset="1" stop-color="#C9A84C" stop-opacity="0"/></radialGradient>
+ </defs>
+ <circle cx="210" cy="130" r="150" fill="url(#halo)"/>
+ <!-- pediment and columns -->
+ <path d="M70 92 L210 40 L350 92 Z" fill="none" stroke="url(#g)" stroke-width="2"/>
+ <line x1="62" y1="98" x2="358" y2="98" stroke="url(#g)" stroke-width="2"/>
+ <g stroke="#C9A84C" stroke-opacity=".55" stroke-width="1.4" fill="none">
+  <rect x="84" y="104" width="16" height="150"/><rect x="124" y="104" width="16" height="150"/>
+  <rect x="280" y="104" width="16" height="150"/><rect x="320" y="104" width="16" height="150"/>
+ </g>
+ <!-- scales -->
+ <g stroke="url(#g)" stroke-width="2.4" fill="none" stroke-linecap="round">
+  <line x1="210" y1="78" x2="210" y2="238"/>
+  <circle cx="210" cy="72" r="6" fill="#C9A84C"/>
+  <line x1="150" y1="110" x2="270" y2="104"/>
+  <line x1="150" y1="110" x2="128" y2="170"/><line x1="150" y1="110" x2="172" y2="170"/>
+  <line x1="270" y1="104" x2="248" y2="162"/><line x1="270" y1="104" x2="292" y2="162"/>
+  <path d="M122 170 Q150 192 178 170" fill="rgba(201,168,76,.12)"/>
+  <path d="M242 162 Q270 184 298 162" fill="rgba(201,168,76,.12)"/>
+  <path d="M184 238 L236 238 L226 226 L194 226 Z" fill="rgba(201,168,76,.18)"/>
+ </g>
+ <!-- bench and books -->
+ <rect x="56" y="254" width="308" height="14" rx="3" fill="#4A3024" stroke="#C9A84C" stroke-opacity=".6"/>
+ <rect x="70" y="268" width="280" height="30" rx="2" fill="#3A2519" stroke="#C9A84C" stroke-opacity=".35"/>
+ <g fill="none" stroke="#C9A84C" stroke-opacity=".8" stroke-width="1.3">
+  <rect x="96" y="232" width="44" height="10" rx="1"/><rect x="100" y="242" width="40" height="12" rx="1"/>
+  <rect x="282" y="236" width="40" height="18" rx="1"/>
+ </g>
+ <text x="210" y="290" text-anchor="middle" font-family="Georgia, serif" font-size="10" letter-spacing="3" fill="#C9A84C">PREPARE · ARGUE · DEFEND · LEARN</text>
+</svg>
