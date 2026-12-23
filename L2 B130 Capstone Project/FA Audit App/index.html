@@ -1,0 +1,722 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0B1F3A">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Fixed Asset Audit</title>
+<style>
+:root{--navy:#0B1F3A;--blue:#2563EB;--bg:#F3F6FB;--green:#16A34A;--red:#DC2626;--amber:#D97706;--grey:#64748B;--line:#E2E8F0}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--navy);font-family:'Trebuchet MS','Segoe UI',Roboto,Arial,sans-serif;font-size:17px}
+body{display:flex;flex-direction:column;min-height:100%}
+header{background:var(--navy);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+header h1{font-size:18px;margin:0}
+header .sub{font-size:12.5px;color:#9FB4D4;text-align:right;line-height:1.3}
+main{flex:1;padding:14px 14px 96px;max-width:640px;width:100%;margin:0 auto}
+.screen{display:none}.screen.on{display:block}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+h2{font-size:20px;margin:0 0 6px}h3{font-size:16px;margin:0 0 8px}
+p{margin:6px 0;line-height:1.4}.muted{color:var(--grey);font-size:14px}
+label{display:block;font-weight:bold;font-size:14px;margin:12px 0 5px}
+input,select,textarea{width:100%;font:inherit;padding:14px;border:1.5px solid #CBD5E1;border-radius:12px;background:#fff;color:var(--navy);min-height:54px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue)}
+textarea{min-height:84px;resize:vertical}
+button{font:inherit;font-weight:bold;border:0;border-radius:14px;padding:15px 18px;min-height:54px;background:var(--blue);color:#fff;width:100%;cursor:pointer}
+button.sec{background:#fff;color:var(--navy);border:1.5px solid #CBD5E1}
+button.good{background:var(--green)}button.bad{background:var(--red)}button.amber{background:var(--amber)}
+button:disabled{opacity:.5}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.tag-input{font-size:30px;letter-spacing:2px;text-align:center;font-weight:bold}
+.big{font-size:34px;font-weight:bold;letter-spacing:1px}
+.chip{display:inline-block;border-radius:999px;padding:3px 11px;font-size:13px;font-weight:bold;color:#fff;background:var(--grey)}
+.chip.g{background:var(--green)}.chip.r{background:var(--red)}.chip.a{background:var(--amber)}.chip.b{background:var(--blue)}
+.warn{border-radius:12px;padding:12px 14px;margin:10px 0;font-weight:bold;line-height:1.35}
+.warn.r{background:#FEE2E2;color:#991B1B;border:1.5px solid #F87171}
+.warn.a{background:#FEF3C7;color:#92400E;border:1.5px solid #F59E0B}
+.warn.b{background:#E0ECFF;color:#1E40AF;border:1.5px solid #93B4F5}
+.kv{display:grid;grid-template-columns:110px 1fr;gap:4px 10px;font-size:15px;margin-top:8px}
+.kv span:nth-child(odd){color:var(--grey)}
+.seg{display:flex;gap:10px;margin-top:4px}
+.seg button{background:#fff;color:var(--navy);border:2px solid #CBD5E1}
+.seg button.on.f{background:var(--green);border-color:var(--green);color:#fff}
+.seg button.on.n{background:var(--red);border-color:var(--red);color:#fff}
+nav#tabbar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:none;padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav#tabbar.on{display:flex}
+nav#tabbar button{background:none;color:var(--grey);border-radius:0;min-height:62px;font-size:15px}
+nav#tabbar button.on{color:var(--blue);border-top:3px solid var(--blue)}
+footer{text-align:center;color:var(--grey);font-size:12.5px;padding:8px 8px calc(74px + env(safe-area-inset-bottom))}
+body.noTabs footer{padding-bottom:12px}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:13px 20px;border-radius:14px;font-weight:bold;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20;max-width:90%;text-align:center}
+#toast.on{opacity:1}
+.list .it{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:8px;display:flex;gap:10px;align-items:center;justify-content:space-between;cursor:pointer}
+.list .it .n{font-weight:bold;font-size:18px}.list .it .d{font-size:14px;color:var(--grey);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:62vw}
+.filters{display:flex;gap:8px;overflow-x:auto;margin:10px 0}
+.filters button{width:auto;white-space:nowrap;min-height:44px;padding:8px 14px;background:#fff;color:var(--navy);border:1.5px solid #CBD5E1;font-size:14px}
+.filters button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.stat{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.stat div{background:#F1F5F9;border-radius:12px;padding:10px;text-align:center}
+.stat b{display:block;font-size:24px}.stat span{font-size:12.5px;color:var(--grey)}
+.bar{height:12px;background:#E2E8F0;border-radius:8px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:var(--blue);width:0}
+#cam{position:fixed;inset:0;background:#000;z-index:30;display:none;flex-direction:column}
+#cam.on{display:flex}
+#cam .vwrap{flex:1;position:relative;overflow:hidden;min-height:0}
+#cam video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#cam .frame{position:absolute;left:6%;right:6%;top:38%;height:24%;border:3px solid #22C55E;border-radius:12px;box-shadow:0 0 0 9999px rgba(0,0,0,.45);pointer-events:none}
+#cam .panel{background:#0B1F3A;color:#fff;padding:14px 14px calc(14px + env(safe-area-inset-bottom))}
+#cam .read{font-size:26px;font-weight:bold;text-align:center;letter-spacing:2px;min-height:36px}
+#cam .msg{font-size:14px;text-align:center;color:#9FB4D4;margin-bottom:8px;min-height:20px}
+.hide{display:none!important}
+</style>
+</head>
+<body class="noTabs">
+<header>
+  <h1>Fixed Asset Audit</h1>
+  <div class="sub" id="hdrInfo"></div>
+</header>
+<main>
+  <!-- 1. Load package -->
+  <section class="screen" id="s-load">
+    <div class="card">
+      <h2>Load the audit package</h2>
+      <p class="muted">Choose the package file the administrator sent you (a .json file). You only need to do this once; it is kept in this browser.</p>
+      <label for="pkgFile">Package file</label>
+      <input type="file" id="pkgFile" accept=".json,application/json">
+      <p id="loadMsg" class="warn r hide"></p>
+      <button class="sec hide" id="loadCancel" style="margin-top:12px">Cancel</button>
+    </div>
+  </section>
+
+  <!-- 2. Login -->
+  <section class="screen" id="s-login">
+    <div class="card">
+      <h2>Sign in</h2>
+      <p class="muted" id="loginCycle"></p>
+      <label for="lUser">Username</label>
+      <input id="lUser" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false">
+      <label for="lPass">Password</label>
+      <input id="lPass" type="password" autocomplete="current-password">
+      <p id="loginMsg" class="warn r hide"></p>
+      <button id="lGo" style="margin-top:14px">Sign in</button>
+      <button class="sec" id="lOther" style="margin-top:10px">Load a different package</button>
+    </div>
+  </section>
+
+  <!-- 3. Main -->
+  <section class="screen" id="s-main">
+    <!-- Scan tab -->
+    <div id="t-scan" class="tab">
+      <div class="card">
+        <label for="tag" style="margin-top:0">Asset tag number</label>
+        <input id="tag" class="tag-input" inputmode="numeric" pattern="[0-9]*" autocomplete="off" placeholder="e.g. 003186">
+        <div class="row" style="margin-top:10px">
+          <button id="goBtn">Check number</button>
+          <button id="camBtn" class="sec">Read with camera</button>
+        </div>
+      </div>
+      <div id="assetCard" class="card hide"></div>
+      <div id="entryCard" class="card hide">
+        <h3>Record this asset</h3>
+        <div class="seg" id="seg">
+          <button class="f" data-v="1" id="bFound">Found</button>
+          <button class="n" data-v="0" id="bNot">Not found</button>
+        </div>
+        <div id="foundOnly">
+          <label for="loc">Confirm location</label>
+          <select id="loc"></select>
+          <input id="locOther" class="hide" placeholder="Type the location" style="margin-top:8px">
+          <label for="cond">Condition</label>
+          <select id="cond"></select>
+        </div>
+        <label for="rem">Remarks (optional)</label>
+        <textarea id="rem"></textarea>
+        <button id="saveBtn" class="good" style="margin-top:14px">Save</button>
+        <button id="clearBtn" class="sec" style="margin-top:10px">Cancel</button>
+      </div>
+    </div>
+
+    <!-- Assets tab -->
+    <div id="t-assets" class="tab hide">
+      <input id="aSearch" type="search" placeholder="Search number, description, location" autocomplete="off">
+      <div class="filters" id="aFilters">
+        <button data-f="all" class="on">All</button>
+        <button data-f="todo">Not yet audited</button>
+        <button data-f="done">Audited</button>
+        <button data-f="nf">Not found</button>
+      </div>
+      <p class="muted" id="aCount"></p>
+      <div class="list" id="aList"></div>
+      <button class="sec hide" id="aMore">Show more</button>
+    </div>
+
+    <!-- Results tab -->
+    <div id="t-results" class="tab hide">
+      <div class="card">
+        <h3>My results</h3>
+        <div class="stat" id="stats"></div>
+        <div class="bar"><i id="progBar"></i></div>
+        <p class="muted" id="exportInfo" style="margin-top:10px"></p>
+      </div>
+      <div class="warn a">Your scans exist only in this browser until you send the results file. Share or download the file regularly, and do not clear the browser data.</div>
+      <div class="card">
+        <button id="shareBtn">Share file</button>
+        <button id="dlBtn" class="sec" style="margin-top:10px">Download file</button>
+        <p class="muted" id="shareMsg"></p>
+      </div>
+      <div class="card">
+        <h3>Camera reading</h3>
+        <p class="muted">Download the camera reading files once (about 7 MB) so the camera works without internet.</p>
+        <button id="prepBtn" class="sec">Prepare camera reading</button>
+        <div class="bar hide" id="prepBarWrap"><i id="prepBar"></i></div>
+        <p class="muted" id="prepMsg"></p>
+      </div>
+      <div class="card">
+        <button id="newPkgBtn" class="sec">Load a different package</button>
+        <button id="outBtn" class="bad" style="margin-top:10px">Sign out</button>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>Designed by Andaleeb Girkar</footer>
+
+<nav id="tabbar">
+  <button data-t="scan" class="on">Scan</button>
+  <button data-t="assets">Assets</button>
+  <button data-t="results">Results</button>
+</nav>
+<div id="toast"></div>
+
+<div id="cam">
+  <div class="vwrap"><video id="camVideo" playsinline muted autoplay></video><div class="frame" id="camFrame"></div></div>
+  <div class="panel">
+    <div class="msg" id="camMsg">Starting camera...</div>
+    <div class="read" id="camRead"></div>
+    <div class="row" style="margin-top:10px">
+      <button id="camUse" class="good" disabled>Use this number</button>
+      <button id="camClose" class="sec">Close</button>
+    </div>
+  </div>
+</div>
+
+<script>
+"use strict";
+/* ============================================================
+   Fixed Asset Audit - phone page. Designed by Andaleeb Girkar
+   Everything runs in the browser. No data leaves the phone
+   except the results file the auditor chooses to share.
+   ============================================================ */
+const PKG_FORMAT = "FAA-PKG-1", RES_FORMAT = "FAA-RESULTS-1";
+const VENDOR_CACHE = "faa-vendor-v1";
+const OCR_DIR = "vendor/tesseract/";
+const $ = id => document.getElementById(id);
+
+/* ---------------- storage (IndexedDB with localStorage fallback) ---------------- */
+const store = (() => {
+  let dbp = null;
+  function open() {
+    if (!dbp) dbp = new Promise((res, rej) => {
+      try {
+        const r = indexedDB.open("faa", 1);
+        r.onupgradeneeded = () => r.result.createObjectStore("kv");
+        r.onsuccess = () => res(r.result);
+        r.onerror = () => rej(r.error);
+      } catch (e) { rej(e); }
+    });
+    return dbp;
+  }
+  return {
+    async get(k) {
+      try {
+        const db = await open();
+        return await new Promise((res, rej) => { const q = db.transaction("kv").objectStore("kv").get(k); q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error); });
+      } catch (e) { try { const v = localStorage.getItem("faa_" + k); return v ? JSON.parse(v) : undefined; } catch (_) { return undefined; } }
+    },
+    async set(k, v) {
+      try {
+        const db = await open();
+        await new Promise((res, rej) => { const t = db.transaction("kv", "readwrite"); t.objectStore("kv").put(v, k); t.oncomplete = res; t.onerror = () => rej(t.error); });
+      } catch (e) { try { localStorage.setItem("faa_" + k, JSON.stringify(v)); } catch (_) { toast("Could not save in this browser. Share your results now!"); } }
+    },
+    async del(k) {
+      try { const db = await open(); await new Promise((res, rej) => { const t = db.transaction("kv", "readwrite"); t.objectStore("kv").delete(k); t.oncomplete = res; t.onerror = () => rej(t.error); }); }
+      catch (e) { try { localStorage.removeItem("faa_" + k); } catch (_) {} }
+    }
+  };
+})();
+
+/* ---------------- PBKDF2-HMAC-SHA256: Web Crypto + pure JavaScript fallback ---------------- */
+const hexToBytes = h => { const o = new Uint8Array(h.length / 2); for (let i = 0; i < o.length; i++) o[i] = parseInt(h.substr(i * 2, 2), 16); return o; };
+const bytesToHex = b => Array.from(b, x => x.toString(16).padStart(2, "0")).join("");
+const K256 = new Uint32Array([0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2]);
+const H0 = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+const Wk = new Uint32Array(64);
+function compress(st, blk) {
+  for (let i = 0; i < 16; i++) Wk[i] = blk[i];
+  for (let i = 16; i < 64; i++) {
+    const a = Wk[i - 15], b = Wk[i - 2];
+    const s0 = ((a >>> 7) | (a << 25)) ^ ((a >>> 18) | (a << 14)) ^ (a >>> 3);
+    const s1 = ((b >>> 17) | (b << 15)) ^ ((b >>> 19) | (b << 13)) ^ (b >>> 10);
+    Wk[i] = (Wk[i - 16] + s0 + Wk[i - 7] + s1) | 0;
+  }
+  let a = st[0], b = st[1], c = st[2], d = st[3], e = st[4], f = st[5], g = st[6], h = st[7];
+  for (let i = 0; i < 64; i++) {
+    const S1 = ((e >>> 6) | (e << 26)) ^ ((e >>> 11) | (e << 21)) ^ ((e >>> 25) | (e << 7));
+    const ch = (e & f) ^ (~e & g);
+    const t1 = (h + S1 + ch + K256[i] + Wk[i]) | 0;
+    const S0 = ((a >>> 2) | (a << 30)) ^ ((a >>> 13) | (a << 19)) ^ ((a >>> 22) | (a << 10));
+    const maj = (a & b) ^ (a & c) ^ (b & c);
+    const t2 = (S0 + maj) | 0;
+    h = g; g = f; f = e; e = (d + t1) | 0; d = c; c = b; b = a; a = (t1 + t2) | 0;
+  }
+  st[0] = (st[0] + a) | 0; st[1] = (st[1] + b) | 0; st[2] = (st[2] + c) | 0; st[3] = (st[3] + d) | 0;
+  st[4] = (st[4] + e) | 0; st[5] = (st[5] + f) | 0; st[6] = (st[6] + g) | 0; st[7] = (st[7] + h) | 0;
+}
+/* hash a byte message continuing from state `st` that already absorbed `prefixLen` bytes */
+function finishHash(st, msg, prefixLen) {
+  const total = prefixLen + msg.length;
+  const padLen = (msg.length + 9 + 63) & ~63;
+  const buf = new Uint8Array(padLen);
+  buf.set(msg); buf[msg.length] = 0x80;
+  const bits = total * 8;
+  const dv = new DataView(buf.buffer);
+  dv.setUint32(padLen - 8, Math.floor(bits / 4294967296)); dv.setUint32(padLen - 4, bits >>> 0);
+  const blk = new Uint32Array(16);
+  for (let o = 0; o < padLen; o += 64) { for (let i = 0; i < 16; i++) blk[i] = dv.getUint32(o + i * 4); compress(st, blk); }
+  return st;
+}
+function sha256Bytes(bytes) {
+  const st = new Uint32Array(H0);
+  finishHash(st, bytes, 0);
+  const out = new Uint8Array(32); const dv = new DataView(out.buffer);
+  for (let i = 0; i < 8; i++) dv.setUint32(i * 4, st[i]);
+  return out;
+}
+function pbkdf2JS(pwBytes, saltBytes, iterations) {
+  const key = pwBytes.length > 64 ? sha256Bytes(pwBytes) : pwBytes;
+  const ip = new Uint32Array(16), op = new Uint32Array(16);
+  for (let i = 0; i < 16; i++) {
+    let vi = 0, vo = 0;
+    for (let j = 0; j < 4; j++) { const kb = (i * 4 + j) < key.length ? key[i * 4 + j] : 0; vi = (vi << 8) | (kb ^ 0x36); vo = (vo << 8) | (kb ^ 0x5c); }
+    ip[i] = vi >>> 0; op[i] = vo >>> 0;
+  }
+  const inner = new Uint32Array(H0), outer = new Uint32Array(H0);
+  compress(inner, ip); compress(outer, op);
+  const msg = new Uint8Array(saltBytes.length + 4); msg.set(saltBytes); msg[msg.length - 1] = 1;
+  const innerHash = finishHash(new Uint32Array(inner), msg, 64);
+  const u1 = new Uint32Array(finishHash(new Uint32Array(outer), (() => { const m = new Uint8Array(32); const d = new DataView(m.buffer); for (let i = 0; i < 8; i++) d.setUint32(i * 4, innerHash[i]); return m; })(), 64));
+  const T = new Uint32Array(u1), U = new Uint32Array(u1);
+  const blk = new Uint32Array(16), st = new Uint32Array(8);
+  blk[8] = 0x80000000; blk[15] = 768;
+  for (let n = 1; n < iterations; n++) {
+    for (let i = 0; i < 8; i++) blk[i] = U[i];
+    st.set(inner); compress(st, blk);
+    for (let i = 0; i < 8; i++) blk[i] = st[i];
+    st.set(outer); compress(st, blk);
+    for (let i = 0; i < 8; i++) { U[i] = st[i]; T[i] ^= st[i]; }
+  }
+  const out = new Uint8Array(32); const dv = new DataView(out.buffer);
+  for (let i = 0; i < 8; i++) dv.setUint32(i * 4, T[i]);
+  return bytesToHex(out);
+}
+async function pbkdf2Native(pw, saltHex, iter) {
+  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveBits"]);
+  const bits = await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt: hexToBytes(saltHex), iterations: iter }, key, 256);
+  return bytesToHex(new Uint8Array(bits));
+}
+async function pbkdf2(pw, saltHex, iter) {
+  if (window.crypto && crypto.subtle) { try { return await pbkdf2Native(pw, saltHex, iter); } catch (e) { /* fall through */ } }
+  await new Promise(r => setTimeout(r, 30));   // let the "checking" message paint
+  return pbkdf2JS(new TextEncoder().encode(pw), hexToBytes(saltHex), iter);
+}
+
+/* ---------------- app state ---------------- */
+const S = { pkg: null, byNo: new Map(), scans: [], user: null, lastExport: null, cur: null, seg: null, filter: "all", shown: 100, ocrReady: false };
+const pad2 = n => String(n).padStart(2, "0");
+const nowIso = () => { const d = new Date(); return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}T${pad2(d.getHours())}:${pad2(d.getMinutes())}:${pad2(d.getSeconds())}`; };
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+let toastT = null;
+function toast(msg) { const t = $("toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("on"), 2600); }
+function uid() { if (crypto && crypto.randomUUID) { try { return crypto.randomUUID(); } catch (e) {} } return "u" + Date.now().toString(36) + Math.random().toString(36).slice(2, 10); }
+
+function show(screen) {
+  for (const id of ["s-load", "s-login", "s-main"]) $(id).classList.toggle("on", id === screen);
+  const main = screen === "s-main";
+  $("tabbar").classList.toggle("on", main);
+  document.body.classList.toggle("noTabs", !main);
+  $("hdrInfo").innerHTML = S.pkg ? `${esc(S.pkg.cycle_name)}${S.user ? "<br>" + esc(S.user.name) : ""}` : "";
+}
+function tab(name) {
+  for (const t of ["scan", "assets", "results"]) $("t-" + t).classList.toggle("hide", t !== name);
+  document.querySelectorAll("#tabbar button").forEach(b => b.classList.toggle("on", b.dataset.t === name));
+  if (name === "assets") renderAssets(true);
+  if (name === "results") renderResults();
+  window.scrollTo(0, 0);
+}
+
+/* ---------------- package ---------------- */
+function indexPackage(pkg) {
+  S.pkg = pkg; S.byNo = new Map();
+  for (const a of pkg.assets) S.byNo.set(a.n, a);
+  S.scope = pkg.assets.filter(a => a.in === 1);
+  S.searchIdx = S.scope.map(a => (a.n + " " + a.d + " " + a.l + " " + a.b + " " + a.s).toLowerCase());
+}
+async function loadPackageFile(file) {
+  const msg = $("loadMsg"); msg.classList.add("hide");
+  try {
+    const pkg = JSON.parse(await file.text());
+    if (!pkg || pkg.format !== PKG_FORMAT || !Array.isArray(pkg.assets) || !Array.isArray(pkg.auditors)) throw new Error("format");
+    const had = S.pkg;
+    await store.set("package", pkg);
+    indexPackage(pkg);
+    if (!had || had.package_id !== pkg.package_id) { S.user = null; await store.del("session"); }
+    toast("Package loaded: " + pkg.cycle_name);
+    enterLogin();
+  } catch (e) {
+    msg.textContent = "This is not an audit package file. Please choose the .json package file sent by the administrator.";
+    msg.classList.remove("hide");
+  }
+}
+function enterLogin() {
+  $("loginCycle").textContent = `Cycle: ${S.pkg.cycle_name}   |   ${S.scope.length.toLocaleString()} assets in scope`;
+  $("lUser").value = ""; $("lPass").value = ""; $("loginMsg").classList.add("hide");
+  show("s-login");
+}
+async function doLogin() {
+  const u = $("lUser").value.trim().toLowerCase(), p = $("lPass").value, msg = $("loginMsg");
+  msg.classList.add("hide");
+  if (!u || !p) { msg.textContent = "Please type your username and password."; msg.classList.remove("hide"); return; }
+  const rec = S.pkg.auditors.find(a => a.u === u);
+  const btn = $("lGo"); btn.disabled = true; btn.textContent = "Checking...";
+  try {
+    let ok = false;
+    if (rec) ok = (await pbkdf2(p, rec.salt, rec.iter)) === rec.hash;
+    if (!ok) { msg.textContent = "The username or password is not correct. If your account was changed recently, ask the administrator for a new package."; msg.classList.remove("hide"); return; }
+    S.user = { username: rec.u, name: rec.name };
+    await store.set("session", S.user);
+    $("lPass").value = "";
+    enterMain();
+  } finally { btn.disabled = false; btn.textContent = "Sign in"; }
+}
+function enterMain() { show("s-main"); resetEntry(); tab("scan"); setTimeout(() => $("tag").focus(), 100); }
+
+/* ---------------- scans ---------------- */
+async function loadScans() { S.scans = (await store.get("scans")) || []; S.lastExport = (await store.get("lastExport")) || null; }
+const saveScans = () => store.set("scans", S.scans);
+const mine = () => S.scans.filter(s => s.cycle_id === S.pkg.cycle_id && s.auditor === S.user.username);
+const activeScan = no => S.scans.find(s => s.cycle_id === S.pkg.cycle_id && s.auditor === S.user.username && s.asset_no === no && !s.superseded);
+const isSoldDisposed = a => /^(sold|disposed)$/i.test(a.s || "");
+
+/* ---------------- scan tab ---------------- */
+function resetEntry() {
+  S.cur = null; S.seg = null; S.method = "typed";
+  $("tag").value = ""; $("assetCard").classList.add("hide"); $("entryCard").classList.add("hide");
+  $("rem").value = ""; $("locOther").value = "";
+}
+function lookup(method) {
+  const raw = $("tag").value.trim();
+  if (!/^\d+$/.test(raw)) { toast("Tag numbers contain digits only"); return; }
+  const no = parseInt(raw, 10);          // leading zeros are ignored: 003186 = 3186
+  if (method) S.method = method;
+  const a = S.byNo.get(no) || null;
+  S.cur = { no, asset: a };
+  const c = $("assetCard"); let h = "";
+  if (a) {
+    const prev = activeScan(no);
+    h += `<div class="big">${no}</div><div style="font-weight:bold;margin:2px 0 6px">${esc(a.d)}</div>`;
+    h += `<span class="chip ${isSoldDisposed(a) ? "r" : (a.s === "Active" ? "g" : "a")}">${esc(a.s)}</span>`;
+    h += `<div class="kv"><span>Location</span><span>${esc(a.l) || "<i>not set in register</i>"}</span><span>Branch</span><span>${esc(a.b)}</span>` +
+         (a.dp ? `<span>Department</span><span>${esc(a.dp)}</span>` : "") + (a.sn ? `<span>Serial</span><span>${esc(a.sn)}</span>` : "") +
+         `<span>Last audited</span><span>${a.la ? esc(a.la) + (a.lr === "N" ? " (not found)" : "") : "never"}</span></div>`;
+    if (isSoldDisposed(a)) h += `<div class="warn r">WARNING: the register says this asset is ${esc(a.s).toUpperCase()}. It should not be on site. Record what you actually see.</div>`;
+    else if (a.in !== 1) h += `<div class="warn a">This asset is not in the scope of this audit (status: ${esc(a.s)}). You can still record it.</div>`;
+    if (prev) h += `<div class="warn b">You already recorded this asset on ${esc(prev.scanned_at.replace("T", " "))}: ${prev.found ? "Found" : "Not found"}. Saving now replaces that entry (the old one is kept in the history).</div>`;
+  } else {
+    h += `<div class="big">${no}</div><div class="warn r">This number is NOT in the register.</div>
+          <p class="muted">Check you typed it correctly. If the tag is really on an asset, record it as unlisted so the administrator can look into it.</p>`;
+    const prev = activeScan(no);
+    if (prev) h += `<div class="warn b">You already recorded this number as unlisted on ${esc(prev.scanned_at.replace("T", " "))}. Saving now replaces that entry.</div>`;
+    h += `<button class="amber" id="unlistedBtn">Record as unlisted</button>`;
+  }
+  c.innerHTML = h; c.classList.remove("hide");
+  if (a) openEntry(); else { $("entryCard").classList.add("hide"); const b = $("unlistedBtn"); if (b) b.onclick = openEntry; }
+  c.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+function fillSelect(sel, items, selected) {
+  sel.innerHTML = items.map(i => `<option value="${esc(i)}">${esc(i)}</option>`).join("");
+  if (selected != null && items.includes(selected)) sel.value = selected;
+}
+function openEntry() {
+  const { no, asset } = S.cur, prev = activeScan(no);
+  const locs = S.pkg.locations.slice();
+  const regLoc = asset ? asset.l : "";
+  if (regLoc && !locs.includes(regLoc)) locs.unshift(regLoc);
+  const options = ["", ...locs, "Other..."];
+  const sel = $("loc");
+  sel.innerHTML = options.map(o => `<option value="${esc(o)}">${o === "" ? (regLoc ? "" : "(no location)") : esc(o)}</option>`).join("");
+  let loc = regLoc, other = "";
+  if (prev) { if (prev.location && !options.includes(prev.location)) { loc = "Other..."; other = prev.location; } else loc = prev.location; }
+  sel.value = options.includes(loc) ? loc : (regLoc ? regLoc : "");
+  $("locOther").value = other; $("locOther").classList.toggle("hide", sel.value !== "Other...");
+  const conds = S.pkg.conditions;
+  fillSelect($("cond"), conds, prev && prev.condition ? prev.condition : (conds.includes("Good") ? "Good" : conds[0]));
+  $("rem").value = prev ? prev.remarks : "";
+  setSeg(asset ? (prev ? (prev.found ? 1 : 0) : null) : 1);
+  $("seg").classList.toggle("hide", !asset);   // unlisted numbers can only be recorded as found
+  $("entryCard").classList.remove("hide");
+  $("entryCard").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+function setSeg(v) {
+  S.seg = v;
+  $("bFound").classList.toggle("on", v === 1); $("bNot").classList.toggle("on", v === 0);
+  $("foundOnly").classList.toggle("hide", v === 0);
+}
+async function saveEntry() {
+  if (!S.cur) return;
+  if (S.seg !== 0 && S.seg !== 1) { toast("Please tap Found or Not found"); return; }
+  const { no, asset } = S.cur, found = S.seg === 1;
+  let loc = "";
+  if (found) { loc = $("loc").value; if (loc === "Other...") loc = $("locOther").value.trim(); if ($("loc").value === "Other..." && !loc) { toast("Please type the location"); return; } }
+  const prev = activeScan(no);
+  if (prev) { prev.superseded = true; }
+  S.scans.push({ uid: uid(), cycle_id: S.pkg.cycle_id, cycle_name: S.pkg.cycle_name, auditor: S.user.username, asset_no: no,
+    found, in_register: !!asset, location: loc, condition: found ? $("cond").value : "", remarks: $("rem").value.trim(),
+    method: S.method === "camera" ? "camera" : "typed", scanned_at: nowIso(), superseded: false, replaces: prev ? prev.uid : null });
+  await saveScans();
+  toast(`Saved: ${no} - ${found ? "Found" : "Not found"}${asset ? "" : " (unlisted)"}`);
+  resetEntry(); $("tag").focus();
+}
+
+/* ---------------- assets tab ---------------- */
+function myStatus(no) { const s = activeScan(no); return s ? (s.found ? "found" : "nf") : "todo"; }
+function renderAssets(reset) {
+  if (reset) S.shown = 100;
+  const q = $("aSearch").value.trim().toLowerCase(), f = S.filter;
+  const mineActive = new Map();
+  for (const s of S.scans) if (s.cycle_id === S.pkg.cycle_id && s.auditor === S.user.username && !s.superseded) mineActive.set(s.asset_no, s);
+  const rows = [];
+  const toks = q ? q.split(/\s+/) : [];
+  for (let i = 0; i < S.scope.length; i++) {
+    const a = S.scope[i];
+    if (toks.length && !toks.every(t => S.searchIdx[i].includes(t))) continue;
+    const s = mineActive.get(a.n), st = s ? (s.found ? "found" : "nf") : "todo";
+    if (f === "todo" && st !== "todo") continue;
+    if (f === "done" && st === "todo") continue;
+    if (f === "nf" && st !== "nf") continue;
+    rows.push([a, st]);
+  }
+  $("aCount").textContent = `${rows.length.toLocaleString()} of ${S.scope.length.toLocaleString()} assets in scope`;
+  $("aList").innerHTML = rows.slice(0, S.shown).map(([a, st]) =>
+    `<div class="it" data-n="${a.n}"><div><div class="n">${a.n}</div><div class="d">${esc(a.d)}</div></div>` +
+    `<span class="chip ${st === "found" ? "g" : st === "nf" ? "r" : ""}">${st === "found" ? "Found" : st === "nf" ? "Not found" : "Not yet"}</span></div>`).join("");
+  $("aMore").classList.toggle("hide", rows.length <= S.shown);
+}
+
+/* ---------------- results tab ---------------- */
+function counts() {
+  const m = mineActiveList();
+  const found = m.filter(s => s.found && s.in_register).length, nf = m.filter(s => !s.found).length, unl = m.filter(s => !s.in_register).length;
+  const inScope = new Set(S.scope.map(a => a.n));
+  const audited = m.filter(s => inScope.has(s.asset_no)).length;
+  return { found, nf, unl, audited, scope: S.scope.length, remaining: S.scope.length - audited, total: mine().length };
+}
+const mineActiveList = () => S.scans.filter(s => s.cycle_id === S.pkg.cycle_id && s.auditor === S.user.username && !s.superseded);
+function renderResults() {
+  const c = counts();
+  $("stats").innerHTML = [["Found", c.found], ["Not found", c.nf], ["Unlisted", c.unl], ["Audited", c.audited], ["Remaining", c.remaining], ["In scope", c.scope]]
+    .map(([l, v]) => `<div><b>${v.toLocaleString()}</b><span>${l}</span></div>`).join("");
+  $("progBar").style.width = (c.scope ? Math.min(100, 100 * c.audited / c.scope) : 0) + "%";
+  $("exportInfo").textContent = S.lastExport ? `Last file created: ${S.lastExport.replace("T", " ")}` : "You have not created a results file yet.";
+  $("prepMsg").textContent = S.ocrReady ? "Camera reading is ready for offline use." : "";
+}
+function resultsObject() {
+  return { format: RES_FORMAT, cycle_id: S.pkg.cycle_id, cycle_name: S.pkg.cycle_name, package_id: S.pkg.package_id,
+    auditor: S.user.username, auditor_name: S.user.name, exported: nowIso(), device: (navigator.userAgent || "").slice(0, 120),
+    scans: S.scans.filter(s => s.cycle_id === S.pkg.cycle_id && s.auditor === S.user.username) };
+}
+function resultsFile() {
+  const d = new Date(), stamp = `${d.getFullYear()}${pad2(d.getMonth() + 1)}${pad2(d.getDate())}_${pad2(d.getHours())}${pad2(d.getMinutes())}`;
+  const safe = s => String(s).replace(/[^A-Za-z0-9._-]+/g, "_");
+  const name = `FA_Results_${safe(S.pkg.cycle_name)}_${safe(S.user.username)}_${stamp}.json`;
+  return new File([JSON.stringify(resultsObject())], name, { type: "application/json" });
+}
+async function markExported() { S.lastExport = nowIso(); await store.set("lastExport", S.lastExport); renderResults(); }
+async function downloadResults() {
+  if (!mineActiveList().length) { toast("There are no scans to export yet"); return; }
+  const f = resultsFile(), url = URL.createObjectURL(f), a = document.createElement("a");
+  a.href = url; a.download = f.name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+  await markExported(); $("shareMsg").textContent = "Saved to your Downloads as " + f.name + ". Now attach it in WhatsApp or email.";
+}
+async function shareResults() {
+  if (!mineActiveList().length) { toast("There are no scans to export yet"); return; }
+  const f = resultsFile();
+  try {
+    if (navigator.canShare && navigator.canShare({ files: [f] })) {
+      await navigator.share({ files: [f], title: "Audit results - " + S.pkg.cycle_name });
+      await markExported(); $("shareMsg").textContent = "Shared."; return;
+    }
+  } catch (e) { if (e && e.name === "AbortError") return; }
+  $("shareMsg").textContent = "Sharing files is not supported on this browser, so the file was downloaded instead. Attach it manually.";
+  await downloadResults();
+}
+
+/* ---------------- camera reading (OCR, fully offline after preparation) ---------------- */
+const simdOK = () => { try { return WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,0,0,1,5,1,96,0,1,123,3,2,1,0,10,10,1,8,0,65,0,253,15,253,98,11])); } catch (e) { return false; } };
+const OCR_FILES = () => [
+  { url: OCR_DIR + "tesseract.min.js", size: 68000 }, { url: OCR_DIR + "worker.min.js", size: 124000 },
+  { url: OCR_DIR + (simdOK() ? "tesseract-core-simd-lstm.wasm.js" : "tesseract-core-lstm.wasm.js"), size: 3940000 },
+  { url: OCR_DIR + "eng.traineddata.gz", size: 2953000 }];
+async function prepareOcr() {
+  const btn = $("prepBtn"), wrap = $("prepBarWrap"), bar = $("prepBar"), msg = $("prepMsg");
+  if (!window.caches) { msg.textContent = "This browser cannot store files for offline use."; return; }
+  btn.disabled = true; wrap.classList.remove("hide"); bar.style.width = "0"; msg.textContent = "Downloading... keep this page open.";
+  const files = OCR_FILES(), total = files.reduce((a, f) => a + f.size, 0); let done = 0;
+  try {
+    const cache = await caches.open(VENDOR_CACHE);
+    for (const f of files) {
+      const abs = new URL(f.url, location.href).href;
+      if (!(await cache.match(abs))) {
+        const r = await fetch(abs, { cache: "no-cache" });
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        const reader = r.clone().body.getReader(); let got = 0;
+        for (;;) { const { done: d, value } = await reader.read(); if (d) break; got += value.length; bar.style.width = Math.min(99, 100 * (done + Math.min(got, f.size)) / total) + "%"; }
+        await cache.put(abs, r);
+      }
+      done += f.size; bar.style.width = Math.min(100, 100 * done / total) + "%";
+    }
+    bar.style.width = "100%"; S.ocrReady = true; await store.set("ocrReady", true);
+    msg.textContent = "Done. Camera reading is ready for offline use.";
+  } catch (e) { msg.textContent = "Could not download the files (" + (e.message || e) + "). Check your internet and try again."; }
+  finally { btn.disabled = false; }
+}
+let ocrWorker = null, ocrLoading = null;
+function loadScript(src) { return new Promise((res, rej) => { const s = document.createElement("script"); s.src = src; s.onload = res; s.onerror = () => rej(new Error("script")); document.head.appendChild(s); }); }
+async function getOcr() {
+  if (ocrWorker) return ocrWorker;
+  if (!ocrLoading) ocrLoading = (async () => {
+    if (!window.Tesseract) await loadScript(OCR_DIR + "tesseract.min.js");
+    const w = await Tesseract.createWorker("eng", 1, { workerPath: OCR_DIR + "worker.min.js", corePath: OCR_DIR, langPath: OCR_DIR, gzip: true, workerBlobURL: false, cacheMethod: "none" });
+    await w.setParameters({ tessedit_char_whitelist: "0123456789", tessedit_pageseg_mode: "7" });
+    ocrWorker = w; return w;
+  })().catch(e => { ocrLoading = null; throw e; });
+  return ocrLoading;
+}
+function prepCanvas(src, sx, sy, sw, sh) {
+  const W = 520, H = Math.max(60, Math.round(W * sh / sw)), c = document.createElement("canvas");
+  c.width = W; c.height = H;
+  const x = c.getContext("2d", { willReadFrequently: true });
+  x.drawImage(src, sx, sy, sw, sh, 0, 0, W, H);
+  const img = x.getImageData(0, 0, W, H), d = img.data; let mn = 255, mx = 0;
+  for (let i = 0; i < d.length; i += 4) { const g = (d[i] * 0.299 + d[i + 1] * 0.587 + d[i + 2] * 0.114) | 0; d[i] = g; if (g < mn) mn = g; if (g > mx) mx = g; }
+  const range = Math.max(1, mx - mn);
+  for (let i = 0; i < d.length; i += 4) { const v = Math.max(0, Math.min(255, ((d[i] - mn) * 255) / range)) | 0; d[i] = d[i + 1] = d[i + 2] = v; }
+  x.putImageData(img, 0, 0);
+  return c;
+}
+async function ocrCanvas(canvas) {
+  const w = await getOcr();
+  const { data } = await w.recognize(canvas);
+  return { digits: (data.text || "").replace(/\D/g, ""), conf: data.confidence || 0 };
+}
+const cam = { on: false, stream: null, last: "", stable: 0, digits: "" };
+async function openCamera() {
+  const msg = $("camMsg");
+  $("cam").classList.add("on"); $("camRead").textContent = ""; $("camUse").disabled = true; cam.last = ""; cam.stable = 0; cam.digits = "";
+  if (!window.isSecureContext || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    msg.textContent = "The camera only works on secure (https) pages. Please type the number instead."; return;
+  }
+  try {
+    cam.stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: "environment" }, width: { ideal: 1280 } }, audio: false });
+    const v = $("camVideo"); v.srcObject = cam.stream; await v.play().catch(() => {});
+  } catch (e) { msg.textContent = "The camera could not be started. Allow camera access for this page, or type the number."; return; }
+  cam.on = true; msg.textContent = "Loading camera reading... (first time can take a few seconds)";
+  try { await getOcr(); } catch (e) { msg.textContent = "Camera reading is not ready. Connect to the internet once and use 'Prepare camera reading' on the Results tab. You can still type the number."; return; }
+  msg.textContent = "Point the camera at the tag number inside the green box.";
+  camLoop();
+}
+/* map the green guide frame on screen to pixels of the video (video is shown with object-fit: cover) */
+function frameCrop(v) {
+  const vr = v.getBoundingClientRect(), fr = $("camFrame").getBoundingClientRect();
+  const sc = Math.max(vr.width / v.videoWidth, vr.height / v.videoHeight);
+  const offX = (vr.width - v.videoWidth * sc) / 2, offY = (vr.height - v.videoHeight * sc) / 2;
+  let x = (fr.left - vr.left - offX) / sc, y = (fr.top - vr.top - offY) / sc, w = fr.width / sc, h = fr.height / sc;
+  x = Math.max(0, x); y = Math.max(0, y); w = Math.min(v.videoWidth - x, w); h = Math.min(v.videoHeight - y, h);
+  return { x: Math.round(x), y: Math.round(y), w: Math.round(w), h: Math.round(h) };
+}
+async function camLoop() {
+  const v = $("camVideo");
+  while (cam.on) {
+    try {
+      if (v.videoWidth) {
+        const g = frameCrop(v);
+        const r = await ocrCanvas(prepCanvas(v, g.x, g.y, g.w, g.h));
+        if (cam.on && r.digits && r.digits.length <= 12 && r.conf >= 55) {
+          $("camRead").textContent = r.digits; cam.digits = r.digits; $("camUse").disabled = false;
+          if (r.digits === cam.last) cam.stable++; else { cam.last = r.digits; cam.stable = 1; }
+          if (cam.stable >= 2) { acceptCamera(); return; }
+        }
+      }
+    } catch (e) { /* keep trying */ }
+    await new Promise(r => setTimeout(r, 120));
+  }
+}
+function closeCamera() {
+  cam.on = false; $("cam").classList.remove("on");
+  if (cam.stream) { cam.stream.getTracks().forEach(t => t.stop()); cam.stream = null; }
+  $("camVideo").srcObject = null;
+}
+function acceptCamera() { const d = cam.digits; closeCamera(); if (d) { $("tag").value = d; lookup("camera"); } }
+
+/* ---------------- wiring ---------------- */
+function wire() {
+  $("pkgFile").addEventListener("change", e => { if (e.target.files[0]) loadPackageFile(e.target.files[0]); e.target.value = ""; });
+  $("loadCancel").onclick = () => { if (S.pkg) enterLogin(); };
+  $("lGo").onclick = doLogin;
+  $("lPass").addEventListener("keydown", e => { if (e.key === "Enter") doLogin(); });
+  $("lOther").onclick = () => { $("loadCancel").classList.remove("hide"); show("s-load"); };
+  $("newPkgBtn").onclick = () => { $("loadCancel").classList.remove("hide"); show("s-load"); };
+  $("outBtn").onclick = async () => {
+    if (mineActiveList().length && !S.lastExport && !confirm("You have scans that have not been exported yet. They stay saved on this phone, but are not on the desktop until you share the file. Sign out anyway?")) return;
+    S.user = null; await store.del("session"); enterLogin();
+  };
+  document.querySelectorAll("#tabbar button").forEach(b => b.onclick = () => tab(b.dataset.t));
+  $("goBtn").onclick = () => lookup("typed");
+  $("tag").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); lookup("typed"); } });
+  $("tag").addEventListener("input", () => { S.method = "typed"; });
+  $("camBtn").onclick = openCamera;
+  $("camClose").onclick = closeCamera;
+  $("camUse").onclick = acceptCamera;
+  $("bFound").onclick = () => setSeg(1);
+  $("bNot").onclick = () => setSeg(0);
+  $("loc").onchange = () => $("locOther").classList.toggle("hide", $("loc").value !== "Other...");
+  $("saveBtn").onclick = saveEntry;
+  $("clearBtn").onclick = () => { resetEntry(); $("tag").focus(); };
+  $("aSearch").addEventListener("input", () => renderAssets(true));
+  $("aFilters").onclick = e => { const b = e.target.closest("button"); if (!b) return; S.filter = b.dataset.f; document.querySelectorAll("#aFilters button").forEach(x => x.classList.toggle("on", x === b)); renderAssets(true); };
+  $("aList").onclick = e => { const it = e.target.closest(".it"); if (!it) return; tab("scan"); $("tag").value = it.dataset.n; lookup("typed"); };
+  $("aMore").onclick = () => { S.shown += 200; renderAssets(false); };
+  $("shareBtn").onclick = shareResults;
+  $("dlBtn").onclick = downloadResults;
+  $("prepBtn").onclick = prepareOcr;
+}
+async function init() {
+  wire();
+  if ("serviceWorker" in navigator) { try { navigator.serviceWorker.register("sw.js"); } catch (e) {} }
+  S.ocrReady = !!(await store.get("ocrReady"));
+  const pkg = await store.get("package");
+  await loadScans();
+  if (!pkg) { $("loadCancel").classList.add("hide"); show("s-load"); return; }
+  indexPackage(pkg);
+  const sess = await store.get("session");
+  if (sess && pkg.auditors.some(a => a.u === sess.username)) { S.user = sess; enterMain(); } else enterLogin();
+}
+window.FAA_TEST = { frameCrop, pbkdf2JS: (pw, saltHex, iter) => pbkdf2JS(new TextEncoder().encode(pw), hexToBytes(saltHex), iter), pbkdf2Native, sha256Bytes, bytesToHex, ocrCanvas, prepCanvas, S };
+init();
+</script>
+</body>
+</html>
