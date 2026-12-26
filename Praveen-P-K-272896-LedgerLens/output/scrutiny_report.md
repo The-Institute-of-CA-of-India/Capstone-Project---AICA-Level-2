@@ -1,7 +1,7 @@
 # Ledger scrutiny report: Demo Manufacturing Pvt Ltd
 
 Period covered: 01-04-2025 to 31-03-2026  
-Report generated: 26-12-2026 22:34  
+Report generated: 26-12-2026 23:01  
 Prepared with LedgerLens, an AI assisted scrutiny tool. Every observation
 below requires the judgement of the engagement partner before it is acted on.
 

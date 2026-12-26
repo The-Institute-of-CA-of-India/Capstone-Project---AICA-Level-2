@@ -8,6 +8,7 @@ rule is applied.
 
 from __future__ import annotations
 
+import csv
 from pathlib import Path
 
 import pandas as pd
@@ -69,20 +70,90 @@ def _resolve_columns(frame: pd.DataFrame) -> dict[str, str]:
     return resolved
 
 
+ALL_ALIASES = {alias for aliases in COLUMN_ALIASES.values() for alias in aliases}
+
+
+def _read_raw(path: Path, header: int | None) -> pd.DataFrame:
+    """Read the file using the given row as the column headings."""
+    if path.suffix.lower() in {".xlsx", ".xls", ".xlsm"}:
+        return pd.read_excel(path, header=header)
+    # skip_blank_lines stays off so that the row numbering matches the probe's:
+    # a blank spacer row above the table would otherwise shift the header by one.
+    return pd.read_csv(
+        path,
+        header=header,
+        engine="python",
+        encoding_errors="replace",
+        skip_blank_lines=False,
+    )
+
+
+def _probe_rows(path: Path, search_rows: int = 25) -> list[list]:
+    """Return the first rows as plain lists, tolerating ragged lines.
+
+    The rows above a Tally table hold one or two cells each while the table holds
+    eight or nine, which a dataframe reader refuses outright, so the probe is done
+    row by row instead.
+    """
+    if path.suffix.lower() in {".xlsx", ".xls", ".xlsm"}:
+        frame = pd.read_excel(path, header=None, nrows=search_rows)
+        return [list(row) for row in frame.itertuples(index=False)]
+
+    rows: list[list] = []
+    with path.open("r", newline="", encoding="utf-8-sig", errors="replace") as handle:
+        for position, row in enumerate(csv.reader(handle)):
+            if position >= search_rows:
+                break
+            rows.append(row)
+    return rows
+
+
+def _find_header_row(path: Path) -> int:
+    """Find the row that actually carries the column headings.
+
+    A Tally or Zoho export usually opens with the company name, the report title
+    and the period before the table starts, and an Excel working paper often has a
+    title row or two. Reading such a file with the first row as the header gives
+    columns called "Unnamed: 3", so the real heading row is located first: the row
+    within the first few that matches the most known headings.
+    """
+    try:
+        probe = _probe_rows(path)
+    except Exception:
+        return 0
+
+    best_row, best_score = 0, 0
+    for position, cells in enumerate(probe):
+        normalised = [
+            _normalise(cell) for cell in cells if cell is not None and pd.notna(cell)
+        ]
+        score = sum(1 for cell in normalised if cell in ALL_ALIASES)
+        if score > best_score:
+            best_row, best_score = position, score
+
+    # Two recognised headings in one row is enough to call it the header.
+    return best_row if best_score >= 2 else 0
+
+
 def load_ledger(path: str | Path) -> pd.DataFrame:
     """Load a ledger file and return it in the internal schema.
 
     A single `amount` column, positive for debit and negative for credit, is
-    accepted as an alternative to separate debit and credit columns.
+    accepted as an alternative to separate debit and credit columns. Title rows
+    above the table are skipped, and blank spacer rows are dropped.
     """
     path = Path(path)
     if not path.exists():
         raise FileNotFoundError(f"Ledger file not found: {path}")
 
-    if path.suffix.lower() in {".xlsx", ".xls", ".xlsm"}:
-        frame = pd.read_excel(path)
-    else:
-        frame = pd.read_csv(path)
+    header_row = _find_header_row(path)
+    frame = _read_raw(path, header=header_row)
+    if header_row:
+        print(f"  (skipped {header_row} title row(s) above the table)")
+
+    # Drop fully blank rows and any unnamed spacer columns the export carried.
+    frame = frame.dropna(how="all")
+    frame = frame.loc[:, ~frame.columns.astype(str).str.match(r"^Unnamed: \d+$")]
 
     frame = frame.rename(columns=_resolve_columns(frame))
 

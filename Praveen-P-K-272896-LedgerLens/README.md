@@ -118,7 +118,14 @@ Then open `http://localhost:8000`. The **Print or save as PDF** button produces 
 report for the audit file, and the browser offers to install the dashboard as an
 app.
 
-### Running it on a real client file
+### Running it on a real client file, the easy way
+
+Double-click **`Scrutinise a Ledger.bat`**. It opens a file picker, asks whether
+you also have a trial balance, asks for the client name, runs the scrutiny and
+opens the dashboard. You can also drag a ledger file straight onto that `.bat`
+file and drop it, which skips the picker.
+
+### Running it on a real client file, from the command line
 
 ```bash
 PYTHONPATH=src python -m ledgerlens.cli \
@@ -131,6 +138,12 @@ The loader accepts CSV and Excel, and maps the column headings that Tally, Zoho
 and hand-made working files normally carry. The minimum the file needs is a date,
 an amount, a ledger name and a party name. See `docs/ARCHITECTURE.md` for the full
 list of headings recognised.
+
+A real export is rarely a clean table. The loader finds the heading row for
+itself, so the company name, the report title and the period that Tally writes
+above the table are skipped, blank spacer rows are dropped, and unnamed spacer
+columns are ignored. It reports how many title rows it skipped so the entry count
+can be reconciled against the source.
 
 ### Turning the AI drafting on
 
