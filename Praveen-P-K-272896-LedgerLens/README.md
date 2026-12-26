@@ -93,8 +93,20 @@ with `pip install -e .`.
 The run prints each observation as it is raised, writes the findings and the
 report into `output/`, and copies the findings into `web/data/` for the dashboard.
 
-### Opening the dashboard
+### The quickest way to open it
 
+Double-click **`Run LedgerLens.bat`**. It checks Python, installs the one
+dependency the first time, runs the scrutiny, rebuilds the dashboard and opens it
+in your browser.
+
+To look at the last result without running anything, double-click
+**`LedgerLens Dashboard.html`**. That file carries the stylesheet, the script and
+the scrutiny output inside it, so it opens on any machine with nothing installed,
+which also makes it the file to send to a partner or a client.
+
+### Opening the live dashboard
+
+The `web` folder holds the dashboard proper, which reads the findings file fresh.
 A browser will not fetch a local JSON file from `file://`, so serve the folder:
 
 ```bash

@@ -543,6 +543,14 @@
     wireControls();
   }
 
+  // A standalone build carries the scrutiny output inside the page itself, so it
+  // opens by double-clicking with no server running. Otherwise the page fetches
+  // the findings file the engine wrote.
+  if (window.__LEDGERLENS_DATA__) {
+    render(window.__LEDGERLENS_DATA__);
+    return;
+  }
+
   fetch("data/findings.json", { cache: "no-store" })
     .then(function (response) {
       if (!response.ok) { throw new Error("HTTP " + response.status); }
