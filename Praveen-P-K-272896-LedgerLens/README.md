@@ -9,7 +9,7 @@ The Institute of Chartered Accountants of India
 | --- | --- |
 | Participant | Praveen P K, ACA |
 | Membership number | 272896 |
-| Batch | *(fill in your AICA L2 batch number)* |
+| Batch | 124 |
 | Demonstration video | *(paste your unlisted YouTube or Google Drive link here)* |
 
 ---
