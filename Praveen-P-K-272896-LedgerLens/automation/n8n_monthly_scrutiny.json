@@ -1,0 +1,220 @@
+{
+  "name": "LedgerLens - monthly ledger scrutiny",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 7 2 * *"
+            }
+          ]
+        }
+      },
+      "id": "trigger-monthly",
+      "name": "On the 2nd of every month",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [-420, 300],
+      "notes": "Runs at 7 AM IST on the second day of each month, once the previous month is closed."
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "client",
+              "name": "client_name",
+              "type": "string",
+              "value": "Demo Manufacturing Pvt Ltd"
+            },
+            {
+              "id": "ledger",
+              "name": "ledger_path",
+              "type": "string",
+              "value": "/home/ca/ledgerlens/incoming/ledger_latest.csv"
+            },
+            {
+              "id": "project",
+              "name": "project_path",
+              "type": "string",
+              "value": "/home/ca/ledgerlens"
+            },
+            {
+              "id": "partner",
+              "name": "partner_email",
+              "type": "string",
+              "value": "partner@example.in"
+            }
+          ]
+        }
+      },
+      "id": "set-config",
+      "name": "Engagement settings",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [-200, 300],
+      "notes": "One copy of this workflow per client. Only this node changes between clients."
+    },
+    {
+      "parameters": {
+        "command": "=cd {{ $json.project_path }} && PYTHONPATH=src python3 -m ledgerlens.cli --ledger \"{{ $json.ledger_path }}\" --trial-balance \"{{ $json.project_path }}/data/trial_balance.csv\" --client \"{{ $json.client_name }}\" --output \"{{ $json.project_path }}/output\""
+      },
+      "id": "run-engine",
+      "name": "Run the scrutiny engine",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [20, 300],
+      "notes": "Calls the same Python engine used from the command line. Nothing leaves the machine at this step."
+    },
+    {
+      "parameters": {
+        "filePath": "={{ $('Engagement settings').item.json.project_path }}/output/findings.json"
+      },
+      "id": "read-findings",
+      "name": "Read findings.json",
+      "type": "n8n-nodes-base.readBinaryFile",
+      "typeVersion": 1,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "operation": "fromJson",
+        "options": {}
+      },
+      "id": "parse-findings",
+      "name": "Parse the findings",
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1,
+      "position": [460, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "risk-gate",
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              },
+              "leftValue": "={{ $json.risk.score }}",
+              "rightValue": 30
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "risk-gate",
+      "name": "Risk score 30 or above?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [680, 300],
+      "notes": "A quiet month does not need to interrupt the partner. Only a moderate or high score raises an alert."
+    },
+    {
+      "parameters": {
+        "modelId": "gpt-4o-mini",
+        "messages": {
+          "values": [
+            {
+              "role": "system",
+              "content": "You assist a Chartered Accountant in practice in India. Write in plain professional English, in flowing sentences, without em dashes. Use Indian numbering. Never state that something is fraud or a disallowance as settled fact; write about what needs to be examined. Invent no figure that is not in the data given to you."
+            },
+            {
+              "role": "user",
+              "content": "=Draft a short note to the engagement partner on the month's ledger scrutiny for {{ $json.meta.client_name }}. Cover the period {{ $json.meta.period_from }} to {{ $json.meta.period_to }}. The risk score is {{ $json.risk.score }} of 100, read as {{ $json.risk.band }}. The observations are: {{ JSON.stringify($json.findings.map(f => ({ code: f.code, title: f.title, severity: f.severity, entries: f.count, value: f.value, reference: f.basis }))) }}. Keep it to three paragraphs and end with the documents the team should call for."
+            }
+          ]
+        },
+        "options": {
+          "temperature": 0.2
+        }
+      },
+      "id": "draft-note",
+      "name": "Draft the partner note",
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1.8,
+      "position": [920, 200],
+      "notes": "Swap the credential for a local LM Studio endpoint to keep the drafting entirely offline."
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Engagement settings').item.json.partner_email }}",
+        "subject": "=Ledger scrutiny - {{ $('Parse the findings').item.json.meta.client_name }} - risk score {{ $('Parse the findings').item.json.risk.score }}",
+        "message": "={{ $json.message.content }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "email-partner",
+      "name": "Email the partner",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [1160, 200],
+      "notes": "Attach output/scrutiny_report.md here if the partner wants the full report in the same mail."
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "log",
+              "name": "log_line",
+              "type": "string",
+              "value": "=No alert raised. Risk score {{ $json.risk.score }} for {{ $json.meta.client_name }} on {{ $now.format('dd-MM-yyyy') }}."
+            }
+          ]
+        }
+      },
+      "id": "log-quiet",
+      "name": "Log a quiet month",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [920, 420]
+    }
+  ],
+  "connections": {
+    "On the 2nd of every month": {
+      "main": [[{ "node": "Engagement settings", "type": "main", "index": 0 }]]
+    },
+    "Engagement settings": {
+      "main": [[{ "node": "Run the scrutiny engine", "type": "main", "index": 0 }]]
+    },
+    "Run the scrutiny engine": {
+      "main": [[{ "node": "Read findings.json", "type": "main", "index": 0 }]]
+    },
+    "Read findings.json": {
+      "main": [[{ "node": "Parse the findings", "type": "main", "index": 0 }]]
+    },
+    "Parse the findings": {
+      "main": [[{ "node": "Risk score 30 or above?", "type": "main", "index": 0 }]]
+    },
+    "Risk score 30 or above?": {
+      "main": [
+        [{ "node": "Draft the partner note", "type": "main", "index": 0 }],
+        [{ "node": "Log a quiet month", "type": "main", "index": 0 }]
+      ]
+    },
+    "Draft the partner note": {
+      "main": [[{ "node": "Email the partner", "type": "main", "index": 0 }]]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "meta": {
+    "instanceId": "ledgerlens-capstone"
+  },
+  "tags": [
+    { "name": "LedgerLens" },
+    { "name": "AICA Level 2" }
+  ]
+}

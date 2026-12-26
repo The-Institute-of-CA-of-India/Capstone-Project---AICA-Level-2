@@ -1,0 +1,376 @@
+date,voucher_no,voucher_type,ledger,party,debit,credit,narration,mode
+2025-04-01,PUR/0001,Purchase,Purchases,Southern Packaging Co,66180.91,0,Being purchase of raw material as per invoice,Cash
+2025-04-01,PAY/0002,Payment,Repairs & Maintenance,Quick Fix Services,14356.17,0,Being freight charges on inward material,Bank
+2025-04-01,SAL/0003,Sales,Sales,Kochi Super Mart,0,12490.42,Being sale of finished goods,Credit
+2025-04-02,PUR/0004,Purchase,Purchases,Kerala Polymers LLP,174255.12,0,Being services availed for the month,Bank
+2025-04-02,JOU/0005,Journal,Professional Charges,Legal Edge Advisors,513794.17,0,Being sale of finished goods,Credit
+2025-04-03,SAL/0006,Sales,Sales,Calicut Retail Chain,0,223406.54,Being sale of finished goods,Bank
+2025-04-03,SAL/0007,Sales,Sales,Kochi Super Mart,0,73444.36,Being payment made against bill,Credit
+2025-04-06,PUR/0008,Purchase,Purchases,Kerala Polymers LLP,538978.3,0,Being services availed for the month,Cash
+2025-04-07,SAL/0009,Sales,Sales,Thrissur Wholesale Hub,0,8967.87,Being payment made against bill,Credit
+2025-04-07,PAY/0010,Payment,Sundry Expenses,Petty Cash Imprest,173660.96,0,Being sale of finished goods,Bank
+2025-04-09,JOU/0011,Journal,Professional Charges,Legal Edge Advisors,157923.55,0,Being payment made against bill,Bank
+2025-04-10,PUR/0012,Purchase,Purchases,Anand Traders,43721.98,0,Being payment made against bill,Cash
+2025-04-11,PUR/0013,Purchase,Purchases,Southern Packaging Co,148133.65,0,Being expenses incurred for office,Credit
+2025-04-11,PAY/0014,Payment,Sundry Expenses,Petty Cash Imprest,19413.02,0,Being expenses incurred for office,Credit
+2025-04-12,PUR/0015,Purchase,Purchases,Kerala Polymers LLP,6960.58,0,Being purchase of raw material as per invoice,Cash
+2025-04-12,PAY/0016,Payment,Sundry Expenses,Cash,265519.63,0,Being services availed for the month,Bank
+2025-04-13,JOU/0017,Journal,Purchases,Malabar Metals Pvt Ltd,286631.56,0,Being purchase booked,Credit
+2025-04-14,SAL/0018,Sales,Sales,Thrissur Wholesale Hub,0,320195.82,Being payment made against bill,Credit
+2025-04-15,PUR/0019,Purchase,Purchases,Malabar Metals Pvt Ltd,9199.81,0,Being sale of finished goods,Bank
+2025-04-15,JOU/0020,Journal,Professional Charges,Nair & Associates,4810.99,0,Being purchase of raw material as per invoice,Bank
+2025-04-17,PUR/0021,Purchase,Purchases,Malabar Metals Pvt Ltd,302743.64,0,Being freight charges on inward material,Credit
+2025-04-17,PUR/0022,Purchase,Purchases,Malabar Metals Pvt Ltd,302882.82,0,Being expenses incurred for office,Credit
+2025-04-18,PAY/0023,Payment,Transport Charges,Fast Track Logistics,429333.96,0,Being purchase of raw material as per invoice,Bank
+2025-04-20,PUR/0024,Purchase,Purchases,Malabar Metals Pvt Ltd,179589.37,0,Being purchase of raw material as per invoice,Bank
+2025-04-20,PAY/0025,Payment,Repairs & Maintenance,Sunrise Engineering Works,214773.77,0,Being sale of finished goods,Cash
+2025-04-23,SAL/0026,Sales,Sales,Kochi Super Mart,0,30226.58,Being sale of finished goods,Bank
+2025-04-24,JOU/0027,Journal,Contract Labour,Perinthalmanna Civil Works,160665.92,0,Being freight charges on inward material,Cash
+2025-04-24,SAL/0028,Sales,Sales,Metro Distributors,0,39950.82,Being expenses incurred for office,Bank
+2025-04-24,JOU/0029,Journal,Purchases,Anand Traders,104494.61,0,,Credit
+2025-04-26,SAL/0030,Sales,Sales,Kochi Super Mart,0,42386.74,Being purchase of raw material as per invoice,Bank
+2025-04-27,JOU/0031,Journal,Professional Charges,Sreedhar Consultancy,17989.95,0,Being purchase of raw material as per invoice,Bank
+2025-04-29,PAY/0032,Payment,Repairs & Maintenance,Quick Fix Services,84426.57,0,Being sale of finished goods,Credit
+2025-04-30,PUR/0033,Purchase,Purchases,Anand Traders,22100.8,0,Being services availed for the month,Bank
+2025-04-30,PUR/0034,Purchase,Purchases,Anand Traders,59521.26,0,Being payment made against bill,Bank
+2025-04-30,SAL/0035,Sales,Sales,Kochi Super Mart,0,31886.15,Being expenses incurred for office,Cash
+2025-05-02,PUR/0036,Purchase,Purchases,Malabar Metals Pvt Ltd,341434.54,0,Being payment made against bill,Bank
+2025-05-03,PUR/0037,Purchase,Purchases,Southern Packaging Co,268072.76,0,Being purchase of raw material as per invoice,Bank
+2025-05-03,JOU/0038,Journal,Professional Charges,Legal Edge Advisors,518175.76,0,Being freight charges on inward material,Bank
+2025-05-04,SAL/0039,Sales,Sales,Thrissur Wholesale Hub,0,34842.48,Being freight charges on inward material,Bank
+2025-05-06,PAY/0040,Payment,Repairs & Maintenance,Sunrise Engineering Works,252207.49,0,Being sale of finished goods,Bank
+2025-05-07,PUR/0041,Purchase,Purchases,Malabar Metals Pvt Ltd,47926.19,0,Being expenses incurred for office,Bank
+2025-05-08,PUR/0042,Purchase,Purchases,Malabar Metals Pvt Ltd,13754.83,0,Being expenses incurred for office,Bank
+2025-05-10,PAY/0043,Payment,Repairs & Maintenance,Quick Fix Services,127489.23,0,Being services availed for the month,Bank
+2025-05-10,SAL/0044,Sales,Sales,Metro Distributors,0,183751.0,Being payment made against bill,Bank
+2025-05-11,PUR/0045,Purchase,Purchases,Southern Packaging Co,5465.28,0,Being payment made against bill,Bank
+2025-05-11,PUR/0046,Purchase,Purchases,Kerala Polymers LLP,86631.64,0,Being freight charges on inward material,Bank
+2025-05-11,JOU/0047,Journal,Contract Labour,Perinthalmanna Civil Works,45004.4,0,Being sale of finished goods,Credit
+2025-05-12,PAY/0048,Payment,Sundry Expenses,Petty Cash Imprest,37939.42,0,Being purchase of raw material as per invoice,Bank
+2025-05-18,PUR/0049,Purchase,Purchases,Vaishnav Steels Pvt Ltd,15477.38,0,Being purchase of raw material as per invoice,Credit
+2025-05-18,SAL/0050,Sales,Sales,Metro Distributors,0,368218.62,Being freight charges on inward material,Bank
+2025-05-19,PAY/0051,Payment,Sundry Expenses,Petty Cash Imprest,31008.58,0,Being expenses incurred for office,Bank
+2025-05-20,JOU/0052,Journal,Contract Labour,Thomas Contractors,123661.09,0,Being freight charges on inward material,Bank
+2025-05-20,JOU/0053,Journal,Contract Labour,Thomas Contractors,9156.95,0,Being sale of finished goods,Bank
+2025-05-20,SAL/0054,Sales,Sales,Calicut Retail Chain,0,6973.79,Being sale of finished goods,Credit
+2025-05-21,PAY/0055,Payment,Sundry Expenses,Cash,116285.75,0,Being payment made against bill,Cash
+2025-05-24,JOU/0056,Journal,Professional Charges,Sreedhar Consultancy,48035.67,0,Being purchase of raw material as per invoice,Bank
+2025-05-26,PAY/0057,Payment,Sundry Expenses,Petty Cash Imprest,8480.57,0,Being sale of finished goods,Bank
+2025-05-27,PUR/0058,Purchase,Purchases,Kerala Polymers LLP,441906.49,0,Being payment made against bill,Bank
+2025-05-27,JOU/0059,Journal,Professional Charges,Nair & Associates,4708.34,0,Being freight charges on inward material,Bank
+2025-05-28,PUR/0060,Purchase,Purchases,Southern Packaging Co,418798.35,0,Being freight charges on inward material,Credit
+2025-05-29,SAL/0061,Sales,Sales,Thrissur Wholesale Hub,0,20806.04,Being purchase of raw material as per invoice,Bank
+2025-06-03,PUR/0062,Purchase,Purchases,Anand Traders,382444.25,0,Being sale of finished goods,Cash
+2025-06-03,PUR/0063,Purchase,Purchases,Kerala Polymers LLP,385683.75,0,Being expenses incurred for office,Credit
+2025-06-03,PAY/0064,Payment,Sundry Expenses,Petty Cash Imprest,11313.86,0,Being sale of finished goods,Bank
+2025-06-04,PUR/0065,Purchase,Purchases,Vaishnav Steels Pvt Ltd,18774.94,0,Being freight charges on inward material,Bank
+2025-06-05,JOU/0066,Journal,Contract Labour,Perinthalmanna Civil Works,62796.88,0,Being expenses incurred for office,Bank
+2025-06-05,PAY/0067,Payment,Sundry Expenses,Petty Cash Imprest,31994.65,0,Being freight charges on inward material,Bank
+2025-06-07,JOU/0068,Journal,Professional Charges,Nair & Associates,306023.44,0,Being sale of finished goods,Bank
+2025-06-08,PUR/0069,Purchase,Purchases,Southern Packaging Co,111982.11,0,Being expenses incurred for office,Cash
+2025-06-09,PAY/0070,Payment,Repairs & Maintenance,Quick Fix Services,34034.73,0,Being sale of finished goods,Bank
+2025-06-09,SAL/0071,Sales,Sales,Calicut Retail Chain,0,10128.6,Being purchase of raw material as per invoice,Bank
+2025-06-12,PUR/0072,Purchase,Purchases,Southern Packaging Co,207692.31,0,Being freight charges on inward material,Cash
+2025-06-13,PUR/0073,Purchase,Purchases,Vaishnav Steels Pvt Ltd,419977.07,0,Being freight charges on inward material,Credit
+2025-06-13,SAL/0074,Sales,Sales,Thrissur Wholesale Hub,0,73054.11,Being services availed for the month,Bank
+2025-06-14,SAL/0075,Sales,Sales,Thrissur Wholesale Hub,0,97122.78,Being sale of finished goods,Credit
+2025-06-15,SAL/0076,Sales,Sales,Thrissur Wholesale Hub,0,198547.15,Being payment made against bill,Cash
+2025-06-16,JOU/0077,Journal,Professional Charges,Nair & Associates,106326.34,0,Being services availed for the month,Bank
+2025-06-16,SAL/0078,Sales,Sales,Thrissur Wholesale Hub,0,9491.35,Being purchase of raw material as per invoice,Cash
+2025-06-17,PUR/0079,Purchase,Purchases,Southern Packaging Co,40837.45,0,Being sale of finished goods,Bank
+2025-06-22,JOU/0080,Journal,Contract Labour,Thomas Contractors,244513.27,0,Being sale of finished goods,Bank
+2025-06-24,PAY/0081,Payment,Transport Charges,Fast Track Logistics,216069.35,0,Being expenses incurred for office,Bank
+2025-06-25,SAL/0082,Sales,Sales,Thrissur Wholesale Hub,0,38902.42,Being expenses incurred for office,Bank
+2025-06-27,SAL/0083,Sales,Sales,Metro Distributors,0,58002.48,Being payment made against bill,Bank
+2025-06-28,SAL/0084,Sales,Sales,Calicut Retail Chain,0,6101.22,Being freight charges on inward material,Bank
+2025-06-28,SAL/0085,Sales,Sales,Kochi Super Mart,0,6049.41,Being sale of finished goods,Credit
+2025-07-01,SAL/0086,Sales,Sales,Kochi Super Mart,0,28718.53,Being freight charges on inward material,Bank
+2025-07-02,PUR/0087,Purchase,Purchases,Vaishnav Steels Pvt Ltd,4597.49,0,Being sale of finished goods,Credit
+2025-07-07,PUR/0088,Purchase,Purchases,Southern Packaging Co,5327.14,0,Being expenses incurred for office,Cash
+2025-07-07,SAL/0089,Sales,Sales,Calicut Retail Chain,0,65434.23,Being services availed for the month,Cash
+2025-07-08,JOU/0090,Journal,Contract Labour,Perinthalmanna Civil Works,28311.75,0,Being sale of finished goods,Bank
+2025-07-08,PAY/0091,Payment,Repairs & Maintenance,Sunrise Engineering Works,412327.33,0,Being freight charges on inward material,Bank
+2025-07-08,SAL/0092,Sales,Sales,Thrissur Wholesale Hub,0,22274.42,Being purchase of raw material as per invoice,Bank
+2025-07-09,PAY/0093,Payment,Sundry Expenses,Cash,8105.89,0,Being services availed for the month,Bank
+2025-07-12,SAL/0094,Sales,Sales,Metro Distributors,0,12572.93,Being freight charges on inward material,Bank
+2025-07-13,JOU/0095,Journal,Purchases,Anand Traders,136085.41,0,,Credit
+2025-07-14,PUR/0096,Purchase,Purchases,Kerala Polymers LLP,26527.34,0,Being sale of finished goods,Bank
+2025-07-14,PAY/0097,Payment,Repairs & Maintenance,Quick Fix Services,15818.21,0,Being services availed for the month,Credit
+2025-07-15,SAL/0098,Sales,Sales,Calicut Retail Chain,0,40585.91,Being services availed for the month,Bank
+2025-07-16,PAY/0099,Payment,Sundry Expenses,Cash,48500,0,Being expenses paid in cash,Cash
+2025-07-17,PUR/0100,Purchase,Purchases,Kerala Polymers LLP,303273.66,0,Being freight charges on inward material,Bank
+2025-07-17,SAL/0101,Sales,Sales,Metro Distributors,0,4303.16,Being expenses incurred for office,Cash
+2025-07-17,JOU/0102,Journal,Purchases,Anand Traders,254005.06,0,,Credit
+2025-07-20,PUR/0103,Purchase,Purchases,Anand Traders,393804.54,0,Being sale of finished goods,Cash
+2025-07-20,PAY/0104,Payment,Transport Charges,Fast Track Logistics,377984.44,0,Being services availed for the month,Bank
+2025-07-21,SAL/0105,Sales,Sales,Calicut Retail Chain,0,527637.44,Being purchase of raw material as per invoice,Bank
+2025-07-23,PAY/0106,Payment,Transport Charges,Nilambur Carriers,10096.55,0,Being services availed for the month,Credit
+2025-07-25,JOU/0107,Journal,Professional Charges,Nair & Associates,546473.16,0,Being payment made against bill,Cash
+2025-07-25,PAY/0108,Payment,Repairs & Maintenance,Sunrise Engineering Works,163696.96,0,Being sale of finished goods,Bank
+2025-07-26,PUR/0109,Purchase,Purchases,Anand Traders,92505.82,0,Being payment made against bill,Bank
+2025-07-26,PAY/0110,Payment,Repairs & Maintenance,Quick Fix Services,85814.01,0,Being expenses incurred for office,Bank
+2025-07-27,PAY/0111,Payment,Sundry Expenses,Cash,14571.21,0,Being sale of finished goods,Bank
+2025-07-28,JOU/0112,Journal,Professional Charges,Sreedhar Consultancy,240580.8,0,Being purchase of raw material as per invoice,Cash
+2025-07-28,JOU/0113,Journal,Contract Labour,Thomas Contractors,11166.33,0,Being payment made against bill,Cash
+2025-07-28,PAY/0114,Payment,Transport Charges,Fast Track Logistics,6315.98,0,Being expenses incurred for office,Bank
+2025-07-28,SAL/0115,Sales,Sales,Kochi Super Mart,0,236905.57,Being sale of finished goods,Credit
+2025-07-28,SAL/0116,Sales,Sales,Thrissur Wholesale Hub,0,147514.66,Being freight charges on inward material,Credit
+2025-07-29,PAY/0117,Payment,Transport Charges,Fast Track Logistics,67537.41,0,Being services availed for the month,Bank
+2025-07-29,SAL/0118,Sales,Sales,Metro Distributors,0,17633.74,Being payment made against bill,Bank
+2025-07-30,JOU/0119,Journal,Professional Charges,Sreedhar Consultancy,94915.01,0,Being sale of finished goods,Bank
+2025-07-30,PAY/0120,Payment,Transport Charges,Nilambur Carriers,4035.3,0,Being payment made against bill,Bank
+2025-08-01,PUR/0121,Purchase,Purchases,Kerala Polymers LLP,66594.26,0,Being expenses incurred for office,Bank
+2025-08-03,JOU/0122,Journal,Contract Labour,Perinthalmanna Civil Works,115240.75,0,Being payment made against bill,Cash
+2025-08-03,JOU/0123,Journal,Contract Labour,Thomas Contractors,502896.07,0,Being expenses incurred for office,Bank
+2025-08-03,SAL/0124,Sales,Sales,Calicut Retail Chain,0,42370.97,Being sale of finished goods,Bank
+2025-08-04,PAY/0125,Payment,Sundry Expenses,Cash,13793.92,0,Being purchase of raw material as per invoice,Bank
+2025-08-05,PAY/0126,Payment,Transport Charges,Nilambur Carriers,19541.35,0,Being freight charges on inward material,Bank
+2025-08-06,PAY/0127,Payment,Transport Charges,Nilambur Carriers,519293.24,0,Being purchase of raw material as per invoice,Bank
+2025-08-08,PUR/0128,Purchase,Purchases,Kerala Polymers LLP,197939.46,0,Being payment made against bill,Bank
+2025-08-09,PUR/0129,Purchase,Purchases,Malabar Metals Pvt Ltd,5790.12,0,Being services availed for the month,Bank
+2025-08-09,JOU/0130,Journal,Professional Charges,Nair & Associates,6512.75,0,Being purchase of raw material as per invoice,Bank
+2025-08-10,SAL/0131,Sales,Sales,Metro Distributors,0,6124.18,Being services availed for the month,Bank
+2025-08-12,PAY/0132,Payment,Repairs & Maintenance,Quick Fix Services,9112.62,0,Being freight charges on inward material,Bank
+2025-08-12,SAL/0133,Sales,Sales,Kochi Super Mart,0,15931.65,Being expenses incurred for office,Cash
+2025-08-12,PAY/0134,Payment,Purchases,Anand Traders,187450.0,0,Being payment against invoice AT/2025/0912,Bank
+2025-08-13,PUR/0135,Purchase,Purchases,Malabar Metals Pvt Ltd,225490.64,0,Being expenses incurred for office,Bank
+2025-08-14,PUR/0136,Purchase,Purchases,Kerala Polymers LLP,24777.24,0,Being freight charges on inward material,Bank
+2025-08-15,SAL/0137,Sales,Sales,Thrissur Wholesale Hub,0,12478.68,Being sale of finished goods,Bank
+2025-08-15,PAY/0138,Payment,Sundry Expenses,Cash,14309.66,0,Being expenses incurred for office,Bank
+2025-08-16,PUR/0139,Purchase,Purchases,Kerala Polymers LLP,152483.11,0,Being services availed for the month,Credit
+2025-08-16,PAY/0140,Payment,Purchases,Anand Traders,187450.0,0,Being payment against invoice AT/2025/0912,Bank
+2025-08-18,SAL/0141,Sales,Sales,Thrissur Wholesale Hub,0,20746.47,Being expenses incurred for office,Credit
+2025-08-19,PUR/0142,Purchase,Purchases,Malabar Metals Pvt Ltd,443363.45,0,Being purchase of raw material as per invoice,Bank
+2025-08-19,PUR/0143,Purchase,Purchases,Kerala Polymers LLP,50347.6,0,Being sale of finished goods,Bank
+2025-08-19,JOU/0144,Journal,Professional Charges,Legal Edge Advisors,12238.08,0,Being expenses incurred for office,Cash
+2025-08-19,PAY/0145,Payment,Repairs & Maintenance,Quick Fix Services,122238.04,0,Being freight charges on inward material,Bank
+2025-08-19,SAL/0146,Sales,Sales,Metro Distributors,0,10520.27,Being purchase of raw material as per invoice,Bank
+2025-08-19,JOU/0147,Journal,Contract Labour,Perinthalmanna Civil Works,82500,0,Being civil work charges for the month,Credit
+2025-08-20,SAL/0148,Sales,Sales,Thrissur Wholesale Hub,0,16865.55,Being sale of finished goods,Credit
+2025-08-22,PUR/0149,Purchase,Purchases,Vaishnav Steels Pvt Ltd,81043.75,0,Being expenses incurred for office,Credit
+2025-08-22,PUR/0150,Purchase,Purchases,Kerala Polymers LLP,22013.78,0,Being sale of finished goods,Bank
+2025-08-22,PAY/0151,Payment,Sundry Expenses,Cash,20600.05,0,Being expenses incurred for office,Bank
+2025-08-30,JOU/0152,Journal,Professional Charges,Legal Edge Advisors,253975.39,0,Being expenses incurred for office,Cash
+2025-08-30,PAY/0153,Payment,Transport Charges,Nilambur Carriers,153164.83,0,Being freight charges on inward material,Bank
+2025-08-30,PAY/0154,Payment,Repairs & Maintenance,Sunrise Engineering Works,37930.85,0,Being expenses incurred for office,Bank
+2025-08-30,SAL/0155,Sales,Sales,Thrissur Wholesale Hub,0,29267.5,Being payment made against bill,Credit
+2025-08-30,SAL/0156,Sales,Sales,Metro Distributors,0,274991.9,Being services availed for the month,Bank
+2025-09-03,JOU/0157,Journal,Contract Labour,Perinthalmanna Civil Works,18645.78,0,Being purchase of raw material as per invoice,Credit
+2025-09-03,PAY/0158,Payment,Purchases,Kerala Polymers LLP,975000.0,0,Being advance paid,Bank
+2025-09-04,JOU/0159,Journal,Contract Labour,Thomas Contractors,4608.96,0,Being payment made against bill,Credit
+2025-09-06,PUR/0160,Purchase,Purchases,Vaishnav Steels Pvt Ltd,8310.56,0,Being expenses incurred for office,Credit
+2025-09-06,PAY/0161,Payment,Repairs & Maintenance,Sunrise Engineering Works,5747.9,0,Being expenses incurred for office,Credit
+2025-09-08,SAL/0162,Sales,Sales,Kochi Super Mart,0,4730.75,Being payment made against bill,Cash
+2025-09-09,SAL/0163,Sales,Sales,Calicut Retail Chain,0,366898.9,Being services availed for the month,Bank
+2025-09-14,SAL/0164,Sales,Sales,Kochi Super Mart,0,47751.39,Being purchase of raw material as per invoice,Bank
+2025-09-15,SAL/0165,Sales,Sales,Calicut Retail Chain,0,156664.56,Being services availed for the month,Bank
+2025-09-18,PUR/0166,Purchase,Purchases,Malabar Metals Pvt Ltd,151744.43,0,Being expenses incurred for office,Bank
+2025-09-18,REC/0167,Receipt,Purchases,Kerala Polymers LLP,0,975000.0,Being advance refunded,Bank
+2025-09-21,PUR/0168,Purchase,Purchases,Vaishnav Steels Pvt Ltd,14590.11,0,Being freight charges on inward material,Bank
+2025-09-22,PUR/0169,Purchase,Purchases,Anand Traders,27993.94,0,Being freight charges on inward material,Bank
+2025-09-22,SAL/0170,Sales,Sales,Calicut Retail Chain,0,9081.35,Being freight charges on inward material,Cash
+2025-09-24,SAL/0171,Sales,Sales,Calicut Retail Chain,0,11361.98,Being sale of finished goods,Cash
+2025-09-26,PAY/0172,Payment,Transport Charges,Fast Track Logistics,597435.78,0,Being sale of finished goods,Cash
+2025-09-26,SAL/0173,Sales,Sales,Kochi Super Mart,0,9186.75,Being purchase of raw material as per invoice,Bank
+2025-09-27,PUR/0174,Purchase,Purchases,Vaishnav Steels Pvt Ltd,111317.14,0,Being expenses incurred for office,Credit
+2025-09-27,PAY/0175,Payment,Repairs & Maintenance,Sunrise Engineering Works,140507.38,0,Being purchase of raw material as per invoice,Cash
+2025-10-02,JOU/0176,Journal,Transport Charges,Malabar Metals Pvt Ltd,20425.11,0,,Credit
+2025-10-03,PUR/0177,Purchase,Purchases,Anand Traders,50088.24,0,Being services availed for the month,Credit
+2025-10-05,PUR/0178,Purchase,Purchases,Kerala Polymers LLP,83550.4,0,Being freight charges on inward material,Bank
+2025-10-06,PAY/0179,Payment,Transport Charges,Fast Track Logistics,13018.12,0,Being services availed for the month,Bank
+2025-10-06,PAY/0180,Payment,Repairs & Maintenance,Sunrise Engineering Works,215246.72,0,Being freight charges on inward material,Credit
+2025-10-07,PAY/0181,Payment,Transport Charges,Fast Track Logistics,434475.41,0,Being payment made against bill,Bank
+2025-10-09,PUR/0182,Purchase,Purchases,Southern Packaging Co,59538.61,0,Being expenses incurred for office,Bank
+2025-10-09,JOU/0183,Journal,Contract Labour,Perinthalmanna Civil Works,84000,0,Being civil work charges for the month,Credit
+2025-10-10,PUR/0184,Purchase,Purchases,Malabar Metals Pvt Ltd,4996.08,0,Being services availed for the month,Bank
+2025-10-12,PUR/0185,Purchase,Purchases,Anand Traders,396770.6,0,Being services availed for the month,Bank
+2025-10-13,PUR/0186,Purchase,Purchases,Southern Packaging Co,525424.91,0,Being sale of finished goods,Bank
+2025-10-13,JOU/0187,Journal,Professional Charges,Sreedhar Consultancy,98620.45,0,Being payment made against bill,Credit
+2025-10-13,JOU/0188,Journal,Contract Labour,Thomas Contractors,600080.72,0,Being payment made against bill,Bank
+2025-10-14,PUR/0189,Purchase,Purchases,Kerala Polymers LLP,6013.39,0,Being payment made against bill,Credit
+2025-10-15,PAY/0190,Payment,Repairs & Maintenance,Quick Fix Services,258848.11,0,Being sale of finished goods,Bank
+2025-10-15,SAL/0191,Sales,Sales,Metro Distributors,0,536518.59,Being freight charges on inward material,Cash
+2025-10-16,SAL/0192,Sales,Sales,Kochi Super Mart,0,28514.37,Being freight charges on inward material,Bank
+2025-10-17,PUR/0193,Purchase,Purchases,Southern Packaging Co,154087.68,0,Being expenses incurred for office,Bank
+2025-10-18,PAY/0194,Payment,Transport Charges,Nilambur Carriers,6643.69,0,Being sale of finished goods,Credit
+2025-10-19,JOU/0195,Journal,Purchases,Malabar Metals Pvt Ltd,379184.93,0,Being purchase booked,Credit
+2025-10-21,SAL/0196,Sales,Sales,Metro Distributors,0,170717.3,Being expenses incurred for office,Bank
+2025-10-21,SAL/0197,Sales,Sales,Metro Distributors,0,33147.36,Being payment made against bill,Bank
+2025-10-22,JOU/0198,Journal,Contract Labour,Perinthalmanna Civil Works,9141.16,0,Being purchase of raw material as per invoice,Bank
+2025-10-24,PUR/0199,Purchase,Purchases,Kerala Polymers LLP,26255.75,0,Being payment made against bill,Bank
+2025-10-26,PAY/0200,Payment,Transport Charges,Fast Track Logistics,9011.61,0,Being sale of finished goods,Cash
+2025-10-28,PUR/0201,Purchase,Purchases,Malabar Metals Pvt Ltd,14777.39,0,Being freight charges on inward material,Cash
+2025-10-29,SAL/0202,Sales,Sales,Kochi Super Mart,0,227874.98,Being services availed for the month,Bank
+2025-10-31,PUR/0203,Purchase,Purchases,Vaishnav Steels Pvt Ltd,94142.94,0,Being freight charges on inward material,Credit
+2025-11-01,JOU/0204,Journal,Professional Charges,Sreedhar Consultancy,201886.77,0,Being services availed for the month,Credit
+2025-11-01,SAL/0205,Sales,Sales,Calicut Retail Chain,0,236435.91,Being sale of finished goods,Cash
+2025-11-04,PUR/0206,Purchase,Purchases,Anand Traders,87851.87,0,Being expenses incurred for office,Bank
+2025-11-04,SAL/0207,Sales,Sales,Calicut Retail Chain,0,5754.84,Being services availed for the month,Credit
+2025-11-07,PUR/0208,Purchase,Purchases,Anand Traders,7910.16,0,Being freight charges on inward material,Cash
+2025-11-08,SAL/0209,Sales,Sales,Metro Distributors,0,38602.36,Being freight charges on inward material,Bank
+2025-11-09,SAL/0210,Sales,Sales,Metro Distributors,0,174417.25,Being expenses incurred for office,Bank
+2025-11-09,PAY/0211,Payment,Sundry Expenses,Cash,96069.27,0,Being freight charges on inward material,Bank
+2025-11-09,JOU/0212,Journal,Contract Labour,Perinthalmanna Civil Works,81000,0,Being civil work charges for the month,Credit
+2025-11-10,PUR/0213,Purchase,Purchases,Anand Traders,99641.76,0,Being expenses incurred for office,Bank
+2025-11-11,PUR/0214,Purchase,Purchases,Anand Traders,18941.55,0,Being services availed for the month,Bank
+2025-11-11,PAY/0215,Payment,Repairs & Maintenance,Sunrise Engineering Works,5417.18,0,Being sale of finished goods,Bank
+2025-11-11,SAL/0216,Sales,Sales,Kochi Super Mart,0,328675.14,Being sale of finished goods,Cash
+2025-11-12,JOU/0217,Journal,Professional Charges,Sreedhar Consultancy,264591.43,0,Being payment made against bill,Cash
+2025-11-12,JOU/0218,Journal,Professional Charges,Nair & Associates,52845.32,0,Being expenses incurred for office,Cash
+2025-11-14,PUR/0219,Purchase,Purchases,Vaishnav Steels Pvt Ltd,10286.67,0,Being sale of finished goods,Cash
+2025-11-14,PUR/0220,Purchase,Purchases,Malabar Metals Pvt Ltd,55763.23,0,Being purchase of raw material as per invoice,Bank
+2025-11-14,PUR/0221,Purchase,Purchases,Southern Packaging Co,82491.2,0,Being services availed for the month,Cash
+2025-11-14,PAY/0222,Payment,Repairs & Maintenance,Quick Fix Services,9500,0,Being repair charges paid,Cash
+2025-11-14,PAY/0223,Payment,Repairs & Maintenance,Quick Fix Services,9600,0,Being repair charges paid,Cash
+2025-11-14,PAY/0224,Payment,Repairs & Maintenance,Quick Fix Services,9700,0,Being repair charges paid,Cash
+2025-11-14,PAY/0225,Payment,Repairs & Maintenance,Quick Fix Services,9800,0,Being repair charges paid,Cash
+2025-11-14,PAY/0226,Payment,Repairs & Maintenance,Quick Fix Services,9900,0,Being repair charges paid,Cash
+2025-11-14,PAY/0227,Payment,Repairs & Maintenance,Quick Fix Services,10000,0,Being repair charges paid,Cash
+2025-11-16,PUR/0228,Purchase,Purchases,Vaishnav Steels Pvt Ltd,249447.85,0,Being freight charges on inward material,Bank
+2025-11-20,PUR/0229,Purchase,Purchases,Vaishnav Steels Pvt Ltd,104282.59,0,Being purchase of raw material as per invoice,Bank
+2025-11-22,JOU/0230,Journal,Contract Labour,Thomas Contractors,98238.71,0,Being sale of finished goods,Bank
+2025-11-23,SAL/0231,Sales,Sales,Kochi Super Mart,0,205497.28,Being freight charges on inward material,Cash
+2025-11-24,JOU/0232,Journal,Professional Charges,Sreedhar Consultancy,33505.6,0,Being payment made against bill,Bank
+2025-11-25,JOU/0233,Journal,Professional Charges,Sreedhar Consultancy,28699.55,0,Being expenses incurred for office,Bank
+2025-11-25,SAL/0234,Sales,Sales,Metro Distributors,0,10163.96,Being freight charges on inward material,Credit
+2025-11-25,JOU/0235,Journal,Contract Labour,Perinthalmanna Civil Works,78000,0,Being civil work charges for the month,Credit
+2025-11-26,PAY/0236,Payment,Sundry Expenses,Cash,40258.35,0,Being purchase of raw material as per invoice,Credit
+2025-11-27,PAY/0237,Payment,Transport Charges,Nilambur Carriers,75404.41,0,Being purchase of raw material as per invoice,Bank
+2025-11-27,SAL/0238,Sales,Sales,Thrissur Wholesale Hub,0,5240.92,Being payment made against bill,Cash
+2025-11-28,SAL/0239,Sales,Sales,Calicut Retail Chain,0,7919.93,Being sale of finished goods,Bank
+2025-11-28,SAL/0240,Sales,Sales,Thrissur Wholesale Hub,0,196204.07,Being freight charges on inward material,Credit
+2025-11-29,JOU/0241,Journal,Professional Charges,Sreedhar Consultancy,27754.3,0,Being expenses incurred for office,Cash
+2025-11-30,SAL/0242,Sales,Sales,Kochi Super Mart,0,4261.37,Being services availed for the month,Bank
+2025-11-30,JOU/0243,Journal,Purchases,Malabar Metals Pvt Ltd,419742.95,0,Being purchase booked,Credit
+2025-12-01,PUR/0244,Purchase,Purchases,Anand Traders,68647.32,0,Being payment made against bill,Credit
+2025-12-02,JOU/0245,Journal,Contract Labour,Perinthalmanna Civil Works,66640.0,0,Being sale of finished goods,Bank
+2025-12-02,PAY/0246,Payment,Transport Charges,Fast Track Logistics,13903.18,0,Being services availed for the month,Credit
+2025-12-02,PAY/0247,Payment,Repairs & Maintenance,Sunrise Engineering Works,37237.27,0,Being freight charges on inward material,Bank
+2025-12-02,JOU/0248,Journal,Purchases,Anand Traders,157219.19,0,,Credit
+2025-12-03,PUR/0249,Purchase,Purchases,Vaishnav Steels Pvt Ltd,5537.19,0,Being payment made against bill,Bank
+2025-12-03,SAL/0250,Sales,Sales,Metro Distributors,0,34675.08,Being expenses incurred for office,Cash
+2025-12-03,SAL/0251,Sales,Sales,Calicut Retail Chain,0,34680.09,Being freight charges on inward material,Credit
+2025-12-05,SAL/0252,Sales,Sales,Thrissur Wholesale Hub,0,547447.11,Being expenses incurred for office,Bank
+2025-12-06,PUR/0253,Purchase,Purchases,Vaishnav Steels Pvt Ltd,67983.96,0,Being services availed for the month,Cash
+2025-12-06,SAL/0254,Sales,Sales,Kochi Super Mart,0,80843.29,Being expenses incurred for office,Bank
+2025-12-07,PUR/0255,Purchase,Purchases,Malabar Metals Pvt Ltd,11415.66,0,Being purchase of raw material as per invoice,Bank
+2025-12-07,PUR/0256,Purchase,Purchases,Southern Packaging Co,191195.26,0,Being freight charges on inward material,Bank
+2025-12-08,PUR/0257,Purchase,Purchases,Vaishnav Steels Pvt Ltd,175298.12,0,Being purchase of raw material as per invoice,Credit
+2025-12-08,SAL/0258,Sales,Sales,Kochi Super Mart,0,383107.15,Being sale of finished goods,Bank
+2025-12-09,PUR/0259,Purchase,Purchases,Anand Traders,38841.75,0,Being freight charges on inward material,Cash
+2025-12-10,PUR/0260,Purchase,Purchases,Malabar Metals Pvt Ltd,349068.7,0,Being expenses incurred for office,Credit
+2025-12-10,JOU/0261,Journal,Contract Labour,Perinthalmanna Civil Works,19906.32,0,Being payment made against bill,Cash
+2025-12-10,PAY/0262,Payment,Sundry Expenses,Cash,35000,0,Being expenses paid in cash,Cash
+2025-12-11,PUR/0263,Purchase,Purchases,Malabar Metals Pvt Ltd,78864.64,0,Being sale of finished goods,Cash
+2025-12-12,SAL/0264,Sales,Sales,Thrissur Wholesale Hub,0,17642.06,Being sale of finished goods,Bank
+2025-12-13,PAY/0265,Payment,Sundry Expenses,Petty Cash Imprest,80752.91,0,Being sale of finished goods,Bank
+2025-12-14,PUR/0266,Purchase,Purchases,Anand Traders,205036.06,0,Being purchase of raw material as per invoice,Bank
+2025-12-15,PAY/0267,Payment,Repairs & Maintenance,Quick Fix Services,138073.51,0,Being payment made against bill,Bank
+2025-12-19,PUR/0268,Purchase,Purchases,Vaishnav Steels Pvt Ltd,41648.46,0,Being sale of finished goods,Bank
+2025-12-19,PAY/0269,Payment,Transport Charges,Fast Track Logistics,186811.84,0,Being freight charges on inward material,Bank
+2025-12-19,SAL/0270,Sales,Sales,Kochi Super Mart,0,6334.66,Being freight charges on inward material,Cash
+2025-12-21,JOU/0271,Journal,Purchases,Kerala Polymers LLP,109944.3,0,,Credit
+2025-12-23,PUR/0272,Purchase,Purchases,Kerala Polymers LLP,23396.58,0,Being expenses incurred for office,Bank
+2025-12-25,PUR/0273,Purchase,Purchases,Kerala Polymers LLP,141040.41,0,Being purchase of raw material as per invoice,Credit
+2025-12-25,JOU/0274,Journal,Contract Labour,Thomas Contractors,26057.44,0,Being purchase of raw material as per invoice,Bank
+2025-12-26,SAL/0275,Sales,Sales,Metro Distributors,0,542240.45,Being services availed for the month,Bank
+2025-12-27,SAL/0276,Sales,Sales,Metro Distributors,0,161588.91,Being expenses incurred for office,Bank
+2025-12-28,PUR/0277,Purchase,Purchases,Malabar Metals Pvt Ltd,16513.82,0,Being payment made against bill,Bank
+2025-12-28,JOU/0278,Journal,Purchases,Malabar Metals Pvt Ltd,113207.29,0,Being purchase booked,Credit
+2025-12-29,PAY/0279,Payment,Repairs & Maintenance,Sunrise Engineering Works,5766.74,0,Being payment made against bill,Bank
+2025-12-30,PUR/0280,Purchase,Purchases,Anand Traders,9013.53,0,Being payment made against bill,Credit
+2025-12-31,PUR/0281,Purchase,Purchases,Anand Traders,153964.59,0,Being sale of finished goods,Bank
+2025-12-31,SAL/0282,Sales,Sales,Kochi Super Mart,0,25990.55,Being expenses incurred for office,Bank
+2025-12-31,PAY/0283,Payment,Sundry Expenses,Cash,7237.49,0,Being freight charges on inward material,Bank
+2026-01-02,PUR/0284,Purchase,Purchases,Kerala Polymers LLP,16469.76,0,Being purchase of raw material as per invoice,Cash
+2026-01-02,PUR/0285,Purchase,Purchases,Southern Packaging Co,514544.6,0,Being expenses incurred for office,Bank
+2026-01-04,PUR/0286,Purchase,Purchases,Vaishnav Steels Pvt Ltd,571897.79,0,Being freight charges on inward material,Bank
+2026-01-04,SAL/0287,Sales,Sales,Metro Distributors,0,7401.42,Being sale of finished goods,Bank
+2026-01-05,PAY/0288,Payment,Transport Charges,Nilambur Carriers,6118.36,0,Being services availed for the month,Bank
+2026-01-05,PAY/0289,Payment,Repairs & Maintenance,Quick Fix Services,118961.76,0,Being freight charges on inward material,Credit
+2026-01-07,PUR/0290,Purchase,Purchases,Anand Traders,184037.61,0,Being freight charges on inward material,Bank
+2026-01-10,PUR/0291,Purchase,Purchases,Vaishnav Steels Pvt Ltd,18379.19,0,Being services availed for the month,Credit
+2026-01-11,PAY/0292,Payment,Sundry Expenses,Cash,22000,0,Being expenses paid in cash,Cash
+2026-01-12,PAY/0293,Payment,Transport Charges,Fast Track Logistics,352947.09,0,Being payment made against bill,Credit
+2026-01-13,JOU/0294,Journal,Contract Labour,Perinthalmanna Civil Works,79500,0,Being civil work charges for the month,Credit
+2026-01-14,PUR/0295,Purchase,Purchases,Anand Traders,60737.83,0,Being services availed for the month,Bank
+2026-01-14,SAL/0296,Sales,Sales,Kochi Super Mart,0,210302.4,Being services availed for the month,Bank
+2026-01-14,SAL/0297,Sales,Sales,Metro Distributors,0,34584.13,Being expenses incurred for office,Bank
+2026-01-16,PAY/0298,Payment,Sundry Expenses,Petty Cash Imprest,187990.63,0,Being sale of finished goods,Cash
+2026-01-18,JOU/0299,Journal,Purchases,Malabar Metals Pvt Ltd,115436.05,0,Being purchase booked,Credit
+2026-01-19,PUR/0300,Purchase,Purchases,Malabar Metals Pvt Ltd,23013.7,0,Being freight charges on inward material,Bank
+2026-01-20,PAY/0301,Payment,Transport Charges,Nilambur Carriers,134278.39,0,Being payment made against bill,Bank
+2026-01-22,PAY/0302,Payment,Sundry Expenses,Petty Cash Imprest,105864.0,0,Being payment made against bill,Bank
+2026-01-23,SAL/0303,Sales,Sales,Metro Distributors,0,100736.66,Being payment made against bill,Cash
+2026-01-25,JOU/0304,Journal,Contract Labour,Thomas Contractors,605272.61,0,Being freight charges on inward material,Cash
+2026-01-27,PAY/0305,Payment,Repairs & Maintenance,Quick Fix Services,97551.11,0,Being freight charges on inward material,Bank
+2026-01-31,SAL/0306,Sales,Sales,Metro Distributors,0,578685.25,Being expenses incurred for office,Bank
+2026-02-01,PAY/0307,Payment,Sundry Expenses,Petty Cash Imprest,248101.72,0,Being sale of finished goods,Cash
+2026-02-03,JOU/0308,Journal,Contract Labour,Thomas Contractors,304397.06,0,Being payment made against bill,Bank
+2026-02-03,SAL/0309,Sales,Sales,Kochi Super Mart,0,611247.92,Being sale of finished goods,Bank
+2026-02-04,PUR/0310,Purchase,Purchases,Anand Traders,489598.71,0,Being purchase of raw material as per invoice,Bank
+2026-02-05,PAY/0311,Payment,Repairs & Maintenance,Sunrise Engineering Works,132065.86,0,Being freight charges on inward material,Bank
+2026-02-05,PAY/0312,Payment,Sundry Expenses,Cash,61000,0,Being expenses paid in cash,Cash
+2026-02-06,PAY/0313,Payment,Transport Charges,Nilambur Carriers,227871.77,0,Being purchase of raw material as per invoice,Bank
+2026-02-07,JOU/0314,Journal,Contract Labour,Thomas Contractors,381625.39,0,Being freight charges on inward material,Bank
+2026-02-07,PAY/0315,Payment,Repairs & Maintenance,Sunrise Engineering Works,52696.3,0,Being payment made against bill,Bank
+2026-02-07,SAL/0316,Sales,Sales,Thrissur Wholesale Hub,0,9256.31,Being services availed for the month,Bank
+2026-02-08,PUR/0317,Purchase,Purchases,Southern Packaging Co,14337.24,0,Being sale of finished goods,Bank
+2026-02-08,PUR/0318,Purchase,Purchases,Kerala Polymers LLP,7465.22,0,Being payment made against bill,Bank
+2026-02-11,JOU/0319,Journal,Contract Labour,Thomas Contractors,19773.26,0,Being sale of finished goods,Credit
+2026-02-13,PAY/0320,Payment,Transport Charges,Fast Track Logistics,40078.84,0,Being sale of finished goods,Bank
+2026-02-14,PAY/0321,Payment,Repairs & Maintenance,Quick Fix Services,14021.89,0,Being services availed for the month,Bank
+2026-02-14,SAL/0322,Sales,Sales,Thrissur Wholesale Hub,0,65239.09,Being expenses incurred for office,Bank
+2026-02-15,JOU/0323,Journal,Contract Labour,Thomas Contractors,33818.03,0,Being sale of finished goods,Bank
+2026-02-16,JOU/0324,Journal,Purchases,Malabar Metals Pvt Ltd,187493.02,0,,Credit
+2026-02-18,PUR/0325,Purchase,Purchases,Kerala Polymers LLP,135989.75,0,Being purchase of raw material as per invoice,Cash
+2026-02-24,JOU/0326,Journal,Transport Charges,Malabar Metals Pvt Ltd,104952.46,0,,Credit
+2026-02-25,PUR/0327,Purchase,Purchases,Kerala Polymers LLP,7440.0,0,Being services availed for the month,Credit
+2026-02-26,PAY/0328,Payment,Sundry Expenses,Petty Cash Imprest,138413.47,0,Being expenses incurred for office,Bank
+2026-02-27,PUR/0329,Purchase,Purchases,Vaishnav Steels Pvt Ltd,9558.74,0,Being freight charges on inward material,Bank
+2026-02-27,SAL/0330,Sales,Sales,Kochi Super Mart,0,4106.66,Being expenses incurred for office,Bank
+2026-03-01,PUR/0331,Purchase,Purchases,Kerala Polymers LLP,10323.07,0,Being sale of finished goods,Cash
+2026-03-01,PAY/0332,Payment,Sundry Expenses,Cash,18056.88,0,Being expenses incurred for office,Credit
+2026-03-01,JOU/0333,Journal,Purchases,Malabar Metals Pvt Ltd,99104.15,0,Being purchase booked,Credit
+2026-03-01,JOU/0334,Journal,Transport Charges,Vaishnav Steels Pvt Ltd,120353.16,0,,Credit
+2026-03-03,JOU/0335,Journal,Professional Charges,Legal Edge Advisors,48152.18,0,Being payment made against bill,Bank
+2026-03-03,SAL/0336,Sales,Sales,Metro Distributors,0,134942.41,Being sale of finished goods,Cash
+2026-03-04,SAL/0337,Sales,Sales,Thrissur Wholesale Hub,0,209932.24,Being services availed for the month,Bank
+2026-03-05,PUR/0338,Purchase,Purchases,Kerala Polymers LLP,37269.47,0,Being purchase of raw material as per invoice,Bank
+2026-03-05,JOU/0339,Journal,Professional Charges,Nair & Associates,10254.95,0,Being sale of finished goods,Bank
+2026-03-06,PAY/0340,Payment,Transport Charges,Nilambur Carriers,22001.84,0,Being purchase of raw material as per invoice,Credit
+2026-03-07,SAL/0341,Sales,Sales,Kochi Super Mart,0,181958.8,Being purchase of raw material as per invoice,Bank
+2026-03-09,JOU/0342,Journal,Professional Charges,Legal Edge Advisors,7921.58,0,Being sale of finished goods,Cash
+2026-03-10,PUR/0343,Purchase,Purchases,Kerala Polymers LLP,234512.85,0,Being sale of finished goods,Bank
+2026-03-10,SAL/0344,Sales,Sales,Calicut Retail Chain,0,28203.96,Being sale of finished goods,Bank
+2026-03-11,JOU/0345,Journal,Professional Charges,Sreedhar Consultancy,478559.34,0,Being purchase of raw material as per invoice,Credit
+2026-03-14,PAY/0346,Payment,Sundry Expenses,Petty Cash Imprest,19984.27,0,Being services availed for the month,Bank
+2026-03-14,PAY/0347,Payment,Sundry Expenses,Cash,5034.71,0,Being payment made against bill,Bank
+2026-03-15,JOU/0348,Journal,Contract Labour,Thomas Contractors,18004.94,0,Being expenses incurred for office,Bank
+2026-03-17,PUR/0349,Purchase,Purchases,Vaishnav Steels Pvt Ltd,369802.7,0,Being purchase of raw material as per invoice,Cash
+2026-03-21,PUR/0350,Purchase,Purchases,Southern Packaging Co,6882.66,0,Being expenses incurred for office,Bank
+2026-03-21,PUR/0351,Purchase,Purchases,Vaishnav Steels Pvt Ltd,481428.68,0,Being freight charges on inward material,Bank
+2026-03-21,SAL/0352,Sales,Sales,Thrissur Wholesale Hub,0,16491.0,Being services availed for the month,Bank
+2026-03-21,SAL/0353,Sales,Sales,Metro Distributors,0,17347.38,Being sale of finished goods,Bank
+2026-03-22,PAY/0354,Payment,Sundry Expenses,Cash,218602.34,0,Being sale of finished goods,Cash
+2026-03-22,JOU/0355,Journal,Purchases,Malabar Metals Pvt Ltd,201080.78,0,Being purchase booked,Credit
+2026-03-23,PUR/0356,Purchase,Purchases,Kerala Polymers LLP,11446.74,0,Being payment made against bill,Bank
+2026-03-23,SAL/0357,Sales,Sales,Thrissur Wholesale Hub,0,33222.14,Being services availed for the month,Bank
+2026-03-24,PUR/0358,Purchase,Purchases,Vaishnav Steels Pvt Ltd,61505.38,0,Being freight charges on inward material,Bank
+2026-03-24,SAL/0359,Sales,Sales,Calicut Retail Chain,0,103040.8,Being services availed for the month,Cash
+2026-03-25,JOU/0360,Journal,Contract Labour,Perinthalmanna Civil Works,111198.51,0,Being sale of finished goods,Bank
+2026-03-25,SAL/0361,Sales,Sales,Kochi Super Mart,0,16434.52,Being freight charges on inward material,Bank
+2026-03-26,PUR/0362,Purchase,Purchases,Southern Packaging Co,106339.32,0,Being services availed for the month,Bank
+2026-03-26,PUR/0363,Purchase,Purchases,Southern Packaging Co,294771.85,0,Being expenses incurred for office,Cash
+2026-03-27,SAL/0364,Sales,Sales,Metro Distributors,0,379168.09,Being payment made against bill,Bank
+2026-03-28,PAY/0365,Payment,Transport Charges,Fast Track Logistics,208299.59,0,Being freight charges on inward material,Bank
+2026-03-28,JOU/0366,Journal,Professional Charges,Sreedhar Consultancy,300000,0,,Credit
+2026-03-29,PUR/0367,Purchase,Purchases,Malabar Metals Pvt Ltd,64986.22,0,Being freight charges on inward material,Cash
+2026-03-29,PUR/0368,Purchase,Purchases,Anand Traders,7672.95,0,Being payment made against bill,Bank
+2026-03-29,JOU/0369,Journal,Contract Labour,Thomas Contractors,461793.63,0,Being services availed for the month,Credit
+2026-03-29,JOU/0370,Journal,Professional Charges,Sreedhar Consultancy,1000000,0,,Credit
+2026-03-29,JOU/0371,Journal,Purchases,Horizon Supply Agency,2450000.0,0,Being material purchased,Credit
+2026-03-30,PAY/0372,Payment,Transport Charges,Fast Track Logistics,110201.38,0,Being services availed for the month,Cash
+2026-03-30,JOU/0373,Journal,Professional Charges,Sreedhar Consultancy,250000,0,,Credit
+2026-03-31,SAL/0374,Sales,Sales,Kochi Super Mart,0,42840.17,Being expenses incurred for office,Credit
+2026-03-31,JOU/0375,Journal,Professional Charges,Sreedhar Consultancy,500000,0,,Credit

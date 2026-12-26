@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LedgerLens - Ledger Scrutiny Dashboard</title>
+<meta name="description" content="AI assisted ledger scrutiny dashboard for Chartered Accountants.">
+<meta name="theme-color" content="#257de0">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="wrap">
+
+  <header class="masthead">
+    <div class="brand">
+      <div class="brand-mark">LL</div>
+      <div>
+        <h1>LedgerLens</h1>
+        <div class="sub" id="sub">Loading the scrutiny output&hellip;</div>
+      </div>
+    </div>
+    <div class="controls">
+      <button class="ghost" id="toggle-tables" type="button">Show data tables</button>
+      <button class="ghost" id="toggle-theme" type="button">Dark mode</button>
+      <button class="ghost" id="print" type="button">Print or save as PDF</button>
+    </div>
+  </header>
+
+  <div id="loading" class="loading">
+    Reading <code>data/findings.json</code>&hellip;
+  </div>
+
+  <main id="app" class="hidden">
+
+    <section class="card" id="risk-card">
+      <div class="risk">
+        <div>
+          <div class="kpi-label">Risk score</div>
+          <div class="risk-figure"><span id="risk-score">0</span><span class="risk-of"> / 100</span></div>
+        </div>
+        <div style="flex:1 1 320px; min-width:260px;">
+          <span class="pill" id="risk-pill"><span class="dot"></span><span id="risk-band"></span></span>
+          <div class="risk-bar"><span id="risk-fill"></span></div>
+          <p style="margin:12px 0 0; font-size:13.5px;" id="risk-guidance"></p>
+        </div>
+      </div>
+    </section>
+
+    <h2>The file at a glance</h2>
+    <div class="grid kpis" id="kpis"></div>
+
+    <h2>Where the value sits</h2>
+    <div class="grid two">
+      <div class="card">
+        <div class="chart-title">Value of entries by month</div>
+        <div class="chart-note">Absolute value of debits and credits posted in each month.</div>
+        <div id="chart-monthly"></div>
+        <div class="table-view hidden" id="table-monthly"></div>
+      </div>
+      <div class="card">
+        <div class="chart-title">Ten largest parties by value</div>
+        <div class="chart-note">Concentration of transactions across counterparties.</div>
+        <div id="chart-parties"></div>
+        <div class="table-view hidden" id="table-parties"></div>
+      </div>
+    </div>
+
+    <h2>Observations raised</h2>
+    <div class="grid kpis" id="severity-tiles" style="margin-bottom:14px;"></div>
+    <div id="findings"></div>
+
+    <h2>Benford first digit test</h2>
+    <div class="card">
+      <div class="chart-title">Leading digit frequency against the Benford expectation</div>
+      <div class="chart-note" id="benford-note"></div>
+      <div id="chart-benford"></div>
+      <div class="legend">
+        <span><span class="swatch" style="background:var(--series-1)"></span>Observed</span>
+        <span><span class="swatch" style="background:var(--series-2)"></span>Benford expectation</span>
+      </div>
+      <div class="table-view hidden" id="table-benford"></div>
+    </div>
+
+    <section id="ratios-section">
+      <h2>Ratio analysis from the trial balance</h2>
+      <div class="card" id="ratios-card"></div>
+    </section>
+
+    <footer class="foot">
+      <p><strong>Limitation of the tool.</strong> LedgerLens reads the data placed before
+      it. It cannot confirm that the data is complete, it does not read the supporting
+      documents, and it expresses no opinion. Each observation is a pointer for the audit
+      team, and the conclusion on it stays with the auditor.</p>
+      <p>Capstone Project, AI for Chartered Accountants Level 2, The Institute of
+      Chartered Accountants of India. Built by Praveen P K, ACA.</p>
+    </footer>
+
+  </main>
+</div>
+
+<div class="tooltip" id="tooltip" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+<script>
+  if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("service-worker.js").catch(function () {});
+    });
+  }
+</script>
+</body>
+</html>
