@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LedgerLens - Ledger Scrutiny Dashboard</title>
+<meta name="description" content="AI assisted ledger scrutiny dashboard for Chartered Accountants.">
+<meta name="theme-color" content="#257de0">
+
+<style>
+/* LedgerLens dashboard
+   Colours follow a validated categorical palette; every chart is drawn as inline
+   SVG so the dashboard works with no internet connection. */
+
+:root {
+  color-scheme: light;
+  --surface-1: #ffffff;
+  --page: #f9f9f9;
+  --text-primary: #191919;
+  --text-secondary: #666666;
+  --grid: #e7e7e7;
+  --axis: #c2c2c2;
+  --border: rgba(11, 11, 11, 0.10);
+  --series-1: #257de0;
+  --series-2: #f47230;
+  --series-3: #00b894;
+  --status-good: #0aac23;
+  --status-warning: #fbb315;
+  --status-serious: #f18a59;
+  --status-critical: #dc3c3d;
+  --label-on-fill: #ffffff;
+  --radius: 10px;
+  --shadow: 0 1px 2px rgba(11, 11, 11, 0.05), 0 8px 24px rgba(11, 11, 11, 0.04);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --surface-1: #191919;
+  --page: #0b0b0b;
+  --text-primary: #efefef;
+  --text-secondary: #9c9c9c;
+  --grid: #303030;
+  --axis: #474747;
+  --border: rgba(255, 255, 255, 0.10);
+  --series-1: #338ced;
+  --series-2: #e76624;
+  --series-3: #00a888;
+  --shadow: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --surface-1: #191919;
+    --page: #0b0b0b;
+    --text-primary: #efefef;
+    --text-secondary: #9c9c9c;
+    --grid: #303030;
+    --axis: #474747;
+    --border: rgba(255, 255, 255, 0.10);
+    --series-1: #338ced;
+    --series-2: #e76624;
+    --series-3: #00a888;
+    --shadow: none;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--text-primary);
+  font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wrap { max-width: 1180px; margin: 0 auto; padding: 28px 20px 72px; }
+
+header.masthead {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: flex-end;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 20px;
+  margin-bottom: 28px;
+}
+
+.brand { display: flex; align-items: center; gap: 12px; }
+
+.brand-mark {
+  width: 40px; height: 40px; border-radius: 9px;
+  background: var(--series-1);
+  display: grid; place-items: center;
+  color: #fff; font-weight: 700; font-size: 17px; letter-spacing: -0.5px;
+}
+
+h1 { font-size: 21px; margin: 0; letter-spacing: -0.3px; }
+.sub { color: var(--text-secondary); font-size: 13px; margin-top: 2px; }
+
+.controls { display: flex; gap: 8px; align-items: center; }
+
+button.ghost {
+  background: var(--surface-1);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 7px 13px;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+button.ghost:hover { border-color: var(--axis); }
+
+h2 {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-secondary);
+  font-weight: 600;
+  margin: 36px 0 14px;
+}
+
+.card {
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 18px 20px;
+}
+
+.grid { display: grid; gap: 14px; }
+.grid.kpis { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+.grid.two { grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); }
+
+.kpi-label {
+  font-size: 12px; color: var(--text-secondary);
+  text-transform: uppercase; letter-spacing: 0.06em;
+}
+.kpi-value { font-size: 26px; font-weight: 650; letter-spacing: -0.5px; margin-top: 4px; }
+.kpi-note { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
+
+/* Risk gauge */
+.risk { display: flex; gap: 22px; align-items: center; flex-wrap: wrap; }
+.risk-figure { font-size: 52px; font-weight: 700; letter-spacing: -2px; line-height: 1; }
+.risk-of { font-size: 15px; font-weight: 400; color: var(--text-secondary); }
+.risk-bar { height: 8px; border-radius: 4px; background: var(--grid); overflow: hidden; margin-top: 12px; }
+.risk-bar > span { display: block; height: 100%; border-radius: 4px; }
+
+.pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 12px; font-weight: 600;
+  padding: 3px 9px; border-radius: 999px;
+  border: 1px solid var(--border);
+}
+.pill .dot { width: 8px; height: 8px; border-radius: 50%; }
+
+/* Findings */
+.finding {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-1);
+  margin-bottom: 10px;
+  overflow: hidden;
+}
+.finding > summary {
+  cursor: pointer; padding: 15px 18px; list-style: none;
+  display: flex; gap: 14px; align-items: center; flex-wrap: wrap;
+}
+.finding > summary::-webkit-details-marker { display: none; }
+.finding > summary:hover { background: color-mix(in srgb, var(--series-1) 4%, var(--surface-1)); }
+.finding-code {
+  font-variant-numeric: tabular-nums; font-weight: 700; font-size: 12px;
+  color: var(--text-secondary); min-width: 30px;
+}
+.finding-title { font-weight: 600; flex: 1 1 240px; }
+.finding-stat { font-size: 13px; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+.finding-body { padding: 4px 18px 20px; border-top: 1px solid var(--border); }
+.finding-body p { margin: 14px 0 0; }
+.finding-body .label {
+  font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em;
+  color: var(--text-secondary); font-weight: 600;
+}
+
+table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 10px; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+th { color: var(--text-secondary); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+tbody tr:last-child td { border-bottom: none; }
+
+/* Charts */
+.chart-title { font-weight: 600; font-size: 14px; margin-bottom: 2px; }
+.chart-note { font-size: 12px; color: var(--text-secondary); margin-bottom: 10px; }
+svg { display: block; width: 100%; height: auto; overflow: visible; }
+.tick { font-size: 11px; fill: var(--text-secondary); }
+.gridline { stroke: var(--grid); stroke-width: 1; }
+.baseline { stroke: var(--axis); stroke-width: 1; }
+
+.legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 12px; color: var(--text-secondary); margin-top: 10px; }
+.legend span.swatch { width: 10px; height: 10px; border-radius: 2px; display: inline-block; margin-right: 6px; }
+
+.tooltip {
+  position: fixed; pointer-events: none; z-index: 50;
+  background: var(--surface-1); color: var(--text-primary);
+  border: 1px solid var(--border); border-radius: 8px;
+  padding: 8px 11px; font-size: 12.5px; line-height: 1.4;
+  box-shadow: 0 6px 20px rgba(11, 11, 11, 0.16);
+  opacity: 0; transition: opacity 0.1s;
+  max-width: 260px;
+}
+.tooltip.on { opacity: 1; }
+.tooltip b { font-variant-numeric: tabular-nums; }
+
+.hidden { display: none !important; }
+
+footer.foot {
+  margin-top: 48px; padding-top: 20px;
+  border-top: 1px solid var(--border);
+  font-size: 12.5px; color: var(--text-secondary);
+}
+
+.loading { padding: 60px 0; text-align: center; color: var(--text-secondary); }
+
+@media print {
+  body { background: #fff; }
+  .controls, .tooltip { display: none; }
+  .finding-body { display: block !important; }
+  .card, .finding { break-inside: avoid; box-shadow: none; }
+}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="masthead">
+    <div class="brand">
+      <div class="brand-mark">LL</div>
+      <div>
+        <h1>LedgerLens</h1>
+        <div class="sub" id="sub">Loading the scrutiny output&hellip;</div>
+      </div>
+    </div>
+    <div class="controls">
+      <button class="ghost" id="toggle-tables" type="button">Show data tables</button>
+      <button class="ghost" id="toggle-theme" type="button">Dark mode</button>
+      <button class="ghost" id="print" type="button">Print or save as PDF</button>
+    </div>
+  </header>
+
+  <div id="loading" class="loading">
+    Reading <code>data/findings.json</code>&hellip;
+  </div>
+
+  <main id="app" class="hidden">
+
+    <section class="card" id="risk-card">
+      <div class="risk">
+        <div>
+          <div class="kpi-label">Risk score</div>
+          <div class="risk-figure"><span id="risk-score">0</span><span class="risk-of"> / 100</span></div>
+        </div>
+        <div style="flex:1 1 320px; min-width:260px;">
+          <span class="pill" id="risk-pill"><span class="dot"></span><span id="risk-band"></span></span>
+          <div class="risk-bar"><span id="risk-fill"></span></div>
+          <p style="margin:12px 0 0; font-size:13.5px;" id="risk-guidance"></p>
+        </div>
+      </div>
+    </section>
+
+    <h2>The file at a glance</h2>
+    <div class="grid kpis" id="kpis"></div>
+
+    <h2>Where the value sits</h2>
+    <div class="grid two">
+      <div class="card">
+        <div class="chart-title">Value of entries by month</div>
+        <div class="chart-note">Absolute value of debits and credits posted in each month.</div>
+        <div id="chart-monthly"></div>
+        <div class="table-view hidden" id="table-monthly"></div>
+      </div>
+      <div class="card">
+        <div class="chart-title">Ten largest parties by value</div>
+        <div class="chart-note">Concentration of transactions across counterparties.</div>
+        <div id="chart-parties"></div>
+        <div class="table-view hidden" id="table-parties"></div>
+      </div>
+    </div>
+
+    <h2>Observations raised</h2>
+    <div class="grid kpis" id="severity-tiles" style="margin-bottom:14px;"></div>
+    <div id="findings"></div>
+
+    <h2>Benford first digit test</h2>
+    <div class="card">
+      <div class="chart-title">Leading digit frequency against the Benford expectation</div>
+      <div class="chart-note" id="benford-note"></div>
+      <div id="chart-benford"></div>
+      <div class="legend">
+        <span><span class="swatch" style="background:var(--series-1)"></span>Observed</span>
+        <span><span class="swatch" style="background:var(--series-2)"></span>Benford expectation</span>
+      </div>
+      <div class="table-view hidden" id="table-benford"></div>
+    </div>
+
+    <section id="ratios-section">
+      <h2>Ratio analysis from the trial balance</h2>
+      <div class="card" id="ratios-card"></div>
+    </section>
+
+    <footer class="foot">
+      <p><strong>Limitation of the tool.</strong> LedgerLens reads the data placed before
+      it. It cannot confirm that the data is complete, it does not read the supporting
+      documents, and it expresses no opinion. Each observation is a pointer for the audit
+      team, and the conclusion on it stays with the auditor.</p>
+      <p>Capstone Project, AI for Chartered Accountants Level 2, The Institute of
+      Chartered Accountants of India. Built by Praveen P K, ACA.</p>
+    </footer>
+
+  </main>
+</div>
+
+<div class="tooltip" id="tooltip" role="status" aria-live="polite"></div>
+
+<script>
+window.__LEDGERLENS_DATA__ = {"meta": {"client_name": "Demo Manufacturing Pvt Ltd", "generated_at": "26-12-2026 22:34", "period_from": "01-04-2025", "period_to": "31-03-2026", "total_entries": 375, "total_value": 53187996.09, "flagged_entries": 229, "unique_parties": 21, "unique_ledgers": 7}, "risk": {"score": 49, "band": "Moderate", "guidance": "Test the high severity findings in full and sample the rest."}, "findings": [{"code": "R06", "title": "TDS thresholds crossed with no deduction traced", "severity": "High", "basis": "Sections 194C, 194J of the Income tax Act, 1961", "why_it_matters": "Once the annual aggregate for a party crosses the threshold, tax has to be deducted on the whole of it. A shortfall attracts disallowance of 30 per cent of the expense along with interest under section 201.", "suggested_action": "Reconcile the party-wise aggregate with Form 26Q for all four quarters. Report any shortfall in clause 34 of Form 3CD and quantify the disallowance under section 40(a)(ia).", "count": 90, "value": 15110495.24, "vouchers": [{"date": "29-03-2026", "voucher_no": "JOU/0370", "voucher_type": "Journal", "ledger": "Professional Charges", "party": "Sreedhar Consultancy", "amount": 1000000.0, "narration": "(no narration)"}, {"date": "25-01-2026", "voucher_no": "JOU/0304", "voucher_type": "Journal", "ledger": "Contract Labour", "party": "Thomas Contractors", "amount": 605272.61, "narration": "Being freight charges on inward material"}, {"date": "13-10-2025", "voucher_no": "JOU/0188", "voucher_type": "Journal", "ledger": "Contract Labour", "party": "Thomas Contractors", "amount": 600080.72, "narration": "Being payment made against bill"}, {"date": "26-09-2025", "voucher_no": "PAY/0172", "voucher_type": "Payment", "ledger": "Transport Charges", "party": "Fast Track Logistics", "amount": 597435.78, "narration": "Being sale of finished goods"}, {"date": "25-07-2025", "voucher_no": "JOU/0107", "voucher_type": "Journal", "ledger": "Professional Charges", "party": "Nair & Associates", "amount": 546473.16, "narration": "Being payment made against bill"}, {"date": "06-08-2025", "voucher_no": "PAY/0127", "voucher_type": "Payment", "ledger": "Transport Charges", "party": "Nilambur Carriers", "amount": 519293.24, "narration": "Being purchase of raw material as per invoice"}, {"date": "03-05-2025", "voucher_no": "JOU/0038", "voucher_type": "Journal", "ledger": "Professional Charges", "party": "Legal Edge Advisors", "amount": 518175.76, "narration": "Being freight charges on inward material"}, {"date": "02-04-2025", "voucher_no": "JOU/0005", "voucher_type": "Journal", "ledger": "Professional Charges", "party": "Legal Edge Advisors", "amount": 513794.17, "narration": "Being sale of finished goods"}, {"date": "03-08-2025", "voucher_no": "JOU/0123", "voucher_type": "Journal", "ledger": "Contract Labour", "party": "Thomas Contractors", "amount": 502896.07, "narration": "Being expenses incurred for office"}, {"date": "31-03-2026", "voucher_no": "JOU/0375", "voucher_type": "Journal", "ledger": "Professional Charges", "party": "Sreedhar Consultancy", "amount": 500000.0, "narration": "(no narration)"}, {"date": "11-03-2026", "voucher_no": "JOU/0345", "voucher_type": "Journal", "ledger": "Professional Charges", "party": "Sreedhar Consultancy", "amount": 478559.34, "narration": "Being purchase of raw material as per invoice"}, {"date": "29-03-2026", "voucher_no": "JOU/0369", "voucher_type": "Journal", "ledger": "Contract Labour", "party": "Thomas Contractors", "amount": 461793.63, "narration": "Being services availed for the month"}, {"date": "07-10-2025", "voucher_no": "PAY/0181", "voucher_type": "Payment", "ledger": "Transport Charges", "party": "Fast Track Logistics", "amount": 434475.41, "narration": "Being payment made against bill"}, {"date": "18-04-2025", "voucher_no": "PAY/0023", "voucher_type": "Payment", "ledger": "Transport Charges", "party": "Fast Track Logistics", "amount": 429333.96, "narration": "Being purchase of raw material as per invoice"}, {"date": "07-02-2026", "voucher_no": "JOU/0314", "voucher_type": "Journal", "ledger": "Contract Labour", "party": "Thomas Contractors", "amount": 381625.39, "narration": "Being freight charges on inward material"}, {"date": "20-07-2025", "voucher_no": "PAY/0104", "voucher_type": "Payment", "ledger": "Transport Charges", "party": "Fast Track Logistics", "amount": 377984.44, "narration": "Being services availed for the month"}, {"date": "12-01-2026", "voucher_no": "PAY/0293", "voucher_type": "Payment", "ledger": "Transport Charges", "party": "Fast Track Logistics", "amount": 352947.09, "narration": "Being payment made against bill"}, {"date": "07-06-2025", "voucher_no": "JOU/0068", "voucher_type": "Journal", "ledger": "Professional Charges", "party": "Nair & Associates", "amount": 306023.44, "narration": "Being sale of finished goods"}, {"date": "03-02-2026", "voucher_no": "JOU/0308", "voucher_type": "Journal", "ledger": "Contract Labour", "party": "Thomas Contractors", "amount": 304397.06, "narration": "Being payment made against bill"}, {"date": "28-03-2026", "voucher_no": "JOU/0366", "voucher_type": "Journal", "ledger": "Professional Charges", "party": "Sreedhar Consultancy", "amount": 300000.0, "narration": "(no narration)"}, {"date": "12-11-2025", "voucher_no": "JOU/0217", "voucher_type": "Journal", "ledger": "Professional Charges", "party": "Sreedhar Consultancy", "amount": 264591.43, "narration": "Being payment made against bill"}, {"date": "30-08-2025", "voucher_no": "JOU/0152", "voucher_type": "Journal", "ledger": "Professional Charges", "party": "Legal Edge Advisors", "amount": 253975.39, "narration": "Being expenses incurred for office"}, {"date": "30-03-2026", "voucher_no": "JOU/0373", "voucher_type": "Journal", "ledger": "Professional Charges", "party": "Sreedhar Consultancy", "amount": 250000.0, "narration": "(no narration)"}, {"date": "22-06-2025", "voucher_no": "JOU/0080", "voucher_type": "Journal", "ledger": "Contract Labour", "party": "Thomas Contractors", "amount": 244513.27, "narration": "Being sale of finished goods"}, {"date": "28-07-2025", "voucher_no": "JOU/0112", "voucher_type": "Journal", "ledger": "Professional Charges", "party": "Sreedhar Consultancy", "amount": 240580.8, "narration": "Being purchase of raw material as per invoice"}]}, {"code": "R03", "title": "Cash payments above Rs 10,000", "severity": "High", "basis": "Section 40A(3) of the Income tax Act, 1961", "why_it_matters": "A single day's cash payment to one person above the ceiling is disallowed outright while computing business income, so the entry carries a direct tax cost.", "suggested_action": "Confirm the mode of payment from the bank statement or cash book. If the payment is genuinely in cash, check whether rule 6DD covers it, and otherwise report the disallowance in clause 21(d) of Form 3CD.", "count": 61, "value": 8375026.63, "vouchers": [{"date": "25-01-2026", "voucher_no": "JOU/0304", "voucher_type": "Journal", "ledger": "Contract Labour", "party": "Thomas Contractors", "amount": 605272.61, "narration": "Being freight charges on inward material"}, {"date": "26-09-2025", "voucher_no": "PAY/0172", "voucher_type": "Payment", "ledger": "Transport Charges", "party": "Fast Track Logistics", "amount": 597435.78, "narration": "Being sale of finished goods"}, {"date": "25-07-2025", "voucher_no": "JOU/0107", "voucher_type": "Journal", "ledger": "Professional Charges", "party": "Nair & Associates", "amount": 546473.16, "narration": "Being payment made against bill"}, {"date": "06-04-2025", "voucher_no": "PUR/0008", "voucher_type": "Purchase", "ledger": "Purchases", "party": "Kerala Polymers LLP", "amount": 538978.3, "narration": "Being services availed for the month"}, {"date": "20-07-2025", "voucher_no": "PUR/0103", "voucher_type": "Purchase", "ledger": "Purchases", "party": "Anand Traders", "amount": 393804.54, "narration": "Being sale of finished goods"}, {"date": "03-06-2025", "voucher_no": "PUR/0062", "voucher_type": "Purchase", "ledger": "Purchases", "party": "Anand Traders", "amount": 382444.25, "narration": "Being sale of finished goods"}, {"date": "17-03-2026", "voucher_no": "PUR/0349", "voucher_type": "Purchase", "ledger": "Purchases", "party": "Vaishnav Steels Pvt Ltd", "amount": 369802.7, "narration": "Being purchase of raw material as per invoice"}, {"date": "26-03-2026", "voucher_no": "PUR/0363", "voucher_type": "Purchase", "ledger": "Purchases", "party": "Southern Packaging Co", "amount": 294771.85, "narration": "Being expenses incurred for office"}, {"date": "12-04-2025", "voucher_no": "PAY/0016", "voucher_type": "Payment", "ledger": "Sundry Expenses", "party": "Cash", "amount": 265519.63, "narration": "Being services availed for the month"}, {"date": "12-11-2025", "voucher_no": "JOU/0217", "voucher_type": "Journal", "ledger": "Professional Charges", "party": "Sreedhar Consultancy", "amount": 264591.43, "narration": "Being payment made against bill"}, {"date": "30-08-2025", "voucher_no": "JOU/0152", "voucher_type": "Journal", "ledger": "Professional Charges", "party": "Legal Edge Advisors", "amount": 253975.39, "narration": "Being expenses incurred for office"}, {"date": "01-02-2026", "voucher_no": "PAY/0307", "voucher_type": "Payment", "ledger": "Sundry Expenses", "party": "Petty Cash Imprest", "amount": 248101.72, "narration": "Being sale of finished goods"}, {"date": "28-07-2025", "voucher_no": "JOU/0112", "voucher_type": "Journal", "ledger": "Professional Charges", "party": "Sreedhar Consultancy", "amount": 240580.8, "narration": "Being purchase of raw material as per invoice"}, {"date": "22-03-2026", "voucher_no": "PAY/0354", "voucher_type": "Payment", "ledger": "Sundry Expenses", "party": "Cash", "amount": 218602.34, "narration": "Being sale of finished goods"}, {"date": "20-04-2025", "voucher_no": "PAY/0025", "voucher_type": "Payment", "ledger": "Repairs & Maintenance", "party": "Sunrise Engineering Works", "amount": 214773.77, "narration": "Being sale of finished goods"}, {"date": "12-06-2025", "voucher_no": "PUR/0072", "voucher_type": "Purchase", "ledger": "Purchases", "party": "Southern Packaging Co", "amount": 207692.31, "narration": "Being freight charges on inward material"}, {"date": "16-01-2026", "voucher_no": "PAY/0298", "voucher_type": "Payment", "ledger": "Sundry Expenses", "party": "Petty Cash Imprest", "amount": 187990.63, "narration": "Being sale of finished goods"}, {"date": "07-04-2025", "voucher_no": "PAY/0010", "voucher_type": "Payment", "ledger": "Sundry Expenses", "party": "Petty Cash Imprest", "amount": 173660.96, "narration": "Being sale of finished goods"}, {"date": "24-04-2025", "voucher_no": "JOU/0027", "voucher_type": "Journal", "ledger": "Contract Labour", "party": "Perinthalmanna Civil Works", "amount": 160665.92, "narration": "Being freight charges on inward material"}, {"date": "27-09-2025", "voucher_no": "PAY/0175", "voucher_type": "Payment", "ledger": "Repairs & Maintenance", "party": "Sunrise Engineering Works", "amount": 140507.38, "narration": "Being purchase of raw material as per invoice"}, {"date": "26-02-2026", "voucher_no": "PAY/0328", "voucher_type": "Payment", "ledger": "Sundry Expenses", "party": "Petty Cash Imprest", "amount": 138413.47, "narration": "Being expenses incurred for office"}, {"date": "18-02-2026", "voucher_no": "PUR/0325", "voucher_type": "Purchase", "ledger": "Purchases", "party": "Kerala Polymers LLP", "amount": 135989.75, "narration": "Being purchase of raw material as per invoice"}, {"date": "21-05-2025", "voucher_no": "PAY/0055", "voucher_type": "Payment", "ledger": "Sundry Expenses", "party": "Cash", "amount": 116285.75, "narration": "Being payment made against bill"}, {"date": "03-08-2025", "voucher_no": "JOU/0122", "voucher_type": "Journal", "ledger": "Contract Labour", "party": "Perinthalmanna Civil Works", "amount": 115240.75, "narration": "Being payment made against bill"}, {"date": "08-06-2025", "voucher_no": "PUR/0069", "voucher_type": "Purchase", "ledger": "Purchases", "party": "Southern Packaging Co", "amount": 111982.11, "narration": "Being expenses incurred for office"}]}, {"code": "R02", "title": "Journals passed in the last week of the year", "severity": "High", "basis": "SA 330 and SA 240 - journal entry testing and cut-off", "why_it_matters": "Entries concentrated in the final days of the year are the classic place for cut-off errors and for results to be shaped. They often carry no third party document behind them.", "suggested_action": "Vouch each journal to its supporting document, confirm the period it belongs to, and check whether a reversal was passed in April.", "count": 7, "value": 5072992.14, "vouchers": [{"date": "29-03-2026", "voucher_no": "JOU/0371", "voucher_type": "Journal", "ledger": "Purchases", "party": "Horizon Supply Agency", "amount": 2450000.0, "narration": "Being material purchased"}, {"date": "29-03-2026", "voucher_no": "JOU/0370", "voucher_type": "Journal", "ledger": "Professional Charges", "party": "Sreedhar Consultancy", "amount": 1000000.0, "narration": "(no narration)"}, {"date": "31-03-2026", "voucher_no": "JOU/0375", "voucher_type": "Journal", "ledger": "Professional Charges", "party": "Sreedhar Consultancy", "amount": 500000.0, "narration": "(no narration)"}, {"date": "29-03-2026", "voucher_no": "JOU/0369", "voucher_type": "Journal", "ledger": "Contract Labour", "party": "Thomas Contractors", "amount": 461793.63, "narration": "Being services availed for the month"}, {"date": "28-03-2026", "voucher_no": "JOU/0366", "voucher_type": "Journal", "ledger": "Professional Charges", "party": "Sreedhar Consultancy", "amount": 300000.0, "narration": "(no narration)"}, {"date": "30-03-2026", "voucher_no": "JOU/0373", "voucher_type": "Journal", "ledger": "Professional Charges", "party": "Sreedhar Consultancy", "amount": 250000.0, "narration": "(no narration)"}, {"date": "25-03-2026", "voucher_no": "JOU/0360", "voucher_type": "Journal", "ledger": "Contract Labour", "party": "Perinthalmanna Civil Works", "amount": 111198.51, "narration": "Being sale of finished goods"}]}, {"code": "R05", "title": "Possible duplicate payments", "severity": "High", "basis": "SA 315 - risk of error in the purchase and payment cycle", "why_it_matters": "An identical amount paid to the same party within a few days is most often one invoice paid twice, which leaves the company out of pocket and the creditor's account understated.", "suggested_action": "Match each leg to its invoice number and bank reference. Where the payment is duplicated, confirm whether a refund or an adjustment was received and whether it has been accounted.", "count": 2, "value": 374900.0, "vouchers": [{"date": "12-08-2025", "voucher_no": "PAY/0134", "voucher_type": "Payment", "ledger": "Purchases", "party": "Anand Traders", "amount": 187450.0, "narration": "Being payment against invoice AT/2025/0912"}, {"date": "16-08-2025", "voucher_no": "PAY/0140", "voucher_type": "Payment", "ledger": "Purchases", "party": "Anand Traders", "amount": 187450.0, "narration": "Being payment against invoice AT/2025/0912"}]}, {"code": "R04", "title": "Payments split to stay below the cash limit", "severity": "High", "basis": "Section 40A(3) read with section 269ST", "why_it_matters": "Three or more payments to the same party on the same day, each sitting just below the ceiling, suggests one larger payment broken up. The limit applies to the aggregate paid to a person in a day, so splitting does not save the disallowance.", "suggested_action": "Aggregate the day's payments party-wise and test the total against the limit. Ask management why the payment was made in parts.", "count": 5, "value": 48500.0, "vouchers": [{"date": "14-11-2025", "voucher_no": "PAY/0226", "voucher_type": "Payment", "ledger": "Repairs & Maintenance", "party": "Quick Fix Services", "amount": 9900.0, "narration": "Being repair charges paid"}, {"date": "14-11-2025", "voucher_no": "PAY/0225", "voucher_type": "Payment", "ledger": "Repairs & Maintenance", "party": "Quick Fix Services", "amount": 9800.0, "narration": "Being repair charges paid"}, {"date": "14-11-2025", "voucher_no": "PAY/0224", "voucher_type": "Payment", "ledger": "Repairs & Maintenance", "party": "Quick Fix Services", "amount": 9700.0, "narration": "Being repair charges paid"}, {"date": "14-11-2025", "voucher_no": "PAY/0223", "voucher_type": "Payment", "ledger": "Repairs & Maintenance", "party": "Quick Fix Services", "amount": 9600.0, "narration": "Being repair charges paid"}, {"date": "14-11-2025", "voucher_no": "PAY/0222", "voucher_type": "Payment", "ledger": "Repairs & Maintenance", "party": "Quick Fix Services", "amount": 9500.0, "narration": "Being repair charges paid"}]}, {"code": "R01", "title": "Round sum entries", "severity": "Medium", "basis": "SA 240 - the auditor's responsibilities relating to fraud", "why_it_matters": "Genuine trade transactions rarely land on an exact multiple of Rs 50,000. Round figures usually point to an estimate, a provision or a balancing entry rather than a supported invoice.", "suggested_action": "Call for the supporting invoice or the working behind the estimate. Where the entry is a provision, verify the basis and the reversal in the following year.", "count": 5, "value": 4500000.0, "vouchers": [{"date": "29-03-2026", "voucher_no": "JOU/0371", "voucher_type": "Journal", "ledger": "Purchases", "party": "Horizon Supply Agency", "amount": 2450000.0, "narration": "Being material purchased"}, {"date": "29-03-2026", "voucher_no": "JOU/0370", "voucher_type": "Journal", "ledger": "Professional Charges", "party": "Sreedhar Consultancy", "amount": 1000000.0, "narration": "(no narration)"}, {"date": "31-03-2026", "voucher_no": "JOU/0375", "voucher_type": "Journal", "ledger": "Professional Charges", "party": "Sreedhar Consultancy", "amount": 500000.0, "narration": "(no narration)"}, {"date": "28-03-2026", "voucher_no": "JOU/0366", "voucher_type": "Journal", "ledger": "Professional Charges", "party": "Sreedhar Consultancy", "amount": 300000.0, "narration": "(no narration)"}, {"date": "30-03-2026", "voucher_no": "JOU/0373", "voucher_type": "Journal", "ledger": "Professional Charges", "party": "Sreedhar Consultancy", "amount": 250000.0, "narration": "(no narration)"}]}, {"code": "R09", "title": "Large value parties with almost no transaction history", "severity": "Medium", "basis": "SA 240 and SA 550 - related parties and unusual transactions", "why_it_matters": "A party that appears once or twice for a large sum, and never again, is the pattern seen with accommodation entries and with one-off arrangements that have not been put through the usual approval route.", "suggested_action": "Obtain the party's GST registration and PAN, verify the registration on the GST portal, and confirm delivery of the goods or services. Check whether the party is a related party under section 2(76).", "count": 1, "value": 2450000.0, "vouchers": [{"date": "29-03-2026", "voucher_no": "JOU/0371", "voucher_type": "Journal", "ledger": "Purchases", "party": "Horizon Supply Agency", "amount": 2450000.0, "narration": "Being material purchased"}]}, {"code": "R10", "title": "Funds paid out and received back at the same figure", "severity": "Medium", "basis": "SA 240 - transactions lacking an apparent business rationale", "why_it_matters": "An identical amount going out and coming back within a few weeks has no trading effect. It is usually an advance that was reversed, but it is also how funds are routed to dress up a bank balance or a turnover figure.", "suggested_action": "Read the correspondence behind the advance and its refund, and confirm that both legs sit in the bank statement on the dates recorded.", "count": 2, "value": 1950000.0, "vouchers": [{"date": "03-09-2025", "voucher_no": "PAY/0158", "voucher_type": "Payment", "ledger": "Purchases", "party": "Kerala Polymers LLP", "amount": 975000.0, "narration": "Being advance paid"}, {"date": "18-09-2025", "voucher_no": "REC/0167", "voucher_type": "Receipt", "ledger": "Purchases", "party": "Kerala Polymers LLP", "amount": -975000.0, "narration": "Being advance refunded"}]}, {"code": "R07", "title": "Material entries dated on a Sunday", "severity": "Low", "basis": "SA 240 - unusual timing of transactions", "why_it_matters": "A transaction dated on a day the business is normally closed is worth a second look. It is often a back-dated entry rather than a genuine Sunday transaction.", "suggested_action": "Compare the voucher date with the date the entry was created in the accounting software and with the supporting document.", "count": 44, "value": 12821356.16, "vouchers": [{"date": "29-03-2026", "voucher_no": "JOU/0371", "voucher_type": "Journal", "ledger": "Purchases", "party": "Horizon Supply Agency", "amount": 2450000.0, "narration": "Being material purchased"}, {"date": "29-03-2026", "voucher_no": "JOU/0370", "voucher_type": "Journal", "ledger": "Professional Charges", "party": "Sreedhar Consultancy", "amount": 1000000.0, "narration": "(no narration)"}, {"date": "25-01-2026", "voucher_no": "JOU/0304", "voucher_type": "Journal", "ledger": "Contract Labour", "party": "Thomas Contractors", "amount": 605272.61, "narration": "Being freight charges on inward material"}, {"date": "04-01-2026", "voucher_no": "PUR/0286", "voucher_type": "Purchase", "ledger": "Purchases", "party": "Vaishnav Steels Pvt Ltd", "amount": 571897.79, "narration": "Being freight charges on inward material"}, {"date": "06-04-2025", "voucher_no": "PUR/0008", "voucher_type": "Purchase", "ledger": "Purchases", "party": "Kerala Polymers LLP", "amount": 538978.3, "narration": "Being services availed for the month"}, {"date": "03-08-2025", "voucher_no": "JOU/0123", "voucher_type": "Journal", "ledger": "Contract Labour", "party": "Thomas Contractors", "amount": 502896.07, "narration": "Being expenses incurred for office"}, {"date": "29-03-2026", "voucher_no": "JOU/0369", "voucher_type": "Journal", "ledger": "Contract Labour", "party": "Thomas Contractors", "amount": 461793.63, "narration": "Being services availed for the month"}, {"date": "30-11-2025", "voucher_no": "JOU/0243", "voucher_type": "Journal", "ledger": "Purchases", "party": "Malabar Metals Pvt Ltd", "amount": 419742.95, "narration": "Being purchase booked"}, {"date": "12-10-2025", "voucher_no": "PUR/0185", "voucher_type": "Purchase", "ledger": "Purchases", "party": "Anand Traders", "amount": 396770.6, "narration": "Being services availed for the month"}, {"date": "20-07-2025", "voucher_no": "PUR/0103", "voucher_type": "Purchase", "ledger": "Purchases", "party": "Anand Traders", "amount": 393804.54, "narration": "Being sale of finished goods"}, {"date": "19-10-2025", "voucher_no": "JOU/0195", "voucher_type": "Journal", "ledger": "Purchases", "party": "Malabar Metals Pvt Ltd", "amount": 379184.93, "narration": "Being purchase booked"}, {"date": "20-07-2025", "voucher_no": "PAY/0104", "voucher_type": "Payment", "ledger": "Transport Charges", "party": "Fast Track Logistics", "amount": 377984.44, "narration": "Being services availed for the month"}, {"date": "18-05-2025", "voucher_no": "SAL/0050", "voucher_type": "Sales", "ledger": "Sales", "party": "Metro Distributors", "amount": -368218.62, "narration": "Being freight charges on inward material"}, {"date": "13-04-2025", "voucher_no": "JOU/0017", "voucher_type": "Journal", "ledger": "Purchases", "party": "Malabar Metals Pvt Ltd", "amount": 286631.56, "narration": "Being purchase booked"}, {"date": "16-11-2025", "voucher_no": "PUR/0228", "voucher_type": "Purchase", "ledger": "Purchases", "party": "Vaishnav Steels Pvt Ltd", "amount": 249447.85, "narration": "Being freight charges on inward material"}, {"date": "01-02-2026", "voucher_no": "PAY/0307", "voucher_type": "Payment", "ledger": "Sundry Expenses", "party": "Petty Cash Imprest", "amount": 248101.72, "narration": "Being sale of finished goods"}, {"date": "22-06-2025", "voucher_no": "JOU/0080", "voucher_type": "Journal", "ledger": "Contract Labour", "party": "Thomas Contractors", "amount": 244513.27, "narration": "Being sale of finished goods"}, {"date": "22-03-2026", "voucher_no": "PAY/0354", "voucher_type": "Payment", "ledger": "Sundry Expenses", "party": "Cash", "amount": 218602.34, "narration": "Being sale of finished goods"}, {"date": "20-04-2025", "voucher_no": "PAY/0025", "voucher_type": "Payment", "ledger": "Repairs & Maintenance", "party": "Sunrise Engineering Works", "amount": 214773.77, "narration": "Being sale of finished goods"}, {"date": "23-11-2025", "voucher_no": "SAL/0231", "voucher_type": "Sales", "ledger": "Sales", "party": "Kochi Super Mart", "amount": -205497.28, "narration": "Being freight charges on inward material"}, {"date": "14-12-2025", "voucher_no": "PUR/0266", "voucher_type": "Purchase", "ledger": "Purchases", "party": "Anand Traders", "amount": 205036.06, "narration": "Being purchase of raw material as per invoice"}, {"date": "22-03-2026", "voucher_no": "JOU/0355", "voucher_type": "Journal", "ledger": "Purchases", "party": "Malabar Metals Pvt Ltd", "amount": 201080.78, "narration": "Being purchase booked"}, {"date": "15-06-2025", "voucher_no": "SAL/0076", "voucher_type": "Sales", "ledger": "Sales", "party": "Thrissur Wholesale Hub", "amount": -198547.15, "narration": "Being payment made against bill"}, {"date": "07-12-2025", "voucher_no": "PUR/0256", "voucher_type": "Purchase", "ledger": "Purchases", "party": "Southern Packaging Co", "amount": 191195.26, "narration": "Being freight charges on inward material"}, {"date": "20-04-2025", "voucher_no": "PUR/0024", "voucher_type": "Purchase", "ledger": "Purchases", "party": "Malabar Metals Pvt Ltd", "amount": 179589.37, "narration": "Being purchase of raw material as per invoice"}]}, {"code": "R08", "title": "Material entries without a narration", "severity": "Low", "basis": "Section 128 of the Companies Act, 2013 - proper books of account", "why_it_matters": "An entry with no narration cannot be understood without going back to the person who passed it, which weakens the audit trail and the company's own record keeping.", "suggested_action": "Ask the accounts team to complete the narration for these vouchers and make a narration mandatory in the software going forward.", "count": 12, "value": 3224547.21, "vouchers": [{"date": "29-03-2026", "voucher_no": "JOU/0370", "voucher_type": "Journal", "ledger": "Professional Charges", "party": "Sreedhar Consultancy", "amount": 1000000.0, "narration": "(no narration)"}, {"date": "31-03-2026", "voucher_no": "JOU/0375", "voucher_type": "Journal", "ledger": "Professional Charges", "party": "Sreedhar Consultancy", "amount": 500000.0, "narration": "(no narration)"}, {"date": "28-03-2026", "voucher_no": "JOU/0366", "voucher_type": "Journal", "ledger": "Professional Charges", "party": "Sreedhar Consultancy", "amount": 300000.0, "narration": "(no narration)"}, {"date": "17-07-2025", "voucher_no": "JOU/0102", "voucher_type": "Journal", "ledger": "Purchases", "party": "Anand Traders", "amount": 254005.06, "narration": "(no narration)"}, {"date": "30-03-2026", "voucher_no": "JOU/0373", "voucher_type": "Journal", "ledger": "Professional Charges", "party": "Sreedhar Consultancy", "amount": 250000.0, "narration": "(no narration)"}, {"date": "16-02-2026", "voucher_no": "JOU/0324", "voucher_type": "Journal", "ledger": "Purchases", "party": "Malabar Metals Pvt Ltd", "amount": 187493.02, "narration": "(no narration)"}, {"date": "02-12-2025", "voucher_no": "JOU/0248", "voucher_type": "Journal", "ledger": "Purchases", "party": "Anand Traders", "amount": 157219.19, "narration": "(no narration)"}, {"date": "13-07-2025", "voucher_no": "JOU/0095", "voucher_type": "Journal", "ledger": "Purchases", "party": "Anand Traders", "amount": 136085.41, "narration": "(no narration)"}, {"date": "01-03-2026", "voucher_no": "JOU/0334", "voucher_type": "Journal", "ledger": "Transport Charges", "party": "Vaishnav Steels Pvt Ltd", "amount": 120353.16, "narration": "(no narration)"}, {"date": "21-12-2025", "voucher_no": "JOU/0271", "voucher_type": "Journal", "ledger": "Purchases", "party": "Kerala Polymers LLP", "amount": 109944.3, "narration": "(no narration)"}, {"date": "24-02-2026", "voucher_no": "JOU/0326", "voucher_type": "Journal", "ledger": "Transport Charges", "party": "Malabar Metals Pvt Ltd", "amount": 104952.46, "narration": "(no narration)"}, {"date": "24-04-2025", "voucher_no": "JOU/0029", "voucher_type": "Journal", "ledger": "Purchases", "party": "Anand Traders", "amount": 104494.61, "narration": "(no narration)"}]}], "benford": {"applicable": true, "reason": "", "sample_size": 375, "digits": [{"digit": 1, "observed_count": 114, "observed_pct": 30.4, "expected_pct": 30.1, "z": 0.13, "significant": false}, {"digit": 2, "observed_count": 59, "observed_pct": 15.73, "expected_pct": 17.61, "z": 0.95, "significant": false}, {"digit": 3, "observed_count": 45, "observed_pct": 12.0, "expected_pct": 12.49, "z": 0.29, "significant": false}, {"digit": 4, "observed_count": 37, "observed_pct": 9.87, "expected_pct": 9.69, "z": 0.11, "significant": false}, {"digit": 5, "observed_count": 34, "observed_pct": 9.07, "expected_pct": 7.92, "z": 0.82, "significant": false}, {"digit": 6, "observed_count": 28, "observed_pct": 7.47, "expected_pct": 6.69, "z": 0.6, "significant": false}, {"digit": 7, "observed_count": 14, "observed_pct": 3.73, "expected_pct": 5.8, "z": 1.71, "significant": false}, {"digit": 8, "observed_count": 16, "observed_pct": 4.27, "expected_pct": 5.12, "z": 0.75, "significant": false}, {"digit": 9, "observed_count": 28, "observed_pct": 7.47, "expected_pct": 4.58, "z": 2.68, "significant": true}], "mad": 0.01174, "conformity": "Acceptable conformity", "flagged_digits": [9]}, "ratios": {"figures": {"Revenue from operations": 48600000.0, "Total income": 48910000.0, "Total expenses": 45450000.0, "Profit before tax": 3460000.0, "EBITDA": 7160000.0, "Shareholders funds": 13420000.0, "Total borrowings": 19300000.0, "Current assets": 22550000.0, "Current liabilities": 17530000.0, "Fixed assets": 18600000.0}, "ratios": [{"name": "Current ratio", "value": 1.29, "unit": "times", "basis": "Current assets / Current liabilities", "comment": "Below 1 means short term dues exceed short term assets."}, {"name": "Debt equity ratio", "value": 1.44, "unit": "times", "basis": "Total borrowings / Shareholders funds", "comment": "Above 2 is generally treated as highly geared by lenders."}, {"name": "Debt service coverage", "value": 3.62, "unit": "times", "basis": "Earnings before interest, tax and depreciation / Finance cost", "comment": "Lenders normally look for 1.5 times or better."}, {"name": "Return on equity", "value": 25.78, "unit": "per cent", "basis": "Profit before tax / Shareholders funds", "comment": "Read along with the gearing, since debt lifts this ratio."}, {"name": "Inventory turnover", "value": 4.04, "unit": "times", "basis": "Cost of materials consumed / Closing inventory", "comment": "A fall points to slow moving or obsolete stock."}, {"name": "Trade receivable turnover", "value": 4.28, "unit": "times", "basis": "Revenue from operations / Trade receivables", "comment": "Convert to days to compare against the credit policy."}, {"name": "Trade payable turnover", "value": 3.45, "unit": "times", "basis": "Purchases / Trade payables", "comment": "A sharp fall can signal a stretched working capital cycle."}, {"name": "Net capital turnover", "value": 9.68, "unit": "times", "basis": "Revenue / Working capital", "comment": "Negative working capital makes this ratio meaningless."}, {"name": "Net profit ratio", "value": 7.12, "unit": "per cent", "basis": "Profit before tax / Revenue from operations", "comment": "Compare with the preceding year and with the industry."}, {"name": "Return on capital employed", "value": 16.63, "unit": "per cent", "basis": "Earnings before interest and tax / Capital employed", "comment": "Should at least exceed the average cost of borrowing."}], "cycle": {"Receivable days": 85.24, "Inventory days": 90.39, "Payable days": 105.84, "Working capital cycle (days)": 69.79}}, "charts": {"severity": {"High": 5, "Medium": 3, "Low": 2}, "monthly_value": [{"month": "Apr 2025", "value": 5085018.37}, {"month": "May 2025", "value": 3576212.64}, {"month": "Jun 2025", "value": 3077863.92}, {"month": "Jul 2025", "value": 4455957.39}, {"month": "Aug 2025", "value": 3957388.18}, {"month": "Sep 2025", "value": 3636577.66}, {"month": "Oct 2025", "value": 4541114.62}, {"month": "Nov 2025", "value": 3491703.75}, {"month": "Dec 2025", "value": 4409772.88}, {"month": "Jan 2026", "value": 4146710.34}, {"month": "Feb 2026", "value": 3300548.71}, {"month": "Mar 2026", "value": 9509127.63}], "top_parties": [{"party": "Kerala Polymers LLP", "value": 5279490.02}, {"party": "Malabar Metals Pvt Ltd", "value": 4570577.58}, {"party": "Metro Distributors", "value": 3931005.7}, {"party": "Anand Traders", "value": 3927551.39}, {"party": "Sreedhar Consultancy", "value": 3585138.87}, {"party": "Thomas Contractors", "value": 3445064.46}, {"party": "Southern Packaging Co", "value": 3222103.29}, {"party": "Fast Track Logistics", "value": 3063423.98}, {"party": "Vaishnav Steels Pvt Ltd", "value": 3055641.86}, {"party": "Kochi Super Mart", "value": 2897697.56}], "by_ledger": [{"ledger": "Purchases", "value": 22259633.41}, {"ledger": "Sales", "value": 10863136.52}, {"ledger": "Professional Charges", "value": 6135274.87}, {"ledger": "Contract Labour", "value": 4487615.93}, {"ledger": "Transport Charges", "value": 4487604.44}, {"ledger": "Repairs & Maintenance", "value": 2854867.71}, {"ledger": "Sundry Expenses", "value": 2099863.21}]}};
+</script>
+<script>
+/* LedgerLens dashboard
+ * Reads data/findings.json, which the Python engine writes, and renders it.
+ * Charts are drawn as inline SVG with no external library, so the dashboard
+ * opens on a laptop with no internet connection.
+ */
+
+(function () {
+  "use strict";
+
+  var SEVERITY_COLOUR = {
+    High: "var(--status-critical)",
+    Medium: "var(--status-serious)",
+    Low: "var(--status-warning)"
+  };
+  var BAND_COLOUR = {
+    High: "var(--status-critical)",
+    Moderate: "var(--status-serious)",
+    Low: "var(--status-good)"
+  };
+
+  var tooltip = document.getElementById("tooltip");
+
+  /* ----------------------------------------------------------------- */
+  /* Formatting                                                         */
+  /* ----------------------------------------------------------------- */
+
+  function groupIndian(digits) {
+    if (digits.length <= 3) { return digits; }
+    var tail = digits.slice(-3);
+    var head = digits.slice(0, -3);
+    var parts = [];
+    while (head.length > 2) {
+      parts.unshift(head.slice(-2));
+      head = head.slice(0, -2);
+    }
+    if (head) { parts.unshift(head); }
+    return parts.join(",") + "," + tail;
+  }
+
+  function rupees(value, decimals) {
+    if (value === null || value === undefined || isNaN(value)) { return "n.a."; }
+    var negative = value < 0;
+    var fixed = Math.abs(value).toFixed(decimals === undefined ? 0 : decimals);
+    var bits = fixed.split(".");
+    var out = "\u20B9 " + groupIndian(bits[0]) + (bits[1] ? "." + bits[1] : "");
+    return negative ? "(" + out + ")" : out;
+  }
+
+  function compactRupees(value) {
+    var abs = Math.abs(value);
+    if (abs >= 1e7) { return "\u20B9 " + (value / 1e7).toFixed(2) + " cr"; }
+    if (abs >= 1e5) { return "\u20B9 " + (value / 1e5).toFixed(2) + " lakh"; }
+    return rupees(value);
+  }
+
+  function count(value) {
+    return Number(value).toLocaleString("en-IN");
+  }
+
+  function escapeHtml(text) {
+    return String(text === null || text === undefined ? "" : text).replace(
+      /[&<>"']/g,
+      function (ch) {
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch];
+      }
+    );
+  }
+
+  /* ----------------------------------------------------------------- */
+  /* Tooltip                                                            */
+  /* ----------------------------------------------------------------- */
+
+  function attachTooltip(element, html) {
+    element.addEventListener("mousemove", function (event) {
+      tooltip.innerHTML = html;
+      tooltip.classList.add("on");
+      var pad = 14;
+      var box = tooltip.getBoundingClientRect();
+      var x = event.clientX + pad;
+      var y = event.clientY + pad;
+      if (x + box.width > window.innerWidth - 8) { x = event.clientX - box.width - pad; }
+      if (y + box.height > window.innerHeight - 8) { y = event.clientY - box.height - pad; }
+      tooltip.style.left = x + "px";
+      tooltip.style.top = y + "px";
+    });
+    element.addEventListener("mouseleave", function () {
+      tooltip.classList.remove("on");
+    });
+  }
+
+  /* ----------------------------------------------------------------- */
+  /* SVG helpers                                                        */
+  /* ----------------------------------------------------------------- */
+
+  var NS = "http://www.w3.org/2000/svg";
+
+  function svgEl(name, attrs) {
+    var node = document.createElementNS(NS, name);
+    Object.keys(attrs || {}).forEach(function (key) {
+      node.setAttribute(key, attrs[key]);
+    });
+    return node;
+  }
+
+  var LADDER = [1, 1.25, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10];
+
+  function niceCeiling(value) {
+    if (value <= 0) { return 1; }
+    var magnitude = Math.pow(10, Math.floor(Math.log10(value)));
+    var scaled = value / magnitude;
+    for (var i = 0; i < LADDER.length; i += 1) {
+      if (scaled <= LADDER[i] + 1e-9) { return LADDER[i] * magnitude; }
+    }
+    return 10 * magnitude;
+  }
+
+  /** Vertical bar chart over a categorical axis (months, digits). */
+  function verticalBars(container, rows, options) {
+    options = options || {};
+    var width = 560;
+    var height = options.height || 240;
+    var margin = { top: 14, right: 8, bottom: 38, left: 64 };
+    var plotWidth = width - margin.left - margin.right;
+    var plotHeight = height - margin.top - margin.bottom;
+
+    var maxValue = niceCeiling(
+      rows.reduce(function (acc, row) { return Math.max(acc, row.value); }, 0)
+    );
+    var svg = svgEl("svg", {
+      viewBox: "0 0 " + width + " " + height,
+      role: "img",
+      "aria-label": options.label || "bar chart"
+    });
+
+    for (var t = 0; t <= 4; t += 1) {
+      var yValue = (maxValue / 4) * t;
+      var y = margin.top + plotHeight - (yValue / maxValue) * plotHeight;
+      svg.appendChild(svgEl("line", {
+        x1: margin.left, x2: margin.left + plotWidth, y1: y, y2: y,
+        class: t === 0 ? "baseline" : "gridline"
+      }));
+      var tick = svgEl("text", {
+        x: margin.left - 8, y: y + 4, "text-anchor": "end", class: "tick"
+      });
+      tick.textContent = options.tickFormat ? options.tickFormat(yValue) : compactRupees(yValue);
+      svg.appendChild(tick);
+    }
+
+    var slot = plotWidth / rows.length;
+    var barWidth = Math.min(slot - 6, options.maxBarWidth || 46);
+
+    rows.forEach(function (row, index) {
+      var barHeight = (row.value / maxValue) * plotHeight;
+      var x = margin.left + slot * index + (slot - barWidth) / 2;
+      var y = margin.top + plotHeight - barHeight;
+      var rect = svgEl("rect", {
+        x: x, y: y, width: barWidth, height: Math.max(barHeight, 1),
+        rx: 4, ry: 4, fill: options.colour || "var(--series-1)"
+      });
+      attachTooltip(rect, "<b>" + escapeHtml(row.label) + "</b><br>"
+        + (options.tooltipFormat ? options.tooltipFormat(row) : rupees(row.value)));
+      svg.appendChild(rect);
+
+      if (index % (options.labelEvery || 1) === 0) {
+        var label = svgEl("text", {
+          x: margin.left + slot * index + slot / 2,
+          y: height - 16, "text-anchor": "middle", class: "tick"
+        });
+        label.textContent = row.shortLabel || row.label;
+        svg.appendChild(label);
+      }
+    });
+
+    container.innerHTML = "";
+    container.appendChild(svg);
+  }
+
+  /** Horizontal bar chart, for ranked categories with long names. */
+  function horizontalBars(container, rows, options) {
+    options = options || {};
+    var width = 560;
+    var rowHeight = 28;
+    var margin = { top: 6, right: 90, bottom: 24, left: 168 };
+    var height = margin.top + margin.bottom + rows.length * rowHeight;
+    var plotWidth = width - margin.left - margin.right;
+
+    var maxValue = niceCeiling(
+      rows.reduce(function (acc, row) { return Math.max(acc, row.value); }, 0)
+    );
+    var svg = svgEl("svg", {
+      viewBox: "0 0 " + width + " " + height,
+      role: "img",
+      "aria-label": options.label || "ranked bar chart"
+    });
+
+    svg.appendChild(svgEl("line", {
+      x1: margin.left, x2: margin.left, y1: margin.top,
+      y2: margin.top + rows.length * rowHeight, class: "baseline"
+    }));
+
+    rows.forEach(function (row, index) {
+      var barHeight = 14;
+      var y = margin.top + index * rowHeight + (rowHeight - barHeight) / 2;
+      var barWidth = Math.max((row.value / maxValue) * plotWidth, 2);
+
+      var name = svgEl("text", {
+        x: margin.left - 10, y: y + barHeight - 2, "text-anchor": "end", class: "tick"
+      });
+      name.textContent = row.label.length > 26 ? row.label.slice(0, 25) + "\u2026" : row.label;
+      svg.appendChild(name);
+
+      var rect = svgEl("rect", {
+        x: margin.left, y: y, width: barWidth, height: barHeight,
+        rx: 4, ry: 4, fill: options.colour || "var(--series-1)"
+      });
+      attachTooltip(rect, "<b>" + escapeHtml(row.label) + "</b><br>" + rupees(row.value));
+      svg.appendChild(rect);
+
+      var value = svgEl("text", {
+        x: margin.left + barWidth + 8, y: y + barHeight - 2, class: "tick"
+      });
+      value.textContent = compactRupees(row.value);
+      svg.appendChild(value);
+    });
+
+    container.innerHTML = "";
+    container.appendChild(svg);
+  }
+
+  /** Two series side by side, used for observed against expected. */
+  function groupedBars(container, rows) {
+    var width = 560;
+    var height = 250;
+    var margin = { top: 14, right: 8, bottom: 40, left: 46 };
+    var plotWidth = width - margin.left - margin.right;
+    var plotHeight = height - margin.top - margin.bottom;
+
+    var maxValue = niceCeiling(
+      rows.reduce(function (acc, row) {
+        return Math.max(acc, row.observed_pct, row.expected_pct);
+      }, 0)
+    );
+    var svg = svgEl("svg", {
+      viewBox: "0 0 " + width + " " + height,
+      role: "img",
+      "aria-label": "observed and expected leading digit frequency"
+    });
+
+    for (var t = 0; t <= 4; t += 1) {
+      var yValue = (maxValue / 4) * t;
+      var y = margin.top + plotHeight - (yValue / maxValue) * plotHeight;
+      svg.appendChild(svgEl("line", {
+        x1: margin.left, x2: margin.left + plotWidth, y1: y, y2: y,
+        class: t === 0 ? "baseline" : "gridline"
+      }));
+      var tick = svgEl("text", {
+        x: margin.left - 8, y: y + 4, "text-anchor": "end", class: "tick"
+      });
+      tick.textContent = yValue.toFixed(0) + "%";
+      svg.appendChild(tick);
+    }
+
+    var slot = plotWidth / rows.length;
+    var barWidth = Math.min((slot - 10) / 2, 20);
+
+    rows.forEach(function (row, index) {
+      var centre = margin.left + slot * index + slot / 2;
+      [
+        { value: row.observed_pct, colour: "var(--series-1)", name: "Observed", offset: -barWidth - 1 },
+        { value: row.expected_pct, colour: "var(--series-2)", name: "Expected", offset: 1 }
+      ].forEach(function (series) {
+        var barHeight = (series.value / maxValue) * plotHeight;
+        var rect = svgEl("rect", {
+          x: centre + series.offset,
+          y: margin.top + plotHeight - barHeight,
+          width: barWidth, height: Math.max(barHeight, 1),
+          rx: 3, ry: 3, fill: series.colour
+        });
+        attachTooltip(rect,
+          "<b>Leading digit " + row.digit + "</b><br>"
+          + series.name + ": " + series.value.toFixed(2) + "%<br>"
+          + "z statistic: " + row.z + (row.significant ? " (flagged)" : ""));
+        svg.appendChild(rect);
+      });
+
+      var label = svgEl("text", {
+        x: centre, y: height - 18, "text-anchor": "middle", class: "tick"
+      });
+      label.textContent = row.digit;
+      svg.appendChild(label);
+
+      if (row.significant) {
+        var mark = svgEl("text", {
+          x: centre, y: height - 4, "text-anchor": "middle", class: "tick"
+        });
+        mark.setAttribute("fill", "var(--status-critical)");
+        mark.textContent = "\u25B2";
+        svg.appendChild(mark);
+      }
+    });
+
+    container.innerHTML = "";
+    container.appendChild(svg);
+  }
+
+  function renderTable(container, headers, rows) {
+    var html = "<table><thead><tr>";
+    headers.forEach(function (header) {
+      html += '<th class="' + (header.num ? "num" : "") + '">' + escapeHtml(header.text) + "</th>";
+    });
+    html += "</tr></thead><tbody>";
+    rows.forEach(function (row) {
+      html += "<tr>";
+      row.forEach(function (cell, index) {
+        html += '<td class="' + (headers[index].num ? "num" : "") + '">' + cell + "</td>";
+      });
+      html += "</tr>";
+    });
+    container.innerHTML = html + "</tbody></table>";
+  }
+
+  /* ----------------------------------------------------------------- */
+  /* Rendering                                                          */
+  /* ----------------------------------------------------------------- */
+
+  function renderRisk(risk) {
+    document.getElementById("risk-score").textContent = risk.score;
+    document.getElementById("risk-band").textContent = risk.band + " risk";
+    document.getElementById("risk-guidance").textContent = risk.guidance;
+    var colour = BAND_COLOUR[risk.band] || "var(--series-1)";
+    var fill = document.getElementById("risk-fill");
+    fill.style.width = risk.score + "%";
+    fill.style.background = colour;
+    document.querySelector("#risk-pill .dot").style.background = colour;
+  }
+
+  function renderKpis(meta) {
+    var tiles = [
+      { label: "Entries examined", value: count(meta.total_entries), note: "vouchers read from the export" },
+      { label: "Value examined", value: compactRupees(meta.total_value), note: "debits and credits in absolute terms" },
+      { label: "Entries flagged", value: count(meta.flagged_entries), note: "picked up by one or more rules" },
+      { label: "Parties", value: count(meta.unique_parties), note: meta.unique_ledgers + " ledger heads" }
+    ];
+    document.getElementById("kpis").innerHTML = tiles.map(function (tile) {
+      return '<div class="card"><div class="kpi-label">' + tile.label + "</div>"
+        + '<div class="kpi-value">' + tile.value + "</div>"
+        + '<div class="kpi-note">' + escapeHtml(tile.note) + "</div></div>";
+    }).join("");
+  }
+
+  function renderSeverityTiles(severity) {
+    var order = ["High", "Medium", "Low"];
+    var icons = { High: "\u25C6", Medium: "\u25B2", Low: "\u25CF" };
+    document.getElementById("severity-tiles").innerHTML = order.map(function (level) {
+      return '<div class="card"><div class="kpi-label">'
+        + '<span style="color:' + SEVERITY_COLOUR[level] + '">' + icons[level] + "</span> "
+        + level + " severity</div>"
+        + '<div class="kpi-value">' + (severity[level] || 0) + "</div>"
+        + '<div class="kpi-note">observation' + ((severity[level] || 0) === 1 ? "" : "s") + "</div></div>";
+    }).join("");
+  }
+
+  function renderFindings(findings) {
+    var host = document.getElementById("findings");
+    if (!findings.length) {
+      host.innerHTML = '<div class="card">No observation was raised by the rule set on this data.</div>';
+      return;
+    }
+    host.innerHTML = findings.map(function (finding, index) {
+      var vouchers = finding.vouchers.map(function (voucher) {
+        return "<tr><td>" + escapeHtml(voucher.date) + "</td>"
+          + "<td>" + escapeHtml(voucher.voucher_no) + "</td>"
+          + "<td>" + escapeHtml(voucher.ledger) + "</td>"
+          + "<td>" + escapeHtml(voucher.party) + "</td>"
+          + '<td class="num">' + rupees(voucher.amount, 2) + "</td>"
+          + "<td>" + escapeHtml(voucher.narration) + "</td></tr>";
+      }).join("");
+
+      return '<details class="finding"' + (index === 0 ? " open" : "") + ">"
+        + "<summary>"
+        + '<span class="finding-code">' + escapeHtml(finding.code) + "</span>"
+        + '<span class="pill"><span class="dot" style="background:'
+        + SEVERITY_COLOUR[finding.severity] + '"></span>' + finding.severity + "</span>"
+        + '<span class="finding-title">' + escapeHtml(finding.title) + "</span>"
+        + '<span class="finding-stat">' + count(finding.count) + " entries &middot; "
+        + compactRupees(finding.value) + "</span>"
+        + "</summary>"
+        + '<div class="finding-body">'
+        + '<p><span class="label">Reference</span><br>' + escapeHtml(finding.basis) + "</p>"
+        + '<p><span class="label">Why it matters</span><br>' + escapeHtml(finding.why_it_matters) + "</p>"
+        + '<p><span class="label">Suggested procedure</span><br>' + escapeHtml(finding.suggested_action) + "</p>"
+        + (vouchers
+          ? '<p><span class="label">Largest entries under this observation</span></p>'
+            + "<table><thead><tr><th>Date</th><th>Voucher</th><th>Ledger</th>"
+            + '<th>Party</th><th class="num">Amount</th><th>Narration</th></tr></thead>'
+            + "<tbody>" + vouchers + "</tbody></table>"
+          : "")
+        + "</div></details>";
+    }).join("");
+  }
+
+  function renderBenford(benford) {
+    var note = document.getElementById("benford-note");
+    if (!benford.applicable) {
+      note.textContent = benford.reason;
+      document.getElementById("chart-benford").innerHTML = "";
+      return;
+    }
+    note.textContent = "Sample of " + count(benford.sample_size)
+      + " amounts. Mean absolute deviation " + benford.mad
+      + ", which reads as " + benford.conformity.toLowerCase() + "."
+      + (benford.flagged_digits && benford.flagged_digits.length
+        ? " Digits marked with a triangle depart significantly from the expectation."
+        : "");
+    groupedBars(document.getElementById("chart-benford"), benford.digits);
+    renderTable(
+      document.getElementById("table-benford"),
+      [{ text: "Leading digit", num: true }, { text: "Entries", num: true },
+       { text: "Observed %", num: true }, { text: "Expected %", num: true },
+       { text: "z", num: true }, { text: "Flagged" }],
+      benford.digits.map(function (row) {
+        return [row.digit, count(row.observed_count), row.observed_pct.toFixed(2),
+                row.expected_pct.toFixed(2), row.z, row.significant ? "Yes" : ""];
+      })
+    );
+  }
+
+  function renderRatios(ratios) {
+    if (!ratios) {
+      document.getElementById("ratios-section").classList.add("hidden");
+      return;
+    }
+    var figures = Object.keys(ratios.figures).map(function (name) {
+      return "<tr><td>" + escapeHtml(name) + '</td><td class="num">'
+        + rupees(ratios.figures[name]) + "</td></tr>";
+    }).join("");
+
+    var rows = ratios.ratios.map(function (ratio) {
+      return "<tr><td>" + escapeHtml(ratio.name) + "</td>"
+        + '<td class="num"><strong>' + (ratio.value === null ? "n.a." : ratio.value)
+        + "</strong></td><td>" + escapeHtml(ratio.unit) + "</td>"
+        + "<td>" + escapeHtml(ratio.basis) + "</td>"
+        + "<td>" + escapeHtml(ratio.comment) + "</td></tr>";
+    }).join("");
+
+    var cycle = Object.keys(ratios.cycle || {}).map(function (name) {
+      return "<tr><td>" + escapeHtml(name) + '</td><td class="num">'
+        + (ratios.cycle[name] === null ? "n.a." : ratios.cycle[name]) + "</td></tr>";
+    }).join("");
+
+    document.getElementById("ratios-card").innerHTML =
+      '<div class="chart-title">Ratios disclosed under Schedule III</div>'
+      + '<div class="chart-note">Computed from the trial balance supplied with the ledger.</div>'
+      + '<table><thead><tr><th>Ratio</th><th class="num">Value</th><th>Unit</th>'
+      + "<th>Basis</th><th>What to read into it</th></tr></thead><tbody>" + rows + "</tbody></table>"
+      + '<div class="grid two" style="margin-top:20px;">'
+      + '<div><div class="chart-title">Figures behind the ratios</div>'
+      + '<table><tbody>' + figures + "</tbody></table></div>"
+      + '<div><div class="chart-title">Working capital cycle</div>'
+      + "<table><tbody>" + cycle + "</tbody></table></div>"
+      + "</div>";
+  }
+
+  function renderCharts(charts) {
+    verticalBars(
+      document.getElementById("chart-monthly"),
+      charts.monthly_value.map(function (row) {
+        return { label: row.month, shortLabel: row.month.split(" ")[0], value: row.value };
+      }),
+      { label: "value of entries by month" }
+    );
+    renderTable(
+      document.getElementById("table-monthly"),
+      [{ text: "Month" }, { text: "Value", num: true }],
+      charts.monthly_value.map(function (row) {
+        return [escapeHtml(row.month), rupees(row.value)];
+      })
+    );
+
+    horizontalBars(
+      document.getElementById("chart-parties"),
+      charts.top_parties.map(function (row) {
+        return { label: row.party, value: row.value };
+      }),
+      { label: "largest parties by value" }
+    );
+    renderTable(
+      document.getElementById("table-parties"),
+      [{ text: "Party" }, { text: "Value", num: true }],
+      charts.top_parties.map(function (row) {
+        return [escapeHtml(row.party), rupees(row.value)];
+      })
+    );
+  }
+
+  /* ----------------------------------------------------------------- */
+  /* Controls                                                           */
+  /* ----------------------------------------------------------------- */
+
+  function wireControls() {
+    var themeButton = document.getElementById("toggle-theme");
+    themeButton.addEventListener("click", function () {
+      var dark = document.documentElement.getAttribute("data-theme") === "dark";
+      document.documentElement.setAttribute("data-theme", dark ? "light" : "dark");
+      themeButton.textContent = dark ? "Dark mode" : "Light mode";
+    });
+
+    var tablesButton = document.getElementById("toggle-tables");
+    tablesButton.addEventListener("click", function () {
+      var views = document.querySelectorAll(".table-view");
+      var showing = !views[0].classList.contains("hidden");
+      Array.prototype.forEach.call(views, function (view) {
+        view.classList.toggle("hidden", showing);
+      });
+      tablesButton.textContent = showing ? "Show data tables" : "Hide data tables";
+    });
+
+    document.getElementById("print").addEventListener("click", function () {
+      window.print();
+    });
+  }
+
+  /* ----------------------------------------------------------------- */
+  /* Boot                                                               */
+  /* ----------------------------------------------------------------- */
+
+  function render(summary) {
+    document.getElementById("sub").textContent =
+      summary.meta.client_name + "  \u00B7  " + summary.meta.period_from
+      + " to " + summary.meta.period_to + "  \u00B7  generated " + summary.meta.generated_at;
+    document.title = "LedgerLens - " + summary.meta.client_name;
+
+    renderRisk(summary.risk);
+    renderKpis(summary.meta);
+    renderSeverityTiles(summary.charts.severity);
+    renderFindings(summary.findings);
+    renderCharts(summary.charts);
+    renderBenford(summary.benford);
+    renderRatios(summary.ratios);
+
+    document.getElementById("loading").classList.add("hidden");
+    document.getElementById("app").classList.remove("hidden");
+    wireControls();
+  }
+
+  // A standalone build carries the scrutiny output inside the page itself, so it
+  // opens by double-clicking with no server running. Otherwise the page fetches
+  // the findings file the engine wrote.
+  if (window.__LEDGERLENS_DATA__) {
+    render(window.__LEDGERLENS_DATA__);
+    return;
+  }
+
+  fetch("data/findings.json", { cache: "no-store" })
+    .then(function (response) {
+      if (!response.ok) { throw new Error("HTTP " + response.status); }
+      return response.json();
+    })
+    .then(render)
+    .catch(function (error) {
+      document.getElementById("loading").innerHTML =
+        "<p><strong>The scrutiny output could not be read.</strong></p>"
+        + "<p>Run the engine first, then reload this page:</p>"
+        + "<p><code>python -m ledgerlens.cli --ledger data/sample_ledger.csv</code></p>"
+        + "<p>If the page was opened straight from the file system, serve the folder "
+        + "instead, because a browser will not fetch a local file: "
+        + "<code>python -m http.server 8000</code></p>"
+        + '<p style="color:var(--text-secondary)">' + escapeHtml(error.message) + "</p>";
+    });
+})();
+
+</script>
+
+</body>
+</html>

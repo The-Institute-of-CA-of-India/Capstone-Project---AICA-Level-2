@@ -1,0 +1,1426 @@
+{
+  "meta": {
+    "client_name": "Demo Manufacturing Pvt Ltd",
+    "generated_at": "26-12-2026 23:01",
+    "period_from": "01-04-2025",
+    "period_to": "31-03-2026",
+    "total_entries": 375,
+    "total_value": 53187996.09,
+    "flagged_entries": 229,
+    "unique_parties": 21,
+    "unique_ledgers": 7
+  },
+  "risk": {
+    "score": 49,
+    "band": "Moderate",
+    "guidance": "Test the high severity findings in full and sample the rest."
+  },
+  "findings": [
+    {
+      "code": "R06",
+      "title": "TDS thresholds crossed with no deduction traced",
+      "severity": "High",
+      "basis": "Sections 194C, 194J of the Income tax Act, 1961",
+      "why_it_matters": "Once the annual aggregate for a party crosses the threshold, tax has to be deducted on the whole of it. A shortfall attracts disallowance of 30 per cent of the expense along with interest under section 201.",
+      "suggested_action": "Reconcile the party-wise aggregate with Form 26Q for all four quarters. Report any shortfall in clause 34 of Form 3CD and quantify the disallowance under section 40(a)(ia).",
+      "count": 90,
+      "value": 15110495.24,
+      "vouchers": [
+        {
+          "date": "29-03-2026",
+          "voucher_no": "JOU/0370",
+          "voucher_type": "Journal",
+          "ledger": "Professional Charges",
+          "party": "Sreedhar Consultancy",
+          "amount": 1000000.0,
+          "narration": "(no narration)"
+        },
+        {
+          "date": "25-01-2026",
+          "voucher_no": "JOU/0304",
+          "voucher_type": "Journal",
+          "ledger": "Contract Labour",
+          "party": "Thomas Contractors",
+          "amount": 605272.61,
+          "narration": "Being freight charges on inward material"
+        },
+        {
+          "date": "13-10-2025",
+          "voucher_no": "JOU/0188",
+          "voucher_type": "Journal",
+          "ledger": "Contract Labour",
+          "party": "Thomas Contractors",
+          "amount": 600080.72,
+          "narration": "Being payment made against bill"
+        },
+        {
+          "date": "26-09-2025",
+          "voucher_no": "PAY/0172",
+          "voucher_type": "Payment",
+          "ledger": "Transport Charges",
+          "party": "Fast Track Logistics",
+          "amount": 597435.78,
+          "narration": "Being sale of finished goods"
+        },
+        {
+          "date": "25-07-2025",
+          "voucher_no": "JOU/0107",
+          "voucher_type": "Journal",
+          "ledger": "Professional Charges",
+          "party": "Nair & Associates",
+          "amount": 546473.16,
+          "narration": "Being payment made against bill"
+        },
+        {
+          "date": "06-08-2025",
+          "voucher_no": "PAY/0127",
+          "voucher_type": "Payment",
+          "ledger": "Transport Charges",
+          "party": "Nilambur Carriers",
+          "amount": 519293.24,
+          "narration": "Being purchase of raw material as per invoice"
+        },
+        {
+          "date": "03-05-2025",
+          "voucher_no": "JOU/0038",
+          "voucher_type": "Journal",
+          "ledger": "Professional Charges",
+          "party": "Legal Edge Advisors",
+          "amount": 518175.76,
+          "narration": "Being freight charges on inward material"
+        },
+        {
+          "date": "02-04-2025",
+          "voucher_no": "JOU/0005",
+          "voucher_type": "Journal",
+          "ledger": "Professional Charges",
+          "party": "Legal Edge Advisors",
+          "amount": 513794.17,
+          "narration": "Being sale of finished goods"
+        },
+        {
+          "date": "03-08-2025",
+          "voucher_no": "JOU/0123",
+          "voucher_type": "Journal",
+          "ledger": "Contract Labour",
+          "party": "Thomas Contractors",
+          "amount": 502896.07,
+          "narration": "Being expenses incurred for office"
+        },
+        {
+          "date": "31-03-2026",
+          "voucher_no": "JOU/0375",
+          "voucher_type": "Journal",
+          "ledger": "Professional Charges",
+          "party": "Sreedhar Consultancy",
+          "amount": 500000.0,
+          "narration": "(no narration)"
+        },
+        {
+          "date": "11-03-2026",
+          "voucher_no": "JOU/0345",
+          "voucher_type": "Journal",
+          "ledger": "Professional Charges",
+          "party": "Sreedhar Consultancy",
+          "amount": 478559.34,
+          "narration": "Being purchase of raw material as per invoice"
+        },
+        {
+          "date": "29-03-2026",
+          "voucher_no": "JOU/0369",
+          "voucher_type": "Journal",
+          "ledger": "Contract Labour",
+          "party": "Thomas Contractors",
+          "amount": 461793.63,
+          "narration": "Being services availed for the month"
+        },
+        {
+          "date": "07-10-2025",
+          "voucher_no": "PAY/0181",
+          "voucher_type": "Payment",
+          "ledger": "Transport Charges",
+          "party": "Fast Track Logistics",
+          "amount": 434475.41,
+          "narration": "Being payment made against bill"
+        },
+        {
+          "date": "18-04-2025",
+          "voucher_no": "PAY/0023",
+          "voucher_type": "Payment",
+          "ledger": "Transport Charges",
+          "party": "Fast Track Logistics",
+          "amount": 429333.96,
+          "narration": "Being purchase of raw material as per invoice"
+        },
+        {
+          "date": "07-02-2026",
+          "voucher_no": "JOU/0314",
+          "voucher_type": "Journal",
+          "ledger": "Contract Labour",
+          "party": "Thomas Contractors",
+          "amount": 381625.39,
+          "narration": "Being freight charges on inward material"
+        },
+        {
+          "date": "20-07-2025",
+          "voucher_no": "PAY/0104",
+          "voucher_type": "Payment",
+          "ledger": "Transport Charges",
+          "party": "Fast Track Logistics",
+          "amount": 377984.44,
+          "narration": "Being services availed for the month"
+        },
+        {
+          "date": "12-01-2026",
+          "voucher_no": "PAY/0293",
+          "voucher_type": "Payment",
+          "ledger": "Transport Charges",
+          "party": "Fast Track Logistics",
+          "amount": 352947.09,
+          "narration": "Being payment made against bill"
+        },
+        {
+          "date": "07-06-2025",
+          "voucher_no": "JOU/0068",
+          "voucher_type": "Journal",
+          "ledger": "Professional Charges",
+          "party": "Nair & Associates",
+          "amount": 306023.44,
+          "narration": "Being sale of finished goods"
+        },
+        {
+          "date": "03-02-2026",
+          "voucher_no": "JOU/0308",
+          "voucher_type": "Journal",
+          "ledger": "Contract Labour",
+          "party": "Thomas Contractors",
+          "amount": 304397.06,
+          "narration": "Being payment made against bill"
+        },
+        {
+          "date": "28-03-2026",
+          "voucher_no": "JOU/0366",
+          "voucher_type": "Journal",
+          "ledger": "Professional Charges",
+          "party": "Sreedhar Consultancy",
+          "amount": 300000.0,
+          "narration": "(no narration)"
+        },
+        {
+          "date": "12-11-2025",
+          "voucher_no": "JOU/0217",
+          "voucher_type": "Journal",
+          "ledger": "Professional Charges",
+          "party": "Sreedhar Consultancy",
+          "amount": 264591.43,
+          "narration": "Being payment made against bill"
+        },
+        {
+          "date": "30-08-2025",
+          "voucher_no": "JOU/0152",
+          "voucher_type": "Journal",
+          "ledger": "Professional Charges",
+          "party": "Legal Edge Advisors",
+          "amount": 253975.39,
+          "narration": "Being expenses incurred for office"
+        },
+        {
+          "date": "30-03-2026",
+          "voucher_no": "JOU/0373",
+          "voucher_type": "Journal",
+          "ledger": "Professional Charges",
+          "party": "Sreedhar Consultancy",
+          "amount": 250000.0,
+          "narration": "(no narration)"
+        },
+        {
+          "date": "22-06-2025",
+          "voucher_no": "JOU/0080",
+          "voucher_type": "Journal",
+          "ledger": "Contract Labour",
+          "party": "Thomas Contractors",
+          "amount": 244513.27,
+          "narration": "Being sale of finished goods"
+        },
+        {
+          "date": "28-07-2025",
+          "voucher_no": "JOU/0112",
+          "voucher_type": "Journal",
+          "ledger": "Professional Charges",
+          "party": "Sreedhar Consultancy",
+          "amount": 240580.8,
+          "narration": "Being purchase of raw material as per invoice"
+        }
+      ]
+    },
+    {
+      "code": "R03",
+      "title": "Cash payments above Rs 10,000",
+      "severity": "High",
+      "basis": "Section 40A(3) of the Income tax Act, 1961",
+      "why_it_matters": "A single day's cash payment to one person above the ceiling is disallowed outright while computing business income, so the entry carries a direct tax cost.",
+      "suggested_action": "Confirm the mode of payment from the bank statement or cash book. If the payment is genuinely in cash, check whether rule 6DD covers it, and otherwise report the disallowance in clause 21(d) of Form 3CD.",
+      "count": 61,
+      "value": 8375026.63,
+      "vouchers": [
+        {
+          "date": "25-01-2026",
+          "voucher_no": "JOU/0304",
+          "voucher_type": "Journal",
+          "ledger": "Contract Labour",
+          "party": "Thomas Contractors",
+          "amount": 605272.61,
+          "narration": "Being freight charges on inward material"
+        },
+        {
+          "date": "26-09-2025",
+          "voucher_no": "PAY/0172",
+          "voucher_type": "Payment",
+          "ledger": "Transport Charges",
+          "party": "Fast Track Logistics",
+          "amount": 597435.78,
+          "narration": "Being sale of finished goods"
+        },
+        {
+          "date": "25-07-2025",
+          "voucher_no": "JOU/0107",
+          "voucher_type": "Journal",
+          "ledger": "Professional Charges",
+          "party": "Nair & Associates",
+          "amount": 546473.16,
+          "narration": "Being payment made against bill"
+        },
+        {
+          "date": "06-04-2025",
+          "voucher_no": "PUR/0008",
+          "voucher_type": "Purchase",
+          "ledger": "Purchases",
+          "party": "Kerala Polymers LLP",
+          "amount": 538978.3,
+          "narration": "Being services availed for the month"
+        },
+        {
+          "date": "20-07-2025",
+          "voucher_no": "PUR/0103",
+          "voucher_type": "Purchase",
+          "ledger": "Purchases",
+          "party": "Anand Traders",
+          "amount": 393804.54,
+          "narration": "Being sale of finished goods"
+        },
+        {
+          "date": "03-06-2025",
+          "voucher_no": "PUR/0062",
+          "voucher_type": "Purchase",
+          "ledger": "Purchases",
+          "party": "Anand Traders",
+          "amount": 382444.25,
+          "narration": "Being sale of finished goods"
+        },
+        {
+          "date": "17-03-2026",
+          "voucher_no": "PUR/0349",
+          "voucher_type": "Purchase",
+          "ledger": "Purchases",
+          "party": "Vaishnav Steels Pvt Ltd",
+          "amount": 369802.7,
+          "narration": "Being purchase of raw material as per invoice"
+        },
+        {
+          "date": "26-03-2026",
+          "voucher_no": "PUR/0363",
+          "voucher_type": "Purchase",
+          "ledger": "Purchases",
+          "party": "Southern Packaging Co",
+          "amount": 294771.85,
+          "narration": "Being expenses incurred for office"
+        },
+        {
+          "date": "12-04-2025",
+          "voucher_no": "PAY/0016",
+          "voucher_type": "Payment",
+          "ledger": "Sundry Expenses",
+          "party": "Cash",
+          "amount": 265519.63,
+          "narration": "Being services availed for the month"
+        },
+        {
+          "date": "12-11-2025",
+          "voucher_no": "JOU/0217",
+          "voucher_type": "Journal",
+          "ledger": "Professional Charges",
+          "party": "Sreedhar Consultancy",
+          "amount": 264591.43,
+          "narration": "Being payment made against bill"
+        },
+        {
+          "date": "30-08-2025",
+          "voucher_no": "JOU/0152",
+          "voucher_type": "Journal",
+          "ledger": "Professional Charges",
+          "party": "Legal Edge Advisors",
+          "amount": 253975.39,
+          "narration": "Being expenses incurred for office"
+        },
+        {
+          "date": "01-02-2026",
+          "voucher_no": "PAY/0307",
+          "voucher_type": "Payment",
+          "ledger": "Sundry Expenses",
+          "party": "Petty Cash Imprest",
+          "amount": 248101.72,
+          "narration": "Being sale of finished goods"
+        },
+        {
+          "date": "28-07-2025",
+          "voucher_no": "JOU/0112",
+          "voucher_type": "Journal",
+          "ledger": "Professional Charges",
+          "party": "Sreedhar Consultancy",
+          "amount": 240580.8,
+          "narration": "Being purchase of raw material as per invoice"
+        },
+        {
+          "date": "22-03-2026",
+          "voucher_no": "PAY/0354",
+          "voucher_type": "Payment",
+          "ledger": "Sundry Expenses",
+          "party": "Cash",
+          "amount": 218602.34,
+          "narration": "Being sale of finished goods"
+        },
+        {
+          "date": "20-04-2025",
+          "voucher_no": "PAY/0025",
+          "voucher_type": "Payment",
+          "ledger": "Repairs & Maintenance",
+          "party": "Sunrise Engineering Works",
+          "amount": 214773.77,
+          "narration": "Being sale of finished goods"
+        },
+        {
+          "date": "12-06-2025",
+          "voucher_no": "PUR/0072",
+          "voucher_type": "Purchase",
+          "ledger": "Purchases",
+          "party": "Southern Packaging Co",
+          "amount": 207692.31,
+          "narration": "Being freight charges on inward material"
+        },
+        {
+          "date": "16-01-2026",
+          "voucher_no": "PAY/0298",
+          "voucher_type": "Payment",
+          "ledger": "Sundry Expenses",
+          "party": "Petty Cash Imprest",
+          "amount": 187990.63,
+          "narration": "Being sale of finished goods"
+        },
+        {
+          "date": "07-04-2025",
+          "voucher_no": "PAY/0010",
+          "voucher_type": "Payment",
+          "ledger": "Sundry Expenses",
+          "party": "Petty Cash Imprest",
+          "amount": 173660.96,
+          "narration": "Being sale of finished goods"
+        },
+        {
+          "date": "24-04-2025",
+          "voucher_no": "JOU/0027",
+          "voucher_type": "Journal",
+          "ledger": "Contract Labour",
+          "party": "Perinthalmanna Civil Works",
+          "amount": 160665.92,
+          "narration": "Being freight charges on inward material"
+        },
+        {
+          "date": "27-09-2025",
+          "voucher_no": "PAY/0175",
+          "voucher_type": "Payment",
+          "ledger": "Repairs & Maintenance",
+          "party": "Sunrise Engineering Works",
+          "amount": 140507.38,
+          "narration": "Being purchase of raw material as per invoice"
+        },
+        {
+          "date": "26-02-2026",
+          "voucher_no": "PAY/0328",
+          "voucher_type": "Payment",
+          "ledger": "Sundry Expenses",
+          "party": "Petty Cash Imprest",
+          "amount": 138413.47,
+          "narration": "Being expenses incurred for office"
+        },
+        {
+          "date": "18-02-2026",
+          "voucher_no": "PUR/0325",
+          "voucher_type": "Purchase",
+          "ledger": "Purchases",
+          "party": "Kerala Polymers LLP",
+          "amount": 135989.75,
+          "narration": "Being purchase of raw material as per invoice"
+        },
+        {
+          "date": "21-05-2025",
+          "voucher_no": "PAY/0055",
+          "voucher_type": "Payment",
+          "ledger": "Sundry Expenses",
+          "party": "Cash",
+          "amount": 116285.75,
+          "narration": "Being payment made against bill"
+        },
+        {
+          "date": "03-08-2025",
+          "voucher_no": "JOU/0122",
+          "voucher_type": "Journal",
+          "ledger": "Contract Labour",
+          "party": "Perinthalmanna Civil Works",
+          "amount": 115240.75,
+          "narration": "Being payment made against bill"
+        },
+        {
+          "date": "08-06-2025",
+          "voucher_no": "PUR/0069",
+          "voucher_type": "Purchase",
+          "ledger": "Purchases",
+          "party": "Southern Packaging Co",
+          "amount": 111982.11,
+          "narration": "Being expenses incurred for office"
+        }
+      ]
+    },
+    {
+      "code": "R02",
+      "title": "Journals passed in the last week of the year",
+      "severity": "High",
+      "basis": "SA 330 and SA 240 - journal entry testing and cut-off",
+      "why_it_matters": "Entries concentrated in the final days of the year are the classic place for cut-off errors and for results to be shaped. They often carry no third party document behind them.",
+      "suggested_action": "Vouch each journal to its supporting document, confirm the period it belongs to, and check whether a reversal was passed in April.",
+      "count": 7,
+      "value": 5072992.14,
+      "vouchers": [
+        {
+          "date": "29-03-2026",
+          "voucher_no": "JOU/0371",
+          "voucher_type": "Journal",
+          "ledger": "Purchases",
+          "party": "Horizon Supply Agency",
+          "amount": 2450000.0,
+          "narration": "Being material purchased"
+        },
+        {
+          "date": "29-03-2026",
+          "voucher_no": "JOU/0370",
+          "voucher_type": "Journal",
+          "ledger": "Professional Charges",
+          "party": "Sreedhar Consultancy",
+          "amount": 1000000.0,
+          "narration": "(no narration)"
+        },
+        {
+          "date": "31-03-2026",
+          "voucher_no": "JOU/0375",
+          "voucher_type": "Journal",
+          "ledger": "Professional Charges",
+          "party": "Sreedhar Consultancy",
+          "amount": 500000.0,
+          "narration": "(no narration)"
+        },
+        {
+          "date": "29-03-2026",
+          "voucher_no": "JOU/0369",
+          "voucher_type": "Journal",
+          "ledger": "Contract Labour",
+          "party": "Thomas Contractors",
+          "amount": 461793.63,
+          "narration": "Being services availed for the month"
+        },
+        {
+          "date": "28-03-2026",
+          "voucher_no": "JOU/0366",
+          "voucher_type": "Journal",
+          "ledger": "Professional Charges",
+          "party": "Sreedhar Consultancy",
+          "amount": 300000.0,
+          "narration": "(no narration)"
+        },
+        {
+          "date": "30-03-2026",
+          "voucher_no": "JOU/0373",
+          "voucher_type": "Journal",
+          "ledger": "Professional Charges",
+          "party": "Sreedhar Consultancy",
+          "amount": 250000.0,
+          "narration": "(no narration)"
+        },
+        {
+          "date": "25-03-2026",
+          "voucher_no": "JOU/0360",
+          "voucher_type": "Journal",
+          "ledger": "Contract Labour",
+          "party": "Perinthalmanna Civil Works",
+          "amount": 111198.51,
+          "narration": "Being sale of finished goods"
+        }
+      ]
+    },
+    {
+      "code": "R05",
+      "title": "Possible duplicate payments",
+      "severity": "High",
+      "basis": "SA 315 - risk of error in the purchase and payment cycle",
+      "why_it_matters": "An identical amount paid to the same party within a few days is most often one invoice paid twice, which leaves the company out of pocket and the creditor's account understated.",
+      "suggested_action": "Match each leg to its invoice number and bank reference. Where the payment is duplicated, confirm whether a refund or an adjustment was received and whether it has been accounted.",
+      "count": 2,
+      "value": 374900.0,
+      "vouchers": [
+        {
+          "date": "12-08-2025",
+          "voucher_no": "PAY/0134",
+          "voucher_type": "Payment",
+          "ledger": "Purchases",
+          "party": "Anand Traders",
+          "amount": 187450.0,
+          "narration": "Being payment against invoice AT/2025/0912"
+        },
+        {
+          "date": "16-08-2025",
+          "voucher_no": "PAY/0140",
+          "voucher_type": "Payment",
+          "ledger": "Purchases",
+          "party": "Anand Traders",
+          "amount": 187450.0,
+          "narration": "Being payment against invoice AT/2025/0912"
+        }
+      ]
+    },
+    {
+      "code": "R04",
+      "title": "Payments split to stay below the cash limit",
+      "severity": "High",
+      "basis": "Section 40A(3) read with section 269ST",
+      "why_it_matters": "Three or more payments to the same party on the same day, each sitting just below the ceiling, suggests one larger payment broken up. The limit applies to the aggregate paid to a person in a day, so splitting does not save the disallowance.",
+      "suggested_action": "Aggregate the day's payments party-wise and test the total against the limit. Ask management why the payment was made in parts.",
+      "count": 5,
+      "value": 48500.0,
+      "vouchers": [
+        {
+          "date": "14-11-2025",
+          "voucher_no": "PAY/0226",
+          "voucher_type": "Payment",
+          "ledger": "Repairs & Maintenance",
+          "party": "Quick Fix Services",
+          "amount": 9900.0,
+          "narration": "Being repair charges paid"
+        },
+        {
+          "date": "14-11-2025",
+          "voucher_no": "PAY/0225",
+          "voucher_type": "Payment",
+          "ledger": "Repairs & Maintenance",
+          "party": "Quick Fix Services",
+          "amount": 9800.0,
+          "narration": "Being repair charges paid"
+        },
+        {
+          "date": "14-11-2025",
+          "voucher_no": "PAY/0224",
+          "voucher_type": "Payment",
+          "ledger": "Repairs & Maintenance",
+          "party": "Quick Fix Services",
+          "amount": 9700.0,
+          "narration": "Being repair charges paid"
+        },
+        {
+          "date": "14-11-2025",
+          "voucher_no": "PAY/0223",
+          "voucher_type": "Payment",
+          "ledger": "Repairs & Maintenance",
+          "party": "Quick Fix Services",
+          "amount": 9600.0,
+          "narration": "Being repair charges paid"
+        },
+        {
+          "date": "14-11-2025",
+          "voucher_no": "PAY/0222",
+          "voucher_type": "Payment",
+          "ledger": "Repairs & Maintenance",
+          "party": "Quick Fix Services",
+          "amount": 9500.0,
+          "narration": "Being repair charges paid"
+        }
+      ]
+    },
+    {
+      "code": "R01",
+      "title": "Round sum entries",
+      "severity": "Medium",
+      "basis": "SA 240 - the auditor's responsibilities relating to fraud",
+      "why_it_matters": "Genuine trade transactions rarely land on an exact multiple of Rs 50,000. Round figures usually point to an estimate, a provision or a balancing entry rather than a supported invoice.",
+      "suggested_action": "Call for the supporting invoice or the working behind the estimate. Where the entry is a provision, verify the basis and the reversal in the following year.",
+      "count": 5,
+      "value": 4500000.0,
+      "vouchers": [
+        {
+          "date": "29-03-2026",
+          "voucher_no": "JOU/0371",
+          "voucher_type": "Journal",
+          "ledger": "Purchases",
+          "party": "Horizon Supply Agency",
+          "amount": 2450000.0,
+          "narration": "Being material purchased"
+        },
+        {
+          "date": "29-03-2026",
+          "voucher_no": "JOU/0370",
+          "voucher_type": "Journal",
+          "ledger": "Professional Charges",
+          "party": "Sreedhar Consultancy",
+          "amount": 1000000.0,
+          "narration": "(no narration)"
+        },
+        {
+          "date": "31-03-2026",
+          "voucher_no": "JOU/0375",
+          "voucher_type": "Journal",
+          "ledger": "Professional Charges",
+          "party": "Sreedhar Consultancy",
+          "amount": 500000.0,
+          "narration": "(no narration)"
+        },
+        {
+          "date": "28-03-2026",
+          "voucher_no": "JOU/0366",
+          "voucher_type": "Journal",
+          "ledger": "Professional Charges",
+          "party": "Sreedhar Consultancy",
+          "amount": 300000.0,
+          "narration": "(no narration)"
+        },
+        {
+          "date": "30-03-2026",
+          "voucher_no": "JOU/0373",
+          "voucher_type": "Journal",
+          "ledger": "Professional Charges",
+          "party": "Sreedhar Consultancy",
+          "amount": 250000.0,
+          "narration": "(no narration)"
+        }
+      ]
+    },
+    {
+      "code": "R09",
+      "title": "Large value parties with almost no transaction history",
+      "severity": "Medium",
+      "basis": "SA 240 and SA 550 - related parties and unusual transactions",
+      "why_it_matters": "A party that appears once or twice for a large sum, and never again, is the pattern seen with accommodation entries and with one-off arrangements that have not been put through the usual approval route.",
+      "suggested_action": "Obtain the party's GST registration and PAN, verify the registration on the GST portal, and confirm delivery of the goods or services. Check whether the party is a related party under section 2(76).",
+      "count": 1,
+      "value": 2450000.0,
+      "vouchers": [
+        {
+          "date": "29-03-2026",
+          "voucher_no": "JOU/0371",
+          "voucher_type": "Journal",
+          "ledger": "Purchases",
+          "party": "Horizon Supply Agency",
+          "amount": 2450000.0,
+          "narration": "Being material purchased"
+        }
+      ]
+    },
+    {
+      "code": "R10",
+      "title": "Funds paid out and received back at the same figure",
+      "severity": "Medium",
+      "basis": "SA 240 - transactions lacking an apparent business rationale",
+      "why_it_matters": "An identical amount going out and coming back within a few weeks has no trading effect. It is usually an advance that was reversed, but it is also how funds are routed to dress up a bank balance or a turnover figure.",
+      "suggested_action": "Read the correspondence behind the advance and its refund, and confirm that both legs sit in the bank statement on the dates recorded.",
+      "count": 2,
+      "value": 1950000.0,
+      "vouchers": [
+        {
+          "date": "03-09-2025",
+          "voucher_no": "PAY/0158",
+          "voucher_type": "Payment",
+          "ledger": "Purchases",
+          "party": "Kerala Polymers LLP",
+          "amount": 975000.0,
+          "narration": "Being advance paid"
+        },
+        {
+          "date": "18-09-2025",
+          "voucher_no": "REC/0167",
+          "voucher_type": "Receipt",
+          "ledger": "Purchases",
+          "party": "Kerala Polymers LLP",
+          "amount": -975000.0,
+          "narration": "Being advance refunded"
+        }
+      ]
+    },
+    {
+      "code": "R07",
+      "title": "Material entries dated on a Sunday",
+      "severity": "Low",
+      "basis": "SA 240 - unusual timing of transactions",
+      "why_it_matters": "A transaction dated on a day the business is normally closed is worth a second look. It is often a back-dated entry rather than a genuine Sunday transaction.",
+      "suggested_action": "Compare the voucher date with the date the entry was created in the accounting software and with the supporting document.",
+      "count": 44,
+      "value": 12821356.16,
+      "vouchers": [
+        {
+          "date": "29-03-2026",
+          "voucher_no": "JOU/0371",
+          "voucher_type": "Journal",
+          "ledger": "Purchases",
+          "party": "Horizon Supply Agency",
+          "amount": 2450000.0,
+          "narration": "Being material purchased"
+        },
+        {
+          "date": "29-03-2026",
+          "voucher_no": "JOU/0370",
+          "voucher_type": "Journal",
+          "ledger": "Professional Charges",
+          "party": "Sreedhar Consultancy",
+          "amount": 1000000.0,
+          "narration": "(no narration)"
+        },
+        {
+          "date": "25-01-2026",
+          "voucher_no": "JOU/0304",
+          "voucher_type": "Journal",
+          "ledger": "Contract Labour",
+          "party": "Thomas Contractors",
+          "amount": 605272.61,
+          "narration": "Being freight charges on inward material"
+        },
+        {
+          "date": "04-01-2026",
+          "voucher_no": "PUR/0286",
+          "voucher_type": "Purchase",
+          "ledger": "Purchases",
+          "party": "Vaishnav Steels Pvt Ltd",
+          "amount": 571897.79,
+          "narration": "Being freight charges on inward material"
+        },
+        {
+          "date": "06-04-2025",
+          "voucher_no": "PUR/0008",
+          "voucher_type": "Purchase",
+          "ledger": "Purchases",
+          "party": "Kerala Polymers LLP",
+          "amount": 538978.3,
+          "narration": "Being services availed for the month"
+        },
+        {
+          "date": "03-08-2025",
+          "voucher_no": "JOU/0123",
+          "voucher_type": "Journal",
+          "ledger": "Contract Labour",
+          "party": "Thomas Contractors",
+          "amount": 502896.07,
+          "narration": "Being expenses incurred for office"
+        },
+        {
+          "date": "29-03-2026",
+          "voucher_no": "JOU/0369",
+          "voucher_type": "Journal",
+          "ledger": "Contract Labour",
+          "party": "Thomas Contractors",
+          "amount": 461793.63,
+          "narration": "Being services availed for the month"
+        },
+        {
+          "date": "30-11-2025",
+          "voucher_no": "JOU/0243",
+          "voucher_type": "Journal",
+          "ledger": "Purchases",
+          "party": "Malabar Metals Pvt Ltd",
+          "amount": 419742.95,
+          "narration": "Being purchase booked"
+        },
+        {
+          "date": "12-10-2025",
+          "voucher_no": "PUR/0185",
+          "voucher_type": "Purchase",
+          "ledger": "Purchases",
+          "party": "Anand Traders",
+          "amount": 396770.6,
+          "narration": "Being services availed for the month"
+        },
+        {
+          "date": "20-07-2025",
+          "voucher_no": "PUR/0103",
+          "voucher_type": "Purchase",
+          "ledger": "Purchases",
+          "party": "Anand Traders",
+          "amount": 393804.54,
+          "narration": "Being sale of finished goods"
+        },
+        {
+          "date": "19-10-2025",
+          "voucher_no": "JOU/0195",
+          "voucher_type": "Journal",
+          "ledger": "Purchases",
+          "party": "Malabar Metals Pvt Ltd",
+          "amount": 379184.93,
+          "narration": "Being purchase booked"
+        },
+        {
+          "date": "20-07-2025",
+          "voucher_no": "PAY/0104",
+          "voucher_type": "Payment",
+          "ledger": "Transport Charges",
+          "party": "Fast Track Logistics",
+          "amount": 377984.44,
+          "narration": "Being services availed for the month"
+        },
+        {
+          "date": "18-05-2025",
+          "voucher_no": "SAL/0050",
+          "voucher_type": "Sales",
+          "ledger": "Sales",
+          "party": "Metro Distributors",
+          "amount": -368218.62,
+          "narration": "Being freight charges on inward material"
+        },
+        {
+          "date": "13-04-2025",
+          "voucher_no": "JOU/0017",
+          "voucher_type": "Journal",
+          "ledger": "Purchases",
+          "party": "Malabar Metals Pvt Ltd",
+          "amount": 286631.56,
+          "narration": "Being purchase booked"
+        },
+        {
+          "date": "16-11-2025",
+          "voucher_no": "PUR/0228",
+          "voucher_type": "Purchase",
+          "ledger": "Purchases",
+          "party": "Vaishnav Steels Pvt Ltd",
+          "amount": 249447.85,
+          "narration": "Being freight charges on inward material"
+        },
+        {
+          "date": "01-02-2026",
+          "voucher_no": "PAY/0307",
+          "voucher_type": "Payment",
+          "ledger": "Sundry Expenses",
+          "party": "Petty Cash Imprest",
+          "amount": 248101.72,
+          "narration": "Being sale of finished goods"
+        },
+        {
+          "date": "22-06-2025",
+          "voucher_no": "JOU/0080",
+          "voucher_type": "Journal",
+          "ledger": "Contract Labour",
+          "party": "Thomas Contractors",
+          "amount": 244513.27,
+          "narration": "Being sale of finished goods"
+        },
+        {
+          "date": "22-03-2026",
+          "voucher_no": "PAY/0354",
+          "voucher_type": "Payment",
+          "ledger": "Sundry Expenses",
+          "party": "Cash",
+          "amount": 218602.34,
+          "narration": "Being sale of finished goods"
+        },
+        {
+          "date": "20-04-2025",
+          "voucher_no": "PAY/0025",
+          "voucher_type": "Payment",
+          "ledger": "Repairs & Maintenance",
+          "party": "Sunrise Engineering Works",
+          "amount": 214773.77,
+          "narration": "Being sale of finished goods"
+        },
+        {
+          "date": "23-11-2025",
+          "voucher_no": "SAL/0231",
+          "voucher_type": "Sales",
+          "ledger": "Sales",
+          "party": "Kochi Super Mart",
+          "amount": -205497.28,
+          "narration": "Being freight charges on inward material"
+        },
+        {
+          "date": "14-12-2025",
+          "voucher_no": "PUR/0266",
+          "voucher_type": "Purchase",
+          "ledger": "Purchases",
+          "party": "Anand Traders",
+          "amount": 205036.06,
+          "narration": "Being purchase of raw material as per invoice"
+        },
+        {
+          "date": "22-03-2026",
+          "voucher_no": "JOU/0355",
+          "voucher_type": "Journal",
+          "ledger": "Purchases",
+          "party": "Malabar Metals Pvt Ltd",
+          "amount": 201080.78,
+          "narration": "Being purchase booked"
+        },
+        {
+          "date": "15-06-2025",
+          "voucher_no": "SAL/0076",
+          "voucher_type": "Sales",
+          "ledger": "Sales",
+          "party": "Thrissur Wholesale Hub",
+          "amount": -198547.15,
+          "narration": "Being payment made against bill"
+        },
+        {
+          "date": "07-12-2025",
+          "voucher_no": "PUR/0256",
+          "voucher_type": "Purchase",
+          "ledger": "Purchases",
+          "party": "Southern Packaging Co",
+          "amount": 191195.26,
+          "narration": "Being freight charges on inward material"
+        },
+        {
+          "date": "20-04-2025",
+          "voucher_no": "PUR/0024",
+          "voucher_type": "Purchase",
+          "ledger": "Purchases",
+          "party": "Malabar Metals Pvt Ltd",
+          "amount": 179589.37,
+          "narration": "Being purchase of raw material as per invoice"
+        }
+      ]
+    },
+    {
+      "code": "R08",
+      "title": "Material entries without a narration",
+      "severity": "Low",
+      "basis": "Section 128 of the Companies Act, 2013 - proper books of account",
+      "why_it_matters": "An entry with no narration cannot be understood without going back to the person who passed it, which weakens the audit trail and the company's own record keeping.",
+      "suggested_action": "Ask the accounts team to complete the narration for these vouchers and make a narration mandatory in the software going forward.",
+      "count": 12,
+      "value": 3224547.21,
+      "vouchers": [
+        {
+          "date": "29-03-2026",
+          "voucher_no": "JOU/0370",
+          "voucher_type": "Journal",
+          "ledger": "Professional Charges",
+          "party": "Sreedhar Consultancy",
+          "amount": 1000000.0,
+          "narration": "(no narration)"
+        },
+        {
+          "date": "31-03-2026",
+          "voucher_no": "JOU/0375",
+          "voucher_type": "Journal",
+          "ledger": "Professional Charges",
+          "party": "Sreedhar Consultancy",
+          "amount": 500000.0,
+          "narration": "(no narration)"
+        },
+        {
+          "date": "28-03-2026",
+          "voucher_no": "JOU/0366",
+          "voucher_type": "Journal",
+          "ledger": "Professional Charges",
+          "party": "Sreedhar Consultancy",
+          "amount": 300000.0,
+          "narration": "(no narration)"
+        },
+        {
+          "date": "17-07-2025",
+          "voucher_no": "JOU/0102",
+          "voucher_type": "Journal",
+          "ledger": "Purchases",
+          "party": "Anand Traders",
+          "amount": 254005.06,
+          "narration": "(no narration)"
+        },
+        {
+          "date": "30-03-2026",
+          "voucher_no": "JOU/0373",
+          "voucher_type": "Journal",
+          "ledger": "Professional Charges",
+          "party": "Sreedhar Consultancy",
+          "amount": 250000.0,
+          "narration": "(no narration)"
+        },
+        {
+          "date": "16-02-2026",
+          "voucher_no": "JOU/0324",
+          "voucher_type": "Journal",
+          "ledger": "Purchases",
+          "party": "Malabar Metals Pvt Ltd",
+          "amount": 187493.02,
+          "narration": "(no narration)"
+        },
+        {
+          "date": "02-12-2025",
+          "voucher_no": "JOU/0248",
+          "voucher_type": "Journal",
+          "ledger": "Purchases",
+          "party": "Anand Traders",
+          "amount": 157219.19,
+          "narration": "(no narration)"
+        },
+        {
+          "date": "13-07-2025",
+          "voucher_no": "JOU/0095",
+          "voucher_type": "Journal",
+          "ledger": "Purchases",
+          "party": "Anand Traders",
+          "amount": 136085.41,
+          "narration": "(no narration)"
+        },
+        {
+          "date": "01-03-2026",
+          "voucher_no": "JOU/0334",
+          "voucher_type": "Journal",
+          "ledger": "Transport Charges",
+          "party": "Vaishnav Steels Pvt Ltd",
+          "amount": 120353.16,
+          "narration": "(no narration)"
+        },
+        {
+          "date": "21-12-2025",
+          "voucher_no": "JOU/0271",
+          "voucher_type": "Journal",
+          "ledger": "Purchases",
+          "party": "Kerala Polymers LLP",
+          "amount": 109944.3,
+          "narration": "(no narration)"
+        },
+        {
+          "date": "24-02-2026",
+          "voucher_no": "JOU/0326",
+          "voucher_type": "Journal",
+          "ledger": "Transport Charges",
+          "party": "Malabar Metals Pvt Ltd",
+          "amount": 104952.46,
+          "narration": "(no narration)"
+        },
+        {
+          "date": "24-04-2025",
+          "voucher_no": "JOU/0029",
+          "voucher_type": "Journal",
+          "ledger": "Purchases",
+          "party": "Anand Traders",
+          "amount": 104494.61,
+          "narration": "(no narration)"
+        }
+      ]
+    }
+  ],
+  "benford": {
+    "applicable": true,
+    "reason": "",
+    "sample_size": 375,
+    "digits": [
+      {
+        "digit": 1,
+        "observed_count": 114,
+        "observed_pct": 30.4,
+        "expected_pct": 30.1,
+        "z": 0.13,
+        "significant": false
+      },
+      {
+        "digit": 2,
+        "observed_count": 59,
+        "observed_pct": 15.73,
+        "expected_pct": 17.61,
+        "z": 0.95,
+        "significant": false
+      },
+      {
+        "digit": 3,
+        "observed_count": 45,
+        "observed_pct": 12.0,
+        "expected_pct": 12.49,
+        "z": 0.29,
+        "significant": false
+      },
+      {
+        "digit": 4,
+        "observed_count": 37,
+        "observed_pct": 9.87,
+        "expected_pct": 9.69,
+        "z": 0.11,
+        "significant": false
+      },
+      {
+        "digit": 5,
+        "observed_count": 34,
+        "observed_pct": 9.07,
+        "expected_pct": 7.92,
+        "z": 0.82,
+        "significant": false
+      },
+      {
+        "digit": 6,
+        "observed_count": 28,
+        "observed_pct": 7.47,
+        "expected_pct": 6.69,
+        "z": 0.6,
+        "significant": false
+      },
+      {
+        "digit": 7,
+        "observed_count": 14,
+        "observed_pct": 3.73,
+        "expected_pct": 5.8,
+        "z": 1.71,
+        "significant": false
+      },
+      {
+        "digit": 8,
+        "observed_count": 16,
+        "observed_pct": 4.27,
+        "expected_pct": 5.12,
+        "z": 0.75,
+        "significant": false
+      },
+      {
+        "digit": 9,
+        "observed_count": 28,
+        "observed_pct": 7.47,
+        "expected_pct": 4.58,
+        "z": 2.68,
+        "significant": true
+      }
+    ],
+    "mad": 0.01174,
+    "conformity": "Acceptable conformity",
+    "flagged_digits": [
+      9
+    ]
+  },
+  "ratios": {
+    "figures": {
+      "Revenue from operations": 48600000.0,
+      "Total income": 48910000.0,
+      "Total expenses": 45450000.0,
+      "Profit before tax": 3460000.0,
+      "EBITDA": 7160000.0,
+      "Shareholders funds": 13420000.0,
+      "Total borrowings": 19300000.0,
+      "Current assets": 22550000.0,
+      "Current liabilities": 17530000.0,
+      "Fixed assets": 18600000.0
+    },
+    "ratios": [
+      {
+        "name": "Current ratio",
+        "value": 1.29,
+        "unit": "times",
+        "basis": "Current assets / Current liabilities",
+        "comment": "Below 1 means short term dues exceed short term assets."
+      },
+      {
+        "name": "Debt equity ratio",
+        "value": 1.44,
+        "unit": "times",
+        "basis": "Total borrowings / Shareholders funds",
+        "comment": "Above 2 is generally treated as highly geared by lenders."
+      },
+      {
+        "name": "Debt service coverage",
+        "value": 3.62,
+        "unit": "times",
+        "basis": "Earnings before interest, tax and depreciation / Finance cost",
+        "comment": "Lenders normally look for 1.5 times or better."
+      },
+      {
+        "name": "Return on equity",
+        "value": 25.78,
+        "unit": "per cent",
+        "basis": "Profit before tax / Shareholders funds",
+        "comment": "Read along with the gearing, since debt lifts this ratio."
+      },
+      {
+        "name": "Inventory turnover",
+        "value": 4.04,
+        "unit": "times",
+        "basis": "Cost of materials consumed / Closing inventory",
+        "comment": "A fall points to slow moving or obsolete stock."
+      },
+      {
+        "name": "Trade receivable turnover",
+        "value": 4.28,
+        "unit": "times",
+        "basis": "Revenue from operations / Trade receivables",
+        "comment": "Convert to days to compare against the credit policy."
+      },
+      {
+        "name": "Trade payable turnover",
+        "value": 3.45,
+        "unit": "times",
+        "basis": "Purchases / Trade payables",
+        "comment": "A sharp fall can signal a stretched working capital cycle."
+      },
+      {
+        "name": "Net capital turnover",
+        "value": 9.68,
+        "unit": "times",
+        "basis": "Revenue / Working capital",
+        "comment": "Negative working capital makes this ratio meaningless."
+      },
+      {
+        "name": "Net profit ratio",
+        "value": 7.12,
+        "unit": "per cent",
+        "basis": "Profit before tax / Revenue from operations",
+        "comment": "Compare with the preceding year and with the industry."
+      },
+      {
+        "name": "Return on capital employed",
+        "value": 16.63,
+        "unit": "per cent",
+        "basis": "Earnings before interest and tax / Capital employed",
+        "comment": "Should at least exceed the average cost of borrowing."
+      }
+    ],
+    "cycle": {
+      "Receivable days": 85.24,
+      "Inventory days": 90.39,
+      "Payable days": 105.84,
+      "Working capital cycle (days)": 69.79
+    }
+  },
+  "charts": {
+    "severity": {
+      "High": 5,
+      "Medium": 3,
+      "Low": 2
+    },
+    "monthly_value": [
+      {
+        "month": "Apr 2025",
+        "value": 5085018.37
+      },
+      {
+        "month": "May 2025",
+        "value": 3576212.64
+      },
+      {
+        "month": "Jun 2025",
+        "value": 3077863.92
+      },
+      {
+        "month": "Jul 2025",
+        "value": 4455957.39
+      },
+      {
+        "month": "Aug 2025",
+        "value": 3957388.18
+      },
+      {
+        "month": "Sep 2025",
+        "value": 3636577.66
+      },
+      {
+        "month": "Oct 2025",
+        "value": 4541114.62
+      },
+      {
+        "month": "Nov 2025",
+        "value": 3491703.75
+      },
+      {
+        "month": "Dec 2025",
+        "value": 4409772.88
+      },
+      {
+        "month": "Jan 2026",
+        "value": 4146710.34
+      },
+      {
+        "month": "Feb 2026",
+        "value": 3300548.71
+      },
+      {
+        "month": "Mar 2026",
+        "value": 9509127.63
+      }
+    ],
+    "top_parties": [
+      {
+        "party": "Kerala Polymers LLP",
+        "value": 5279490.02
+      },
+      {
+        "party": "Malabar Metals Pvt Ltd",
+        "value": 4570577.58
+      },
+      {
+        "party": "Metro Distributors",
+        "value": 3931005.7
+      },
+      {
+        "party": "Anand Traders",
+        "value": 3927551.39
+      },
+      {
+        "party": "Sreedhar Consultancy",
+        "value": 3585138.87
+      },
+      {
+        "party": "Thomas Contractors",
+        "value": 3445064.46
+      },
+      {
+        "party": "Southern Packaging Co",
+        "value": 3222103.29
+      },
+      {
+        "party": "Fast Track Logistics",
+        "value": 3063423.98
+      },
+      {
+        "party": "Vaishnav Steels Pvt Ltd",
+        "value": 3055641.86
+      },
+      {
+        "party": "Kochi Super Mart",
+        "value": 2897697.56
+      }
+    ],
+    "by_ledger": [
+      {
+        "ledger": "Purchases",
+        "value": 22259633.41
+      },
+      {
+        "ledger": "Sales",
+        "value": 10863136.52
+      },
+      {
+        "ledger": "Professional Charges",
+        "value": 6135274.87
+      },
+      {
+        "ledger": "Contract Labour",
+        "value": 4487615.93
+      },
+      {
+        "ledger": "Transport Charges",
+        "value": 4487604.44
+      },
+      {
+        "ledger": "Repairs & Maintenance",
+        "value": 2854867.71
+      },
+      {
+        "ledger": "Sundry Expenses",
+        "value": 2099863.21
+      }
+    ]
+  }
+}

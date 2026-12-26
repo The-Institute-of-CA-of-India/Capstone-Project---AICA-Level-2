@@ -1,0 +1,23 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.env
+.env.*
+
+# Generated output. The committed copy under web/data keeps the dashboard working
+# for anyone who clones the project without running the engine first.
+output/
+!output/.gitkeep
+
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Never commit a client file.
+data/client_*
+data/*_live.*
+*.xlsx
+!data/sample_*.xlsx

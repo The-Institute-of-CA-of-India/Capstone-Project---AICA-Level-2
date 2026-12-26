@@ -1,0 +1,9 @@
+# LedgerLens requirements
+#
+# The engine needs pandas and nothing else. openpyxl is listed because pandas
+# needs it to read an .xlsx ledger export, which is what TallyPrime writes.
+# The dashboard and the AI layer add no dependency at all: the charts are inline
+# SVG, and the model call uses the standard library.
+
+pandas>=2.0
+openpyxl>=3.1
