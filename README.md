@@ -1,130 +1,91 @@
-# Vendor Name Matching
+# 🛡️ Red-Team Financial Analyst
 
-A desktop tool that checks the bank details in a payment file against an approved vendor master before the payment is released. It answers one question for every payment line: **does this account number and IFSC code really belong to the vendor named on the payment?**
+**Production-ready desktop & web FinTech application** built for Indian Chartered Accountants, Investment Committees, Credit Analysts, and Corporate CFOs. Performs **adversarial forensic red-teaming**, **auto-switching Ind AS / Indian GAAP (AS) compliance screening**, **MCA / ROC charge reconciliation**, and **5-year FCFF DCF valuation** for **both Listed and Private Limited Indian companies**.
 
-Built by **Ritesh Dedhia**, Chartered Accountant, as a capstone project for the AICA Level 2 programme.
+---
 
-![Main window showing results](docs/images/main_window_results.png)
+## ✨ Key Capabilities
 
-## The problem
+1. **Dual-Entity Architecture (Listed & Private Limited):**
+   - **Listed Company (Ind AS):** Built-in offline demo (*Apex Infra & Chemicals Ltd.*), live NSE/BSE ingestion via `yfinance` (e.g., `RELIANCE.NS`, `TCS.NS`, `KOTHARIPET.NS`) with graceful fallback, and client Excel/CSV/PDF upload.
+   - **Private Limited Company (AS / Ind AS):** Built-in offline demo (*Deccan Precision Components Pvt. Ltd.*, Net Worth < ₹250 Cr), 1-click **Downloadable Standardized Excel Input Template (`.xlsx`)** with pre-labeled `Balance_Sheet`, `PnL`, `Cash_Flow`, and `ROC_Charges` tabs for Tally / AOC-4 data, and client file ingestion.
 
-Payment files prepared for RTGS or NEFT are checked by eye against vendor records. This is slow, and it misses the most dangerous error: a payment where the bank account is valid but belongs to a different party. Typical causes are a typing mistake, a changed bank account that was never verified, or a fraudulent instruction.
+2. **Adversarial Red-Teaming & Forensic Engine (`core/forensics.py`):**
+   - **Beneish M-Score** (8-variable earnings manipulation check; flags `> -1.78`).
+   - **Cash-Flow-to-PAT Divergence** (flags 3-year cumulative `CFO / PAT < 0.80x`).
+   - **Receivables vs. Revenue Growth Gap** (`> +15%`), **Inventory Bloat**, **Sloan Accruals Ratio**, **Related Party Transactions (`> 10%` Revenue)**, and **Contingent Liabilities**.
+   - **Listed-Specific:** Original **Altman Z-Score** (Market Cap), **Promoter Share Pledge Risk**, and Other Income earnings quality.
+   - **Private-Specific:** Automatic switch to **Altman Z'-Score** (Book Value of Equity), **Director / RPT Unsecured Loans (`> 25%` Net Worth — DPT-3 & Sec 185/186)**, **Cash vs. Working Capital Borrowing Anomaly**, and **MSME / Creditor Stretch (`DPO > 90 days` — Sec 43B(h) disallowance risk)**.
 
-## What the tool does
+3. **Auto-Switching Ind AS / Indian GAAP (AS) Scanner & MCA / ROC Mapper (`core/indas_mca.py`):**
+   - Automatically applies **Indian GAAP (AS 9, AS 18, AS 19, AS 22, AS 28, AS 29)** when `Private Limited` AND audited `Net Worth < ₹250 Cr`; switches to **Ind AS (Ind AS 115, 109, 116, 24, 36)** for Listed entities or `Net Worth ≥ ₹250 Cr`.
+   - Reconciles **Total Open MCA ROC Charges vs. Reported Balance Sheet Secured Debt**, surfacing unfiled Form CHG-4 satisfactions, stale charges, and unreported NBFC borrowings.
 
-1. Loads a payment file (.xlsx) chosen by the user.
-2. Looks up each row in the **Unique Vendor Master** using **Beneficiary Account Number + IFSC Code**.
-3. Confirms that the **Beneficiary Account Name** agrees with the vendor registered against that account.
-4. Writes **Status** (`Matched` or `Not Matched`) and **Remarks** (the reason) into a copy of the payment file, shaded green or red.
-5. Never changes the original file. Every run saves a new time stamped file.
-6. **Print Verified PDF:** creates a PDF of the payment file with all its original columns on landscape pages, but only if every line is Matched. If any line is Not Matched, printing is refused.
+4. **Interactive 5-Year FCFF DCF Valuation & Sensitivity (`core/valuation.py`):**
+   - Live sliders for Revenue Growth, Target EBITDA Margin, Tax Rate (default `25.17%` under Sec 115BAA), Capex %, WACC %, and Terminal Growth Rate %.
+   - **Listed Mode:** Enterprise Value, Equity Value, Intrinsic Value / Share, and **Margin of Safety %** vs. CMP.
+   - **Private Mode:** **DLOM (Discount for Lack of Marketability)** slider (default `20%`), Pre-DLOM Equity Value, Post-DLOM Fair Value, and **Fair Value per Equity Share** (Rule 11UA / FEMA review).
+   - **Bear / Base / Bull** summary table and **2D Plotly Heatmap** (WACC vs. Terminal Growth Rate).
 
-## Features
+5. **Adversarial Red-Team Memo & Boardroom Exports (`core/llm_redteam.py`, `core/exporter.py`):**
+   - Structured Bull Case, Bear / Forensic Rebuttal, and Top 10 Tough Questions for Management / Audit Committee via **Rule-Based Offline CA Engine (Default)** or optional **Google Gemini / OpenAI / Local Ollama**.
+   - **Excel Workbook (`.xlsx`):** Multi-sheet (`Executive Summary`, `Forensic Flags`, `ROC Reconciliation`, `DCF Valuation`) with live Excel formulas (`SUM`, `SUMIF`, `COUNTIF`, CAGR, and full formula-driven DCF).
+   - **Executive PDF Report (`.pdf`):** Pure-Python `reportlab` boardroom report with zero external binary dependencies.
 
-| Area | Feature |
-|---|---|
-| Matching | Bank details are searched first, then the name is verified, so a valid account under the wrong name is caught |
-| Matching | Tolerates spacing, hyphens, upper or lower case, "&" and "and", "Private Limited" and "Pvt Ltd" |
-| Matching | Account numbers are read as text, so leading zeros are never lost |
-| Results | Summary cards, colour coded table and a reason for every failure |
-| Printing | **Print Verified PDF** is allowed only when every line is Matched, re-checks the master at click time and includes all original columns |
-| Vendor master | Edit inside the tool: add, change, delete, search, paste from Excel |
-| Vendor master | **Bulk upload** from Excel (add to existing, or replace) and **download** to Excel |
-| Vendor master | **Duplicate entries are not allowed**: the same account and IFSC cannot be saved twice |
-| Security | Editing the master needs an **admin passkey** (stored only as a salted hash) with lockout after three wrong attempts |
-| Safety | Automatic backup of the master before every save |
-| Setup | Installs its own libraries on first run, no manual setup needed |
+---
 
-Printing is allowed only for a fully matched file. This is the PDF made from `Payment_Demo_AllMatched.xlsx`:
+## 📁 Project Structure
 
-![Verified PDF page](docs/images/verified_pdf_page.png)
-
-![Vendor master editor with a duplicate flagged](docs/images/master_editor_duplicate.png)
-
-## Quick start
-
-**Requirements:** Python 3.8 or newer (IDLE is enough) and an internet connection for the first run only.
-
-### Option 1: run the guided demo (recommended for review)
-
-```
-python prepare_demo.py --launch
-```
-
-This creates a separate `demo_workspace` folder, copies in the fictional demo data and opens the tool on it. Your real working folder is not touched. When the editor asks for a passkey for the first time, you can use `Demo@1234`.
-
-### Option 2: run the tool directly
-
-Open `Vendor_Name_Matching.py` in IDLE and press **F5**, or run:
-
-```
-python Vendor_Name_Matching.py
+```text
+├── app.py                  # Main Streamlit dark-navy executive CFO dashboard
+├── run_app.py              # PyInstaller launcher (free TCP port + browser auto-open)
+├── build_exe.py            # Automated PyInstaller --onedir build script
+├── requirements.txt        # Pinned minimal Python dependencies
+├── .gitignore              # Excludes .venv/, build/, dist/, *.spec, caches, .env
+├── .streamlit/
+│   └── config.toml         # Dark-navy executive theme configuration
+├── core/
+│   ├── data_loader.py      # Demo datasets, yfinance, Excel/CSV/PDF ingestion & template generator
+│   ├── forensics.py        # Deterministic forensic & red-teaming engine
+│   ├── indas_mca.py        # Auto-switching Ind AS / AS scanner & MCA ROC mapper
+│   ├── valuation.py        # 5-Year FCFF DCF, Bear/Base/Bull, DLOM & 2D sensitivity matrix
+│   ├── llm_redteam.py      # Offline rule-based & Gemini/OpenAI/Ollama memo generator
+│   └── exporter.py         # Formula-driven Excel (.xlsx) & ReportLab PDF (.pdf) exporters
+└── sample_data/            # Ready-to-upload sample Excel/CSV financials & ROC Charge CSVs
 ```
 
-By default the tool uses the folder `C:\Day 5` on Windows (and `~/Day 5` on other systems) for the vendor master and the output files. To use another folder, set the environment variable `VENDOR_MATCH_FOLDER` before starting.
+---
 
-### If a library is missing
+## 🚀 Quick Start (Web / Development Mode)
 
-The tool installs PyQt5, openpyxl and reportlab by itself. If that fails, run this single line:
+```bash
+# 1. Create & activate a virtual environment
+python -m venv .venv
+# Windows PowerShell:
+.venv\Scripts\Activate.ps1
+# Linux / macOS:
+source .venv/bin/activate
 
-```
-pip install PyQt5 openpyxl reportlab
-```
+# 2. Install dependencies
+pip install -r requirements.txt
 
-## Demo and test data
-
-All data is **fictional**. See [`sample_data/EXPECTED_RESULTS.md`](sample_data/EXPECTED_RESULTS.md) for the correct answer to every row.
-
-| File | Expected result |
-|---|---|
-| `Payment_Demo_Mixed.xlsx` | 12 rows: 5 Matched, 7 Not Matched (covers every scenario) |
-| `Payment_Demo_AllMatched.xlsx` | 5 rows: 5 Matched |
-| `Payment_Demo_NewVendors.xlsx` | 3 Not Matched before the bulk upload, 3 Matched after it |
-| `Sample_Verified_Output.pdf` | What the Print Verified PDF button produces for `Payment_Demo_AllMatched.xlsx` |
-| `Bulk_Upload_Demo.xlsx` | 3 added, 2 duplicates, 1 name conflict and 1 incomplete row skipped |
-
-## Automated tests
-
-43 tests cover the cleaning rules, header handling, matching, backups, passkey, duplicate prevention, bulk upload, download, the editor window and the Print Verified PDF rules. They run without a screen and work only inside a temporary folder. A built-in safety check stops them if the tool ever points anywhere else, so real vendor masters, passkeys and backups (for example in `C:\Day 5`) are never touched.
-
-```
-python tests/test_vendor_name_matching.py
+# 3. Launch the Streamlit CFO Dashboard
+streamlit run app.py
 ```
 
-In IDLE, open the test file and press **F5**. The test file finds the tool automatically, whether it is saved in the `tests` folder or next to `Vendor_Name_Matching.py`, and it builds the demo data itself if the `sample_data` folder is missing.
+---
 
-## Project structure
+## 📦 Building the Standalone Desktop Executable (PyInstaller `--onedir`)
 
-```
-Ritesh-Dedhia-Vendor-Name-Matching/
-  README.md                       this file
-  Vendor_Name_Matching.py         the application (single file)
-  requirements.txt                libraries (PyQt5, openpyxl)
-  prepare_demo.py                 builds a clean demo folder, optional launch
-  sample_data/                    fictional master, payment files, bulk upload file, expected results
-  tests/                          automated test suite
-  docs/
-    TOOL_OVERVIEW.md              how the tool works (for the reviewer)
-    USER_GUIDE.md                 step by step usage
-    DEMO_SCRIPT.md                timed script for presenting and recording the demo
-    Capstone_Presentation.pptx    5 slide presentation
-    images/                       screenshots
+Install PyInstaller into your active `.venv` and run the automated build script:
+
+```bash
+pip install pyinstaller
+python build_exe.py
 ```
 
-## Documentation
+- **On Windows 11:** Generates `dist/RedTeamFinancialAnalyst/RedTeamFinancialAnalyst.exe`.
+  Double-click `RedTeamFinancialAnalyst.exe` (or run it from terminal). It allocates a free localhost TCP port, launches Streamlit cleanly, logs startup diagnostics to `app_startup.log`, and opens your default browser automatically.
+- **On Linux / macOS:** Generates `dist/RedTeamFinancialAnalyst/RedTeamFinancialAnalyst`.
 
-- [Tool overview](docs/TOOL_OVERVIEW.md)
-- [User guide](docs/USER_GUIDE.md)
-- [Demo script](docs/DEMO_SCRIPT.md)
-- [Presentation](docs/Capstone_Presentation.pptx)
-
-## Limitations
-
-- Excel `.xlsx` files only, with headers in row 1 and data from row 2. Only the first sheet is read.
-- Name matching is strict after normalisation. A near match such as "Sharma Traders" and "Sharma Trading Co" is deliberately reported as Not Matched, because payments should not pass on a guess.
-- The admin passkey protects the editor inside the tool. It does not encrypt the Excel file, so folder permissions should also restrict who can change the master file.
-- The tool supports one vendor master at a time.
-
-## Author
-
-Ritesh Dedhia, Chartered Accountant. Capstone project for AICA Level 2.
+> **Note:** PyInstaller builds native executables for the host OS it runs on. To produce the Windows `.exe`, run `python build_exe.py` on Windows 10/11.
