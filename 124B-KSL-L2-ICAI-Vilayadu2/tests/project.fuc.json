@@ -1,0 +1,715 @@
+{
+ "version": 1,
+ "meta": {
+  "issue_no": 0,
+  "locked_of": []
+ },
+ "entity": {
+  "name": "",
+  "constitution": "",
+  "pan": "",
+  "reg_no": "",
+  "reg_date": "",
+  "csr1_no": "",
+  "csr1_date": "",
+  "reg_12a": "",
+  "reg_80g": "",
+  "fcra": "",
+  "reg_office": "",
+  "project_office": "",
+  "governing_body": "",
+  "signatory_name": "",
+  "signatory_designation": "",
+  "signatory_authority": "",
+  "accounting_basis": "Mercantile",
+  "software": "",
+  "books_form": "both physically and in computerized system",
+  "audited": false,
+  "auditor": "",
+  "audit_report_date": "",
+  "audit_opinion": ""
+ },
+ "donor": {
+  "company_name": "",
+  "company_short": "",
+  "company_cin": "",
+  "company_addr": "",
+  "foundation_used": false,
+  "foundation_name": "",
+  "foundation_cin": "",
+  "foundation_addr": "",
+  "foundation_description": "",
+  "contact": "",
+  "mou_date": "",
+  "mou_term": "",
+  "mou_file": "",
+  "fee_mode": "Fixed amount per agreement",
+  "fee_amount": "",
+  "fee_rate": "",
+  "fee_base": "",
+  "fee_months": "",
+  "fee_text": "",
+  "end_use": "",
+  "donor_fy": "",
+  "action_plan": "",
+  "ongoing": false
+ },
+ "project": {
+  "title": "",
+  "start": "",
+  "end": "",
+  "period_start": "",
+  "period_end": "",
+  "location": "",
+  "beneficiaries": "",
+  "sch7_item": "",
+  "sch7_desc": "",
+  "budget_total": "",
+  "corpus": false,
+  "corpus_status": ""
+ },
+ "funds": {
+  "received_prior": "",
+  "adv_received_prior": "",
+  "adv_paid_prior": "",
+  "interest_earned": "",
+  "interest_treatment": "",
+  "bank_name": "",
+  "bank_last4": "",
+  "bank_ifsc": "",
+  "bank_separate": false,
+  "refunds": "",
+  "spend_basis": "Incurred (mercantile - all non-excluded lines)",
+  "bank_credits_total": "",
+  "total_admin_annual": "",
+  "admin_months": "",
+  "admin_reco_note": ""
+ },
+ "mgmt": {
+  "unspent_option": "Excess set off against funds of next financial year",
+  "unspent_reason": "",
+  "next_fy_status": "",
+  "confirmed_closing": "",
+  "nonresident": false,
+  "nonresident_details": "",
+  "related_party": false,
+  "related_details": "",
+  "tds_exception": false,
+  "tds_details": "",
+  "cash_exception": false,
+  "cash_details": "",
+  "ineligible": false,
+  "ineligible_details": ""
+ },
+ "engagement": {
+  "el_date": "",
+  "el_fee": "",
+  "firm_name": "",
+  "firm_frn": "",
+  "firm_addr": "",
+  "partner_name": "",
+  "partner_mno": "",
+  "firm_logo": "",
+  "udin": "",
+  "mrl_date": "",
+  "report_date": "",
+  "place": "",
+  "ind_independence": false,
+  "ind_acceptance": false,
+  "ind_ethics": false,
+  "ind_sqc": false,
+  "prepared_by": "",
+  "reviewed_by": ""
+ },
+ "budget": [],
+ "receipts": [],
+ "opening": [],
+ "phasing": [],
+ "commitments": [],
+ "vouching": [],
+ "queries": [],
+ "audit": [
+  {
+   "when": "2026-12-29T11:57:22",
+   "who": "Ksubbalakshmi",
+   "changes": [
+    {
+     "path": "budget.__count",
+     "old": null,
+     "new": 0
+    },
+    {
+     "path": "commitments.__count",
+     "old": null,
+     "new": 0
+    },
+    {
+     "path": "donor.action_plan",
+     "old": null,
+     "new": ""
+    },
+    {
+     "path": "donor.company_addr",
+     "old": null,
+     "new": ""
+    },
+    {
+     "path": "donor.company_cin",
+     "old": null,
+     "new": ""
+    },
+    {
+     "path": "donor.company_name",
+     "old": null,
+     "new": ""
+    },
+    {
+     "path": "donor.company_short",
+     "old": null,
+     "new": ""
+    },
+    {
+     "path": "donor.contact",
+     "old": null,
+     "new": ""
+    },
+    {
+     "path": "donor.donor_fy",
+     "old": null,
+     "new": ""
+    },
+    {
+     "path": "donor.end_use",
+     "old": null,
+     "new": ""
+    },
+    {
+     "path": "donor.fee_amount",
+     "old": null,
+     "new": ""
+    },
+    {
+     "path": "donor.fee_base",
+     "old": null,
+     "new": ""
+    },
+    {
+     "path": "donor.fee_mode",
+     "old": null,
+     "new": "Fixed amount per agreement"
+    },
+    {
+     "path": "donor.fee_months",
+     "old": null,
+     "new": ""
+    },
+    {
+     "path": "donor.fee_rate",
+     "old": null,
+     "new": ""
+    },
+    {
+     "path": "donor.fee_text",
+     "old": null,
+     "new": ""
+    },
+    {
+     "path": "donor.foundation_addr",
+     "old": null,
+     "new": ""
+    },
+    {
+     "path": "donor.foundation_cin",
+     "old": null,
+     "new": ""
+    },
+    {
+     "path": "donor.foundation_description",
+     "old": null,
+     "new": ""
+    },
+    {
+     "path": "donor.foundation_name",
+     "old": null,
+     "new": ""
+    },
+    {
+     "path": "donor.foundation_used",
+     "old": null,
+     "new": false
+    },
+    {
+     "path": "donor.mou_date",
+     "old": null,
+     "new": ""
+    },
+    {
+     "path": "donor.mou_file",
+     "old": null,
+     "new": ""
+    },
+    {
+     "path": "donor.mou_term",
+     "old": null,
+     "new": ""
+    },
+    {
+     "path": "donor.ongoing",
+     "old": null,
+     "new": false
+    },
+    {
+     "path": "engagement.el_date",
+     "old": null,
+     "new": ""
+    },
+    {
+     "path": "engagement.el_fee",
+     "old": null,
+     "new": ""
+    },
+    {
+     "path": "engagement.firm_addr",
+     "old": null,
+     "new": ""
+    },
+    {
+     "path": "engagement.firm_frn",
+     "old": null,
+     "new": ""
+    },
+    {
+     "path": "engagement.firm_logo",
+     "old": null,
+     "new": ""
+    },
+    {
+     "path": "engagement.firm_name",
+     "old": null,
+     "new": ""
+    },
+    {
+     "path": "engagement.ind_acceptance",
+     "old": null,
+     "new": false
+    },
+    {
+     "path": "engagement.ind_ethics",
+     "old": null,
+     "new": false
+    },
+    {
+     "path": "engagement.ind_independence",
+     "old": null,
+     "new": false
+    },
+    {
+     "path": "engagement.ind_sqc",
+     "old": null,
+     "new": false
+    },
+    {
+     "path": "engagement.mrl_date",
+     "old": null,
+     "new": ""
+    },
+    {
+     "path": "engagement.partner_mno",
+     "old": null,
+     "new": ""
+    },
+    {
+     "path": "engagement.partner_name",
+     "old": null,
+     "new": ""
+    },
+    {
+     "path": "engagement.place",
+     "old": null,
+     "new": ""
+    },
+    {
+     "path": "engagement.prepared_by",
+     "old": null,
+     "new": ""
+    },
+    {
+     "path": "engagement.report_date",
+     "old": null,
+     "new": ""
+    },
+    {
+     "path": "engagement.reviewed_by",
+     "old": null,
+     "new": ""
+    },
+    {
+     "path": "engagement.udin",
+     "old": null,
+     "new": ""
+    },
+    {
+     "path": "entity.accounting_basis",
+     "old": null,
+     "new": "Mercantile"
+    },
+    {
+     "path": "entity.audit_opinion",
+     "old": null,
+     "new": ""
+    },
+    {
+     "path": "entity.audit_report_date",
+     "old": null,
+     "new": ""
+    },
+    {
+     "path": "entity.audited",
+     "old": null,
+     "new": false
+    },
+    {
+     "path": "entity.auditor",
+     "old": null,
+     "new": ""
+    },
+    {
+     "path": "entity.books_form",
+     "old": null,
+     "new": "both physically and in computerized system"
+    },
+    {
+     "path": "entity.constitution",
+     "old": null,
+     "new": ""
+    },
+    {
+     "path": "entity.csr1_date",
+     "old": null,
+     "new": ""
+    },
+    {
+     "path": "entity.csr1_no",
+     "old": null,
+     "new": ""
+    },
+    {
+     "path": "entity.fcra",
+     "old": null,
+     "new": ""
+    },
+    {
+     "path": "entity.governing_body",
+     "old": null,
+     "new": ""
+    },
+    {
+     "path": "entity.name",
+     "old": null,
+     "new": ""
+    },
+    {
+     "path": "entity.pan",
+     "old": null,
+     "new": ""
+    },
+    {
+     "path": "entity.project_office",
+     "old": null,
+     "new": ""
+    },
+    {
+     "path": "entity.reg_12a",
+     "old": null,
+     "new": ""
+    },
+    {
+     "path": "entity.reg_80g",
+     "old": null,
+     "new": ""
+    },
+    {
+     "path": "entity.reg_date",
+     "old": null,
+     "new": ""
+    },
+    {
+     "path": "entity.reg_no",
+     "old": null,
+     "new": ""
+    },
+    {
+     "path": "entity.reg_office",
+     "old": null,
+     "new": ""
+    },
+    {
+     "path": "entity.signatory_authority",
+     "old": null,
+     "new": ""
+    },
+    {
+     "path": "entity.signatory_designation",
+     "old": null,
+     "new": ""
+    },
+    {
+     "path": "entity.signatory_name",
+     "old": null,
+     "new": ""
+    },
+    {
+     "path": "entity.software",
+     "old": null,
+     "new": ""
+    },
+    {
+     "path": "funds.admin_months",
+     "old": null,
+     "new": ""
+    },
+    {
+     "path": "funds.admin_reco_note",
+     "old": null,
+     "new": ""
+    },
+    {
+     "path": "funds.adv_paid_prior",
+     "old": null,
+     "new": ""
+    },
+    {
+     "path": "funds.adv_received_prior",
+     "old": null,
+     "new": ""
+    },
+    {
+     "path": "funds.bank_credits_total",
+     "old": null,
+     "new": ""
+    },
+    {
+     "path": "funds.bank_ifsc",
+     "old": null,
+     "new": ""
+    },
+    {
+     "path": "funds.bank_last4",
+     "old": null,
+     "new": ""
+    },
+    {
+     "path": "funds.bank_name",
+     "old": null,
+     "new": ""
+    },
+    {
+     "path": "funds.bank_separate",
+     "old": null,
+     "new": false
+    },
+    {
+     "path": "funds.interest_earned",
+     "old": null,
+     "new": ""
+    },
+    {
+     "path": "funds.interest_treatment",
+     "old": null,
+     "new": ""
+    },
+    {
+     "path": "funds.received_prior",
+     "old": null,
+     "new": ""
+    },
+    {
+     "path": "funds.refunds",
+     "old": null,
+     "new": ""
+    },
+    {
+     "path": "funds.spend_basis",
+     "old": null,
+     "new": "Incurred (mercantile - all non-excluded lines)"
+    },
+    {
+     "path": "funds.total_admin_annual",
+     "old": null,
+     "new": ""
+    },
+    {
+     "path": "meta.issue_no",
+     "old": null,
+     "new": 0
+    },
+    {
+     "path": "meta.locked_of.__count",
+     "old": null,
+     "new": 0
+    },
+    {
+     "path": "mgmt.cash_details",
+     "old": null,
+     "new": ""
+    },
+    {
+     "path": "mgmt.cash_exception",
+     "old": null,
+     "new": false
+    },
+    {
+     "path": "mgmt.confirmed_closing",
+     "old": null,
+     "new": ""
+    },
+    {
+     "path": "mgmt.ineligible",
+     "old": null,
+     "new": false
+    },
+    {
+     "path": "mgmt.ineligible_details",
+     "old": null,
+     "new": ""
+    },
+    {
+     "path": "mgmt.next_fy_status",
+     "old": null,
+     "new": ""
+    },
+    {
+     "path": "mgmt.nonresident",
+     "old": null,
+     "new": false
+    },
+    {
+     "path": "mgmt.nonresident_details",
+     "old": null,
+     "new": ""
+    },
+    {
+     "path": "mgmt.related_details",
+     "old": null,
+     "new": ""
+    },
+    {
+     "path": "mgmt.related_party",
+     "old": null,
+     "new": false
+    },
+    {
+     "path": "mgmt.tds_details",
+     "old": null,
+     "new": ""
+    },
+    {
+     "path": "mgmt.tds_exception",
+     "old": null,
+     "new": false
+    },
+    {
+     "path": "mgmt.unspent_option",
+     "old": null,
+     "new": "Excess set off against funds of next financial year"
+    },
+    {
+     "path": "mgmt.unspent_reason",
+     "old": null,
+     "new": ""
+    },
+    {
+     "path": "opening.__count",
+     "old": null,
+     "new": 0
+    },
+    {
+     "path": "phasing.__count",
+     "old": null,
+     "new": 0
+    },
+    {
+     "path": "project.beneficiaries",
+     "old": null,
+     "new": ""
+    },
+    {
+     "path": "project.budget_total",
+     "old": null,
+     "new": ""
+    },
+    {
+     "path": "project.corpus",
+     "old": null,
+     "new": false
+    },
+    {
+     "path": "project.corpus_status",
+     "old": null,
+     "new": ""
+    },
+    {
+     "path": "project.end",
+     "old": null,
+     "new": ""
+    },
+    {
+     "path": "project.location",
+     "old": null,
+     "new": ""
+    },
+    {
+     "path": "project.period_end",
+     "old": null,
+     "new": ""
+    },
+    {
+     "path": "project.period_start",
+     "old": null,
+     "new": ""
+    },
+    {
+     "path": "project.sch7_desc",
+     "old": null,
+     "new": ""
+    },
+    {
+     "path": "project.sch7_item",
+     "old": null,
+     "new": ""
+    },
+    {
+     "path": "project.start",
+     "old": null,
+     "new": ""
+    },
+    {
+     "path": "project.title",
+     "old": null,
+     "new": ""
+    },
+    {
+     "path": "queries.__count",
+     "old": null,
+     "new": 0
+    },
+    {
+     "path": "receipts.__count",
+     "old": null,
+     "new": 0
+    },
+    {
+     "path": "version",
+     "old": null,
+     "new": 1
+    },
+    {
+     "path": "vouching.__count",
+     "old": null,
+     "new": 0
+    }
+   ]
+  }
+ ],
+ "issues": []
+}
