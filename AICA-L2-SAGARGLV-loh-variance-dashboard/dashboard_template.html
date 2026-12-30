@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LOH Variance Dashboard</title>
+<style>
+/* ---- DESIGN SETTINGS: change colours and font here ---- */
+:root{--navy:#0b2545;--accent:#1d4ed8;--bg:#f4f6fa;--card:#fff;--ink:#1f2937;--muted:#6b7280;--line:#e5e7eb;--good:#15803d;--bad:#b91c1c;--font:"Segoe UI",Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px var(--font)}
+header{background:var(--navy);color:#fff;padding:16px 28px}header h1{margin:0;font-size:20px}header p{margin:4px 0 0;opacity:.8;font-size:12px}
+nav{background:#fff;border-bottom:1px solid var(--line);padding:0 28px;display:flex;gap:4px;flex-wrap:wrap}
+nav button{border:0;background:none;padding:13px 18px;font:600 14px var(--font);color:var(--muted);border-bottom:3px solid transparent;cursor:pointer}
+nav button.on{color:var(--navy);border-color:var(--accent)}
+#filters{display:flex;gap:14px;flex-wrap:wrap;padding:14px 28px;align-items:flex-end}
+#filters label{display:flex;flex-direction:column;font-size:11px;color:var(--muted);gap:3px}
+select,.btn{font:13px var(--font);padding:6px 9px;border:1px solid var(--line);border-radius:6px;background:#fff;cursor:pointer}
+main{padding:0 28px 28px}.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:16px;overflow-x:auto}
+h2{margin:0 0 12px;font-size:15px;color:var(--navy)}.hint{color:var(--muted);font-size:12px;margin:-6px 0 10px}
+.totals{display:flex;gap:36px;flex-wrap:wrap;margin-bottom:8px}.totals span{display:block;font-size:11px;color:var(--muted)}.totals b{font-size:24px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{font-size:11px;color:var(--muted);text-transform:uppercase}th:first-child,td:first-child{text-align:left}
+/* section tints and separators */
+.s-cost{background:#eef4ff}.s-walk{background:#fff8ea}.s-total{background:#eef9f0}.s-units{background:#f3f0fa}.sep{border-left:3px solid #cbd5e1}
+tr.band th{text-align:center;color:var(--navy)}td.wrap{white-space:normal;text-align:left;min-width:320px}
+tr.drill:hover td{filter:brightness(.96)}
+tr.l3 td:first-child{padding-left:74px;color:var(--muted)}
+tr.head td:first-child{font-weight:700}tr.sub td{font-weight:700;border-top:2px solid #94a3b8}tr.sub.l0 td:first-child{padding-left:10px}tr.sub.l1 td:first-child{padding-left:30px}.why{color:var(--accent)}
+tr.detail>td{padding:10px 16px 16px 40px;background:#fbfcff;white-space:normal}table.inner{max-width:1100px;border:1px solid var(--line);background:#fff}table.inner.one{max-width:640px}table.inner th:first-child,table.inner td:first-child{padding-left:12px}table.inner td{vertical-align:top;font-weight:400}table.inner tr.total td{font-weight:700}
+tr.drill{cursor:pointer}tr.l1 td:first-child{padding-left:30px}tr.l2 td:first-child{padding-left:52px;color:var(--muted)}tr.total td{font-weight:700;border-top:2px solid var(--navy)}
+td.good,b.good{color:var(--good)}td.bad,b.bad{color:var(--bad)}.note{border-left:3px solid var(--accent);padding:6px 12px;margin:8px 0;background:#f8faff}.note small{color:var(--muted)}
+svg text{font-family:var(--font)}
+@media print{nav,#filters{display:none}body{background:#fff}}
+</style></head><body>
+<header><h1 id="ttl"></h1><p id="subt"></p></header>
+<nav id="tabs"></nav><div id="filters"></div><main id="view"></main>
+<script>
+const DATA = /*__DATA__*/null;
+DATA.rows.forEach(r => r.pl = r.t + " · " + r.plant);
+const M = DATA.meta, R = DATA.rows, MN = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const TABS = ["Summary","Incurred","Absorbed","Method & checks"];
+const blank = () => ({period:"full",t:"",veh:"",reg:"",plant:""});
+let tab = "Summary", expanded = new Set(), f = blank();
+const el = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt = (v,sign) => { const s = Math.abs(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2}); if (s==="0.00") return s; return (v<0?"-":sign?"+":"")+s; };
+const units = v => { const n = Math.round(v); return (n>0?"+":"") + n.toLocaleString("en-US"); };
+const cls = v => v>0.005?"good":v<-0.005?"bad":"";
+const ALL = [0,1,2,3,4,5,6,7,8,9,10,11];
+const months = () => f.period==="full" ? ALL : f.period==="rest" ? ALL.filter(i=>i>M.first) : [Number(f.period)];
+const picked = () => R.filter(r => ["t","veh","reg","plant"].every(k => !f[k] || r[k]===f[k]));
+function sum(list){
+  const ms = months(), o = {pc:0,cc:0,fx:0,vol:0,src:0};
+  for (const r of list){ for (const i of ms){ o.pc+=r.pc[i]; o.cc+=r.cc[i]; o.fx+=r.fx[i]; o.vol+=r.vol[i]; } if (f.period==="full") o.src+=r.src; }
+  // units: vehicle units where vehicle rows exist, so engines and gearboxes are not added to vehicles
+  const unitRows = list.some(r=>r.t==="VO") ? list.filter(r=>r.t==="VO") : list;
+  o.du = 0; for (const r of unitRows) for (const i of ms) o.du += r.vc[i]-r.vp[i];
+  o.lv = o.vol-o.src; o.var = o.cc-o.pc; o.perf = o.var-o.fx-o.vol; return o;
+}
+const cols = () => [["cc",M.current+" cost"],["pc",M.prior+" cost"],["fx","Exchange"],["lv",f.period==="full"?"Volume":"Volume + sourcing"],...(f.period==="full"?[["src","Sourcing"]]:[]),["perf","Cost performance"],["var","Total variance"]];
+function waterfall(t){
+  let run = 0;
+  const bars = cols().filter(c=>c[0]!=="pc"&&c[0]!=="cc").map(([k,n]) => { const v=t[k], end=k==="var", a=end?0:run, b=end?v:run+v; if(!end) run=b; return {n,v,a,b,end}; });
+  const pts = bars.flatMap(b=>[b.a,b.b]), hi = Math.max(0,...pts), lo = Math.min(0,...pts);
+  const W = 900, H = 320, y = v => 30+(hi-v)/((hi-lo)||1)*(H-80), w = W/bars.length;
+  let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Variance bridge"><line x1="0" x2="${W}" y1="${y(0)}" y2="${y(0)}" stroke="#9ca3af"/>`;
+  bars.forEach((b,i) => { const top = y(Math.max(b.a,b.b)), h = Math.max(1.5,Math.abs(y(b.a)-y(b.b))), x = i*w+w*.2;
+    s += `<rect x="${x}" y="${top}" width="${w*.6}" height="${h}" rx="3" fill="${b.end?"var(--navy)":b.v>=0?"var(--good)":"var(--bad)"}"><title>${esc(b.n)}: ${fmt(b.v,1)}</title></rect><text x="${x+w*.3}" y="${top-7}" text-anchor="middle" font-size="13" font-weight="700">${fmt(b.v,1)}</text><text x="${x+w*.3}" y="${H-12}" text-anchor="middle" font-size="12" fill="#6b7280">${esc(b.n)}</text>`;
+  });
+  return s+"</svg>";
+}
+function notes(view){
+  const list = M.comments.filter(c => !view || String(c.view).toLowerCase()===view);
+  return list.map(c=>`<div class="note"><b>${esc(c.item)}</b>: ${esc(c.text)} <small>${esc(c.author)}</small></div>`).join("") || `<p class="hint">No comments yet. Add them on the Comments tab of the settings workbook and run again.</p>`;
+}
+/* Explanations are written per plant. A selection in Absorbed takes its share of the plant's amounts
+   (share of current-forecast cost in the variance months). The rest of its cost performance is allocation mix. */
+const keyOf = r => r.t+"|"+r.plant;
+const windowCost = r => r.cc.reduce((s,v,i)=> i>=M.first ? s+v : s, 0);
+const perfFY = r => ALL.reduce((s,i)=> s + r.cc[i]-r.pc[i]-r.fx[i]-r.vol[i], 0);
+const BASE = new Map(), PLANT = new Map();
+R.forEach(r => { BASE.set(keyOf(r), (BASE.get(keyOf(r))||0) + windowCost(r)); PLANT.set(keyOf(r), (PLANT.get(keyOf(r))||0) + perfFY(r)); });
+function byPlant(items){
+  const groups = new Map(); items.forEach(r => { const k = keyOf(r); if(!groups.has(k)) groups.set(k,[]); groups.get(k).push(r); });
+  return [...groups].map(([k,list]) => {
+    const x = (M.explanations||[]).find(e => e.t+"|"+e.plant===k) || {items:[]};
+    const share = BASE.get(k) ? list.reduce((s,r)=>s+windowCost(r),0)/BASE.get(k) : 0;
+    const perf = list.reduce((s,r)=>s+perfFY(r),0);
+    const lines = x.items.map(i => [i[0], i[1]===null ? null : i[1]*share]);
+    const explained = lines.reduce((s,l)=>s+(l[1]||0),0);
+    const unexplained = share*PLANT.get(k) - explained, mix = perf - share*PLANT.get(k);
+    return {name:list[0].t+" · "+list[0].plant, share, perf, lines, explained, unexplained, mix};
+  }).sort((a,b)=>a.perf-b.perf);
+}
+const shown = v => v!==null && Math.abs(v)>=0.005;
+const num = (v,tag) => `<${tag||"td"} class="${v===null?"":cls(v)}">${v===null?"":fmt(v,1)}</${tag||"td"}>`;
+const reasons = g => g.lines.filter(l=>l[1]===null||shown(l[1])).map(l=>esc(l[0]));
+function panel(items){
+  const groups = byPlant(items), total = k => groups.reduce((s,g)=>s+g[k],0);
+  const note = f.period!=="full" ? '<p class="hint">Explanations are full-year figures; the period filter does not change them.</p>' : "";
+  const hasMix = groups.some(g=>shown(g.mix)), hasOpen = groups.some(g=>shown(g.unexplained));
+  if (groups.length===1){                       // one plant: a simple add-down list
+    const g = groups[0], line = (label,v) => `<tr><td class="wrap">${label}</td>${num(v)}</tr>`;
+    let h = g.lines.filter(l=>l[1]===null||shown(l[1])).map(l=>line(esc(l[0]),l[1])).join("");
+    if (shown(g.unexplained)) h += line("Unexplained", g.unexplained);
+    if (shown(g.mix)) h += line("Allocation mix", g.mix);
+    const part = Math.abs(g.share-1)>0.0005 ? ` <span class="hint">(${(g.share*100).toFixed(1)}% share of plant)</span>` : "";
+    return `<table class="inner one"><tr><th>${esc(g.name)}${part}</th><th>USD M</th></tr>${h}<tr class="total"><td>Cost performance</td>${num(g.perf)}</tr></table>${note}`;
+  }
+  const body = groups.map(g=>`<tr><td>${esc(g.name)}</td><td class="wrap">${reasons(g).join("; ")||"-"}</td>${num(g.explained)}${hasOpen?num(g.unexplained):""}${hasMix?num(g.mix):""}${num(g.perf)}</tr>`).join("");
+  return `<table class="inner"><tr><th>Plant</th><th style="text-align:left">Explanation</th><th>Explained</th>${hasOpen?"<th>Unexplained</th>":""}${hasMix?"<th>Allocation mix</th>":""}<th>Cost performance</th></tr>${body}<tr class="total"><td>Total</td><td></td>${num(total("explained"))}${hasOpen?num(total("unexplained")):""}${hasMix?num(total("mix")):""}${num(total("perf"))}</tr></table>${note}`;
+}
+function tree(title, hint, levels, list, view){
+  if (!list.length) return "";
+  const c = cols(), plain = k => k==="pc"||k==="cc";
+  const sec = k => plain(k)?"s-cost":k==="var"?"s-total":"s-walk";
+  const mark = k => sec(k) + (k==="cc"||k==="fx"||k==="var" ? " sep" : "");
+  const cells = t => c.map(([k]) => `<td class="${mark(k)} ${plain(k)?"":cls(t[k])}">${fmt(t[k],!plain(k))}</td>`).join("") + `<td class="s-units sep">${units(t.du)}</td>`;
+  const walk_n = c.filter(([k])=>sec(k)==="s-walk").length;
+  let h = `<div class="card"><h2>${title}</h2><p class="hint">${hint}</p><table><tr class="band"><th></th><th colspan="2" class="s-cost sep">Cost</th><th colspan="${walk_n}" class="s-walk sep">Variance walk: ${esc(M.prior)} to ${esc(M.current)}</th><th class="s-total sep">Total</th><th class="s-units sep">Volume</th></tr><tr><th>Name</th>${c.map(([k,n])=>`<th class="${mark(k)}">${esc(n)}</th>`).join("")}<th class="s-units sep">Change in units</th></tr>`;
+  (function walk(items, depth, path){
+    const g = new Map(); items.forEach(r => { const k = r[levels[depth]]; if(!g.has(k)) g.set(k,[]); g.get(k).push(r); });
+    [...g].map(([k,v])=>[k,v,sum(v)]).sort((a,b)=>a[2].var-b[2].var).forEach(([k,v,t]) => {
+      const id = view+"|"+path+k, more = depth<levels.length-1, has = M.comments.some(m=>m.item===k);
+      // block level: vehicle lines first, then their total, then the explanation
+      const block = levels[depth]===(view==="mk" ? "mkt" : "plant"), isOpen = more && expanded.has(id);
+      const name = `${more?(isOpen?"▾ ":"▸ "):""}${esc(k)}${block?' <span class="why">ⓘ</span>':""}${has?" 💬":""}`;
+      const blanks = c.map(([key])=>`<td class="${mark(key)}"></td>`).join("") + '<td class="s-units sep"></td>';
+      h += `<tr class="l${depth} ${more?"drill":""} ${block&&isOpen?"head":""}" ${more?`data-id="${esc(id)}" tabindex="0"`:""}><td>${name}</td>${block&&isOpen?blanks:cells(t)}</tr>`;
+      if (isOpen) {
+        walk(v, depth+1, path+k+"|");
+        if (block) h += `<tr class="l${depth} sub"><td>Total ${esc(k)}</td>${cells(t)}</tr><tr class="detail"><td colspan="${c.length+2}">${panel(v)}</td></tr>`;
+      }
+    });
+  })(list, 0, "");
+  return h+`<tr class="total"><td>Total</td>${cells(sum(list))}</tr></table></div>`;
+}
+function render(){
+  const list = picked(), t = sum(list);
+  el("tabs").innerHTML = TABS.map(x=>`<button class="${x===tab?"on":""}" data-tab="${x}">${x}</button>`).join("");
+  let h = "";
+  if (tab==="Method & checks") h = `<div class="card"><h2>How the numbers are calculated</h2><ul><li>USD millions. Costs are negative; a positive variance is favourable.</li><li>Exchange: prior cost × (prior rate ÷ current rate) less prior cost, by month and plant country. Assumes non-US cost is in local currency.</li><li>Volume: change in units × linear cost per unit, less sourcing.</li><li>Sourcing: shift in component-plant share within assembly plant, vehicle line and component group, from ${MN[M.first]} to Dec. Shown separately for the full year only.</li><li>Cost performance: balancing figure.</li></ul></div><div class="card"><h2>Run checks</h2><ul>${M.checks.map(c=>`<li>${esc(c)}</li>`).join("")}<li>Source file: ${esc(M.file)}</li><li>Built: ${esc(M.built)}</li></ul></div>`;
+  else if (!list.length) h = `<div class="card">No data for this selection.</div>`;
+  else if (tab==="Summary") h = `<div class="card"><h2>Variance bridge: ${esc(M.prior)} to ${esc(M.current)}</h2><div class="totals"><div><span>${esc(M.prior)} cost</span><b>${fmt(t.pc)}</b></div><div><span>${esc(M.current)} cost</span><b>${fmt(t.cc)}</b></div><div><span>Variance</span><b class="${cls(t.var)}">${fmt(t.var,1)}</b></div></div>${waterfall(t)}</div><div class="card"><h2>Controller comments</h2><p class="hint">Comments refer to the full, unfiltered comparison.</p>${notes()}</div>`;
+  else if (tab==="Incurred") h = tree("Vehicle assembly (VO): where cost is spent","Click a plant (ⓘ) to see its vehicle lines, plant total and explanation.",["plant","veh","mkt"],list.filter(r=>r.t==="VO"),"vo")+tree("Components (PT): where cost is spent","Click a plant (ⓘ) to see its vehicle lines, plant total and explanation.",["plant","veh","mkt"],list.filter(r=>r.t==="PT"),"pt")+`<div class="card"><h2>Comments: incurred</h2>${notes("incurred")}</div>`;
+  else h = tree("Where cost is absorbed: end markets","Drill down: region → market → vehicle line → VO or PT plant. Click a market (ⓘ) to see its vehicle lines, market total and explanation. Allocation mix = movement from volume shifting between markets. Change in units = vehicles; component plant rows show component units.",["reg","mkt","veh","pl"],list,"mk")+`<div class="card"><h2>Comments: absorbed</h2>${notes("absorbed")}</div>`;
+  el("view").innerHTML = h;
+}
+function select(key,label,options){ return `<label>${label}<select data-f="${key}">${options.map(([v,n])=>`<option value="${esc(v)}" ${String(f[key])===String(v)?"selected":""}>${esc(n)}</option>`).join("")}</select></label>`; }
+function filterBar(){
+  const uniq = k => [["","All"],...[...new Set(R.map(r=>r[k]))].sort().map(v=>[v,v])];
+  el("filters").innerHTML = select("period","Period",[["full","Full year"],["rest",`After ${MN[M.first]}`],...MN.map((n,i)=>[i,n]).slice(M.first)])
+    + select("t","Cost stream",[["","All"],["VO","Vehicle assembly"],["PT","Components"]]) + select("veh","Vehicle line",uniq("veh")) + select("reg","Region",uniq("reg")) + select("plant","Plant",uniq("plant"))
+    + `<button class="btn" id="reset">Reset filters</button>`;
+}
+function act(e){
+  const b = e.target.closest("[data-tab]"), row = e.target.closest("[data-id]");
+  if (b) tab = b.dataset.tab;
+  else if (row) expanded.has(row.dataset.id) ? expanded.delete(row.dataset.id) : expanded.add(row.dataset.id);
+  else if (e.target.id==="reset") { f = blank(); filterBar(); }
+  else return;
+  render();
+}
+document.addEventListener("change", e => { const k = e.target.dataset.f; if(k){ f[k]=e.target.value; render(); } });
+document.addEventListener("click", act);
+document.addEventListener("keydown", e => { if(e.key==="Enter" && e.target.dataset.id) act(e); });
+el("ttl").textContent = `Labor & Overhead Variance: ${M.prior} to ${M.current}`;
+el("subt").textContent = `USD millions · positive = favourable · built ${M.built}` + (M.file.startsWith("sample") ? " · MADE-UP SAMPLE DATA" : " · Confidential: internal use only");
+filterBar(); render();
+</script></body></html>
