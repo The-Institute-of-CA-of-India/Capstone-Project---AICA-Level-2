@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sulabham</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/portal.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span><span>Sulabham</span></a>
+      <nav aria-label="Main"><a href="/">New request</a><a href="/requests">My Requests</a><a href="/account">My Account</a><button id="member-sign-out" class="secondary compact">Sign out</button></nav>
+    </div>
+  </header>
+  <main class="shell main">
+    <div id="demo-banner" class="banner" hidden><strong>Demonstration</strong> · Sample data only. This mode does not contact ICAI.</div>
+    <section id="submit-view">
+      <div class="intro"><h1>Verify a UDIN</h1><p>Submit document identification numbers for a centralized verification check.</p></div>
+      <div class="layout">
+        <section class="panel">
+          <div class="panel-body">
+            <h2>Enter UDINs</h2>
+            <p id="input-help" class="muted">Add up to 100 UDINs, separated by a new line, comma or space.</p>
+            <form id="submit-form">
+              <label for="udins">Unique Document Identification Numbers</label>
+              <textarea id="udins" rows="6" maxlength="10000" spellcheck="false" aria-describedby="input-help" required placeholder="Paste your 18-character UDINs here"></textarea>
+              <div class="field-foot"><span id="input-count">0 entries</span><button id="samples" class="link-button" type="button" hidden>Use sample UDINs</button></div>
+              <label for="request-pin">Administrator-issued request PIN</label>
+              <input id="request-pin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required>
+              <p id="submit-error" class="error" role="alert" hidden></p>
+              <div class="actions"><button class="primary" type="submit" id="submit-button">Submit for verification <span aria-hidden="true">→</span></button></div>
+            </form>
+          </div>
+        </section>
+        <aside class="stack">
+          <section class="panel panel-body">
+            <h2>Service availability</h2>
+            <p id="availability" class="availability" role="status">Checking service…</p>
+            <p id="service-detail" class="muted">You can submit a request while this check runs.</p>
+          </section>
+          <section class="panel panel-body">
+            <h2>What happens next</h2>
+            <ol class="steps">
+              <li><strong>Find the submission in My Requests.</strong><span>Sign in to view its progress and downloads.</span></li>
+              <li><strong>Follow the verification progress.</strong><span>Results update here automatically.</span></li>
+              <li><strong>Download your report.</strong><span>Excel and PDF are available when all checks finish.</span></li>
+            </ol>
+          </section>
+        </aside>
+      </div>
+    </section>
+    <section id="track-view" hidden>
+      <div class="intro"><h1>Track your request</h1><p id="request-id"></p></div>
+      <div class="panel panel-body">
+        <div class="section-top"><div><h2>Verification progress</h2><p id="progress-label" role="status" class="muted">Loading request…</p></div>
+          <button id="copy-link" class="secondary" type="button">Copy private link</button></div>
+        <progress id="progress" value="0" max="1" aria-label="Verification progress"></progress>
+        <p id="tracking-error" class="error" role="alert" hidden></p>
+        <p id="tracking-info" class="muted">Only the account that submitted this request can open its tracking link.</p>
+        <p id="historical-info" class="banner" role="status" hidden></p>
+        <div id="results" class="result-list"></div>
+        <div id="downloads" class="actions" hidden>
+          <button class="primary" data-format="xlsx">Download Excel</button>
+          <button class="secondary" data-format="pdf">Download PDF</button>
+        </div>
+        <p class="muted small">UDIN verification records the lookup outcome. It does not independently certify the accuracy of financial figures.</p>
+      </div>
+    </section>
+    <section id="requests-view" hidden>
+      <div class="intro"><h1>My Requests</h1></div>
+      <div class="panel panel-body"><p id="requests-error" class="error" role="alert" hidden></p><div id="request-list" class="result-list"></div>
+        <div class="actions"><button id="more-requests" class="secondary" hidden>Load older requests</button></div>
+      </div>
+    </section>
+    <section id="account-view" hidden>
+      <div class="intro"><h1>My Account</h1><p id="account-name"></p></div>
+      <div class="panel panel-body auth">
+        <h2>Change password or personal PIN</h2>
+        <form id="credentials">
+          <label>Current password<input name="password" type="password" autocomplete="current-password" required></label>
+          <label>Current personal PIN<input name="pin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required></label>
+          <label>New password (optional, at least 6 characters)<input name="newPassword" type="password" autocomplete="new-password" minlength="6" maxlength="256"></label>
+          <label>New personal PIN (optional)<input name="newPin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4"></label>
+          <p class="muted">Saving new sign-in details signs you out. Your administrator manages the separate request PIN.</p>
+          <p id="account-error" class="error" role="alert" hidden></p>
+          <div class="actions"><button class="primary">Save changes</button></div>
+        </form>
+      </div>
+    </section>
+    <dialog id="complete-dialog"><form method="dialog"><h2>Verification complete</h2><p>Your outcomes and reports are ready.</p><button class="primary">View results</button></form></dialog>
+  </main>
+  <footer class="shell footer"><span>Sulabham</span></footer>
+</body>
+</html>

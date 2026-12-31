@@ -1,0 +1,2 @@
+selenium==4.55.0
+pypdf==7.4.2

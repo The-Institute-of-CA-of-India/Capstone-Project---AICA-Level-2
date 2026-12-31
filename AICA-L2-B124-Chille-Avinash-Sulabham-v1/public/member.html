@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in · Sulabham</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/member.js"></script>
+</head>
+<body class="member-auth">
+  <header class="topbar"><div class="shell topbar-inner"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span><span>Sulabham</span></a></div></header>
+  <main class="shell main">
+    <div class="intro"><h1>Sign in</h1><p>Use your approved account to submit and track your UDIN requests.</p></div>
+    <div class="dual auth-cards">
+      <section class="panel panel-body">
+        <h2>Your account</h2>
+        <form id="login">
+          <label>Username<input name="username" autocomplete="username" required></label>
+          <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+          <label>Personal PIN<input name="pin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required></label>
+          <p id="login-message" role="alert" class="error" hidden></p>
+          <div class="actions"><button class="primary">Sign in</button></div>
+        </form>
+      </section>
+      <section class="panel panel-body">
+        <h2>Request an account</h2>
+        <p class="muted">The administrator reviews new accounts and issues the separate request PIN. Optional contact details are for account review.</p>
+        <form id="register">
+          <div class="dual">
+            <label>Full name<input name="name" autocomplete="name" maxlength="100" required></label>
+            <label>Username<input name="username" autocomplete="username" minlength="3" maxlength="32" required></label>
+          </div>
+          <div class="dual">
+            <label>Email <span class="label-hint">(optional)</span><input name="email" type="email" maxlength="254" autocomplete="email"></label>
+            <label>Mobile <span class="label-hint">(optional)</span><input name="mobile" type="tel" inputmode="numeric" pattern="[6-9][0-9]{9}" maxlength="10" autocomplete="tel-national"></label>
+          </div>
+          <label>Password <span class="label-hint">(at least 6 characters)</span><input name="password" type="password" autocomplete="new-password" minlength="6" maxlength="256" required></label>
+          <label>Choose a personal PIN<input name="pin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required></label>
+          <p id="register-error" role="alert" class="error" hidden></p>
+          <p id="register-message" role="status" class="banner" hidden></p>
+          <div class="actions"><button class="secondary">Request approval</button></div>
+        </form>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

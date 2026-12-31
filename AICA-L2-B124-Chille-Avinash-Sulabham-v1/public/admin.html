@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Administrator · Sulabham</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/admin.js"></script>
+</head>
+<body>
+  <header class="topbar"><div class="shell topbar-inner">
+    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span><span>Sulabham<span class="brand-sub">Administrator Console</span></span></a>
+    <nav aria-label="Main"><a id="open-portal" target="_blank" rel="noopener noreferrer" hidden>Open submission portal</a><button id="sign-out" class="secondary compact" hidden>Sign out</button></nav>
+  </div></header>
+  <main class="shell main">
+    <div id="demo-banner" class="banner" hidden><strong>Demonstration</strong> · Only synthetic UDINs and results are accepted.</div>
+    <div class="intro"><h1 id="page-title">Administrator</h1><p id="page-description">The administrator console runs on this computer.</p></div>
+    <p id="global-message" role="status" class="banner" hidden></p>
+    <p id="global-error" role="alert" class="error" hidden></p>
+    <section id="auth" class="panel panel-body auth" hidden>
+      <form id="sign-in">
+        <div id="setup-fields" hidden>
+          <h2>Create the administrator account</h2>
+          <p class="muted">Set a strong password. In the demonstration, use the example contact details or other fictitious values.</p>
+          <label for="name">Your full name for ICAI</label><input id="name" name="name" maxlength="120" autocomplete="name">
+          <label for="mobile">Your ICAI mobile number (+91, 10 digits)</label><input id="mobile" name="mobile" maxlength="10" inputmode="numeric" autocomplete="tel-national">
+          <label for="email">Your ICAI email address</label><input id="email" name="email" type="email" maxlength="254" autocomplete="email">
+        </div>
+        <label for="username">Administrator username</label><input id="username" name="username" value="admin" autocomplete="username" minlength="3" maxlength="32" required>
+        <label for="password">Administrator password</label><input type="password" id="password" name="password" maxlength="256" required>
+        <div class="actions"><button class="primary" id="sign-in-button">Sign in</button></div>
+      </form>
+      <details id="password-recovery" hidden>
+        <summary>Forgot administrator password?</summary>
+        <form id="reset-admin-password">
+          <label>Administrator username<input name="username" autocomplete="username" maxlength="32" required></label>
+          <label>Recovery PIN<input name="pin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" required></label>
+          <label>New administrator password<input name="password" type="password" autocomplete="new-password" minlength="14" maxlength="256" required></label>
+          <label>Confirm new password<input name="confirmPassword" type="password" autocomplete="new-password" minlength="14" maxlength="256" required></label>
+          <div class="actions"><button class="primary">Reset administrator password</button></div>
+        </form>
+      </details>
+    </section>
+    <div id="dashboard" class="dashboard" hidden>
+      <section class="panel panel-body">
+        <div class="section-top"><div><h2>User approvals</h2><p class="muted">Members submit UDINs. The administrator performs every ICAI lookup using the verifier details saved below.</p></div><button id="refresh-members" class="secondary">Refresh accounts</button></div>
+        <p id="members-note" role="status" class="muted"></p>
+        <div id="members" class="result-list"></div>
+      </section>
+      <section class="panel panel-body"><h2>Verification overview</h2><p class="muted" id="schedule"></p><div id="metrics" class="metrics"></div></section>
+      <div class="dual">
+        <section class="panel panel-body">
+          <h2>Connection and database</h2>
+          <p id="connection-status" class="availability" role="status"></p>
+          <p id="health" class="muted"></p>
+        </section>
+        <section class="panel panel-body">
+          <h2>ICAI verification</h2>
+          <p id="verification-status" class="muted"></p>
+          <p id="otp-status" class="small"></p>
+          <p id="profile-summary" class="small pre"></p>
+          <div class="actions"><a id="icai-link" class="secondary" href="https://udin.icai.org/ICAI/verifyUDIN" target="_blank" rel="noopener noreferrer">Open Verify UDIN on ICAI ↗</a></div>
+        </section>
+      </div>
+      <section class="panel panel-body">
+        <div class="section-top">
+          <div><h2>Current batch</h2><p class="muted">Each batch contains up to ten different UDINs.</p></div>
+          <div class="actions">
+            <button id="run-queue" class="primary" hidden>Run pending batches</button>
+            <button id="stop-queue" class="secondary" hidden>Stop after this batch</button>
+            <button id="start-batch" class="secondary">Prepare manual batch</button>
+          </div>
+        </div>
+        <p id="assist-status" class="muted" role="status" hidden></p>
+        <div id="batch-workflow" hidden>
+          <p id="batch-summary" class="pre"></p>
+          <div id="verifier-fields" class="result-list"></div>
+          <div class="actions">
+            <button id="download-batch" class="secondary">Download bulk workbook</button>
+          </div>
+          <details id="import-panel"><summary>Import ICAI results</summary>
+            <p class="muted">Open the results PDF downloaded from ICAI, or paste its result text. Review matched UDINs before publishing.</p>
+            <label>Result PDF<input id="result-pdf" type="file" accept=".pdf,application/pdf"></label>
+            <label>Result text<textarea id="result-text" rows="4" maxlength="50000"></textarea></label>
+            <div class="actions"><button id="review-result" class="secondary">Review results</button></div>
+            <p id="import-note" class="muted" role="status"></p>
+            <form id="publish-result" hidden>
+              <div id="review-rows" class="result-list"></div>
+              <label class="inline-check"><input type="checkbox" required> I compared the selected outcomes with the official ICAI results.</label>
+              <div class="actions"><button class="primary">Publish selected results</button></div>
+            </form>
+          </details>
+        </div>
+        <div id="batch"></div>
+        <details><summary>Queue a re-verification</summary>
+          <form id="force-form"><label for="force-udin">UDIN</label><input id="force-udin" name="udin" maxlength="18" required spellcheck="false">
+            <div class="actions"><button class="secondary">Queue re-verification</button></div></form>
+        </details>
+      </section>
+      <div class="dual">
+        <section class="panel panel-body">
+          <h2>Backups and recovery</h2><p id="backup-time" class="muted"></p>
+          <div class="actions"><button id="backup" class="primary">Create encrypted backup</button><button id="maintain" class="secondary">Check database</button></div>
+          <details><summary>Restore a backup</summary>
+            <form id="restore-form"><label for="backup-select">Backup on this computer</label><select id="backup-select" name="name" required></select>
+              <p class="small muted">Restoring rolls the local database back to the selected backup. A safety backup is created first.</p>
+              <label class="inline-check"><input type="checkbox" required> I want to restore the selected backup.</label>
+              <div class="actions"><button class="secondary">Restore selected backup</button></div>
+            </form>
+          </details>
+        </section>
+        <section class="panel panel-body">
+          <h2>Activity reports</h2><p class="muted">Download completed request outcomes for the selected period.</p>
+          <form id="activity-report"><label for="period">Period</label><select id="period"><option value="1">Past day</option><option value="7">Past week</option><option value="30">Past month</option></select>
+            <div class="actions"><button class="secondary" value="xlsx">Excel</button><button class="secondary" value="pdf">PDF</button></div></form>
+        </section>
+      </div>
+      <section class="panel panel-body">
+        <h2>Administrator and ICAI verifier settings</h2>
+        <p class="muted">Use the name, mobile and email of the administrator who performs the lookup and receives the ICAI codes.</p>
+        <form id="settings">
+          <label>Administrator username (used to sign in here)<input name="username" autocomplete="username" minlength="3" maxlength="32" required></label>
+          <div class="triple">
+            <label>Verifier name<input name="name" autocomplete="name" maxlength="120" required></label>
+            <label>Verifier mobile (+91)<input name="mobile" autocomplete="tel-national" maxlength="10" inputmode="numeric" required></label>
+            <label>Verifier email<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+          </div>
+          <div class="dual">
+            <label>Batch interval, minutes<input name="interval" type="number" min="1" max="1440" required></label>
+            <label>Recheck period for revoked results<select name="days"><option value="30">30 days</option><option value="90">90 days</option><option value="180">180 days</option></select></label>
+          </div>
+          <div class="actions"><button class="secondary">Save settings</button></div>
+        </form>
+        <details>
+          <summary>Administrator recovery PIN</summary>
+          <p class="muted" id="recovery-pin-status"></p>
+          <form id="set-recovery-pin">
+            <label>Current administrator password<input type="password" name="currentPassword" autocomplete="current-password" maxlength="256" required></label>
+            <label>New four-digit recovery PIN<input type="password" name="pin" autocomplete="off" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required></label>
+            <div class="actions"><button class="secondary">Save recovery PIN</button></div>
+          </form>
+        </details>
+      </section>
+      <section class="panel panel-body">
+        <h2>Audit log</h2>
+        <form id="audit-form" class="actions"><input id="audit-query" maxlength="120" aria-label="Search audit log" placeholder="Search audit actions or UDINs"><button class="secondary">Search</button></form>
+        <div class="table-wrap"><table><thead><tr><th>Time</th><th>Action</th><th>Details</th></tr></thead><tbody id="audit-rows"></tbody></table></div>
+      </section>
+    </div>
+  </main>
+  <footer class="shell footer"><span>Sulabham</span></footer>
+</body>
+</html>
