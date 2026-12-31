@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reimbursement Register</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div id="loginView" class="login-shell">
+    <div class="login-card">
+      <div class="brand-mark">₹</div>
+      <p class="eyebrow">STAFF EXPENDITURE</p>
+      <h1>Reimbursement Register</h1>
+      <p class="muted">Securely submit, review and track staff reimbursement claims.</p>
+      <form id="loginForm" class="stack">
+        <label>Email<input id="email" type="email" required placeholder="you@company.com" /></label>
+        <label>Password<input id="password" type="password" required placeholder="••••••••" /></label>
+        <button class="primary" type="submit">Sign in</button>
+        <div id="loginError" class="error hidden"></div>
+      </form>
+      <button id="setupBtn" class="ghost" style="width:100%;margin-top:14px">First-time setup: Create administrator</button>
+      <p class="muted" style="margin-top:14px">After setup, only an administrator can create additional logins.</p>
+    </div>
+  </div>
+
+  <div id="setupModal" class="modal hidden"><div class="modal-card"><div class="modal-head"><div><p class="eyebrow">FIRST-TIME SETUP</p><h2>Create first administrator</h2></div><button class="icon-btn" data-close="setupModal">×</button></div><p class="muted">This account will have full rights to manage employees, claims, policies and logins.</p><form id="setupForm" class="form-grid"><label>Name<input id="setupName" required /></label><label>Email<input id="setupEmail" type="email" required /></label><label class="full">Password<input id="setupPassword" type="password" minlength="8" required /></label><div class="modal-actions full"><button type="button" class="ghost" data-close="setupModal">Cancel</button><button class="primary" type="submit">Create administrator</button></div></form></div></div>
+
+  <div id="userModal" class="modal hidden"><div class="modal-card"><div class="modal-head"><div><p class="eyebrow">ADMINISTRATION</p><h2>Create login</h2></div><button class="icon-btn" data-close="userModal">×</button></div><p class="muted">Administrators have full rights. Use “Add employee” to create a new employee and login together.</p><form id="userForm" class="form-grid"><label>Name<input id="userNameInput" required /></label><label>Email<input id="userEmailInput" type="email" required /></label><label>Password<input id="userPasswordInput" type="password" minlength="8" required /></label><label>Role<select id="userRoleInput"><option value="employee">Employee</option><option value="approver">Approver</option><option value="administrator">Administrator – full rights</option></select></label><label class="full">Link to existing employee<select id="userEmployeeInput"><option value="">No employee link</option></select></label><label>Department<input id="userDepartmentInput" placeholder="Finance" /></label><label>Grade<select id="userGradeInput"><option value="A">Grade A</option><option value="B">Grade B</option></select></label><label>Joining date<input id="userJoiningInput" type="date" /></label><div class="modal-actions full"><button type="button" class="ghost" data-close="userModal">Cancel</button><button class="primary" type="submit">Create login</button></div></form></div></div>
+
+  <div id="appView" class="app-shell hidden">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark small">₹</span><span>Reimbursement<br /><b>Register</b></span></div>
+      <nav id="nav"></nav>
+      <div class="sidebar-footer"><span class="status-dot"></span> Live updates enabled</div>
+    </aside>
+    <main class="main">
+      <header class="topbar"><div><p class="eyebrow">STAFF EXPENDITURE</p><h2 id="pageTitle">Dashboard</h2></div><div class="user-area"><div><b id="userName"></b><small id="userRole"></small></div><button id="logoutBtn" class="ghost">Sign out</button></div></header>
+      <div id="toast" class="toast hidden"></div>
+      <section id="content"></section>
+    </main>
+  </div>
+
+  <div id="claimModal" class="modal hidden"><div class="modal-card wide"><div class="modal-head"><div><p class="eyebrow">NEW REQUEST</p><h2>Submit reimbursement claim</h2></div><button class="icon-btn" data-close="claimModal">×</button></div><form id="claimForm" class="form-grid">
+    <label class="admin-only">Employee<select id="claimEmployee"></select></label>
+    <label>Claim type<select id="claimType" required></select></label>
+    <label>Bill date<input id="billDate" type="date" required /></label>
+    <label>Bill number<input id="billNumber" required placeholder="INV-0001" /></label>
+    <label>Vendor / service provider<input id="vendor" placeholder="Vendor name" /></label>
+    <label>Amount claimed (₹)<input id="amount" type="number" min="0.01" step="0.01" required /></label>
+    <label id="dependantWrap">Dependant<select id="dependant"><option value="">Select if applicable</option></select></label>
+    <label id="tripWrap" class="hidden">Trip reference<input id="tripReference" placeholder="Trip / journey reference" /></label>
+    <label class="full">Notes<textarea id="notes" rows="3" placeholder="Optional notes"></textarea></label>
+    <label class="full">Bills <span class="hint">PDF, JPG or PNG, max 10 MB each</span><input id="documents" type="file" multiple accept="application/pdf,image/jpeg,image/png" /></label>
+    <div id="calculation" class="calculation full">Enter the claim details to calculate eligibility.</div>
+    <div class="modal-actions full"><button type="button" class="ghost" data-close="claimModal">Cancel</button><button class="primary" type="submit">Submit claim</button></div>
+  </form></div></div>
+  <script src="/app.js"></script>
+</body>
+</html>
