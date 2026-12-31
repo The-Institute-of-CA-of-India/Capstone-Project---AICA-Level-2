@@ -1,0 +1,28 @@
+REIMBURSEMENT REGISTER - SIMPLE START INSTRUCTIONS
+
+1. Install Node.js one time:
+   Open https://nodejs.org
+   Download the LTS version.
+   Install it using the normal/default options.
+   Restart your computer after installation if Windows asks you to do so.
+
+2. Download and extract reimbursement-register.zip.
+   Right-click the ZIP file and choose "Extract All...".
+   Remember where you extracted it.
+
+3. Open the extracted folder.
+
+4. Double-click START_APPLICATION.bat.
+
+5. A black window will open and the application will open in your browser.
+   Do not close the black window while using the application.
+
+6. If the browser does not open automatically, open Chrome and type:
+   http://localhost:3000
+
+7. Demo login details:
+   Administrator: admin@reimburse.local / Admin@123
+   Approver: approver@reimburse.local / Approver@123
+   Employee: employee01@reimburse.local / Employee@123
+
+8. To stop the application, close the black server window.
