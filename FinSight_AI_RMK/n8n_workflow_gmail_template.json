@@ -1,0 +1,84 @@
+{
+  "name": "FinSight AI – Gmail delivery (safe configuration template)",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "finsight-approved-demo",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "id": "4970c6e4-6298-405e-94a1-41da04c09b85",
+      "name": "Approved report webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "1be5c2cc-13ab-4389-9b43-b72c823c1dd6"
+    },
+    {
+      "parameters": {
+        "jsCode": "const p = $input.first().json.body;\nif (!p || p.schema !== 'finsight-approved-report-v1' || p.approval !== 'User confirmed CA review' || !p.reviewed_note || !p.verified?.metrics) {\n  throw new Error('Missing approved FinSight report');\n}\nconst y = p.verified.years.at(-1);\nconst m = p.verified.metrics[y];\nreturn [{json:{subject:'FinSight AI – approved educational financial review', reportText:'Company: '+p.verified.company+'\\nPeriod: '+y+'\\nRevenue (INR lakhs): '+m.Revenue+'\\nPAT (INR lakhs): '+m.PAT+'\\n\\n'+p.reviewed_note+'\\n\\nEducational decision support; no audit assurance.', status:'accepted'}}];"
+      },
+      "id": "7613f8fd-0038-4689-bf19-1d49d8467a22",
+      "name": "Validate and prepare message",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "message",
+        "operation": "send",
+        "sendTo": "REPLACE_WITH_AUTHORIZED_RECIPIENT",
+        "subject": "={{ $json.subject }}",
+        "emailType": "text",
+        "message": "={{ $json.reportText }}",
+        "options": {}
+      },
+      "id": "8b216a1d-c127-40f4-a129-04ba074d6333",
+      "name": "Send Gmail (configure and enable locally)",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        480,
+        0
+      ],
+      "disabled": true
+    }
+  ],
+  "connections": {
+    "Approved report webhook": {
+      "main": [
+        [
+          {
+            "node": "Validate and prepare message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate and prepare message": {
+      "main": [
+        [
+          {
+            "node": "Send Gmail (configure and enable locally)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

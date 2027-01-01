@@ -1,0 +1,29 @@
+test_bad_balance (test_finsight.Acceptance.test_bad_balance) ... ok
+test_bad_cash_flow (test_finsight.Acceptance.test_bad_cash_flow) ... ok
+test_bad_equity_rollforward (test_finsight.Acceptance.test_bad_equity_rollforward) ... ok
+test_bad_ppe (test_finsight.Acceptance.test_bad_ppe) ... ok
+test_blank_cash_flow_derived (test_finsight.Acceptance.test_blank_cash_flow_derived) ... ok
+test_blank_template_rejected (test_finsight.Acceptance.test_blank_template_rejected) ... ok
+test_duplicate_row (test_finsight.Acceptance.test_duplicate_row) ... ok
+test_exports_reopen (test_finsight.Acceptance.test_exports_reopen) ... ok
+test_formula_contract (test_finsight.Acceptance.test_formula_contract) ... ok
+test_gemini_consent_and_payload_mock (test_finsight.Acceptance.test_gemini_consent_and_payload_mock) ... ok
+test_gemini_failure_mock (test_finsight.Acceptance.test_gemini_failure_mock) ... ok
+test_misaligned_periods (test_finsight.Acceptance.test_misaligned_periods) ... ok
+test_missing_value (test_finsight.Acceptance.test_missing_value) ... ok
+test_negative_ebitda (test_finsight.Acceptance.test_negative_ebitda) ... ok
+test_negative_equity (test_finsight.Acceptance.test_negative_equity) ... ok
+test_nonnumeric (test_finsight.Acceptance.test_nonnumeric) ... ok
+test_offline (test_finsight.Acceptance.test_offline) ... ok
+test_reconciliations (test_finsight.Acceptance.test_reconciliations) ... ok
+test_risk_boundaries_and_changes (test_finsight.Acceptance.test_risk_boundaries_and_changes) ... ok
+test_scenarios_and_cagr (test_finsight.Acceptance.test_scenarios_and_cagr) ... ok
+test_webhook_mock (test_finsight.Acceptance.test_webhook_mock) ... ok
+test_zero_denominator_or_turnover (test_finsight.Acceptance.test_zero_denominator_or_turnover) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 0.862s
+
+OK
+
+Acceptance rerun: 1 January 2027. Linux/Python 3.12.16. External network calls mocked. Participant-reported Windows checks are separately documented in Live_Acceptance.md.
