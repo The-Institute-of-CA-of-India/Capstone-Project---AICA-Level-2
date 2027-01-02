@@ -1,0 +1,64 @@
+;; Optional read-only report. No voucher writes.
+[#Menu : Gateway of Tally]
+    Add : Item : Jayasree Import Register : Display : JTARegister
+
+[Report : JTARegister]
+    Form : JTARegister
+    Title : "Jayasree | Imported vouchers"
+
+[Form : JTARegister]
+    Parts : JTARegister
+    Width : 100% Screen
+    Height : 90% Screen
+    Button : Change Period
+
+[Part : JTARegister]
+    Lines : JTAHeader, JTARow
+    Repeat : JTARow : JTAVouchers
+    Scroll : Vertical
+
+[Line : JTARow]
+    Fields : JTADate, JTAKind, JTANumber, JTAReference, JTANarration
+
+[Line : JTAHeader]
+    Use : JTARow
+    Local : Field : JTADate : Set as : "Date"
+    Local : Field : JTAKind : Set as : "Voucher"
+    Local : Field : JTANumber : Set as : "Number"
+    Local : Field : JTAReference : Set as : "Reference"
+    Local : Field : JTANarration : Set as : "Narration and batch"
+    Border : Thin Bottom
+
+[Field : JTADate]
+    Use : Name Field
+    Set as : $$String:$Date
+    Width : 14
+
+[Field : JTAKind]
+    Use : Name Field
+    Set as : $VoucherTypeName
+    Width : 16
+
+[Field : JTANumber]
+    Use : Name Field
+    Set as : $VoucherNumber
+    Width : 16
+
+[Field : JTAReference]
+    Use : Name Field
+    Set as : $Reference
+    Width : 20
+
+[Field : JTANarration]
+    Use : Name Field
+    Set as : $Narration
+    Full Width : Yes
+
+[Collection : JTAVouchers]
+    Type : Voucher
+    Fetch : Date, VoucherTypeName, VoucherNumber, Reference, Narration
+    Filter : JTAImported
+
+[System : Formula]
+    JTAImported : $Narration Contains "[JTA "
+
