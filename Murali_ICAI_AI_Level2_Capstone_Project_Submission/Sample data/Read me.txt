@@ -1,0 +1,17 @@
+TEST DATA - ALL NAMES, GSTINs AND PANs ARE INVENTED FOR TESTING.
+Any match with a real number is coincidental. Do not use them on a government portal.
+
+MigrateSure (cut-over 30-09-2026, tolerance INR 1)
+  A Clean set       : expect no errors
+  B Planted errors  : expect the 15 results in Answer key.xlsx
+  C Extra checks    : expect the 6 errors from Answer key extra checks.xlsx
+  D Code mapping checks: see Answer key code mapping.xlsx (5 High, 2 Medium)
+  If a GSTIN format is invalid, skip the PAN and state comparison for that record.
+  A duplicated party may be reported once per pair.
+
+
+  E Edge cases that pass : expect no errors
+  F Limits that fail     : expect AR-03 and AR-06 (2 High)
+  G CSV with old headings: expect no errors
+  H Wrong files          : expect a 'not in a required format' message
+Oracle D Five segments   : expect Ready

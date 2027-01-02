@@ -1,0 +1,12 @@
+[browser]
+gatherUsageStats = false
+
+[server]
+address = "localhost"
+showEmailPrompt = false
+maxUploadSize = 50
+
+[theme]
+base = "light"
+primaryColor = "#2563eb"
+textColor = "#0f1c44"

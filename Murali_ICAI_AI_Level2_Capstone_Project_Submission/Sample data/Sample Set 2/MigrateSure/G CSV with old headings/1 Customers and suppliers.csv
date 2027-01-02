@@ -1,0 +1,31 @@
+﻿code,name,type,gstin,pan,state,address,pin_code
+S401,Nova Amber Steel Supplies Pvt Ltd,Supplier,33ZZZCA1000Z1ZV,ZZZCA1000Z,Tamil Nadu,"10 Willow Avenue, Lake Nagar",600001
+S402,Nova Blue Lotus Packaging Pvt Ltd,Supplier,29ZZZCB1001Z1ZI,ZZZCB1001Z,Karnataka,"11 Willow Avenue, Lake Nagar",560001
+S403,Nova Cedar Logistics Pvt Ltd,Supplier,27ZZZCC1002Z1ZK,ZZZCC1002Z,Maharashtra,"12 Willow Avenue, Lake Nagar",400001
+S404,Nova Deccan Office Mart Pvt Ltd,Supplier,36ZZZCD1003Z1ZJ,ZZZCD1003Z,Telangana,"13 Willow Avenue, Lake Nagar",500001
+S405,Nova Evergreen Chemicals Pvt Ltd,Supplier,32ZZZCE1004Z1ZP,ZZZCE1004Z,Kerala,"14 Willow Avenue, Lake Nagar",682001
+S406,Nova Falcon IT Services Pvt Ltd,Supplier,24ZZZCF1005Z1ZK,ZZZCF1005Z,Gujarat,"15 Willow Avenue, Lake Nagar",380001
+S407,Nova Granite Tools Pvt Ltd,Supplier,33ZZZCG1006Z1ZJ,ZZZCG1006Z,Tamil Nadu,"16 Willow Avenue, Lake Nagar",600001
+S408,Nova Harbour Electricals Pvt Ltd,Supplier,29ZZZCH1007Z1Z6,ZZZCH1007Z,Karnataka,"17 Willow Avenue, Lake Nagar",560001
+S409,Nova Indigo Print Works Pvt Ltd,Supplier,27ZZZCI1008Z1Z8,ZZZCI1008Z,Maharashtra,"18 Willow Avenue, Lake Nagar",400001
+S410,Nova Jasmine Facility Care Pvt Ltd,Supplier,36ZZZCJ1009Z1Z7,ZZZCJ1009Z,Telangana,"19 Willow Avenue, Lake Nagar",500001
+S411,Nova Kestrel Components Pvt Ltd,Supplier,32ZZZCK1010Z1ZL,ZZZCK1010Z,Kerala,"20 Willow Avenue, Lake Nagar",682001
+S412,Nova Lakeview Paper Mills Pvt Ltd,Supplier,24ZZZCL1011Z1ZG,ZZZCL1011Z,Gujarat,"21 Willow Avenue, Lake Nagar",380001
+S413,Nova Meridian Freight Pvt Ltd,Supplier,33ZZZCM1012Z1ZF,ZZZCM1012Z,Tamil Nadu,"22 Willow Avenue, Lake Nagar",600001
+S414,Nova Nimbus Cloud Labs Pvt Ltd,Supplier,29ZZZCN1013Z1Z2,ZZZCN1013Z,Karnataka,"23 Willow Avenue, Lake Nagar",560001
+S415,Nova Orchid Safety Gear Pvt Ltd,Supplier,27ZZZCO1014Z1Z4,ZZZCO1014Z,Maharashtra,"24 Willow Avenue, Lake Nagar",400001
+C401,Nova Aster Retail Pvt Ltd,Customer,33ZZZCA2000Z1ZT,ZZZCA2000Z,Tamil Nadu,"10 Willow Avenue, Lake Nagar",600001
+C402,Nova Banyan Foods Pvt Ltd,Customer,29ZZZCB2001Z1ZG,ZZZCB2001Z,Karnataka,"11 Willow Avenue, Lake Nagar",560001
+C403,Nova Coral Healthcare Pvt Ltd,Customer,27ZZZCC2002Z1ZI,ZZZCC2002Z,Maharashtra,"12 Willow Avenue, Lake Nagar",400001
+C404,Nova Dune Automotive Pvt Ltd,Customer,36ZZZCD2003Z1ZH,ZZZCD2003Z,Telangana,"13 Willow Avenue, Lake Nagar",500001
+C405,Nova Ember Textiles Pvt Ltd,Customer,32ZZZCE2004Z1ZN,ZZZCE2004Z,Kerala,"14 Willow Avenue, Lake Nagar",682001
+C406,Nova Fern Education Trust Pvt Ltd,Customer,24ZZZCF2005Z1ZI,ZZZCF2005Z,Gujarat,"15 Willow Avenue, Lake Nagar",380001
+C407,Nova Galaxy Homeware Pvt Ltd,Customer,33ZZZCG2006Z1ZH,ZZZCG2006Z,Tamil Nadu,"16 Willow Avenue, Lake Nagar",600001
+C408,Nova Horizon Builders Pvt Ltd,Customer,29ZZZCH2007Z1Z4,ZZZCH2007Z,Karnataka,"17 Willow Avenue, Lake Nagar",560001
+C409,Nova Iris Pharma Distributors Pvt Ltd,Customer,27ZZZCI2008Z1Z6,ZZZCI2008Z,Maharashtra,"18 Willow Avenue, Lake Nagar",400001
+C410,Nova Juniper Hotels Pvt Ltd,Customer,36ZZZCJ2009Z1Z5,ZZZCJ2009Z,Telangana,"19 Willow Avenue, Lake Nagar",500001
+C411,Nova Kite Electronics Pvt Ltd,Customer,32ZZZCK2010Z1ZJ,ZZZCK2010Z,Kerala,"20 Willow Avenue, Lake Nagar",682001
+C412,Nova Lotus Agro Pvt Ltd,Customer,24ZZZCL2011Z1ZE,ZZZCL2011Z,Gujarat,"21 Willow Avenue, Lake Nagar",380001
+C413,Nova Mango Media Pvt Ltd,Customer,33ZZZCM2012Z1ZD,ZZZCM2012Z,Tamil Nadu,"22 Willow Avenue, Lake Nagar",600001
+C414,Nova Nectar Beverages Pvt Ltd,Customer,29ZZZCN2013Z1Z0,ZZZCN2013Z,Karnataka,"23 Willow Avenue, Lake Nagar",560001
+C415,Nova Opal Furnishings Pvt Ltd,Customer,27ZZZCO2014Z1Z2,ZZZCO2014Z,Maharashtra,"24 Willow Avenue, Lake Nagar",400001

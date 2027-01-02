@@ -1,0 +1,18 @@
+﻿account_code,ledger,group,debit,credit
+00110,HDFC Bank Current A/c,Bank Accounts,4500000,0
+00220,Cash in Hand,Cash-in-Hand,85000,0
+00330,Sundry Debtors,Current Assets,4709000,0
+00440,Closing Stock,Stock-in-Hand,2750000,0
+00550,Plant and Machinery,Fixed Assets,6200000,0
+00660,Office Equipment,Fixed Assets,640000,0
+00770,Sundry Creditors,Current Liabilities,0,4597750
+00880,GST Payable,Duties and Taxes,0,385000
+00990,TDS Payable,Duties and Taxes,0,96000
+01100,Term Loan,Secured Loans,0,3500000
+01210,Capital Account,Capital Account,0,6625250
+01320,Sales,Sales Accounts,0,18500000
+01430,Purchases,Purchase Accounts,11200000,0
+01540,Salaries,Indirect Expenses,2900000,0
+01650,Rent,Indirect Expenses,720000,0
+01760,Suspense - Old,Suspense A/c,0,0
+01870,Rounding Off,Indirect Expenses,0,0

@@ -1,0 +1,18 @@
+﻿legacy_account_code,tally_ledger,oracle_natural_account,account_description,account_type
+00110,HDFC Bank Current A/c,110100,Cash at bank,Asset
+00220,Cash in Hand,110200,Cash on hand,Asset
+00330,Sundry Debtors,120100,Trade receivables control,Asset
+00440,Closing Stock,130100,Inventory,Asset
+00550,Plant and Machinery,150100,Plant and machinery,Asset
+00660,Office Equipment,150200,Office equipment,Asset
+00770,Sundry Creditors,210100,Trade payables control,Liability
+00880,GST Payable,220100,GST payable,
+00990,TDS Payable,220200,TDS payable,
+01100,Term Loan,250100,Term loan,Liability
+01210,Capital Account,310100,Share capital and reserves,Equity
+01320,Sales,410100,Revenue,Income
+01430,Purchases,510100,Cost of purchases,Expense
+01540,Salaries,520100,Salaries,Expense
+01650,Rent,520200,Rent,Expense
+01760,Suspense - Old,290100,Suspense,
+01870,Rounding Off,520900,Rounding off,Expense
