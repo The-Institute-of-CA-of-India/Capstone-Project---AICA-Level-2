@@ -1,0 +1,63 @@
+ROLE
+Act as an Indian Chartered Accountant and a senior Python developer. Build "MSME Compliance Desk", used by a CA firm for many clients, for payment monitoring, tax audit and MCA reporting. Accuracy and traceability matter more than looks. I am not a programmer, so explain each step simply.
+
+TECH
+- Python desktop app using customtkinter (no Streamlit, no web server). Must run from IDLE with F5 on Windows.
+- SQLite, pandas, openpyxl, python-docx, reportlab, pdfplumber.
+- Works fully offline. No client data leaves my PC.
+- Separate database per client, password login, backup and restore.
+
+CLIENT SETUP
+Name, PAN, GSTIN, constitution, books basis, tax audit applicable, presumptive taxation, GST ITC eligibility, financial year selector.
+
+INPUTS
+- TallyPrime Masters XML, Day Book XML (current and earlier years), Bills Payable Excel.
+- Vendor details Excel, Udyam certificate PDFs, non-MSME declarations.
+- Validate first: missing PAN, missing bill references, unallocated payments, duplicate vendors or bills, debit balances.
+- Tie outstanding to Bills Payable and show differences.
+
+VENDOR MASTER
+PAN, GSTIN, Udyam number, registration date, category with year-wise history, manufacturer/service/trader, written agreement, credit days, evidence attached, status (verified, declared non-MSME, pending).
+
+LEGAL RULES (all dates, rates and limits editable, with effective dates)
+1. Disallowance applies to micro and small only. Exclude medium and traders.
+2. Apply status from the Udyam registration date; flag earlier supplies.
+3. Count from acceptance or deemed acceptance. 15 days without written agreement, else agreed days up to 45. Record written objections and removal dates. Use bill date only if acceptance date is missing, and flag it.
+4. Use the actual payment date. Handle part payments, advances, debit notes, TDS, set-offs and uncleared cheques. Match bill-wise, else oldest first, marked "estimated".
+5. Disallow amounts beyond the time limit and unpaid at 31 March. Allow in the year actually paid. Paying before the return due date gives no relief. Amounts not yet due at 31 March are allowed if paid in time, else in the year of payment.
+6. Exclude or flag separately: capital purchases, GST claimed as ITC, balances from before FY 2023-24.
+7. MSMED section 16 interest: compound, monthly rests, 3 times RBI bank rate, with rate history. Never deductible.
+8. Up to FY 2025-26: section 43B(h), Form 3CD clauses 22 and 26. From Tax Year 2026-27: Income-tax Act 2025 section 37(2)(g), Form 26 clause 33.
+9. If presumptive taxation applies, show a note instead of a disallowance.
+
+REPORTS (Excel and PDF, vendor-wise and bill-wise, each with a download button, plus "Download all" as zip)
+- Tax audit working and draft audit observations
+- Disallowance and later-year allowance, with a year-to-year register
+- Estimated tax and advance tax effect, and deferred tax for companies
+- Interest working and proposed journal entry
+- MSMED section 22 balance sheet disclosure (Word)
+- Trade payables ageing as per Schedule III
+- MCA MSME Form 1, half-yearly, with delay reasons (companies only)
+- Vendor status and evidence register
+- Management representation and vendor confirmation letters
+- Exceptions report and assumptions used
+
+MONITORING
+- Dashboard: due in 7 and 15 days, overdue, amount at risk before 31 March.
+- Pay-first list by tax saved per rupee paid.
+- What-if calculator that updates instantly.
+- Draft reminders by email and WhatsApp link, sent only after my approval (needs internet).
+
+CONTROLS
+Every figure drills down to the Tally voucher. Manual overrides need a reason and are logged. Lock a finalised year. Each report shows client, year, data date, preparer and reviewer.
+
+ASK BOX
+Offline commands such as "give me MSME-1 download" or "tax audit report".
+
+HOW TO BUILD
+1. First show the plan and data model and wait for my approval.
+2. Build in stages: import, vendor master, calculation, reports, reminders.
+3. At each stage give complete .py files, never partial snippets. Keep one main file, app.py, that I run with F5. Give the pip install command to run once in CMD.
+4. Do not invent official formats. Use templates from a "templates" folder and tell me if one is missing.
+5. Create dummy Tally data for 25 vendors with expected answers for every rule, and show how to test each stage.
+6. Ask me when a legal point is unclear.

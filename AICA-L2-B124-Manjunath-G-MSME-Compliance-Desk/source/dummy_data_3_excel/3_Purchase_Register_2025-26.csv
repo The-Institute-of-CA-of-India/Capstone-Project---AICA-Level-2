@@ -1,0 +1,11 @@
+Hoysala Foods Pvt Ltd
+Purchase Register
+1-Apr-25 to 31-Mar-26
+Date,Particulars,Voucher Type,Voucher No.,Supplier Invoice No.,Supplier Invoice Date,Gross Total,Purchase Accounts,Freight Inward,CGST,SGST,TDS
+10-Apr-25,Meera Spices Pvt Ltd,Purchase,1,MS/301,9-Apr-25,"105,000.00","100,000.00",,"2,500.00","2,500.00",
+12-Dec-25,Lotus Traders,Purchase,2,LT/9,12-Dec-25,"59,000.00","50,000.00",,"4,500.00","4,500.00",
+15-Jan-26,Meera Spices Pvt Ltd,Purchase,3,MS/377,15-Jan-26,"84,000.00","80,000.00",,"2,000.00","2,000.00",
+5-Feb-26,Kaveri Transport,Purchase,4,KT/55,5-Feb-26,"29,700.00",,"30,000.00",,,300.00
+25-Feb-26,Bright Electricals,Purchase,5,BE/14,25-Feb-26,"70,800.00","60,000.00",,"5,400.00","5,400.00",
+20-Mar-26,Kaveri Transport,Purchase,6,KT/61,20-Mar-26,"19,800.00",,"20,000.00",,,200.00
+,Grand Total,,,,,"368,300.00","290,000.00","50,000.00","14,400.00","14,400.00",500.00

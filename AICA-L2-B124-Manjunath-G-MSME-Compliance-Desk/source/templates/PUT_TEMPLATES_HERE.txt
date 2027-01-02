@@ -1,0 +1,19 @@
+Official templates go in this folder. Do not rename or change them.
+
+ALREADY HERE
+Form 3CD clause 26 templates, four files, unchanged, taken on 01-Jan-2027 from the Income Tax
+Department's "Common offline utility for Form 3CA-3CD and 3CB-3CD", version 1.5.0
+(incometax.gov.in > Downloads > Income Tax Forms).
+  CLAUSE_26_i_A_a.xlsx  brought forward from earlier years, paid during the year
+  CLAUSE_26_i_A_b.xlsx  brought forward from earlier years, not paid during the year
+  CLAUSE_26_i_B_a.xlsx  incurred this year, paid on or before the return due date
+  CLAUSE_26_i_B_b.xlsx  incurred this year, not paid by then
+The utility accepts them only after they are saved as CSV.
+
+MSME_Excel-sheet.xlsx, MCA's Excel template for Form MSME-1, unchanged, given by the user on
+01-Jan-2027. Please check on the MCA portal before filing that it is still the current one.
+
+Your firm's own letters can also be kept here, as Management_representation.docx and
+Vendor_confirmation.docx. Write these words where the app should fill in:
+  {{CLIENT}} {{PAN}} {{YEAR}} {{YEAR_END}} {{DISALLOWED}} {{ALLOWED}} {{INTEREST}} {{UNPAID}}
+  {{SECTION}} {{TODAY}}, and for vendors {{VENDOR}} {{VENDOR_PAN}} {{BALANCE}} {{UDYAM}} {{STATUS}}
