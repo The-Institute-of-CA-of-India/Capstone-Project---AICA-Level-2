@@ -1,0 +1,16 @@
+# client data and exported statements
+*.xlsx
+*.xls
+*.csv
+*.docx
+*.pdf
+*.db
+*.db-*
+NCE_Financials_Data/
+
+# built program
+Installer/*
+!Installer/build/
+*.zip
+*.exe
+__pycache__/
