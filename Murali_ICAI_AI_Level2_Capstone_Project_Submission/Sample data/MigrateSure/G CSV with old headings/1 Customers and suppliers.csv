@@ -1,0 +1,31 @@
+﻿code,name,type,gstin,pan,state,address,pin_code
+S001,Amber Steel Supplies Pvt Ltd,Supplier,33ZZZCA1000Z1ZV,ZZZCA1000Z,Tamil Nadu,"10 Sample Street, Test Nagar",600001
+S002,Blue Lotus Packaging Pvt Ltd,Supplier,29ZZZCB1001Z1ZI,ZZZCB1001Z,Karnataka,"11 Sample Street, Test Nagar",560001
+S003,Cedar Logistics Pvt Ltd,Supplier,27ZZZCC1002Z1ZK,ZZZCC1002Z,Maharashtra,"12 Sample Street, Test Nagar",400001
+S004,Deccan Office Mart Pvt Ltd,Supplier,36ZZZCD1003Z1ZJ,ZZZCD1003Z,Telangana,"13 Sample Street, Test Nagar",500001
+S005,Evergreen Chemicals Pvt Ltd,Supplier,32ZZZCE1004Z1ZP,ZZZCE1004Z,Kerala,"14 Sample Street, Test Nagar",682001
+S006,Falcon IT Services Pvt Ltd,Supplier,24ZZZCF1005Z1ZK,ZZZCF1005Z,Gujarat,"15 Sample Street, Test Nagar",380001
+S007,Granite Tools Pvt Ltd,Supplier,33ZZZCG1006Z1ZJ,ZZZCG1006Z,Tamil Nadu,"16 Sample Street, Test Nagar",600001
+S008,Harbour Electricals Pvt Ltd,Supplier,29ZZZCH1007Z1Z6,ZZZCH1007Z,Karnataka,"17 Sample Street, Test Nagar",560001
+S009,Indigo Print Works Pvt Ltd,Supplier,27ZZZCI1008Z1Z8,ZZZCI1008Z,Maharashtra,"18 Sample Street, Test Nagar",400001
+S010,Jasmine Facility Care Pvt Ltd,Supplier,36ZZZCJ1009Z1Z7,ZZZCJ1009Z,Telangana,"19 Sample Street, Test Nagar",500001
+S011,Kestrel Components Pvt Ltd,Supplier,32ZZZCK1010Z1ZL,ZZZCK1010Z,Kerala,"20 Sample Street, Test Nagar",682001
+S012,Lakeview Paper Mills Pvt Ltd,Supplier,24ZZZCL1011Z1ZG,ZZZCL1011Z,Gujarat,"21 Sample Street, Test Nagar",380001
+S013,Meridian Freight Pvt Ltd,Supplier,33ZZZCM1012Z1ZF,ZZZCM1012Z,Tamil Nadu,"22 Sample Street, Test Nagar",600001
+S014,Nimbus Cloud Labs Pvt Ltd,Supplier,29ZZZCN1013Z1Z2,ZZZCN1013Z,Karnataka,"23 Sample Street, Test Nagar",560001
+S015,Orchid Safety Gear Pvt Ltd,Supplier,27ZZZCO1014Z1Z4,ZZZCO1014Z,Maharashtra,"24 Sample Street, Test Nagar",400001
+C001,Aster Retail Pvt Ltd,Customer,33ZZZCA2000Z1ZT,ZZZCA2000Z,Tamil Nadu,"10 Sample Street, Test Nagar",600001
+C002,Banyan Foods Pvt Ltd,Customer,29ZZZCB2001Z1ZG,ZZZCB2001Z,Karnataka,"11 Sample Street, Test Nagar",560001
+C003,Coral Healthcare Pvt Ltd,Customer,27ZZZCC2002Z1ZI,ZZZCC2002Z,Maharashtra,"12 Sample Street, Test Nagar",400001
+C004,Dune Automotive Pvt Ltd,Customer,36ZZZCD2003Z1ZH,ZZZCD2003Z,Telangana,"13 Sample Street, Test Nagar",500001
+C005,Ember Textiles Pvt Ltd,Customer,32ZZZCE2004Z1ZN,ZZZCE2004Z,Kerala,"14 Sample Street, Test Nagar",682001
+C006,Fern Education Trust Pvt Ltd,Customer,24ZZZCF2005Z1ZI,ZZZCF2005Z,Gujarat,"15 Sample Street, Test Nagar",380001
+C007,Galaxy Homeware Pvt Ltd,Customer,33ZZZCG2006Z1ZH,ZZZCG2006Z,Tamil Nadu,"16 Sample Street, Test Nagar",600001
+C008,Horizon Builders Pvt Ltd,Customer,29ZZZCH2007Z1Z4,ZZZCH2007Z,Karnataka,"17 Sample Street, Test Nagar",560001
+C009,Iris Pharma Distributors Pvt Ltd,Customer,27ZZZCI2008Z1Z6,ZZZCI2008Z,Maharashtra,"18 Sample Street, Test Nagar",400001
+C010,Juniper Hotels Pvt Ltd,Customer,36ZZZCJ2009Z1Z5,ZZZCJ2009Z,Telangana,"19 Sample Street, Test Nagar",500001
+C011,Kite Electronics Pvt Ltd,Customer,32ZZZCK2010Z1ZJ,ZZZCK2010Z,Kerala,"20 Sample Street, Test Nagar",682001
+C012,Lotus Agro Pvt Ltd,Customer,24ZZZCL2011Z1ZE,ZZZCL2011Z,Gujarat,"21 Sample Street, Test Nagar",380001
+C013,Mango Media Pvt Ltd,Customer,33ZZZCM2012Z1ZD,ZZZCM2012Z,Tamil Nadu,"22 Sample Street, Test Nagar",600001
+C014,Nectar Beverages Pvt Ltd,Customer,29ZZZCN2013Z1Z0,ZZZCN2013Z,Karnataka,"23 Sample Street, Test Nagar",560001
+C015,Opal Furnishings Pvt Ltd,Customer,27ZZZCO2014Z1Z2,ZZZCO2014Z,Maharashtra,"24 Sample Street, Test Nagar",400001
