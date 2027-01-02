@@ -1,0 +1,6 @@
+{
+  "name": "payclock",
+  "version": "1.0.0",
+  "private": true,
+  "devDependencies": { "exceljs": "^4.4.0" }
+}
