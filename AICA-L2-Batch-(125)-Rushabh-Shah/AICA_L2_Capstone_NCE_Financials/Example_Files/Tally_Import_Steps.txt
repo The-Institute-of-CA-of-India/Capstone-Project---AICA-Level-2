@@ -1,0 +1,36 @@
+DEMO DATA FOR TALLYPRIME (all fictitious) - FY 2024-25 and 2025-26
+
+Company name (type exactly):  Demo Jewels and Co (fictitious)
+
+IN TALLYPRIME
+1. Create a NEW company with this name.
+   Financial year beginning: 1-4-2024.  Books beginning from: 1-4-2024.
+   If you created this company earlier with 1-4-2025, delete it or create it again. Never use a client company.
+2. Alt+O (Import) > Masters > Demo1_Jewellery_Partnership\Tally_Import\1_Masters.xml
+3. Alt+O (Import) > Transactions > 2_Vouchers.xml
+4. CHECK CLOSING STOCK (ledger "Stock of Goods", group Stock-in-Hand):
+   opening 1-4-2024   27,00,000
+   closing 31-3-2025  32,00,000
+   closing 31-3-2026  41,00,000
+   Look at the Balance Sheet on each date. If the closing stock does not show these amounts,
+   alter the ledger and enter the closing balance date-wise. Do this before refreshing the app,
+   otherwise the app's Balance Sheet will not tally.
+5. To see a year's Profit & Loss, press F2 and set the period:
+   1-4-2024 to 31-3-2025, or 1-4-2025 to 31-3-2026.
+6. F1 > Settings > Connectivity: TallyPrime acts as "Both", port 9000. Keep the company open.
+
+IN NCE FINANCIALS
+7. File > Open client file > Demo1_Jewellery_Partnership.ncefs
+8. Keep "Previous year from Tally" ticked. Connect > choose the company, Year 2025-26 > Refresh from Tally.
+
+EXPECTED
+   Profit 2025-26: 33,83,800      Profit 2024-25: 9,45,000
+   Balance Sheet total 2025-26: 1,14,17,800
+   Depreciation at Income-tax rates (computer 40%, furniture 10%, half rate if used less than 180 days):
+     2024-25: computer 60,000, furniture 40,000     2025-26: computer 70,000, furniture 42,000
+
+NOTES
+* The educational (unlicensed) version of Tally accepts only a few dates in a month,
+  so the vouchers need a licensed TallyPrime.
+* Vouchers have no stock items, so quantity details are not available after refreshing from Tally.
+* The 2024-25 profit is transferred to the two partners' capital by a journal dated 31-3-2025.
