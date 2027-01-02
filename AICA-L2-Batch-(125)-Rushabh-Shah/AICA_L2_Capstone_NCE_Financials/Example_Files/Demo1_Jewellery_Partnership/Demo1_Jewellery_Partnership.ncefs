@@ -1,0 +1,1221 @@
+{
+ "company": "Demo Jewels and Co (fictitious)",
+ "entity": "Demo Jewels and Co (fictitious)",
+ "constitution": "Partnership Firm",
+ "nature": "Trading",
+ "fy_start": 2025,
+ "ledgers": {
+  "Rahul Shah Capital": {
+   "group": "Capital Account",
+   "chain": [
+    "Capital Account"
+   ],
+   "open": -2682000.0,
+   "cy": -2942000.0,
+   "in_tally": true,
+   "gst": ""
+  },
+  "Neha Shah Capital": {
+   "group": "Capital Account",
+   "chain": [
+    "Capital Account"
+   ],
+   "open": -1800000.0,
+   "cy": -1620000.0,
+   "in_tally": true,
+   "gst": ""
+  },
+  "HDFC Term Loan": {
+   "group": "Secured Loans",
+   "chain": [
+    "Secured Loans",
+    "Loans (Liability)"
+   ],
+   "open": -1500000.0,
+   "cy": -960000.0,
+   "in_tally": true,
+   "gst": ""
+  },
+  "Loan from Suresh Patel": {
+   "group": "Unsecured Loans",
+   "chain": [
+    "Unsecured Loans",
+    "Loans (Liability)"
+   ],
+   "open": -400000.0,
+   "cy": -450000.0,
+   "in_tally": true,
+   "gst": ""
+  },
+  "Sona Bullion Supplier": {
+   "group": "Sundry Creditors",
+   "chain": [
+    "Sundry Creditors",
+    "Current Liabilities"
+   ],
+   "open": -650000.0,
+   "cy": -1045100.0,
+   "in_tally": true,
+   "gst": "Regular"
+  },
+  "Heera Gems Supplier": {
+   "group": "Sundry Creditors",
+   "chain": [
+    "Sundry Creditors",
+    "Current Liabilities"
+   ],
+   "open": -380000.0,
+   "cy": -644900.0,
+   "in_tally": true,
+   "gst": "Regular"
+  },
+  "Audit Firm Payable": {
+   "group": "Sundry Creditors",
+   "chain": [
+    "Sundry Creditors",
+    "Current Liabilities"
+   ],
+   "open": 0.0,
+   "cy": -81000.0,
+   "in_tally": true,
+   "gst": ""
+  },
+  "Advance Making Charges Vendor": {
+   "group": "Sundry Creditors",
+   "chain": [
+    "Sundry Creditors",
+    "Current Liabilities"
+   ],
+   "open": 0.0,
+   "cy": 60000.0,
+   "in_tally": true,
+   "gst": ""
+  },
+  "GST Payable": {
+   "group": "Duties & Taxes",
+   "chain": [
+    "Duties & Taxes",
+    "Current Liabilities"
+   ],
+   "open": -85000.0,
+   "cy": -97000.0,
+   "in_tally": true,
+   "gst": ""
+  },
+  "TDS Payable": {
+   "group": "Duties & Taxes",
+   "chain": [
+    "Duties & Taxes",
+    "Current Liabilities"
+   ],
+   "open": 0.0,
+   "cy": -9000.0,
+   "in_tally": true,
+   "gst": ""
+  },
+  "Input CGST": {
+   "group": "Duties & Taxes",
+   "chain": [
+    "Duties & Taxes",
+    "Current Liabilities"
+   ],
+   "open": 42000.0,
+   "cy": 42000.0,
+   "in_tally": true,
+   "gst": ""
+  },
+  "Display Furniture": {
+   "group": "Fixed Assets",
+   "chain": [
+    "Fixed Assets"
+   ],
+   "open": 360000.0,
+   "cy": 438000.0,
+   "in_tally": true,
+   "gst": ""
+  },
+  "Computer and Software": {
+   "group": "Fixed Assets",
+   "chain": [
+    "Fixed Assets"
+   ],
+   "open": 90000.0,
+   "cy": 105000.0,
+   "in_tally": true,
+   "gst": ""
+  },
+  "Meera Retail": {
+   "group": "Sundry Debtors",
+   "chain": [
+    "Sundry Debtors",
+    "Current Assets"
+   ],
+   "open": 620000.0,
+   "cy": 633500.0,
+   "in_tally": true,
+   "gst": ""
+  },
+  "Nayan Ornaments": {
+   "group": "Sundry Debtors",
+   "chain": [
+    "Sundry Debtors",
+    "Current Assets"
+   ],
+   "open": 410000.0,
+   "cy": 646300.0,
+   "in_tally": true,
+   "gst": ""
+  },
+  "Pooja Creations": {
+   "group": "Sundry Debtors",
+   "chain": [
+    "Sundry Debtors",
+    "Current Assets"
+   ],
+   "open": 280000.0,
+   "cy": 465800.0,
+   "in_tally": true,
+   "gst": ""
+  },
+  "Customer Booking - Rina": {
+   "group": "Sundry Debtors",
+   "chain": [
+    "Sundry Debtors",
+    "Current Assets"
+   ],
+   "open": 0.0,
+   "cy": -185000.0,
+   "in_tally": true,
+   "gst": ""
+  },
+  "Dinesh Ornaments (slow payer)": {
+   "group": "Sundry Debtors",
+   "chain": [
+    "Sundry Debtors",
+    "Current Assets"
+   ],
+   "open": 85000.0,
+   "cy": 155000.0,
+   "in_tally": true,
+   "gst": ""
+  },
+  "Cash": {
+   "group": "Cash-in-Hand",
+   "chain": [
+    "Cash-in-Hand",
+    "Current Assets"
+   ],
+   "open": 210000.0,
+   "cy": 352600.0,
+   "in_tally": true,
+   "gst": ""
+  },
+  "HDFC Current A/c": {
+   "group": "Bank Accounts",
+   "chain": [
+    "Bank Accounts",
+    "Current Assets"
+   ],
+   "open": 1900000.0,
+   "cy": 4119600.0,
+   "in_tally": true,
+   "gst": ""
+  },
+  "Shop Deposit": {
+   "group": "Deposits (Asset)",
+   "chain": [
+    "Deposits (Asset)",
+    "Current Assets"
+   ],
+   "open": 300000.0,
+   "cy": 300000.0,
+   "in_tally": true,
+   "gst": ""
+  },
+  "Gold Ornament Sales": {
+   "group": "Sales Accounts",
+   "chain": [
+    "Sales Accounts"
+   ],
+   "open": 0.0,
+   "cy": -13370000.0,
+   "in_tally": true,
+   "gst": ""
+  },
+  "Counter Cash Sales": {
+   "group": "Sales Accounts",
+   "chain": [
+    "Sales Accounts"
+   ],
+   "open": 0.0,
+   "cy": -1639000.0,
+   "in_tally": true,
+   "gst": ""
+  },
+  "Gold Purchase": {
+   "group": "Purchase Accounts",
+   "chain": [
+    "Purchase Accounts"
+   ],
+   "open": 0.0,
+   "cy": 10030000.0,
+   "in_tally": true,
+   "gst": ""
+  },
+  "Shop Rent": {
+   "group": "Indirect Expenses",
+   "chain": [
+    "Indirect Expenses"
+   ],
+   "open": 0.0,
+   "cy": 720000.0,
+   "in_tally": true,
+   "gst": ""
+  },
+  "Staff Salary": {
+   "group": "Indirect Expenses",
+   "chain": [
+    "Indirect Expenses"
+   ],
+   "open": 0.0,
+   "cy": 1140000.0,
+   "in_tally": true,
+   "gst": ""
+  },
+  "Bank Charges": {
+   "group": "Indirect Expenses",
+   "chain": [
+    "Indirect Expenses"
+   ],
+   "open": 0.0,
+   "cy": 10800.0,
+   "in_tally": true,
+   "gst": ""
+  },
+  "Shop Expenses": {
+   "group": "Indirect Expenses",
+   "chain": [
+    "Indirect Expenses"
+   ],
+   "open": 0.0,
+   "cy": 102000.0,
+   "in_tally": true,
+   "gst": ""
+  },
+  "Electricity Expense": {
+   "group": "Indirect Expenses",
+   "chain": [
+    "Indirect Expenses"
+   ],
+   "open": 0.0,
+   "cy": 86400.0,
+   "in_tally": true,
+   "gst": ""
+  },
+  "Shop Renovation Expense": {
+   "group": "Indirect Expenses",
+   "chain": [
+    "Indirect Expenses"
+   ],
+   "open": 0.0,
+   "cy": 48000.0,
+   "in_tally": true,
+   "gst": ""
+  },
+  "Interest on Term Loan": {
+   "group": "Indirect Expenses",
+   "chain": [
+    "Indirect Expenses"
+   ],
+   "open": 0.0,
+   "cy": 174000.0,
+   "in_tally": true,
+   "gst": ""
+  },
+  "Professional Fees": {
+   "group": "Indirect Expenses",
+   "chain": [
+    "Indirect Expenses"
+   ],
+   "open": 0.0,
+   "cy": 90000.0,
+   "in_tally": true,
+   "gst": ""
+  },
+  "Depreciation": {
+   "group": "Indirect Expenses",
+   "chain": [
+    "Indirect Expenses"
+   ],
+   "open": 0.0,
+   "cy": 112000.0,
+   "in_tally": true,
+   "gst": ""
+  },
+  "GST Late Fee and Penalty": {
+   "group": "Indirect Expenses",
+   "chain": [
+    "Indirect Expenses"
+   ],
+   "open": 0.0,
+   "cy": 12000.0,
+   "in_tally": true,
+   "gst": ""
+  },
+  "Stock of Goods": {
+   "group": "Stock-in-Hand",
+   "chain": [
+    "Stock-in-Hand",
+    "Current Assets"
+   ],
+   "open": 3200000.0,
+   "cy": 4100000.0,
+   "in_tally": true,
+   "gst": ""
+  },
+  "Profit & Loss A/c": {
+   "group": "Primary",
+   "chain": [
+    "Primary"
+   ],
+   "open": 0.0,
+   "cy": 0.0,
+   "in_tally": true,
+   "gst": ""
+  }
+ },
+ "py": {
+  "Rahul Shah Capital": -2682000.0,
+  "Neha Shah Capital": -1800000.0,
+  "HDFC Term Loan": -1500000.0,
+  "Loan from Suresh Patel": -400000.0,
+  "Sona Bullion Supplier": -650000.0,
+  "Heera Gems Supplier": -380000.0,
+  "Audit Firm Payable": 0.0,
+  "Advance Making Charges Vendor": 0.0,
+  "GST Payable": -85000.0,
+  "TDS Payable": 0.0,
+  "Input CGST": 42000.0,
+  "Display Furniture": 360000.0,
+  "Computer and Software": 90000.0,
+  "Meera Retail": 620000.0,
+  "Nayan Ornaments": 410000.0,
+  "Pooja Creations": 280000.0,
+  "Customer Booking - Rina": 0.0,
+  "Dinesh Ornaments (slow payer)": 85000.0,
+  "Cash": 210000.0,
+  "HDFC Current A/c": 1900000.0,
+  "Shop Deposit": 300000.0,
+  "Gold Ornament Sales": -13200000.0,
+  "Counter Cash Sales": -1400000.0,
+  "Gold Purchase": 12000000.0,
+  "Shop Rent": 660000.0,
+  "Staff Salary": 1020000.0,
+  "Bank Charges": 0.0,
+  "Shop Expenses": 98000.0,
+  "Electricity Expense": 81000.0,
+  "Shop Renovation Expense": 0.0,
+  "Interest on Term Loan": 196000.0,
+  "Professional Fees": 0.0,
+  "Depreciation": 100000.0,
+  "GST Late Fee and Penalty": 0.0,
+  "Stock of Goods": 3200000.0,
+  "Profit & Loss A/c": 945000.0
+ },
+ "override": {},
+ "msme": [
+  "Heera Gems Supplier"
+ ],
+ "tally_stock": {
+  "open": 3200000.0,
+  "close": 4100000.0,
+  "py_open": 2700000.0,
+  "py_close": 3200000.0
+ },
+ "stock": {
+  "open": 3200000.0,
+  "close": 4100000.0,
+  "py_open": 2700000.0,
+  "py_close": 3200000.0
+ },
+ "partners": {},
+ "ppe": {
+  "Display Furniture": {
+   "dep": 42000.0
+  },
+  "Computer and Software": {
+   "dep": 70000.0
+  }
+ },
+ "regroup": true,
+ "clubs": {
+  "Shop Expenses": "Shop running expenses",
+  "Electricity Expense": "Shop running expenses"
+ },
+ "py_open": {
+  "Rahul Shah Capital": -2209500.0,
+  "Neha Shah Capital": -1327500.0,
+  "HDFC Term Loan": -1500000.0,
+  "Loan from Suresh Patel": -400000.0,
+  "Sona Bullion Supplier": -650000.0,
+  "Heera Gems Supplier": -380000.0,
+  "Audit Firm Payable": 0.0,
+  "Advance Making Charges Vendor": 0.0,
+  "GST Payable": -85000.0,
+  "TDS Payable": 0.0,
+  "Input CGST": 42000.0,
+  "Display Furniture": 400000.0,
+  "Computer and Software": 150000.0,
+  "Meera Retail": 620000.0,
+  "Nayan Ornaments": 410000.0,
+  "Pooja Creations": 280000.0,
+  "Customer Booking - Rina": 0.0,
+  "Dinesh Ornaments (slow payer)": 85000.0,
+  "Cash": 210000.0,
+  "HDFC Current A/c": 1355000.0,
+  "Shop Deposit": 300000.0,
+  "Gold Ornament Sales": 0.0,
+  "Counter Cash Sales": 0.0,
+  "Gold Purchase": 0.0,
+  "Shop Rent": 0.0,
+  "Staff Salary": 0.0,
+  "Bank Charges": 0.0,
+  "Shop Expenses": 0.0,
+  "Electricity Expense": 0.0,
+  "Shop Renovation Expense": 0.0,
+  "Interest on Term Loan": 0.0,
+  "Professional Fees": 0.0,
+  "Depreciation": 0.0,
+  "GST Late Fee and Penalty": 0.0,
+  "Stock of Goods": 2700000.0,
+  "Profit & Loss A/c": 0.0
+ },
+ "moves": {
+  "Rahul Shah Capital": {
+   "cr": 500000.0,
+   "dr": 240000.0,
+   "share": 0.0
+  },
+  "Neha Shah Capital": {
+   "cr": 0.0,
+   "dr": 180000.0,
+   "share": 0.0
+  }
+ },
+ "scan": {
+  "vouchers": 243,
+  "totals": {
+   "cash_receipts": 1954000.0,
+   "bank_receipts": 13309400.0,
+   "cash_payments": 261400.0,
+   "bank_payments": 12639800.0
+  },
+  "cash_paid": [
+   [
+    "09-07-2025",
+    "Shop Renovation Expense",
+    48000.0,
+    "Payment 190"
+   ]
+  ],
+  "cash_recd": [
+   [
+    "14-06-2025",
+    "Meera Retail",
+    240000.0,
+    "Receipt 172"
+   ]
+  ],
+  "loans": [
+   [
+    "28-04-2025",
+    "HDFC Term Loan",
+    "Repaid / debited",
+    45000.0,
+    "Bank (verify account payee / electronic)",
+    "Payment 141"
+   ],
+   [
+    "28-05-2025",
+    "HDFC Term Loan",
+    "Repaid / debited",
+    45000.0,
+    "Bank (verify account payee / electronic)",
+    "Payment 161"
+   ],
+   [
+    "28-06-2025",
+    "HDFC Term Loan",
+    "Repaid / debited",
+    45000.0,
+    "Bank (verify account payee / electronic)",
+    "Payment 181"
+   ],
+   [
+    "28-07-2025",
+    "HDFC Term Loan",
+    "Repaid / debited",
+    45000.0,
+    "Bank (verify account payee / electronic)",
+    "Payment 200"
+   ],
+   [
+    "28-08-2025",
+    "HDFC Term Loan",
+    "Repaid / debited",
+    45000.0,
+    "Bank (verify account payee / electronic)",
+    "Payment 222"
+   ],
+   [
+    "02-09-2025",
+    "Loan from Suresh Patel",
+    "Accepted",
+    75000.0,
+    "Cash",
+    "Receipt 224"
+   ],
+   [
+    "28-09-2025",
+    "HDFC Term Loan",
+    "Repaid / debited",
+    45000.0,
+    "Bank (verify account payee / electronic)",
+    "Payment 243"
+   ],
+   [
+    "28-10-2025",
+    "HDFC Term Loan",
+    "Repaid / debited",
+    45000.0,
+    "Bank (verify account payee / electronic)",
+    "Payment 263"
+   ],
+   [
+    "16-11-2025",
+    "Loan from Suresh Patel",
+    "Repaid / debited",
+    25000.0,
+    "Cash",
+    "Payment 274"
+   ],
+   [
+    "28-11-2025",
+    "HDFC Term Loan",
+    "Repaid / debited",
+    45000.0,
+    "Bank (verify account payee / electronic)",
+    "Payment 283"
+   ],
+   [
+    "28-12-2025",
+    "HDFC Term Loan",
+    "Repaid / debited",
+    45000.0,
+    "Bank (verify account payee / electronic)",
+    "Payment 303"
+   ],
+   [
+    "28-01-2026",
+    "HDFC Term Loan",
+    "Repaid / debited",
+    45000.0,
+    "Bank (verify account payee / electronic)",
+    "Payment 323"
+   ],
+   [
+    "28-02-2026",
+    "HDFC Term Loan",
+    "Repaid / debited",
+    45000.0,
+    "Bank (verify account payee / electronic)",
+    "Payment 343"
+   ],
+   [
+    "28-03-2026",
+    "HDFC Term Loan",
+    "Repaid / debited",
+    45000.0,
+    "Bank (verify account payee / electronic)",
+    "Payment 362"
+   ]
+  ],
+  "additions": [
+   [
+    "05-08-2025",
+    "Computer and Software",
+    85000.0,
+    "180 days or more",
+    "Payment 204"
+   ],
+   [
+    "12-01-2026",
+    "Display Furniture",
+    120000.0,
+    "Less than 180 days",
+    "Payment 314"
+   ]
+  ],
+  "tds": {
+   "TDS Payable": [
+    9000.0,
+    0.0
+   ]
+  },
+  "itc": {},
+  "party": {
+   "Sona Bullion Supplier": [
+    [
+     "20250402",
+     -400000.0
+    ],
+    [
+     "20250425",
+     360900.0
+    ],
+    [
+     "20250502",
+     -542500.0
+    ],
+    [
+     "20250525",
+     480100.0
+    ],
+    [
+     "20250602",
+     -360000.0
+    ],
+    [
+     "20250625",
+     319400.0
+    ],
+    [
+     "20250702",
+     -505000.0
+    ],
+    [
+     "20250725",
+     458600.0
+    ],
+    [
+     "20250802",
+     -365000.0
+    ],
+    [
+     "20250825",
+     352200.0
+    ],
+    [
+     "20250902",
+     -432500.0
+    ],
+    [
+     "20250925",
+     400700.0
+    ],
+    [
+     "20251002",
+     -362500.0
+    ],
+    [
+     "20251025",
+     343600.0
+    ],
+    [
+     "20251102",
+     -377500.0
+    ],
+    [
+     "20251125",
+     338300.0
+    ],
+    [
+     "20251202",
+     -400000.0
+    ],
+    [
+     "20251225",
+     399300.0
+    ],
+    [
+     "20260102",
+     -527500.0
+    ],
+    [
+     "20260125",
+     483500.0
+    ],
+    [
+     "20260202",
+     -385000.0
+    ],
+    [
+     "20260225",
+     348700.0
+    ],
+    [
+     "20260302",
+     -525000.0
+    ],
+    [
+     "20260325",
+     502100.0
+    ]
+   ],
+   "Heera Gems Supplier": [
+    [
+     "20250403",
+     -502500.0
+    ],
+    [
+     "20250425",
+     470900.0
+    ],
+    [
+     "20250503",
+     -465000.0
+    ],
+    [
+     "20250525",
+     463000.0
+    ],
+    [
+     "20250603",
+     -400000.0
+    ],
+    [
+     "20250625",
+     394200.0
+    ],
+    [
+     "20250703",
+     -432500.0
+    ],
+    [
+     "20250725",
+     406500.0
+    ],
+    [
+     "20250803",
+     -440000.0
+    ],
+    [
+     "20250825",
+     427200.0
+    ],
+    [
+     "20250903",
+     -345000.0
+    ],
+    [
+     "20250925",
+     338700.0
+    ],
+    [
+     "20251003",
+     -402500.0
+    ],
+    [
+     "20251025",
+     391800.0
+    ],
+    [
+     "20251103",
+     -370000.0
+    ],
+    [
+     "20251125",
+     326100.0
+    ],
+    [
+     "20251203",
+     -380000.0
+    ],
+    [
+     "20251225",
+     353500.0
+    ],
+    [
+     "20260103",
+     -345000.0
+    ],
+    [
+     "20260125",
+     312300.0
+    ],
+    [
+     "20260203",
+     -422500.0
+    ],
+    [
+     "20260225",
+     372300.0
+    ],
+    [
+     "20260303",
+     -342500.0
+    ],
+    [
+     "20260325",
+     326100.0
+    ]
+   ],
+   "Meera Retail": [
+    [
+     "20250405",
+     392500.0
+    ],
+    [
+     "20250422",
+     -387200.0
+    ],
+    [
+     "20250505",
+     445000.0
+    ],
+    [
+     "20250522",
+     -435800.0
+    ],
+    [
+     "20250605",
+     457500.0
+    ],
+    [
+     "20250614",
+     -240000.0
+    ],
+    [
+     "20250622",
+     -445600.0
+    ],
+    [
+     "20250705",
+     440000.0
+    ],
+    [
+     "20250722",
+     -397300.0
+    ],
+    [
+     "20250805",
+     460000.0
+    ],
+    [
+     "20250822",
+     -417900.0
+    ],
+    [
+     "20250905",
+     412500.0
+    ],
+    [
+     "20250922",
+     -383200.0
+    ],
+    [
+     "20251005",
+     250000.0
+    ],
+    [
+     "20251022",
+     -230300.0
+    ],
+    [
+     "20251105",
+     335000.0
+    ],
+    [
+     "20251122",
+     -312800.0
+    ],
+    [
+     "20251205",
+     397500.0
+    ],
+    [
+     "20251222",
+     -389400.0
+    ],
+    [
+     "20260105",
+     372500.0
+    ],
+    [
+     "20260122",
+     -339600.0
+    ],
+    [
+     "20260205",
+     375000.0
+    ],
+    [
+     "20260222",
+     -374800.0
+    ],
+    [
+     "20260305",
+     445000.0
+    ],
+    [
+     "20260322",
+     -415100.0
+    ]
+   ],
+   "Nayan Ornaments": [
+    [
+     "20250406",
+     497500.0
+    ],
+    [
+     "20250422",
+     -470900.0
+    ],
+    [
+     "20250506",
+     280000.0
+    ],
+    [
+     "20250522",
+     -264500.0
+    ],
+    [
+     "20250606",
+     457500.0
+    ],
+    [
+     "20250622",
+     -419000.0
+    ],
+    [
+     "20250706",
+     397500.0
+    ],
+    [
+     "20250722",
+     -370700.0
+    ],
+    [
+     "20250806",
+     457500.0
+    ],
+    [
+     "20250822",
+     -424500.0
+    ],
+    [
+     "20250906",
+     270000.0
+    ],
+    [
+     "20250922",
+     -258200.0
+    ],
+    [
+     "20251006",
+     265000.0
+    ],
+    [
+     "20251022",
+     -251000.0
+    ],
+    [
+     "20251106",
+     347500.0
+    ],
+    [
+     "20251122",
+     -324300.0
+    ],
+    [
+     "20251206",
+     305000.0
+    ],
+    [
+     "20251222",
+     -295300.0
+    ],
+    [
+     "20260106",
+     382500.0
+    ],
+    [
+     "20260122",
+     -382100.0
+    ],
+    [
+     "20260206",
+     442500.0
+    ],
+    [
+     "20260222",
+     -426700.0
+    ],
+    [
+     "20260306",
+     342500.0
+    ],
+    [
+     "20260322",
+     -321500.0
+    ]
+   ],
+   "Pooja Creations": [
+    [
+     "20250407",
+     412500.0
+    ],
+    [
+     "20250422",
+     -406500.0
+    ],
+    [
+     "20250507",
+     295000.0
+    ],
+    [
+     "20250522",
+     -268200.0
+    ],
+    [
+     "20250607",
+     252500.0
+    ],
+    [
+     "20250622",
+     -248300.0
+    ],
+    [
+     "20250707",
+     437500.0
+    ],
+    [
+     "20250722",
+     -430600.0
+    ],
+    [
+     "20250807",
+     425000.0
+    ],
+    [
+     "20250822",
+     -424800.0
+    ],
+    [
+     "20250907",
+     282500.0
+    ],
+    [
+     "20250922",
+     -265600.0
+    ],
+    [
+     "20251007",
+     475000.0
+    ],
+    [
+     "20251022",
+     -446400.0
+    ],
+    [
+     "20251107",
+     380000.0
+    ],
+    [
+     "20251122",
+     -370800.0
+    ],
+    [
+     "20251207",
+     310000.0
+    ],
+    [
+     "20251222",
+     -292900.0
+    ],
+    [
+     "20260107",
+     250000.0
+    ],
+    [
+     "20260122",
+     -231700.0
+    ],
+    [
+     "20260207",
+     280000.0
+    ],
+    [
+     "20260222",
+     -253200.0
+    ],
+    [
+     "20260307",
+     272500.0
+    ],
+    [
+     "20260322",
+     -247700.0
+    ]
+   ],
+   "Dinesh Ornaments (slow payer)": [
+    [
+     "20250811",
+     70000.0
+    ]
+   ],
+   "Customer Booking - Rina": [
+    [
+     "20251221",
+     -185000.0
+    ]
+   ],
+   "Advance Making Charges Vendor": [
+    [
+     "20260210",
+     60000.0
+    ]
+   ],
+   "Audit Firm Payable": [
+    [
+     "20260331",
+     -81000.0
+    ]
+   ]
+  },
+  "dep": {
+   "Display Furniture": 42000.0,
+   "Computer and Software": 70000.0
+  },
+  "qty": {},
+  "gst": {
+   "Regular": 10030000.0,
+   "Status not recorded": 2588200.0
+  }
+ },
+ "tax": {
+  "info": {
+   "pan": "",
+   "gstin": "",
+   "address": "Demo address, Vadodara",
+   "business": "Trading in gold ornaments"
+  }
+ },
+ "policies": "",
+ "disclosures": "",
+ "sign": {
+  "firm": "",
+  "frn": "",
+  "member": "",
+  "mno": "",
+  "udin": "",
+  "place": "Vadodara",
+  "date": "",
+  "partners": ""
+ },
+ "conn": {
+  "host": "localhost",
+  "port": 9000
+ },
+ "last_refresh": "Demo data"
+}
